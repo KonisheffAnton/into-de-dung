@@ -1040,5 +1040,10 @@ Board удерживает renderer мёртвого UnitView только по�
 Death1 сохраняет authored-посадку; local overlay DTO скрывает дублирующую плоть.
 После удаления/старения renderer освобождается, bones рисуются исходным PL51
 64×64 NEAREST. Поля core/save не добавлены.
+Hover-счётчик берёт все записи клетки из _view_corpses. Его отдельная
+указательная позиция перепроверяется после camera/layout/publication и работает
+при detached playback без изменения forecast hover. BattleCorpseCountBadge
+рисует иконку/число в UI_PREVIEW с компенсацией canvas transform; старое число
+в environment overlay удалено. Новых core/save полей и input Control нет.
 Опорный якорь и множитель контактной тени принадлежат CharacterSkinDefinition;
 BattleCharacterSkinVisual применяет их после штатной геометрии, не сдвигая клетку.

@@ -55,6 +55,10 @@ var acting_id: int = UnitId.NONE
 var hovered_unit_id: int = UnitId.NONE
 var compact_forecast: BattleForecastCard
 var hover_cell := Vector2i(-1, -1)
+var _remains_hover_cell := Vector2i(-1, -1)
+var _remains_pointer_canvas := Vector2.ZERO
+var _has_remains_pointer: bool = false
+var _corpse_count_badge := BattleCorpseCountBadge.new()
 var grid_config := IsoGridConfig.new()
 var _reachable: Dictionary = {}
 var inspection_cells: Dictionary = {}
@@ -1358,6 +1362,7 @@ func _ready() -> void:
 	_impacts = _layer("HitImpacts", RenderLayers.Layer.VFX_OVERLAY)
 	_numbers = _layer("ResultNumbers", RenderLayers.Layer.VFX_OVERLAY)
 	_overlay = _layer("PathOverlay", RenderLayers.Layer.UI_PREVIEW)
+	_overlay.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_overlay.draw.connect(_draw_overlay)
 	_host_anchor_visual = HostAnchorVisual.new()
 	_host_anchor_visual.name = "HostAnchorVisual"
@@ -1445,6 +1450,8 @@ func _apply_camera() -> void:
 	_update_mage_geometry(_mage_effect.phase if is_instance_valid(_mage_effect) else &"prepare", _mage_effect.progress if is_instance_valid(_mage_effect) else 0.0)
 	_sample_support(_support_effect.progress if is_instance_valid(_support_effect) else 0.0, _support_effect.phase if is_instance_valid(_support_effect) else &"prepare")
 	_sync_host_anchor_visual()
+	_refresh_remains_hover()
+	if _overlay != null: _overlay.queue_redraw()
 	queue_redraw()
 
 func _camera_input(event: InputEvent) -> bool:
@@ -1624,12 +1631,16 @@ func _pick_displayed(point: Vector2, include_cell: bool = true) -> DisplayedPick
 
 func _gui_input(event: InputEvent) -> void:
 	if _camera_input(event):
+		# Жест камеры не является наведением: прежняя позиция указателя больше не актуальна.
+		_has_remains_pointer = false
+		_set_remains_hover_cell(Vector2i(-1, -1))
 		accept_event()
 		return
 	if execution_pending:
 		# Осмотр использует только опубликованные значения и экранные фигуры.
 		if event is InputEventMouseMotion:
-			var pick := _pick_displayed(event.position, forecast_preparation_pending)
+			var pick := _pick_displayed(event.position)
+			_track_remains_hover(event.position, pick.cell)
 			displayed_unit_hovered.emit(pick.unit_id)
 			if forecast_preparation_pending:
 				if pick.cell != hover_cell:
@@ -1645,6 +1656,7 @@ func _gui_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseMotion:
 		var pick := _pick_displayed(event.position)
+		_track_remains_hover(event.position, pick.cell)
 		displayed_unit_hovered.emit(pick.unit_id)
 		var cell := pick.cell
 		if cell != hover_cell:
@@ -1662,6 +1674,8 @@ func _gui_input(event: InputEvent) -> void:
 			accept_event()
 
 func _clear_hover() -> void:
+	_has_remains_pointer = false
+	_set_remains_hover_cell(Vector2i(-1, -1))
 	displayed_unit_hovered.emit(UnitId.NONE)
 	hover_cell = Vector2i(-1, -1)
 	cell_hovered.emit(hover_cell)
@@ -1889,6 +1903,7 @@ func _rebuild_visuals(allow_terrain_reuse: bool = false) -> void:
 	_sample_defender_buff(_defender_buff_elapsed)
 	_restore_attack_facings()
 	_sync_host_anchor_visual()
+	_refresh_remains_hover()
 
 func _rebuild_terrain() -> void:
 	_terrain_draw_values.clear()
@@ -2263,6 +2278,8 @@ func _process(delta: float) -> void:
 	var screen_transform := get_screen_transform()
 	if screen_transform != _terrain_screen_transform:
 		_terrain_screen_transform = screen_transform
+		_refresh_remains_hover()
+		if _overlay != null: _overlay.queue_redraw()
 		for visual: BattleTerrainVisual in _terrain_visuals.values():
 			if is_instance_valid(visual): visual.sync_view_transform()
 		for overlay: BattleEnvironmentVisual in _environment_visuals.values():
@@ -2490,6 +2507,39 @@ func _draw_overlay() -> void:
 			if kind in [&"push_blocked", &"collision"]:
 				_overlay.draw_line(finish - Vector2(4, 4), finish + Vector2(4, 4), Color(0.82, 0.86, 0.88, 0.38), 1.5, true)
 				_overlay.draw_line(finish - Vector2(4, -4), finish + Vector2(4, -4), Color(0.82, 0.86, 0.88, 0.38), 1.5, true)
+
+	_draw_remains_hover_badge()
+
+func _track_remains_hover(view_point: Vector2, cell: Vector2i) -> void:
+	# Отдельный hover остаётся доступен во время playback/worker без запуска live-прогноза.
+	_has_remains_pointer = true
+	_remains_pointer_canvas = get_global_transform_with_canvas() * view_point
+	_set_remains_hover_cell(cell)
+
+func _set_remains_hover_cell(cell: Vector2i) -> void:
+	if _remains_hover_cell == cell: return
+	_remains_hover_cell = cell
+	if _overlay != null: _overlay.queue_redraw()
+
+func _refresh_remains_hover() -> void:
+	if not _has_remains_pointer: return
+	var local_pointer := get_global_transform_with_canvas().affine_inverse() * _remains_pointer_canvas
+	_set_remains_hover_cell(_pick_displayed(local_pointer).cell)
+
+func hovered_remains_count() -> int:
+	if _view_index(_remains_hover_cell) < 0: return 0
+	var count := 0
+	# Считаем все записи опубликованного DTO, а не только три видимые кучки.
+	for remains: Dictionary in _view_corpses:
+		if remains.get("cell", Vector2i(-1, -1)) == _remains_hover_cell: count += 1
+	return count
+
+func remains_badge_anchor() -> Vector2:
+	return _world_cell_center(_remains_hover_cell) + grid_config.tile_size * 0.25
+
+func _draw_remains_hover_badge() -> void:
+	var count := hovered_remains_count()
+	if count > 0: _corpse_count_badge.draw(_overlay, remains_badge_anchor(), count)
 
 func _sync_ground_overlays() -> void:
 	var marks_by_cell := _ground_mark_map()

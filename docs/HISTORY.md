@@ -1,5 +1,17 @@
 # История и свидетельства проверок
 
+## Счётчик останков только при наведении — 2026-11-24
+
+По U внедрён выбранный hover-индикатор: corpse16×16 и гладкая цифра справа
+внизу тайла, общее число всех fresh+bones из показанного DTO. Старое постоянное
+число удалено; исходные рисунки/механики останков прежние.
+[Реальные3 тела и кости на поле](art/remains-hover-count-integration-20261124/README.md),
+[отчёт](../test_reports/remains-hover-count-integration-20261124/REPORT.md).
+Fresh import/startup+4 suites PASS:71/0,201/0,120/0,56/0; launcher37/0.
+2194 runtime/test файлов exact,64/64 icon pixels exact в6 GPU кадрах.
+Code/visual review APPROVE; full/core/F5/DPI/performance не заявлены.
+Локальный этап, без push. [Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261124-7.md).
+
 ## PL51 и последние кадры свежих тел — 2026-11-24
 
 По U внедрён PL51 native64×64 NEAREST; fresh удерживает конец собственного

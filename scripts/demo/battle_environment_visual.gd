@@ -276,9 +276,6 @@ func _draw_corpses(alpha: float) -> void:
 		var centered_index: float = float(index) - float(visible_count - 1) * 0.5
 		var center: Vector2 = Vector2(centered_index * 12.0, 6.0 + float(index) * 9.0)
 		_draw_corpse(center, String(record.get("remains", "fresh")), alpha)
-	if corpse_records.size() > 1:
-		# Число сообщает только количество тел; детали состояния юнита здесь недоступны.
-		draw_string(ThemeDB.fallback_font, Vector2(24.0, 17.0), str(corpse_records.size()), HORIZONTAL_ALIGNMENT_CENTER, 12.0, 10, Color("e3e0d9", alpha * 0.9))
 
 
 func _draw_corpse(center: Vector2, remains: String, alpha: float) -> void:

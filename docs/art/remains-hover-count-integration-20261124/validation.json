@@ -1,0 +1,76 @@
+{
+  "native_camera": 1.0,
+  "native_source_crop": [
+    430,
+    415,
+    740,
+    660
+  ],
+  "panels": [
+    {
+      "source": "fresh-three-no-hover-100.png",
+      "crop_box": [
+        430,
+        415,
+        740,
+        660
+      ],
+      "panel_position": [
+        12,
+        36
+      ],
+      "pixel_exact": true
+    },
+    {
+      "source": "fresh-three-hover-100.png",
+      "crop_box": [
+        430,
+        415,
+        740,
+        660
+      ],
+      "panel_position": [
+        338,
+        36
+      ],
+      "pixel_exact": true
+    },
+    {
+      "source": "bones-three-no-hover-100.png",
+      "crop_box": [
+        430,
+        415,
+        740,
+        660
+      ],
+      "panel_position": [
+        12,
+        322
+      ],
+      "pixel_exact": true
+    },
+    {
+      "source": "bones-three-hover-100.png",
+      "crop_box": [
+        430,
+        415,
+        740,
+        660
+      ],
+      "panel_position": [
+        338,
+        322
+      ],
+      "pixel_exact": true
+    }
+  ],
+  "icon_size": [
+    16,
+    16
+  ],
+  "opaque_icon_exact": 64,
+  "opaque_icon_total": 64,
+  "gpu_captures_checked": 6,
+  "runtime_test_files_exact": 2194,
+  "runtime_test_mismatches": []
+}
