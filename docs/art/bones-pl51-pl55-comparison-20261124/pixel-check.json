@@ -1,0 +1,10 @@
+{
+  "scale": 1,
+  "variants": [
+    {"id": "PL51", "opaque_pixels": 1041, "exact_rgb": 1041},
+    {"id": "PL52", "opaque_pixels": 1076, "exact_rgb": 1076},
+    {"id": "PL53", "opaque_pixels": 1076, "exact_rgb": 1076},
+    {"id": "PL54", "opaque_pixels": 986, "exact_rgb": 986},
+    {"id": "PL55", "opaque_pixels": 1033, "exact_rgb": 1033}
+  ]
+}

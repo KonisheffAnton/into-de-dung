@@ -1,0 +1,320 @@
+{
+  "camera_zoom": 1.0,
+  "failed_checks": [],
+  "field_size": [
+    8,
+    8
+  ],
+  "label_bounds": [
+    [
+      576.0,
+      602.0,
+      33.0,
+      20.0
+    ],
+    [
+      639.5,
+      634.0,
+      33.0,
+      20.0
+    ],
+    [
+      448.5,
+      602.0,
+      33.0,
+      20.0
+    ],
+    [
+      511.5,
+      633.0,
+      33.0,
+      20.0
+    ],
+    [
+      576.5,
+      666.0,
+      33.0,
+      20.0
+    ]
+  ],
+  "renderer": "mobile",
+  "selected_cells_unique": 5,
+  "snapshot_unchanged": true,
+  "tile_size": [
+    128.0,
+    64.0
+  ],
+  "variants": [
+    {
+      "canvas_origin": [
+        592.0,
+        582.0
+      ],
+      "cell": [
+        2,
+        4
+      ],
+      "id": "PL51",
+      "path": "D:\\Games\\into-de-dung\\docs\\art\\bones-ribs-skull-twenty-20261124\\pixellab\\ribs-skull\\image-2.png",
+      "viewport_bounds": [
+        560.0,
+        550.0,
+        64.0,
+        64.0
+      ],
+      "visible_bounds": [
+        565.0,
+        565.0,
+        55.0,
+        34.0
+      ]
+    },
+    {
+      "canvas_origin": [
+        656.0,
+        614.0
+      ],
+      "cell": [
+        3,
+        4
+      ],
+      "id": "PL52",
+      "path": "D:\\Games\\into-de-dung\\docs\\art\\bones-ribs-skull-twenty-20261124\\pixellab\\ribs-skull\\image-3.png",
+      "viewport_bounds": [
+        624.0,
+        582.0,
+        64.0,
+        64.0
+      ],
+      "visible_bounds": [
+        628.0,
+        596.0,
+        56.0,
+        35.0
+      ]
+    },
+    {
+      "canvas_origin": [
+        464.0,
+        582.0
+      ],
+      "cell": [
+        1,
+        5
+      ],
+      "id": "PL53",
+      "path": "D:\\Games\\into-de-dung\\docs\\art\\bones-ribs-skull-twenty-20261124\\pixellab\\ribs-skull\\image-5.png",
+      "viewport_bounds": [
+        432.0,
+        550.0,
+        64.0,
+        64.0
+      ],
+      "visible_bounds": [
+        438.0,
+        565.0,
+        54.0,
+        34.0
+      ]
+    },
+    {
+      "canvas_origin": [
+        528.0,
+        614.0
+      ],
+      "cell": [
+        2,
+        5
+      ],
+      "id": "PL54",
+      "path": "D:\\Games\\into-de-dung\\docs\\art\\bones-ribs-skull-twenty-20261124\\pixellab\\ribs-skull\\image-7.png",
+      "viewport_bounds": [
+        496.0,
+        582.0,
+        64.0,
+        64.0
+      ],
+      "visible_bounds": [
+        499.0,
+        599.0,
+        58.0,
+        31.0
+      ]
+    },
+    {
+      "canvas_origin": [
+        592.0,
+        646.0
+      ],
+      "cell": [
+        3,
+        5
+      ],
+      "id": "PL55",
+      "path": "D:\\Games\\into-de-dung\\docs\\art\\bones-ribs-skull-twenty-20261124\\pixellab\\ribs-skull\\image-9.png",
+      "viewport_bounds": [
+        560.0,
+        614.0,
+        64.0,
+        64.0
+      ],
+      "visible_bounds": [
+        565.0,
+        627.0,
+        56.0,
+        36.0
+      ]
+    }
+  ],
+  "viewport": [
+    1440,
+    1100
+  ],
+  "warrior": {
+    "cell": [
+      1,
+      4
+    ],
+    "class": "fighter",
+    "id": 3,
+    "skin": "red_bastion",
+    "viewport_bounds": [
+      428.0,
+      410.0,
+      200.0,
+      220.0
+    ],
+    "vitals_bounds": [
+      [
+        629.359985351563,
+        432.0,
+        46.7999877929688,
+        54.3599853515625
+      ],
+      [
+        631.0,
+        486.0,
+        50.0,
+        26.0
+      ],
+      [
+        570.0,
+        458.0,
+        46.7999877929688,
+        60.7999877929688
+      ],
+      [
+        567.0,
+        518.0,
+        50.0,
+        26.0
+      ],
+      [
+        505.200012207031,
+        491.200012207031,
+        50.4000244140625,
+        60.7999877929688
+      ],
+      [
+        503.0,
+        550.0,
+        50.0,
+        26.0
+      ],
+      [
+        1012.39996337891,
+        555.200012207031,
+        59.2000122070313,
+        60.3999633789063
+      ],
+      [
+        1015.0,
+        614.0,
+        50.0,
+        26.0
+      ],
+      [
+        948.799987792969,
+        613.200012207031,
+        54.4000244140625,
+        40.0
+      ],
+      [
+        951.0,
+        646.0,
+        50.0,
+        26.0
+      ],
+      [
+        889.320007324219,
+        623.640014648438,
+        46.7999877929688,
+        54.0
+      ],
+      [
+        887.0,
+        678.0,
+        50.0,
+        26.0
+      ],
+      [
+        761.200012207031,
+        701.599975585938,
+        44.7999877929688,
+        40.4000244140625
+      ],
+      [
+        759.0,
+        742.0,
+        50.0,
+        26.0
+      ]
+    ]
+  },
+  "snapshot_check": {
+    "isolated_project": "D:\\Games\\into-de-dung\\test_reports\\demo-c2ab9a25ab714e08b2322d9ff62a1bda\\project",
+    "manifest_used_as_path_list_only": "D:\\Games\\into-de-dung\\test_reports\\demo-918a59b132454affb4587cfe33ff481d\\manifest.json",
+    "runtime_file_count": 1690,
+    "mismatch_count": 0,
+    "missing_count": 0,
+    "mismatches": [],
+    "missing_paths": [],
+    "root_head": "82928d3d79548550062fc37ccd59fdeb42bdd00b",
+    "runtime_parity_against_current_checkout": true
+  },
+  "pixel_check": [
+    {
+      "id": "PL51",
+      "opaque_pixels": 1041,
+      "exact_rgb": 1041
+    },
+    {
+      "id": "PL52",
+      "opaque_pixels": 1076,
+      "exact_rgb": 1076
+    },
+    {
+      "id": "PL53",
+      "opaque_pixels": 1076,
+      "exact_rgb": 1076
+    },
+    {
+      "id": "PL54",
+      "opaque_pixels": 986,
+      "exact_rgb": 986
+    },
+    {
+      "id": "PL55",
+      "opaque_pixels": 1033,
+      "exact_rgb": 1033
+    }
+  ],
+  "crop_box": [
+    408,
+    390,
+    708,
+    706
+  ],
+  "crop_scale": 1,
+  "process_exit_code": 0
+}

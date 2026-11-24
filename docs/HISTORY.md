@@ -1,5 +1,16 @@
 # История и свидетельства проверок
 
+## PL51–PL55 крупно и возле воина — 2026-11-24
+
+По уточнению U показаны [пять существующих вариантов](art/bones-pl51-pl55-comparison-20261124/README.md)
+по отдельности ×8 NEAREST и возле воина на настоящем поле при камере100%.
+Запрос G45/PL55 заменён PL51–PL55. Новых генераций/изменений исходников нет.
+5×4096 RGBA-блоков увеличения exact; GPU5 safe cells, state/RNG unchanged,
+5212/5212 nativePL opaque pixels exact. Snapshot parity и независимый review PASS.
+Повторный import/full/core/F5/Editor/DPI/performance не запускались.
+Выбор открыт; lifecycle/боевые ресурсы не менялись. Локальный этап, без push.
+[Прежняя передача побайтно](CODEX_HANDOFF.history-20261124-5.md).
+
 ## Останки носителя, дух и возвращение — 2026-11-24
 
 По U реализован [HOST_POSSESSION_V1](HOST_POSSESSION_V1.md): смерть сохраняет

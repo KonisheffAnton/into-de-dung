@@ -1,0 +1,11 @@
+{
+  "isolated_project": "D:\\Games\\into-de-dung\\test_reports\\demo-c2ab9a25ab714e08b2322d9ff62a1bda\\project",
+  "manifest_used_as_path_list_only": "D:\\Games\\into-de-dung\\test_reports\\demo-918a59b132454affb4587cfe33ff481d\\manifest.json",
+  "runtime_file_count": 1690,
+  "mismatch_count": 0,
+  "missing_count": 0,
+  "mismatches": [],
+  "missing_paths": [],
+  "root_head": "82928d3d79548550062fc37ccd59fdeb42bdd00b",
+  "runtime_parity_against_current_checkout": true
+}

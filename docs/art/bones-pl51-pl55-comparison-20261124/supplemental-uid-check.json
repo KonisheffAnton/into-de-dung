@@ -1,0 +1,31 @@
+{
+  "tracked_runtime_paths": 1695,
+  "manifest_runtime_paths": 1690,
+  "extra_paths": [
+    {
+      "path": "scripts/core/abilities/host_binding.gd.uid",
+      "isolated_exists": true,
+      "byte_exact": true
+    },
+    {
+      "path": "scripts/core/actions/death_effects_command.gd.uid",
+      "isolated_exists": true,
+      "byte_exact": true
+    },
+    {
+      "path": "scripts/core/actions/return_effects.gd.uid",
+      "isolated_exists": true,
+      "byte_exact": true
+    },
+    {
+      "path": "scripts/core/actions/return_life_effect.gd.uid",
+      "isolated_exists": true,
+      "byte_exact": true
+    },
+    {
+      "path": "scripts/demo/host_anchor_visual.gd.uid",
+      "isolated_exists": true,
+      "byte_exact": true
+    }
+  ]
+}

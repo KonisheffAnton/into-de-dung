@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "ids": [
+    "PL51",
+    "PL52",
+    "PL53",
+    "PL54",
+    "PL55"
+  ],
+  "source_mapping_exact": true,
+  "source_hashes_unchanged": true,
+  "native_field_opaque_pixels": 5212,
+  "crop_size": [
+    300,
+    316
+  ],
+  "crop_exact": true,
+  "display_scale": 8,
+  "runtime_files": 1690,
+  "runtime_mismatches": 0,
+  "gameplay_integration": false,
+  "art_acceptance": "pending user choice"
+}

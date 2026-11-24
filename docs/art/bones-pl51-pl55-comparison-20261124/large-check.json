@@ -1,0 +1,105 @@
+{
+  "result": "PASS",
+  "variants": [
+    {
+      "id": "PL51",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\bones-ribs-skull-twenty-20261124\\pixellab\\ribs-skull\\image-2.png",
+      "source_sha256": "deec26e4637a6752764730210d741f97346784271e334cdcda87de7575e39425",
+      "source_size": [
+        64,
+        64
+      ],
+      "display_scale": 8,
+      "filter": "NEAREST",
+      "all_4096_rgba_blocks_exact": true,
+      "layout_crop_original_coordinates": [
+        0,
+        12,
+        64,
+        50
+      ],
+      "cropped_margins_fully_transparent": true,
+      "output": "PL51-large.png"
+    },
+    {
+      "id": "PL52",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\bones-ribs-skull-twenty-20261124\\pixellab\\ribs-skull\\image-3.png",
+      "source_sha256": "444710748ebb9ad69ff8ed556b3bad1437589011b97836e692d0ba00443ce4a6",
+      "source_size": [
+        64,
+        64
+      ],
+      "display_scale": 8,
+      "filter": "NEAREST",
+      "all_4096_rgba_blocks_exact": true,
+      "layout_crop_original_coordinates": [
+        0,
+        12,
+        64,
+        50
+      ],
+      "cropped_margins_fully_transparent": true,
+      "output": "PL52-large.png"
+    },
+    {
+      "id": "PL53",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\bones-ribs-skull-twenty-20261124\\pixellab\\ribs-skull\\image-5.png",
+      "source_sha256": "361df400c145e580a6c6102d46b77e0a4788c9b6d72b83df4a661c0549274905",
+      "source_size": [
+        64,
+        64
+      ],
+      "display_scale": 8,
+      "filter": "NEAREST",
+      "all_4096_rgba_blocks_exact": true,
+      "layout_crop_original_coordinates": [
+        0,
+        12,
+        64,
+        50
+      ],
+      "cropped_margins_fully_transparent": true,
+      "output": "PL53-large.png"
+    },
+    {
+      "id": "PL54",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\bones-ribs-skull-twenty-20261124\\pixellab\\ribs-skull\\image-7.png",
+      "source_sha256": "330b4fe6f923e9a528207407df5665dd8f39f7b31018b2e45b4827a18268013e",
+      "source_size": [
+        64,
+        64
+      ],
+      "display_scale": 8,
+      "filter": "NEAREST",
+      "all_4096_rgba_blocks_exact": true,
+      "layout_crop_original_coordinates": [
+        0,
+        12,
+        64,
+        50
+      ],
+      "cropped_margins_fully_transparent": true,
+      "output": "PL54-large.png"
+    },
+    {
+      "id": "PL55",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\bones-ribs-skull-twenty-20261124\\pixellab\\ribs-skull\\image-9.png",
+      "source_sha256": "0e4b5d474760d974c883db27446fb29b86c3969fd74fd4e012e6a26bfc4cec4d",
+      "source_size": [
+        64,
+        64
+      ],
+      "display_scale": 8,
+      "filter": "NEAREST",
+      "all_4096_rgba_blocks_exact": true,
+      "layout_crop_original_coordinates": [
+        0,
+        12,
+        64,
+        50
+      ],
+      "cropped_margins_fully_transparent": true,
+      "output": "PL55-large.png"
+    }
+  ]
+}
