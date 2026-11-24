@@ -190,6 +190,24 @@ func _run() -> void:
 	await _capture("bones-three-no-hover-100")
 	_hover_target()
 	var displayed := ActionPresentationState.capture(session.state)
+	# Сравниваем одинаково опубликованные позы без live-подсветки доступных клеток.
+	board.show_presentation_state(displayed)
+	_freeze_ambient()
+	board.mouse_exited.emit()
+	var three_bones := await _capture("bones-three-comparison-no-hover-100")
+	var single := displayed.duplicate(true)
+	single.corpses = [single.corpses[0]]
+	board.show_presentation_state(single)
+	_freeze_ambient()
+	board.mouse_exited.emit()
+	var one_bone := await _capture("bones-one-no-hover-100")
+	var center := board.cell_center(target)
+	var pile_region := Rect2i(Vector2i(center) - Vector2i(64, 40), Vector2i(128, 112))
+	if three_bones != null:
+		check(three_bones.get_region(pile_region).get_data() == one_bone.get_region(pile_region).get_data(),
+			"three bones records render exactly the same single PL51 as one record")
+	board.show_presentation_state(displayed)
+	_hover_target()
 	var body_id: int = session.state.environment.corpses_at(target)[0].id
 	session.state.environment.consume_corpse(body_id)
 	var after_consume := _audit()
@@ -204,11 +222,34 @@ func _run() -> void:
 		body.id = 1000 + many.corpses.size()
 		many.corpses.append(body)
 	board.show_presentation_state(many)
-	check(board.hovered_remains_count() == 12, "count is independent of three-pile drawing cap")
+	_freeze_ambient()
+	check(board.hovered_remains_count() == 12, "count is independent of the single bones model")
 	var wide_bounds := board._corpse_count_badge.screen_rect(board._overlay, board.remains_badge_anchor(), 12)
 	check(wide_bounds.size.x > bounds.size.x and wide_bounds.size.y == bounds.size.y, "two-digit label expands without clipping")
 	_check_icon(await _capture("synthetic-twelve-count"), 12)
+	board.mouse_exited.emit()
+	var twelve_bones := await _capture("bones-twelve-no-hover-100")
+	if twelve_bones != null:
+		check(twelve_bones.get_region(pile_region).get_data() == one_bone.get_region(pile_region).get_data(),
+			"twelve bones records also keep the exact same single PL51")
+	# Кости должны быть видны и после трёх fresh-записей, вне прежнего лимита рисунков.
+	var mixed := displayed.duplicate(true)
+	for index: int in 3:
+		var fresh: Dictionary = mixed.corpses[0].duplicate(true)
+		fresh.id = 2000 + index
+		fresh.remains = "fresh"
+		mixed.corpses.push_front(fresh)
+	board.show_presentation_state(mixed)
+	var mixed_image := await _capture("bones-after-three-fresh-records")
+	var only_fresh := mixed.duplicate(true)
+	only_fresh.corpses = only_fresh.corpses.filter(func(body: Dictionary) -> bool: return body.remains == "fresh")
+	board.show_presentation_state(only_fresh)
+	var only_fresh_image := await _capture("three-fresh-records-without-bones")
+	if mixed_image != null:
+		check(mixed_image.get_region(pile_region).get_data() != only_fresh_image.get_region(pile_region).get_data(),
+			"bones remain visible even after three fresh records")
 	board.refresh()
+	_hover_target()
 	for remains: Dictionary in session.state.environment.corpses_at(target):
 		session.state.environment.consume_corpse(remains.id)
 	board.refresh()

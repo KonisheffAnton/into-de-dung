@@ -268,8 +268,14 @@ func _draw_corpses(alpha: float) -> void:
 	var visible_count: int = mini(corpse_records.size(), 3)
 	if visible_count == 0 or alpha <= 0.0:
 		return
+	# Число останков живёт в hover-счётчике; на клетке всегда только один исходный PL51.
+	for record: Dictionary in corpse_records:
+		if String(record.get("remains", "fresh")) == "bones":
+			_draw_corpse(Vector2(0.0, 6.0), "bones", alpha)
+			break
 	for index: int in range(visible_count):
 		var record: Dictionary = corpse_records[index]
+		if String(record.get("remains", "fresh")) == "bones": continue
 		if String(record.get("remains", "fresh")) == "fresh" and bool(record.get("character_body", false)):
 			# Персонаж уже удерживает свой последний кадр; повторная процедурная плоть дублировала бы его.
 			continue

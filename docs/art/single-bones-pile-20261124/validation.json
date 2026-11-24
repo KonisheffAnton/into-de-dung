@@ -1,0 +1,28 @@
+{
+  "crop_box": [
+    430,
+    415,
+    740,
+    660
+  ],
+  "native_crop_exact": true,
+  "zoom": 1.0,
+  "source_sha256": "deec26e4637a6752764730210d741f97346784271e334cdcda87de7575e39425",
+  "bone_pixels": [
+    {
+      "image": "bones-three-no-hover-100",
+      "exact": 1041,
+      "opaque": 1041
+    },
+    {
+      "image": "bones-three-hover-100",
+      "exact": 1041,
+      "opaque": 1041
+    }
+  ],
+  "single_pile_record_counts_tested": [
+    1,
+    3,
+    12
+  ]
+}

@@ -1,5 +1,16 @@
 # История и свидетельства проверок
 
+## Одна модель костей независимо от количества — 2026-11-24
+
+По уточнению U кости рисуются одной PL51 на клетке, без изменения64×64/якоря.
+Hover-счётчик сохраняет реальное число записей; fresh/core прежние.
+[Кадры на поле](art/single-bones-pile-20261124/README.md),
+[отчёт](../test_reports/single-bones-pile-20261124/REPORT.md).
+Isolated reimport/startup +counter81/0, fresh201/0, environment56/0 PASS.
+2194 runtime/test файлов exact;1041/1041 пикселей PL51 exact.
+Независимое code/visual review APPROVE. Full/core/F5/DPI/performance не заявлены.
+Локальный этап, без push. [Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261124-8.md).
+
 ## Счётчик останков только при наведении — 2026-11-24
 
 По U внедрён выбранный hover-индикатор: corpse16×16 и гладкая цифра справа

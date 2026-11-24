@@ -1039,7 +1039,8 @@ Board удерживает renderer мёртвого UnitView только по�
 есть в отделённом списке останков: corpse_pose разрешает тело/тень, но не живой HUD.
 Death1 сохраняет authored-посадку; local overlay DTO скрывает дублирующую плоть.
 После удаления/старения renderer освобождается, bones рисуются исходным PL51
-64×64 NEAREST. Поля core/save не добавлены.
+64×64 NEAREST: одна модель на клетке, независимо от количества bones-записей
+и их порядка среди fresh. Поля core/save не добавлены.
 Hover-счётчик берёт все записи клетки из _view_corpses. Его отдельная
 указательная позиция перепроверяется после camera/layout/publication и работает
 при detached playback без изменения forecast hover. BattleCorpseCountBadge
