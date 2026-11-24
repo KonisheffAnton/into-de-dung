@@ -1,0 +1,37 @@
+{
+  "original_snapshot": "D:\\Games\\into-de-dung\\test_reports\\demo-af2fb65c609a4f0ba092ac98af420c2f\\manifest.json",
+  "refreshed": [
+    {
+      "path": "scripts/demo/character_eye_appearance.gd",
+      "sha256": "4b4557b093a8e4ce05d8a68fbf605f4ce65214cc3fe37350fc48d5f29e129d4c"
+    },
+    {
+      "path": "scripts/demo/character_skin_catalog.gd",
+      "sha256": "9d22f822a6fdd7d9bc71fa71bdef531c35499e5247ac2fad87d7df7bd9abceb0"
+    },
+    {
+      "path": "scripts/demo/host_glow_appearance.gd",
+      "sha256": "c93cd895a92ce06ac07f3d0a6b9c3e29786f04f7f5b0d592026dba4700e26f13"
+    },
+    {
+      "path": "assets/ui/character_eye_pixels.json",
+      "sha256": "fc60d49a98accf135c873508aebb016f23209fc07df8bc565f22c45671c19665"
+    },
+    {
+      "path": "tests/test_character_skins.gd",
+      "sha256": "c8795df59d435150b8e674d2532814c23d773341598aff2f62ce1a588730aa7d"
+    },
+    {
+      "path": "tests/test_mage_archer_skins.gd",
+      "sha256": "639212d72e6ce6dc06c2cf5f74e3b1e1ffcde9b889d36977a1aa2110826991e6"
+    },
+    {
+      "path": "tests/test_current_art_zoom.gd",
+      "sha256": "241a156faee8d6e4f66b2eee84384be318dd7c6833917a7b54609337bb4df26a"
+    },
+    {
+      "path": "tests/test_host_glow.gd",
+      "sha256": "72e502b809d516b8ab0eb8450bc78de248ea3c9f469a492216d3cc8c09e7c402"
+    }
+  ]
+}

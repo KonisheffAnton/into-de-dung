@@ -55,7 +55,7 @@ func _run() -> void:
 						_check(visual._host_marker.points.size() == HostGlowAppearance.STILL_EYES[String(entry.id)].size(), "eye count across " + String(clip))
 						if texture is AtlasTexture:
 							var atlas := texture as AtlasTexture
-							var key := "%s@%d,%d" % [atlas.atlas.resource_path.get_file(),int(atlas.region.position.x),int(atlas.region.position.y)]
+							var key := "%s@%d,%d" % [String(atlas.atlas.get_meta("original_atlas_file", atlas.atlas.resource_path.get_file())),int(atlas.region.position.x),int(atlas.region.position.y)]
 							_check(HostGlowAppearance._anchors[String(entry.id)].has(key), "authored animation has explicit eye anchor")
 				visual._set_skin_texture(skin.still)
 			elif column in [1,2]:

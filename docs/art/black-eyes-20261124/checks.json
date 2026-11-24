@@ -1,0 +1,32 @@
+{
+  "import": {
+    "status": "PASS",
+    "exit_code": 0,
+    "seconds": 9.06
+  },
+  "character_skins_hub": {
+    "status": "PASS",
+    "exit_code": 0,
+    "seconds": 6.27
+  },
+  "character_skins": {
+    "status": "PASS",
+    "exit_code": 0,
+    "seconds": 26.05
+  },
+  "mage_archer_skins": {
+    "status": "PASS",
+    "exit_code": 0,
+    "seconds": 35.55
+  },
+  "host_glow": {
+    "status": "PASS",
+    "exit_code": 0,
+    "seconds": 4.06
+  },
+  "current_art_zoom": {
+    "status": "PASS",
+    "exit_code": 0,
+    "seconds": 11.34
+  }
+}

@@ -32,6 +32,7 @@ func _run() -> void:
 	root.add_child(viewport)
 	await _test_skins_and_clock()
 	await _test_resource_fallbacks()
+	await _test_black_eyes()
 	await _test_shield_command()
 	await _test_rogue_guard()
 	await _test_fighter_attack_routes()
@@ -48,6 +49,95 @@ func _capture_path() -> String:
 		if argument.begins_with("--captures="): directory = argument.trim_prefix("--captures=")
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(directory))
 	return directory
+
+func _test_black_eyes() -> void:
+	_check_eye_skin(&"silver_ranger", &"archer", Vector2i(134, 86))
+	_check_eye_skin(&"watch_shield", &"shieldbearer", Vector2i(135, 83))
+	for skin_id: StringName in [&"grey_bastion", &"red_bastion"]:
+		var source := load(CharacterSkinCatalog.ROOT + String(skin_id) + "/skin.tres") as CharacterSkinDefinition
+		var class_id: StringName = &"fighter" if skin_id == &"red_bastion" else &"shieldbearer"
+		check(source == CharacterSkinCatalog.definition(class_id, skin_id), "already-dark and unaffected skins preserve resource " + String(skin_id))
+	if DisplayServer.get_name() != "headless":
+		await _capture_black_eyes()
+
+func _check_eye_skin(skin_id: StringName, class_id: StringName, sample: Vector2i) -> void:
+	var original := load(CharacterSkinCatalog.ROOT + String(skin_id) + "/skin.tres") as CharacterSkinDefinition
+	var corrected := CharacterSkinCatalog.definition(class_id, skin_id)
+	check(original != corrected, "eye correction uses a separate cosmetic definition")
+	check(corrected == CharacterSkinCatalog.definition(class_id, skin_id), "corrected skin is cached")
+	check(original.still.get_image().get_pixelv(sample).r > 0.7, "original source eye remains light")
+	check(corrected.still.get_image().get_pixelv(sample).r < 0.1, "sclera becomes black " + String(skin_id))
+	check(HubSkeletonCard.hero_texture(class_id, skin_id) == corrected.still, "hub and battle share corrected portrait")
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/character_eye_pixels.json"))
+	var masks: Dictionary = data.skins[String(skin_id)]
+	var checked_atlases: Dictionary = {}
+	_eye_compare_image(original.still, corrected.still, masks["still.png"], "still")
+	for animation: StringName in original.animations.get_animation_names():
+		check(original.animations.get_animation_speed(animation) == corrected.animations.get_animation_speed(animation), "eye correction preserves fps " + String(animation))
+		check(original.animations.get_animation_loop(animation) == corrected.animations.get_animation_loop(animation), "eye correction preserves loop " + String(animation))
+		check(original.animations.get_frame_count(animation) == corrected.animations.get_frame_count(animation), "eye correction preserves frame count " + String(animation))
+		for index: int in original.animations.get_frame_count(animation):
+			check(original.animations.get_frame_duration(animation, index) == corrected.animations.get_frame_duration(animation, index), "eye correction preserves frame duration")
+			var before := original.animations.get_frame_texture(animation, index) as AtlasTexture
+			var after := corrected.animations.get_frame_texture(animation, index) as AtlasTexture
+			check(before.region == after.region and before.margin == after.margin and before.filter_clip == after.filter_clip, "eye correction preserves atlas geometry")
+			check(HostGlowAppearance.eyes(skin_id, before) == HostGlowAppearance.eyes(skin_id, after), "eye correction preserves host glow tracking")
+			var name := before.atlas.resource_path.get_file()
+			if not checked_atlases.has(name):
+				_eye_compare_image(before.atlas, after.atlas, masks[name], name)
+				checked_atlases[name] = true
+	var prior_masks: Dictionary = CharacterEyeAppearance._masks.duplicate(true)
+	CharacterEyeAppearance._masks[String(skin_id)]["still.png"] = [Vector2i(9999, 9999)]
+	check(CharacterEyeAppearance.corrected_definition(original) == original, "out-of-range cosmetic data falls back without partial edits")
+	CharacterEyeAppearance._masks = prior_masks
+
+func _eye_compare_image(before: Texture2D, after: Texture2D, points: Array, label: String) -> void:
+	var expected := before.get_image()
+	var original_bytes := expected.get_data()
+	for point: Array in points:
+		var x := int(point[0])
+		var y := int(point[1])
+		expected.set_pixel(x, y, Color(Color("0d0d14"), expected.get_pixel(x, y).a))
+	check(expected.get_data() == after.get_image().get_data(), "only listed sclera RGB changes; alpha/other pixels exact " + label)
+	check(before.get_image().get_data() == original_bytes, "source remains untouched " + label)
+
+func _capture_black_eyes() -> void:
+	var capture := SubViewport.new()
+	capture.size = Vector2i(800, 660)
+	capture.transparent_bg = false
+	capture.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(capture)
+	var ids: Array[StringName] = [&"silver_ranger", &"watch_shield", &"grey_bastion"]
+	for row: int in ids.size():
+		var id := ids[row]
+		var original := load(CharacterSkinCatalog.ROOT + String(id) + "/skin.tres") as CharacterSkinDefinition
+		var corrected := CharacterSkinCatalog.definition(&"archer" if id == &"silver_ranger" else &"shieldbearer", id)
+		for col: int in 2:
+			var texture: Texture2D = original.still if col == 0 else corrected.still
+			var figure := Sprite2D.new()
+			figure.texture = texture
+			figure.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			figure.position = Vector2(80 + col * 400, 125 + row * 215)
+			figure.scale = Vector2.ONE * 0.72
+			capture.add_child(figure)
+			var face := Sprite2D.new()
+			var region := AtlasTexture.new()
+			region.atlas = texture
+			region.region = Rect2(122, 68, 42, 40)
+			face.texture = region
+			face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			face.scale = Vector2.ONE * 4
+			face.position = Vector2(250 + col * 400, 125 + row * 215)
+			capture.add_child(face)
+			var label := Label.new()
+			label.text = String(id) + (" BEFORE" if col == 0 else " AFTER")
+			label.position = Vector2(15 + col * 400, 10 + row * 215)
+			capture.add_child(label)
+	await process_frame
+	await RenderingServer.frame_post_draw
+	check(capture.get_texture().get_image().save_png(_capture_path().path_join("black-eyes-before-after.png")) == OK, "save actual corrected skin comparison")
+	capture.queue_free()
+	await process_frame
 
 func _test_rendered_skins() -> void:
 	viewport.size = Vector2i(960, 50 + SKINS.size() * 200)
@@ -157,7 +247,7 @@ func _test_skins_and_clock() -> void:
 		if definition.animations.has_animation(&"idle_secondary"): inspected_clips.append(&"idle_secondary")
 		for animation: StringName in inspected_clips:
 			var atlas_frame := definition.animations.get_frame_texture(animation, 0) as AtlasTexture
-			check(atlas_frame != null and atlas_frame.atlas.resource_path.ends_with("/%s/%s.png" % [skin_id, animation]),
+			check(atlas_frame != null and String(atlas_frame.atlas.get_meta("original_texture_path", atlas_frame.atlas.resource_path)).ends_with("/%s/%s.png" % [skin_id, animation]),
 				"%s %s resolves the selected PixelLab sheet" % [skin_id, animation])
 		check(is_equal_approx(definition.clip_duration(&"idle"), 2.97), "%s idle duration is retained" % skin_id)
 		var expected_buff_seconds := 2.74 if skin_id == &"sick_hobgoblin" else (2.94 if skin_id in [&"star_hood", &"silver_ranger"] else 2.31)
@@ -505,7 +595,7 @@ func _test_resource_fallbacks() -> void:
 	]:
 		var skin_id: StringName = entry.id
 		var class_id: StringName = entry.class
-		var secondary_source := CharacterSkinCatalog.definition(class_id, skin_id)
+		var secondary_source := load(CharacterSkinCatalog.ROOT + String(skin_id) + "/skin.tres") as CharacterSkinDefinition
 		if secondary_source == null:
 			check(false, "%s resource exists for secondary idle corruption probe" % skin_id)
 			continue
@@ -519,7 +609,7 @@ func _test_resource_fallbacks() -> void:
 			"missing required %s secondary idle is rejected without caching" % skin_id)
 		secondary_source.animations = secondary_original_frames
 		CharacterSkinCatalog._loaded.erase(skin_id)
-		check(CharacterSkinCatalog.definition(class_id, skin_id) == secondary_source
+		check(CharacterSkinCatalog.definition(class_id, skin_id) != null
 			and secondary_source.clip_valid(&"idle_secondary"),
 			"restored %s resource is accepted after its secondary idle returns" % skin_id)
 	await process_frame

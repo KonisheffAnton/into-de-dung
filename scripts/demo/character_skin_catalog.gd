@@ -34,7 +34,8 @@ static func definition(class_id: StringName, requested: StringName = &"") -> Cha
 			if not resource.clip_valid(animation): return null
 		if skin_id in [&"watch_shield", &"star_hood", &"silver_ranger", &"sick_hobgoblin", &"tamed_troglodyte"] and not resource.clip_valid(&"idle_secondary"):
 			return null
-		_loaded[skin_id] = resource
+		# Косметическая маска работает на копии только после проверки целого исходного пакета.
+		_loaded[skin_id] = CharacterEyeAppearance.corrected_definition(resource)
 	return _loaded[skin_id]
 
 static func normalized(values: Dictionary) -> Dictionary[StringName, StringName]:

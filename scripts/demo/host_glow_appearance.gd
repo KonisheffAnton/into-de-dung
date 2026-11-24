@@ -22,7 +22,10 @@ static func eyes(skin_id: StringName, texture: Texture2D) -> Array[Vector2]:
 			var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/host_glow_anchors.json"))
 			if parsed is Dictionary: _anchors = parsed
 		var atlas := texture as AtlasTexture
-		var key := "%s@%d,%d" % [atlas.atlas.resource_path.get_file(),int(atlas.region.position.x),int(atlas.region.position.y)]
+		var atlas_file := atlas.atlas.resource_path.get_file()
+		if atlas.atlas.has_meta("original_atlas_file"):
+			atlas_file = String(atlas.atlas.get_meta("original_atlas_file"))
+		var key := "%s@%d,%d" % [atlas_file,int(atlas.region.position.x),int(atlas.region.position.y)]
 		var value: Array = _anchors.get(String(skin_id),{}).get(key,[0,0])
 		offset = Vector2(float(value[0]),float(value[1]))
 	for point: Vector2 in STILL_EYES[String(skin_id)]: result.append(point + offset)

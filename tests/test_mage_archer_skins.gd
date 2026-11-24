@@ -139,7 +139,8 @@ func _test_route(route: String) -> void:
 		if player._tween != null: player._tween.custom_step(0.60 / player.speed)
 		var phase := visual._skin_buff_elapsed
 		var texture := visual.class_still_sprite().texture
-		check(phase > 0.0 and texture is AtlasTexture and (texture as AtlasTexture).atlas.resource_path.ends_with("/buff.png"), route + " samples chosen ability atlas: " + mode)
+		var source_atlas := (texture as AtlasTexture).atlas if texture is AtlasTexture else null
+		check(phase > 0.0 and source_atlas != null and String(source_atlas.get_meta("original_texture_path", source_atlas.resource_path)).ends_with("/buff.png"), route + " samples chosen ability atlas: " + mode)
 		board.size += Vector2(7, 3)
 		board._rescale_layout()
 		check(board._presentation_visual(actor.id) == visual and visual.class_still_sprite().texture == texture

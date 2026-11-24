@@ -273,7 +273,7 @@ func _check_warrior_art() -> void:
 				"current archer skin retains the selected tile placement scale")
 			var archer_atlas := archer_still.texture as AtlasTexture if archer_still != null else null
 			check(archer.skin_definition != null and archer.skin_definition.id == &"silver_ranger"
-				and archer_atlas != null and archer_atlas.atlas.resource_path.ends_with("silver_ranger/idle.png")
+				and archer_atlas != null and String(archer_atlas.atlas.get_meta("original_texture_path", archer_atlas.atlas.resource_path)).ends_with("silver_ranger/idle.png")
 				and archer_atlas.region.size == Vector2(256, 256),
 				"current expedition archer uses the selected full-size skin atlas")
 			check(not archer_idle.visible and not legacy_player_archer.visible and not legacy_enemy_archer.visible
