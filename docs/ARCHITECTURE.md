@@ -1035,5 +1035,10 @@ UnitState identity, общий ArmorHitExecutor и CannibalizeCommand. BT выб
 намерение, очередь оплачивает/лечит/поглощает, ForecastSimulation исполняет копию.
 [Свежесть и кости](ENVIRONMENT_D5.md#свежие-трупы-и-кости--2026-11-22) принадлежат
 CombatEnvironmentState и границе полного раунда BattleTurnRefill; UI не меняет срок.
+Board удерживает renderer мёртвого UnitView только пока соответствующий fresh
+есть в отделённом списке останков: corpse_pose разрешает тело/тень, но не живой HUD.
+Death1 сохраняет authored-посадку; local overlay DTO скрывает дублирующую плоть.
+После удаления/старения renderer освобождается, bones рисуются исходным PL51
+64×64 NEAREST. Поля core/save не добавлены.
 Опорный якорь и множитель контактной тени принадлежат CharacterSkinDefinition;
 BattleCharacterSkinVisual применяет их после штатной геометрии, не сдвигая клетку.

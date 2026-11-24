@@ -1,0 +1,50 @@
+{
+  "source": "docs\\art\\bones-ribs-skull-twenty-20261124\\pixellab\\ribs-skull\\image-2.png",
+  "runtime": "assets\\battle_tiles\\remains\\pl51_bones.png",
+  "sha256": "deec26e4637a6752764730210d741f97346784271e334cdcda87de7575e39425",
+  "native_size": [
+    64,
+    64
+  ],
+  "source_bytes_equal": true,
+  "gpu_opaque_exact": {
+    "2:1": [
+      1041,
+      1041
+    ],
+    "4:3": [
+      1041,
+      1041
+    ]
+  },
+  "captures": [
+    {
+      "source": "fresh-c2.png",
+      "crop_box": [
+        430,
+        415,
+        740,
+        660
+      ],
+      "comparison_position": [
+        12,
+        36
+      ],
+      "crop_pixels_exact": true
+    },
+    {
+      "source": "bones-pl51.png",
+      "crop_box": [
+        430,
+        415,
+        740,
+        660
+      ],
+      "comparison_position": [
+        338,
+        36
+      ],
+      "crop_pixels_exact": true
+    }
+  ]
+}

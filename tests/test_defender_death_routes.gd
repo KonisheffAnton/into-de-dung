@@ -55,6 +55,21 @@ func seek_pose(id: int, kinds: Array[StringName]) -> Dictionary:
 	return pose
 
 
+func _check_fresh_corpse_endpoint(visual: BattleDefenderIdleVisual, id: int, sprite: Sprite2D, label: String) -> void:
+	if visual == null or sprite == null:
+		check(false, label + " keeps its corpse renderer")
+		return
+	var frames := visual._active_death_frames()
+	check(board._presentation_visual(id) == visual
+		and visual.unit != null and not visual.unit.alive and visual.corpse_pose
+		and visual._death_active and is_equal_approx(visual.death_progress, 1.0)
+		and frames != null and frames.get_frame_count(&"death") > 0
+		and sprite.visible and sprite.texture == frames.get_frame_texture(&"death", frames.get_frame_count(&"death") - 1)
+		and is_equal_approx(sprite.self_modulate.a, 1.0) and is_equal_approx(visual.modulate.a, 1.0)
+		and not visual._vitals_hud.visible and not visual._status_hud.visible,
+		label + " retains the dead UnitView on the opaque authored final death frame without live HUD")
+
+
 func _check_enemy_generic_death_fallback(visual: BattleDefenderIdleVisual, id: int, label: String) -> void:
 	check(visual._active_death_frames() == null and not visual.can_play_death()
 		and is_equal_approx(board._death_seconds(id), 0.20),
@@ -182,7 +197,11 @@ func route(kind: String) -> void:
 	player.skip()
 	stale.custom_step(2.0)
 	check(not player.active and board._field_presentation.poses.is_empty()
-		and not (board._presentation_visual(victim.id) as BattleDefenderIdleVisual)._death_active, kind + " skip clears clip and stale Tween")
+		and (board._presentation_visual(victim.id) as BattleDefenderIdleVisual)._death_active,
+		kind + " skip clears its Tween pose while the consumed receipt retains the corpse endpoint")
+	_check_fresh_corpse_endpoint(board._presentation_visual(victim.id) as BattleDefenderIdleVisual,
+		victim.id, (board._presentation_visual(victim.id) as BattleDefenderIdleVisual).get_node(sprite_path) as Sprite2D,
+		kind + " skip")
 	if visual_class == &"rogue":
 		check(is_equal_approx(((board._presentation_visual(victim.id) as BattleDefenderIdleVisual).get_node(sprite_path) as Sprite2D).self_modulate.a, 1.0),
 			kind + " skip restores authored rogue sprite alpha")
@@ -263,10 +282,15 @@ func route(kind: String) -> void:
 				and not board._view_corpses.any(func(c: Dictionary) -> bool: return c.source_unit_id == victim.id),
 				kind + " enemy holds before state and withholds corpse through 2.54 seconds")
 			finish()
-			check(not enemy_visual.unit.alive
+			# Публикация свежего тела может создать новый renderer после dead-only кадра.
+			enemy_visual = board._presentation_visual(victim.id) as BattleDefenderIdleVisual
+			check(enemy_visual != null and enemy_visual.unit != null and not enemy_visual.unit.alive
 				and board._view_corpses.any(func(c: Dictionary) -> bool: return c.source_unit_id == victim.id)
 				and not published.is_empty() and published.back() == data.after,
 				kind + " enemy publishes after and body only when the death Tween completes")
+			_check_fresh_corpse_endpoint(enemy_visual, victim.id,
+				enemy_visual.get_node("ArtRoot/EnemyWarriorIdleSprite") as Sprite2D if enemy_visual != null else null,
+				kind + " enemy natural completion")
 			assert_playback_unchanged(s, enemy_saved, data, kind + " enemy death2")
 			start_packet(data, s, kind + " enemy death2 x3")
 			seek_pose(victim.id, [&"death"])
@@ -297,10 +321,13 @@ func route(kind: String) -> void:
 			player.skip()
 			enemy_stale_tween.custom_step(2.6)
 			check(not player.active and board._field_presentation.poses.is_empty()
-				and not (board._presentation_visual(victim.id) as BattleDefenderIdleVisual)._death_active
+				and (board._presentation_visual(victim.id) as BattleDefenderIdleVisual)._death_active
 				and snapshot(s) == playback_snapshot and s.context.get_rng().to_dict() == playback_rng
 				and s.context.simulation_counters() == playback_counters,
-				kind + " enemy skip clears death and stale Tween without state/RNG changes")
+				kind + " enemy skip leaves the fresh corpse endpoint and stale Tween without state/RNG changes")
+			_check_fresh_corpse_endpoint(board._presentation_visual(victim.id) as BattleDefenderIdleVisual,
+				victim.id, (board._presentation_visual(victim.id) as BattleDefenderIdleVisual).get_node("ArtRoot/EnemyWarriorIdleSprite") as Sprite2D,
+				kind + " enemy skip")
 			start_packet(data, s, kind + " enemy death2 retire")
 			seek_pose(victim.id, [&"death"])
 			var retiring_visual := board._presentation_visual(victim.id) as BattleDefenderIdleVisual

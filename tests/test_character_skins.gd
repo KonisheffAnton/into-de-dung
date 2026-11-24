@@ -896,13 +896,23 @@ func _test_lethal_skin_deaths() -> void:
 			and not published.is_empty() and published.back() == after,
 			"%s publishes the real death and after state only at normal completion" % skin_id)
 		check(_snapshot(session) == committed, "%s death playback leaves battle snapshot/RNG unchanged" % skin_id)
-		if is_instance_valid(visual):
-			visual.reset_view_pose()
-			visual.sync_scene_art()
-			check(not visual._skin_dying and visual._skin_buff_elapsed < 0.0,
-				"%s retained visual clears death pose on reset" % skin_id)
+		# Между публикацией смерти и появлением fresh corpse старый DTO-node может штатно смениться.
+		var corpse_visual := board._presentation_visual(target_id) as BattleCharacterSkinVisual
+		if is_instance_valid(corpse_visual):
+			var corpse_sprite := corpse_visual.class_still_sprite()
+			check(corpse_visual.unit != null and not corpse_visual.unit.alive and corpse_visual.corpse_pose
+				and corpse_visual.skin_definition != null and corpse_visual.skin_definition.id == skin_id
+				and corpse_visual._skin_dying and corpse_sprite.visible
+				and corpse_sprite.texture == corpse_visual.skin_definition.animations.get_frame_texture(&"death", 32),
+				"%s fresh corpse holds the authored final death frame" % skin_id)
+			check(not corpse_visual._vitals_hud.visible and not corpse_visual._status_hud.visible
+				and not corpse_visual._skin_idle_allowed() and not corpse_visual._idle_sprite.visible,
+				"%s fresh corpse has no live HUD or idle presentation" % skin_id)
+			corpse_visual.reset_view_pose()
+			corpse_visual.sync_scene_art()
+			check(not corpse_visual._skin_dying and corpse_visual._skin_buff_elapsed < 0.0,
+				"%s current corpse renderer clears death pose on reset" % skin_id)
 		else:
-			check(board._presentation_visual(target_id) == null,
-				"%s normal death completion retires its visual without a stale node" % skin_id)
+			check(false, "%s fresh corpse renderer exists after death" % skin_id)
 		playback.queue_free()
 		await _close_battle(fixture)

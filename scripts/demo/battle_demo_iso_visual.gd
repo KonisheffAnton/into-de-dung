@@ -5,6 +5,8 @@ enum Role { FLOOR, PLATFORM, WALL, UNIT }
 var role: Role = Role.FLOOR
 var half_steps: int = 0
 var unit: BattleUnitView
+## Флаг отображения свежего тела; он не меняет состояние смерти в снимке юнита.
+var corpse_pose: bool = false
 var visual_class_id: StringName = &""
 ## Направление текстуры задаёт автор сцены: фракция не описывает рисунок.
 @export_enum("Left:-1", "Right:1") var source_facing_x: int = 1
@@ -137,6 +139,15 @@ func set_motion_pose(offset: Vector2, lift: float) -> void:
 	_presentation_lift = lift
 	sync_scene_art()
 	queue_redraw()
+
+func set_corpse_pose(value: bool) -> void:
+	if corpse_pose == value: return
+	corpse_pose = value
+	sync_scene_art()
+	queue_redraw()
+
+func body_is_visible() -> bool:
+	return unit == null or unit.alive or corpse_pose
 ## Экранное направление толчка с интенсивностью, которую задаёт доска.
 var push_lean: Vector2 = Vector2.ZERO:
 	set(value):
@@ -332,7 +343,7 @@ func get_visual_offset() -> Vector2:
 func _sync_ground_shadow() -> void:
 	if _ground_shadow == null: return
 	var visible_shadow := show_ground_shadow and role == Role.UNIT and unit != null \
-		and unit.alive and grid_config != null
+		and body_is_visible() and grid_config != null
 	_ground_shadow.visible = visible_shadow
 	if not visible_shadow: return
 	# Тень следует опоре и высотной интерполяции, но не анимации тела и не его смерти.
@@ -414,17 +425,17 @@ func _sync_scene_art_layers() -> void:
 		selected_enemy_preset = enemy_presets[posmod(unit.id, enemy_presets.size())]
 	# Кастомный силуэт остаётся нейтральным: исходная палитра уже задаёт его сторону.
 	if player_warrior != null:
-		player_warrior.visible = player_warrior == warrior_sprite and role == Role.UNIT and unit != null and unit.alive
+		player_warrior.visible = player_warrior == warrior_sprite and role == Role.UNIT and unit != null and body_is_visible()
 		player_warrior.modulate = Color.WHITE
 	if enemy_warrior != null:
-		enemy_warrior.visible = selected_enemy_preset == null and enemy_warrior == warrior_sprite and role == Role.UNIT and unit != null and unit.alive
+		enemy_warrior.visible = selected_enemy_preset == null and enemy_warrior == warrior_sprite and role == Role.UNIT and unit != null and body_is_visible()
 		enemy_warrior.modulate = Color.WHITE
 	for class_sprite: Sprite2D in [player_rogue, enemy_rogue, player_archer, enemy_archer, get_node_or_null("ArtRoot/PlayerShieldbearerSprite"), get_node_or_null("ArtRoot/EnemyShieldbearerSprite"), get_node_or_null("ArtRoot/PlayerFighterSprite"), get_node_or_null("ArtRoot/EnemyFighterSprite")]:
 		if class_sprite != null:
-			class_sprite.visible = class_sprite == warrior_sprite and role == Role.UNIT and unit != null and unit.alive
+			class_sprite.visible = class_sprite == warrior_sprite and role == Role.UNIT and unit != null and body_is_visible()
 			class_sprite.modulate = Color.WHITE
 	for preset: Sprite2D in enemy_presets:
-		preset.visible = preset == selected_enemy_preset and unit != null and unit.alive
+		preset.visible = preset == selected_enemy_preset and unit != null and body_is_visible()
 		preset.modulate = Color.WHITE
 	if surface != null:
 		surface.visible = role != Role.UNIT and not ground_art_active and not is_void and not deep_acid
@@ -439,7 +450,7 @@ func _sync_scene_art_layers() -> void:
 		ground_surface.position = surface_position
 		ground_surface.modulate = Color.WHITE
 	if body != null:
-		body.visible = role == Role.UNIT and (unit == null or unit.alive) and warrior_sprite == null and selected_enemy_preset == null
+		body.visible = role == Role.UNIT and body_is_visible() and warrior_sprite == null and selected_enemy_preset == null
 		body.modulate = transient_tint if unit == null else (Color("65dfcc") if unit.faction == Faction.Type.PLAYER else Color("f7c97d"))
 	_sync_scene_sides(factor)
 	var effect_root := get_node_or_null("ArtRoot/EffectRoot") as Node2D
@@ -481,7 +492,7 @@ func _restore_body_branch_transforms() -> void:
 	_body_authored_components.clear()
 
 func _apply_attack_facing() -> void:
-	if role != Role.UNIT or unit == null or not unit.alive or _body_facing_target_x() == 0: return
+	if role != Role.UNIT or unit == null or not body_is_visible() or _body_facing_target_x() == 0: return
 	var mirror := get_attack_mirror_x()
 	if mirror > 0.0: return
 	for branch: Node2D in _body_branches():
@@ -535,7 +546,7 @@ func get_authored_facing_x() -> int:
 	return -1 if float(sprite_direction) * relative_sign < 0.0 else 1
 
 func get_attack_mirror_x() -> float:
-	if role != Role.UNIT or unit == null or not unit.alive or _body_facing_target_x() == 0: return 1.0
+	if role != Role.UNIT or unit == null or not body_is_visible() or _body_facing_target_x() == 0: return 1.0
 	return float(_body_facing_target_x() * get_authored_facing_x())
 
 func _body_facing_target_x() -> int:
@@ -547,7 +558,7 @@ func _body_facing_target_x() -> int:
 
 func body_drawing_transform(factor: float) -> Transform2D:
 	var pose := body_pose_transform(factor)
-	if role == Role.UNIT and unit != null and unit.alive and _body_facing_target_x() != 0:
+	if role == Role.UNIT and unit != null and body_is_visible() and _body_facing_target_x() != 0:
 		var mirror := get_attack_mirror_x()
 		# Локальное отражение не сдвигает origin выпадов и экранную опору тела.
 		pose = pose * Transform2D(Vector2(mirror, 0.0), Vector2(0.0, 1.0), Vector2.ZERO)
@@ -635,7 +646,7 @@ func surface_polygons() -> Array[PackedVector2Array]:
 
 func _has_visible_warrior_sprite() -> bool:
 	var sprite := class_still_sprite()
-	return unit != null and unit.alive and sprite != null and sprite.texture != null
+	return unit != null and body_is_visible() and sprite != null and sprite.texture != null
 
 func get_unit_pick_rect() -> Rect2:
 	var pick_rect := warrior_pick_rect if _has_visible_warrior_sprite() else body_pick_rect
@@ -791,11 +802,12 @@ func _draw_unit() -> void:
 	var factor := grid_config.tile_size.x / 128.0
 	var body_factor := factor * get_unit_art_scale()
 	var foot := get_visual_offset()
-	if unit != null and not unit.alive:
+	if unit != null and not unit.alive and not corpse_pose:
 		# Наличие тела определяет environment, а не оставшийся мёртвый UnitState.
 		return
+	var corpse_only := unit != null and not unit.alive and corpse_pose
 	var tint := transient_tint if unit == null else (Color("65dfcc") if unit.faction == Faction.Type.PLAYER else Color("f7c97d"))
-	if not shield_view.is_empty():
+	if not corpse_only and not shield_view.is_empty():
 		var center := foot + action_offset + Vector2(0, -29) * body_factor
 		var outline := PackedVector2Array()
 		for index: int in range(33):
@@ -804,12 +816,12 @@ func _draw_unit() -> void:
 		draw_colored_polygon(outline, Color(0.3, 0.75, 1.0, 0.10))
 		draw_polyline(outline, Color("71cefa"), 1.7 * factor, true)
 		draw_string(ThemeDB.fallback_font, center + Vector2(-25, -43) * factor, "Щ %s · %d" % [BattleEventText.amount_text(shield_view.hp), int(shield_view.hits_left)], HORIZONTAL_ALIGNMENT_CENTER, 50 * factor, int(11 * factor), Color("aee7ff"))
-	if summon_pending:
+	if not corpse_only and summon_pending:
 		draw_string(ThemeDB.fallback_font, foot + Vector2(-29, 102) * factor, "ЖДЁТ ХОДА", HORIZONTAL_ALIGNMENT_CENTER, 58 * factor, int(9 * factor), Color("b6d5ec"))
 	if not _scene_art_enabled:
 		# Fallback-накладки используют ту же позу, что EffectRoot у сценического тела.
 		draw_set_transform_matrix(body_pose_transform(factor))
-	if stunned and not _scene_art_enabled:
+	if not corpse_only and stunned and not _scene_art_enabled:
 		# Знак рисуется вместе с фигурой, поэтому движется синхронно с ArtRoot.
 		var stun_center := Vector2(0, -73)
 		var ring := PackedVector2Array()
@@ -820,7 +832,7 @@ func _draw_unit() -> void:
 		for index: int in range(3):
 			var star_center := stun_center + Vector2(float(index - 1) * 8.0, -3.0)
 			draw_circle(star_center, 2.8, Color("ffd85e"))
-	if entangled and not _scene_art_enabled:
+	if not corpse_only and entangled and not _scene_art_enabled:
 		# Корни оплетают опору и следуют за временным сдвигом рисунка.
 		var root_center := Vector2(0, 4)
 		for root_index: int in range(3):
@@ -853,6 +865,10 @@ func _draw_unit() -> void:
 		draw_rect(Rect2(-8, -37, 16, 13), tint.lightened(0.25))
 		draw_line(Vector2(-4, -30), Vector2(7, -30), Color("172230"), 3)
 		draw_set_transform(foot, 0, Vector2.ONE * factor)
+	if corpse_only:
+		# Умершее тело рисует только последний силуэт, без боевых индикаторов и направлений.
+		draw_set_transform(Vector2.ZERO)
+		return
 	draw_set_transform(Vector2.ZERO)
 
 func _draw_unit_highlights(canvas: Node2D) -> void:

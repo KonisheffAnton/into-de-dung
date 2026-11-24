@@ -120,6 +120,8 @@ var _view_visual_classes: Dictionary[int, StringName] = {}
 var _view_fires: Array[Dictionary] = []
 var _view_hazards: Dictionary = {}
 var _view_corpses: Array[Dictionary] = []
+## Только индекс отделённого показа: наличие тела задаёт environment, не мёртвый UnitState.
+var _fresh_corpse_units: Dictionary[int, Vector2i] = {}
 var _view_collapse: Array[Vector2i] = []
 var _view_host_anchor: Dictionary = {}
 var _host_anchor_visual: HostAnchorVisual
@@ -1833,7 +1835,7 @@ func _clear_layer(layer: Node2D) -> void:
 func _terrain_view_key() -> Array:
 	return [_terrain_board_id, _view_width, _view_height, tile_visual_scene, environment_visual_scene,
 		grid_config.tile_size, grid_config.height_step, grid_config.origin_offset,
-		_view_heights, _view_terrain, _view_fires, _view_corpses, _view_collapse, _view_hazards,
+		_view_heights, _view_terrain, _view_fires, _view_corpses, _fresh_corpse_units, _view_collapse, _view_hazards,
 		_field_presentation.cells.keys()]
 
 func _rebuild_visuals(allow_terrain_reuse: bool = false) -> void:
@@ -1843,6 +1845,7 @@ func _rebuild_visuals(allow_terrain_reuse: bool = false) -> void:
 	_entity_visuals.clear()
 	_clear_layer(_tiles)
 	var environment_count := _environment_visuals.size()
+	_index_fresh_corpse_units()
 	_prepare_terrain_rebuild()
 	if _view_width <= 0 or _view_height <= 0: return
 	var terrain_key := _terrain_view_key()
@@ -1934,7 +1937,7 @@ func _rebuild_units() -> void:
 			_attach_visual(visual)
 			var managed := visual as BattleManagedUnitVisual
 			# Участник действия замораживается до сброса позы, чтобы resize не показал idle поверх анимации.
-			managed.ambient_animation_paused = _presentation_animation_unit_ids.has(unit.id)
+			managed.ambient_animation_paused = _presentation_animation_unit_ids.has(unit.id) or _fresh_corpse_units.has(unit.id)
 			managed.reset_view_pose()
 			managed.apply_view(_unit_view_values(row), grid_config)
 			if visual is BattleDefenderIdleVisual:
@@ -1944,6 +1947,7 @@ func _rebuild_units() -> void:
 					defender.set_cloth_palette(defender_cloth_palette)
 			var offset := (_action_offsets.get(unit.id, Vector2.ZERO) as Vector2) * grid_config.tile_size.x / 128.0
 			if visual.action_offset != offset: visual.action_offset = offset
+			if _fresh_corpse_units.has(unit.id): _apply_fresh_corpse_pose(visual)
 			continue
 		# Не принявшая lifecycle сцена сохраняет прежний путь полной пересборки.
 		visual.unit = unit
@@ -1968,15 +1972,46 @@ func _rebuild_units() -> void:
 		_attach_visual(visual)
 		visual.sync_scene_art()
 		visual.action_offset = (_action_offsets.get(unit.id, Vector2.ZERO) as Vector2) * grid_config.tile_size.x / 128.0
+		if _fresh_corpse_units.has(unit.id): _apply_fresh_corpse_pose(visual)
+
+func _index_fresh_corpse_units() -> void:
+	_fresh_corpse_units.clear()
+	var dead_cells: Dictionary[int, Vector2i] = {}
+	for row: Dictionary in _view_units:
+		var unit: BattleUnitView = row["unit"]
+		if not unit.alive: dead_cells[unit.id] = row["cell"]
+	for record: Dictionary in _view_corpses:
+		if String(record.get("remains", "fresh")) != "fresh": continue
+		var id := int(record.get("source_unit_id", UnitId.NONE))
+		var cell: Vector2i = record.get("cell", Vector2i(-1, -1))
+		if dead_cells.has(id) and dead_cells[id] == cell and _view_terrain_at(cell) == TerrainType.Type.FLOOR:
+			_fresh_corpse_units[id] = cell
+
+func _apply_fresh_corpse_pose(visual: BattleDemoIsoVisual) -> void:
+	# Тот же renderer удерживает authored-кадр и его якорь; alive/occupancy не подменяются.
+	visual.set_corpse_pose(true)
+	visual.action_offset = Vector2.ZERO
+	visual.presentation_facing_x = 0
+	var animated := visual as BattleDefenderIdleVisual
+	if animated != null and animated.can_play_death():
+		animated.sample_death(1.0)
+		visual.modulate.a = 1.0
+	else:
+		# У legacy-арты без клипа остаётся терминальная поза штатного процедурного падения.
+		visual.death_progress = 1.0
+		visual.modulate.a = 0.75
+	visual.sync_scene_art()
+	visual.set_process(false)
 
 func _unit_row_visible(row: Dictionary) -> bool:
 	var unit: BattleUnitView = row["unit"]
+	if not unit.alive and _fresh_corpse_units.has(unit.id): return true
 	if environment_mode and not unit.alive: return false
 	return unit.alive or (not _fallen_ids.has(unit.id) and _view_terrain_at(row["cell"]) not in [TerrainType.Type.VOID, TerrainType.Type.HAZARD, TerrainType.Type.DEEP_ACID])
 
 func _unit_view_values(row: Dictionary) -> Dictionary:
 	var unit: BattleUnitView = row["unit"]
-	return {"cell": row["cell"], "half_steps": _view_height_steps(row["cell"]),
+	var values := {"cell": row["cell"], "half_steps": _view_height_steps(row["cell"]),
 		"unit": {"id": unit.id, "faction": int(unit.faction), "name": unit.debug_name,
 			"alive": unit.alive, "hp": unit.hp, "hp_max": unit.hp_max,
 			"balance": unit.balance, "balance_max": unit.balance_max},
@@ -1993,6 +2028,16 @@ func _unit_view_values(row: Dictionary) -> Dictionary:
 		"summon_pending": bool(row.get("pending", false)),
 		"status_entries": row.get("statuses", []), "reaction_view": row.get("reaction_view", {}),
 		"action_resources_view": row.get("resources", {})}
+	if _fresh_corpse_units.has(unit.id):
+		var empty_statuses: Array[Dictionary] = []
+		values.status_entries = empty_statuses
+		values.shield_view = {}
+		values.raised_shield_view = {}
+		values.reaction_view = {}
+		values.forecast_entry = {}
+		values.show_rear = false
+		values.summon_pending = false
+	return values
 
 func _retain_unit_visuals(retained: Dictionary[int, bool]) -> void:
 	var board_id := _shown_board.get_instance_id() if _shown_board != null else 0
@@ -2115,7 +2160,10 @@ func _index_environment_view() -> Dictionary:
 	for corpse: Dictionary in _view_corpses:
 		var values := _environment_index_entry(result, corpse.cell)
 		if not values.has("corpses"): values["corpses"] = []
-		values.corpses.append(corpse)
+		var drawing := corpse.duplicate(true)
+		# Пометка живёт только в overlay DTO и не попадает в core/snapshot/schema.
+		if _fresh_corpse_units.has(int(corpse.get("source_unit_id", UnitId.NONE))): drawing["character_body"] = true
+		values.corpses.append(drawing)
 	for cell: Vector2i in _view_collapse: _environment_index_entry(result, cell)["warning"] = true
 	for cell: Vector2i in _view_hazards.get("acid", []): _environment_index_entry(result, cell)["acid"] = true
 	for trap: Dictionary in _view_hazards.get("traps", []):

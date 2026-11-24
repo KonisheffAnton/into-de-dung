@@ -1,12 +1,18 @@
 class_name BattleEnvironmentVisual
 extends Node2D
 
+const PL51_BONES_TEXTURE: Texture2D = preload("res://assets/battle_tiles/remains/pl51_bones.png")
+
 @export var phase_updates_only_standard_effects: bool = false
 var _ground_flattening: float = 1.0
 var _projection_tile_size := Vector2(128.0, 96.0)
 var _projection_initialized: bool = false
 var _authored_ground_transforms: Dictionary[NodePath, Transform2D] = {}
 var _authored_spike_transforms: Dictionary[Node2D, Transform2D] = {}
+
+func _init() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
 
 var has_spikes: bool = false
 var has_burning_fallback: bool = false
@@ -264,6 +270,9 @@ func _draw_corpses(alpha: float) -> void:
 		return
 	for index: int in range(visible_count):
 		var record: Dictionary = corpse_records[index]
+		if String(record.get("remains", "fresh")) == "fresh" and bool(record.get("character_body", false)):
+			# Персонаж уже удерживает свой последний кадр; повторная процедурная плоть дублировала бы его.
+			continue
 		var centered_index: float = float(index) - float(visible_count - 1) * 0.5
 		var center: Vector2 = Vector2(centered_index * 12.0, 6.0 + float(index) * 9.0)
 		_draw_corpse(center, String(record.get("remains", "fresh")), alpha)
@@ -275,20 +284,10 @@ func _draw_corpses(alpha: float) -> void:
 func _draw_corpse(center: Vector2, remains: String, alpha: float) -> void:
 	var shadow: Color = Color("18232a", alpha * 0.52)
 	if remains == "bones":
-		# Квадратный череп и перекрещённые кости остаются различимы при масштабе тайла.
-		var bone := Color("d8c9a5", alpha)
-		var light := Color("eee1bf", alpha)
-		draw_colored_polygon(PackedVector2Array([center + Vector2(-17, 5), center + Vector2(13, 9), center + Vector2(15, 13), center + Vector2(-15, 9)]), shadow)
-		draw_colored_polygon(PackedVector2Array([center + Vector2(-15, 7), center + Vector2(13, 11), center + Vector2(14, 13), center + Vector2(-14, 9)]), bone)
-		draw_colored_polygon(PackedVector2Array([center + Vector2(-14, 12), center + Vector2(13, 6), center + Vector2(15, 8), center + Vector2(-12, 14)]), shadow)
-		draw_colored_polygon(PackedVector2Array([center + Vector2(-12, 11), center + Vector2(13, 5), center + Vector2(14, 7), center + Vector2(-11, 13)]), light)
-		for end: Vector2 in [Vector2(-16, 5), Vector2(13, 9), Vector2(-14, 12), Vector2(13, 5)]:
-			draw_colored_polygon(PackedVector2Array([center + end, center + end + Vector2(-2, -2), center + end + Vector2(-5, -1), center + end + Vector2(-4, 2)]), light)
-		draw_colored_polygon(PackedVector2Array([center + Vector2(-4, -10), center + Vector2(3, -12), center + Vector2(9, -8), center + Vector2(10, -2), center + Vector2(6, 2), center + Vector2(-3, 1), center + Vector2(-7, -3)]), shadow)
-		draw_colored_polygon(PackedVector2Array([center + Vector2(-4, -11), center + Vector2(3, -13), center + Vector2(8, -9), center + Vector2(9, -3), center + Vector2(5, 1), center + Vector2(-3, 0), center + Vector2(-7, -4)]), bone)
-		draw_rect(Rect2(center + Vector2(-4, -7), Vector2(3, 3)), shadow)
-		draw_rect(Rect2(center + Vector2(3, -8), Vector2(3, 3)), shadow)
-		draw_colored_polygon(PackedVector2Array([center + Vector2(-2, -1), center + Vector2(6, 0), center + Vector2(5, 3), center + Vector2(-1, 3)]), light)
+		# Исходные пиксели остаются квадратными даже при ромбической проекции пола.
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		draw_texture_rect(PL51_BONES_TEXTURE, Rect2(center + Vector2(-32.0, -38.0), Vector2(64.0, 64.0)), false, Color(1.0, 1.0, 1.0, alpha))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, _ground_flattening))
 		return
 	# У свежего тела приглушённая угловатая плоть с короткими конечностями.
 	var flesh := Color("714b4b", alpha)

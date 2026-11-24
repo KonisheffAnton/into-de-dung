@@ -84,10 +84,10 @@ func _skin_clip_available(animation: StringName) -> bool:
 
 func _skin_can_show() -> bool:
 	return _has_skin() and is_inside_tree() and is_visible_in_tree() and role == Role.UNIT \
-		and unit != null and unit.alive and unit.faction in [Faction.Type.PLAYER, Faction.Type.ENEMY]
+		and unit != null and body_is_visible() and unit.faction in [Faction.Type.PLAYER, Faction.Type.ENEMY]
 
 func _skin_idle_allowed() -> bool:
-	return _skin_can_show() and not ambient_animation_paused and not frozen and not stunned and not summon_pending \
+	return not corpse_pose and _skin_can_show() and not ambient_animation_paused and not frozen and not stunned and not summon_pending \
 		and action_offset == Vector2.ZERO and presentation_offset == Vector2.ZERO and presentation_lift == 0.0 \
 		and fall_drop == 0.0 and landing_compression == 0.0 and death_progress == 0.0 and _skin_clip_available(&"idle")
 
@@ -198,7 +198,7 @@ func _cancel_ambient_buff() -> void:
 
 func can_play_buff() -> bool:
 	if not _has_skin(): return super.can_play_buff()
-	return _skin_can_show() and not frozen and not stunned and not summon_pending and _skin_clip_available(&"buff")
+	return not corpse_pose and _skin_can_show() and not frozen and not stunned and not summon_pending and _skin_clip_available(&"buff")
 
 func buff_duration() -> float:
 	if not _has_skin(): return super.buff_duration()

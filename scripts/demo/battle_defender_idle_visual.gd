@@ -111,7 +111,9 @@ func _sync_scene_art_layers() -> void:
 			_apply_clip_frame(_active_death_frames(), &"death", minf(death_elapsed, clip_duration))
 			# Рисунок остаётся непрозрачным до конца авторского падения и короткой паузы.
 			var fade_elapsed := maxf(0.0, death_elapsed - clip_duration - ROGUE_DEATH_HOLD_SECONDS)
-			_idle_sprite.self_modulate.a = _rogue_idle_authored_alpha * (1.0 - clampf(fade_elapsed / ROGUE_DEATH_FADE_SECONDS, 0.0, 1.0))
+			# У удерживаемого свежего тела финальный кадр остаётся непрозрачным.
+			if not corpse_pose:
+				_idle_sprite.self_modulate.a = _rogue_idle_authored_alpha * (1.0 - clampf(fade_elapsed / ROGUE_DEATH_FADE_SECONDS, 0.0, 1.0))
 		else:
 			_apply_clip_frame(_active_death_frames(), &"death", death_elapsed)
 		return
@@ -137,6 +139,7 @@ func _sync_scene_art_layers() -> void:
 
 
 func _can_play_idle() -> bool:
+	if corpse_pose: return false
 	if _uses_enemy_warrior_art():
 		return _can_show_defender() and not ambient_animation_paused and _enemy_warrior_idle_is_valid()
 	if visual_class_id == &"archer":
@@ -172,7 +175,7 @@ func _enemy_warrior_idle_is_valid() -> bool:
 
 func _can_show_defender() -> bool:
 	return _still_sprite != null and is_inside_tree() and is_visible_in_tree() and role == Role.UNIT \
-		and unit != null and unit.alive and unit.faction in [Faction.Type.PLAYER, Faction.Type.ENEMY] \
+		and unit != null and body_is_visible() and unit.faction in [Faction.Type.PLAYER, Faction.Type.ENEMY] \
 		and visual_class_id in [&"warrior", &"rogue", &"archer"] and _still_sprite.texture != null \
 		and not frozen and not stunned and not summon_pending \
 		and action_offset == Vector2.ZERO and presentation_offset == Vector2.ZERO \
@@ -182,7 +185,7 @@ func _can_show_defender() -> bool:
 
 func can_play_buff() -> bool:
 	var frames := _active_buff_frames()
-	return _idle_sprite != null and _can_show_defender() and frames != null and frames.has_animation(&"buff") \
+	return not corpse_pose and _idle_sprite != null and _can_show_defender() and frames != null and frames.has_animation(&"buff") \
 		and frames.get_frame_count(&"buff") > 0
 
 
@@ -196,7 +199,7 @@ func can_play_death() -> bool:
 	# Оглушение/заморозка не отменяют подтверждённую смерть; падениями владеет доска.
 	return _idle_sprite != null and _still_sprite != null and _still_sprite.texture != null \
 		and is_inside_tree() and is_visible_in_tree() and role == Role.UNIT \
-		and unit != null and unit.alive and unit.faction in [Faction.Type.PLAYER, Faction.Type.ENEMY] \
+		and unit != null and body_is_visible() and unit.faction in [Faction.Type.PLAYER, Faction.Type.ENEMY] \
 		and visual_class_id in [&"warrior", &"rogue"] and frames != null \
 		and frames.has_animation(&"death") and frames.get_frame_count(&"death") > 0 \
 		and frames.get_animation_speed(&"death") > 0.0

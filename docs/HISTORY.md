@@ -1,5 +1,18 @@
 # История и свидетельства проверок
 
+## PL51 и последние кадры свежих тел — 2026-11-24
+
+По U внедрён PL51 native64×64 NEAREST; fresh удерживает конец собственного
+клипа смерти, затем3 полных раунда→кости, нежить сразу bones. Core/schema прежние.
+[Пакет/кадры](art/pl51-remains-integration-20261124/README.md),
+[отчёт](../test_reports/pl51-remains-integration-20261124/REPORT.md).
+Fresh import/startup+16 targeted suites PASS, новый GPU201/0, launcher37/0;
+2190 runtime/test файлов exact,1041/1041 opaque пикселей обеих проекций exact.
+Code/test/visual review APPROVE; full/core/F5/DPI/performance не заявлены.
+Следующее уточнение — счётчик только при наведении; [эскиз](art/remains-count-hover-concept-20261124/README.md)
+пока не реализация. Локальный этап, без push.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261124-6.md).
+
 ## PL51–PL55 крупно и возле воина — 2026-11-24
 
 По уточнению U показаны [пять существующих вариантов](art/bones-pl51-pl55-comparison-20261124/README.md)
