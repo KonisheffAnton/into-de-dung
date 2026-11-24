@@ -1,0 +1,67 @@
+[
+  {
+    "id": "fighter",
+    "bbox": [
+      69,
+      26,
+      193,
+      195
+    ],
+    "source_sha256": "0370b6d7684fb3284e61de0cb5efdcd0961a2e80fbd943a26967dbc5a6b775c2",
+    "visible_rgb_changed": 0,
+    "opaque_pixels": 12386,
+    "resized": false
+  },
+  {
+    "id": "shieldbearer",
+    "bbox": [
+      69,
+      33,
+      195,
+      197
+    ],
+    "source_sha256": "6adf20fe7360550fad756219bf128f18a281c69967b08c463d879fedd3d77dfe",
+    "visible_rgb_changed": 0,
+    "opaque_pixels": 13108,
+    "resized": false
+  },
+  {
+    "id": "archer",
+    "bbox": [
+      66,
+      38,
+      193,
+      197
+    ],
+    "source_sha256": "853eaa8a5a325d213b6b9a461c1d4fe29abf11b573205dfd30aeade0597a3b23",
+    "visible_rgb_changed": 0,
+    "opaque_pixels": 10711,
+    "resized": false
+  },
+  {
+    "id": "mage",
+    "bbox": [
+      64,
+      21,
+      198,
+      199
+    ],
+    "source_sha256": "f51e495b793b6a49f075bac2bc3b2c7d18ea08e38a1f261988d6ecf8ddbd3f4b",
+    "visible_rgb_changed": 0,
+    "opaque_pixels": 15391,
+    "resized": false
+  },
+  {
+    "id": "rogue",
+    "bbox": [
+      60,
+      45,
+      200,
+      197
+    ],
+    "source_sha256": "49bd0974a294be3e704cc3ff56f2530662160fcd105037ac9acde2255ce690a5",
+    "visible_rgb_changed": 0,
+    "opaque_pixels": 10830,
+    "resized": false
+  }
+]

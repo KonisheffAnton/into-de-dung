@@ -1,0 +1,672 @@
+{
+  "key": "shieldbearer-ability-3",
+  "id": "shieldbearer",
+  "kind": "ability",
+  "variant": 3,
+  "name_ru": "Щитоносец",
+  "ability_title": "Поднять щиты",
+  "prompt": "Animate the exact whole-body reference with its equipment intact. Preserve compact proportions, black eyes, face, costume, palette and pixel clusters. Fixed camera and facing; no zoom, turn, redesign, gore, ground, shadow or duplicate weapons. Entire figure and gear remain inside 8px canvas margins. Lift the shield across the chest, lower the body slightly into a firm brace, absorb one imaginary impact, then smoothly return to the starting guard. Quicker action, brief held emphasis, then gentle settle and recovery.",
+  "seed": 20261124109,
+  "frame_count": 32,
+  "expected_frames": 33,
+  "endpoint": "animate-pixminimax",
+  "input": "models/shieldbearer/input-256.png",
+  "loop": false,
+  "return_to_first": true,
+  "subject_description": "a compact helmeted knight with blue cloth, wooden shield and short sword",
+  "initial_pose": "standing with shield forward and sword lowered",
+  "direction": "south-east",
+  "view": "low top-down",
+  "status": "completed",
+  "provider": "PixelLab",
+  "provider_status": "completed",
+  "job_id": "712a3908-6bae-4b94-8efe-29f72b6cae53",
+  "actual_frames": 33,
+  "canvas": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    200
+  ],
+  "durations_ms": [
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    700
+  ],
+  "first_frame_alpha_differing_pixels": 0,
+  "first_frame_visible_rgba_differing_pixels": 0,
+  "frames": [
+    {
+      "index": 0,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-00.png",
+      "sha256_raw_png": "fa3571e1ab113eefce82b67e0599d2e945193385e513587587d7ada39737eeba",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 1,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-01.png",
+      "sha256_raw_png": "6a71fb6607b6fd884b8e80b02c9d3a64b459ab0063837cf08f98441131478031",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 2,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-02.png",
+      "sha256_raw_png": "981f6fd20f13250adaa6b053dfcc5cc08ad8a257495a135ec6ed6d8805280b02",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 3,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-03.png",
+      "sha256_raw_png": "2d57790d74e6ec2e0065b236a1809fb88377eee397d4aca71681cc83cecaed27",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 4,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-04.png",
+      "sha256_raw_png": "12e38daee36274d519e2c5e90394f79574813e5ce89152c5702dbf6f28b563c7",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 5,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-05.png",
+      "sha256_raw_png": "a948e3a7ad5a4066268835ccfca6e851943c3a4f1cba13d1a948d1e054a6de6a",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 6,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-06.png",
+      "sha256_raw_png": "e9ace5cbc04df2e2044b9285569b8696520d715aeadb5e68c7e2bbe7afb01e70",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 7,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-07.png",
+      "sha256_raw_png": "1e2409a72a944c0ecc718bf5f7e7ab25bc74fc6a19032ca5d8cab1b4846c27ac",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 8,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-08.png",
+      "sha256_raw_png": "dab3546a186abe4aab54d8785fcef5c5257e2b072e6d4c22a17c5d15ccca761c",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 9,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-09.png",
+      "sha256_raw_png": "80a82aad1f3e4b745c350b83e0ada4c9c81bca78e05fe2514fc52292b2514b71",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 10,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-10.png",
+      "sha256_raw_png": "0794e47456249890e436490af76d5887abc1098e631720e413dbe9b1acd64ce9",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 11,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-11.png",
+      "sha256_raw_png": "e4ca54ee023c916a9b8f35cd10f0b046318b50d5bb8850d570131359fb68862d",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 12,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-12.png",
+      "sha256_raw_png": "3998ebe4e62c9625ef26c906cbc36c092f36ea9511b491d4197ed1d33a3d5312",
+      "alpha_bbox": [
+        70,
+        34,
+        190,
+        198
+      ],
+      "visible_bbox": [
+        70,
+        34,
+        190,
+        198
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 13,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-13.png",
+      "sha256_raw_png": "605df76344b994785e2486c7cd96f65451affee62e457b10f42bc0c593408f0a",
+      "alpha_bbox": [
+        68,
+        36,
+        184,
+        198
+      ],
+      "visible_bbox": [
+        68,
+        36,
+        184,
+        198
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 14,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-14.png",
+      "sha256_raw_png": "67a8a783932a492a7c45d9b0cba6c64bafd41191c1fefe42fc2c3bf57dc3ff34",
+      "alpha_bbox": [
+        66,
+        38,
+        185,
+        198
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        185,
+        198
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 15,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-15.png",
+      "sha256_raw_png": "4720def4910d64db2c46c7f79e76d97e22c751c1e405e490e53d052df20e3d3b",
+      "alpha_bbox": [
+        66,
+        38,
+        185,
+        198
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        185,
+        198
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 16,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-16.png",
+      "sha256_raw_png": "50d11acd261a53778ed06cc17ef4a1fd3ac4f72ec4dc5aad1246f3f6c43c1683",
+      "alpha_bbox": [
+        66,
+        38,
+        185,
+        198
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        185,
+        198
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 17,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-17.png",
+      "sha256_raw_png": "6c6aa49c0ea82a82411310f69d0f6b601b6e7d107e19d1af9b5cfcee1333377d",
+      "alpha_bbox": [
+        66,
+        38,
+        185,
+        198
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        185,
+        198
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 18,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-18.png",
+      "sha256_raw_png": "b3d81be90e7fc4aa7859da18656c5ea5d00e96733bbb5a7b59ca85aa7be162fa",
+      "alpha_bbox": [
+        66,
+        38,
+        185,
+        198
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        185,
+        198
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 19,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-19.png",
+      "sha256_raw_png": "6a58e845c9ad1fa9c9b7170c99e9cd9ae65142b1ff1db32b12cfc9a07f0aa3dc",
+      "alpha_bbox": [
+        66,
+        38,
+        185,
+        198
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        185,
+        198
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 20,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-20.png",
+      "sha256_raw_png": "2ff4d49903d0b209304c3c5a8fa484b34506ba0c758f8ee1cb5c892c4f9b3926",
+      "alpha_bbox": [
+        66,
+        38,
+        185,
+        198
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        185,
+        198
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 21,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-21.png",
+      "sha256_raw_png": "6fdcbfb9e693d524e223579319bbdda2a8fe8cbac3e8bd2c00cef551da787e13",
+      "alpha_bbox": [
+        66,
+        38,
+        187,
+        198
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        187,
+        198
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 22,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-22.png",
+      "sha256_raw_png": "55891d167001b9cbb2a1786b83cb6aa45ab245ee663eded3a41be3b5187ecf36",
+      "alpha_bbox": [
+        66,
+        38,
+        187,
+        198
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        187,
+        198
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 23,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-23.png",
+      "sha256_raw_png": "178d3fd6ce94254de9160c5b70fa028ab1f0f02a5fd0563530232edab12ef166",
+      "alpha_bbox": [
+        66,
+        38,
+        185,
+        198
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        185,
+        198
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 24,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-24.png",
+      "sha256_raw_png": "acce7cad95b3ef9f4ef7c4d4536e94bb330bd0708efc1773797a91490b2240e5",
+      "alpha_bbox": [
+        68,
+        36,
+        184,
+        198
+      ],
+      "visible_bbox": [
+        68,
+        36,
+        184,
+        198
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 25,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-25.png",
+      "sha256_raw_png": "74cdc72f4d462281af42c8d752d39bb33164eb8e3f80d4d277c156d606a970f2",
+      "alpha_bbox": [
+        70,
+        34,
+        190,
+        197
+      ],
+      "visible_bbox": [
+        70,
+        34,
+        190,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 26,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-26.png",
+      "sha256_raw_png": "64b4dc382f8ced6ef01473c0124caa7d573d45529ca35e06e46a0555b589cbb3",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 27,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-27.png",
+      "sha256_raw_png": "9a0ce2cac02df49d19ef5f235cc527c577cf93b0d1f4e326c614fd3585d03b9d",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 28,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-28.png",
+      "sha256_raw_png": "462ba5cf0a5fd9d761b8b745765b210cfb8f76d75518e97aa55c8e1c8246f3c1",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 29,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-29.png",
+      "sha256_raw_png": "0be67081eafc5b804cfc1fd439352e8d3e5388d1559d86bba133eeff49cab327",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 30,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-30.png",
+      "sha256_raw_png": "aa0c6811af356a5bfaf7b1fb6a1bdb62b581d4f4bc44b4df32892f4ca81b63cb",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 31,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-31.png",
+      "sha256_raw_png": "8ac2376a7dcf1d2410bea79500c5983f4cb80fc71ec4ad9e3fd7931979666df3",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 32,
+      "path": "pixellab/shieldbearer-ability-3/frames/frame-32.png",
+      "sha256_raw_png": "d910c2f2b75914d39201d6196fe25b72f3ece6c92af66d8e7a29b534a48edba2",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    }
+  ],
+  "filmstrip": "pixellab/shieldbearer-ability-3/filmstrip.png",
+  "preview_gif": "pixellab/shieldbearer-ability-3/preview.gif",
+  "preview_gif_loop": true,
+  "preview_gif_note": "Демонстрационный GIF повторяется; HTML-галерея удерживает последний кадр смерти и способности.",
+  "integration": false,
+  "acceptance": "Не оценено; требуется визуальный просмотр и отдельное решение"
+}

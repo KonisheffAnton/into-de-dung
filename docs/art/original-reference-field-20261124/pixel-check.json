@@ -1,0 +1,31 @@
+{
+  "figures": [
+    {
+      "id": "fighter",
+      "opaque_screen_pixels": 4470,
+      "rgb_mismatches": 0
+    },
+    {
+      "id": "shieldbearer",
+      "opaque_screen_pixels": 4724,
+      "rgb_mismatches": 0
+    },
+    {
+      "id": "archer",
+      "opaque_screen_pixels": 3856,
+      "rgb_mismatches": 0
+    },
+    {
+      "id": "mage",
+      "opaque_screen_pixels": 5552,
+      "rgb_mismatches": 0
+    },
+    {
+      "id": "rogue",
+      "opaque_screen_pixels": 3898,
+      "rgb_mismatches": 0
+    }
+  ],
+  "changed_pixels_outside_figure_canvases": 0,
+  "passed": true
+}

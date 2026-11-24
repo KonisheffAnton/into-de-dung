@@ -1,0 +1,672 @@
+{
+  "key": "archer-death-3",
+  "id": "archer",
+  "kind": "death",
+  "variant": 3,
+  "name_ru": "Лучница",
+  "ability_title": "Выстрел из лука",
+  "prompt": "Animate the exact whole-body reference with its equipment intact. Preserve compact proportions, black eyes, face, costume, palette and pixel clusters. Fixed camera and facing; no zoom, turn, redesign, gore, ground, shadow or duplicate weapons. Entire figure and gear remain inside 8px canvas margins. One death: shoulders sag, knees give way, body collapses forward and ends prone near the original feet. End lying down, not kneeling, completely still. No recovery or loop.",
+  "seed": 20261124206,
+  "frame_count": 32,
+  "expected_frames": 33,
+  "endpoint": "animate-pixminimax",
+  "input": "models/archer/input-256.png",
+  "loop": false,
+  "return_to_first": false,
+  "subject_description": "a compact female archer in an olive green hood, red braid, brown boots, bow and quiver",
+  "initial_pose": "standing with bow lowered",
+  "direction": "south-east",
+  "view": "low top-down",
+  "status": "completed",
+  "provider": "PixelLab",
+  "provider_status": "completed",
+  "job_id": "087e3ad2-8462-4249-87b9-21b33dbdb522",
+  "actual_frames": 33,
+  "canvas": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    200
+  ],
+  "durations_ms": [
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    1500
+  ],
+  "first_frame_alpha_differing_pixels": 0,
+  "first_frame_visible_rgba_differing_pixels": 0,
+  "frames": [
+    {
+      "index": 0,
+      "path": "pixellab/archer-death-3/frames/frame-00.png",
+      "sha256_raw_png": "ff8f763ea03fdd3ddeb6319783e61bc6d4049de6759c9a7c653635e3f0837071",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 1,
+      "path": "pixellab/archer-death-3/frames/frame-01.png",
+      "sha256_raw_png": "9e9ec59f4237fe8a5ee574c684f574f7e53b4146932ff4b13871dfccf693e337",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 2,
+      "path": "pixellab/archer-death-3/frames/frame-02.png",
+      "sha256_raw_png": "9e9ec59f4237fe8a5ee574c684f574f7e53b4146932ff4b13871dfccf693e337",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 3,
+      "path": "pixellab/archer-death-3/frames/frame-03.png",
+      "sha256_raw_png": "9e9ec59f4237fe8a5ee574c684f574f7e53b4146932ff4b13871dfccf693e337",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 4,
+      "path": "pixellab/archer-death-3/frames/frame-04.png",
+      "sha256_raw_png": "9e9ec59f4237fe8a5ee574c684f574f7e53b4146932ff4b13871dfccf693e337",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 5,
+      "path": "pixellab/archer-death-3/frames/frame-05.png",
+      "sha256_raw_png": "9e9ec59f4237fe8a5ee574c684f574f7e53b4146932ff4b13871dfccf693e337",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 6,
+      "path": "pixellab/archer-death-3/frames/frame-06.png",
+      "sha256_raw_png": "9e9ec59f4237fe8a5ee574c684f574f7e53b4146932ff4b13871dfccf693e337",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 7,
+      "path": "pixellab/archer-death-3/frames/frame-07.png",
+      "sha256_raw_png": "9e9ec59f4237fe8a5ee574c684f574f7e53b4146932ff4b13871dfccf693e337",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 8,
+      "path": "pixellab/archer-death-3/frames/frame-08.png",
+      "sha256_raw_png": "9e9ec59f4237fe8a5ee574c684f574f7e53b4146932ff4b13871dfccf693e337",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 9,
+      "path": "pixellab/archer-death-3/frames/frame-09.png",
+      "sha256_raw_png": "b7049d219d6c79b21dc1401b99e236c608de94df168cc0839ba6f4701a9eddeb",
+      "alpha_bbox": [
+        65,
+        39,
+        192,
+        197
+      ],
+      "visible_bbox": [
+        65,
+        39,
+        192,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 10,
+      "path": "pixellab/archer-death-3/frames/frame-10.png",
+      "sha256_raw_png": "c502898e950794ca5f795719a1befa3ed544b096819470b8b4a0fa7d2a446178",
+      "alpha_bbox": [
+        64,
+        40,
+        191,
+        197
+      ],
+      "visible_bbox": [
+        64,
+        40,
+        191,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 11,
+      "path": "pixellab/archer-death-3/frames/frame-11.png",
+      "sha256_raw_png": "a29f699e8677b12dc52630e30faaefd5eff90140b4b0b81f1eefefde2ddde7e5",
+      "alpha_bbox": [
+        63,
+        48,
+        190,
+        194
+      ],
+      "visible_bbox": [
+        63,
+        48,
+        190,
+        194
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 12,
+      "path": "pixellab/archer-death-3/frames/frame-12.png",
+      "sha256_raw_png": "2f241148046209b22fe8b2b47fb2e2913f7d2ea2d48390972b8b903082b48230",
+      "alpha_bbox": [
+        66,
+        83,
+        196,
+        209
+      ],
+      "visible_bbox": [
+        66,
+        83,
+        196,
+        209
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 13,
+      "path": "pixellab/archer-death-3/frames/frame-13.png",
+      "sha256_raw_png": "4b7c96fdfc1afe770be5d5c925348a8c3b08494ec279ad6baed0897494c023b7",
+      "alpha_bbox": [
+        66,
+        85,
+        196,
+        211
+      ],
+      "visible_bbox": [
+        66,
+        85,
+        196,
+        211
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 14,
+      "path": "pixellab/archer-death-3/frames/frame-14.png",
+      "sha256_raw_png": "482ddf268a50260ebe4528075be63cb3e308103744f84611060d98a44683dc8a",
+      "alpha_bbox": [
+        65,
+        86,
+        196,
+        211
+      ],
+      "visible_bbox": [
+        65,
+        86,
+        196,
+        211
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 15,
+      "path": "pixellab/archer-death-3/frames/frame-15.png",
+      "sha256_raw_png": "45c9783fdb98ad124a7e8cb066661526e36c5f7319bb74800c085f87fa6ee4df",
+      "alpha_bbox": [
+        65,
+        87,
+        196,
+        212
+      ],
+      "visible_bbox": [
+        65,
+        87,
+        196,
+        212
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 16,
+      "path": "pixellab/archer-death-3/frames/frame-16.png",
+      "sha256_raw_png": "484482c1111f5adf10985f9de01bebc42e1916c2c0e7ed6a7fecbe4dd3a78cc4",
+      "alpha_bbox": [
+        58,
+        110,
+        204,
+        215
+      ],
+      "visible_bbox": [
+        58,
+        110,
+        204,
+        215
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 17,
+      "path": "pixellab/archer-death-3/frames/frame-17.png",
+      "sha256_raw_png": "03c66f192f0d36914e623b7916a4c6dc0121020930367057d8459c753c5e107f",
+      "alpha_bbox": [
+        55,
+        116,
+        205,
+        216
+      ],
+      "visible_bbox": [
+        55,
+        116,
+        205,
+        216
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 18,
+      "path": "pixellab/archer-death-3/frames/frame-18.png",
+      "sha256_raw_png": "721bf7d6dfb3278170f2d4218502ec2a3c607d4ec73edefe2c186118f58bed84",
+      "alpha_bbox": [
+        45,
+        143,
+        213,
+        218
+      ],
+      "visible_bbox": [
+        45,
+        143,
+        213,
+        218
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 19,
+      "path": "pixellab/archer-death-3/frames/frame-19.png",
+      "sha256_raw_png": "390bcfe82634035e2f83191f9514caa129774bf05964e276b3b02b9f75a0b023",
+      "alpha_bbox": [
+        43,
+        148,
+        214,
+        218
+      ],
+      "visible_bbox": [
+        43,
+        148,
+        214,
+        218
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 20,
+      "path": "pixellab/archer-death-3/frames/frame-20.png",
+      "sha256_raw_png": "0515efca16cc6b9bcec6d734bc0e0289e63864d4ec5cd2f9553c2857b8013db6",
+      "alpha_bbox": [
+        43,
+        149,
+        214,
+        218
+      ],
+      "visible_bbox": [
+        43,
+        149,
+        214,
+        218
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 21,
+      "path": "pixellab/archer-death-3/frames/frame-21.png",
+      "sha256_raw_png": "955ab9fcc3a948711faf80f3a601fe2ca61c1f691b5461128a8e7167cc358024",
+      "alpha_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "visible_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 22,
+      "path": "pixellab/archer-death-3/frames/frame-22.png",
+      "sha256_raw_png": "88172ba80bdecbfb12223e6ce3441dbd1fb3704d72cce43290f63f3a0bbcbbb4",
+      "alpha_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "visible_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 23,
+      "path": "pixellab/archer-death-3/frames/frame-23.png",
+      "sha256_raw_png": "dbd4541e55379d36f62c6fd2ad1c5b9d6279be383df3a64ab9b257a8ff4a88fb",
+      "alpha_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "visible_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 24,
+      "path": "pixellab/archer-death-3/frames/frame-24.png",
+      "sha256_raw_png": "1dd63ad5428e756dec6cb76ce1dab8b4135e3edebb0781310394df1bb49be0e6",
+      "alpha_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "visible_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 25,
+      "path": "pixellab/archer-death-3/frames/frame-25.png",
+      "sha256_raw_png": "64de8a06f6ea855b4418ea825845f6777c12ab06d8f436fb712f0a35ce332458",
+      "alpha_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "visible_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 26,
+      "path": "pixellab/archer-death-3/frames/frame-26.png",
+      "sha256_raw_png": "579292be88b4036f7a81f1aa66500576335420c916eb4e20905b0b64b7ae3616",
+      "alpha_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "visible_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 27,
+      "path": "pixellab/archer-death-3/frames/frame-27.png",
+      "sha256_raw_png": "f957172b7088c5fc28ab03a711dc7df8130d785004f8df91f354fa6d3ba5714b",
+      "alpha_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "visible_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 28,
+      "path": "pixellab/archer-death-3/frames/frame-28.png",
+      "sha256_raw_png": "a63cfea84b3320ddcf9d509805d4afaf622dea0e0d31cdd55018adb995b636b4",
+      "alpha_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "visible_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 29,
+      "path": "pixellab/archer-death-3/frames/frame-29.png",
+      "sha256_raw_png": "887d37d8d799b12ca2cc4292572a459ac121f7f16f2222927ee41dcd5912d4f5",
+      "alpha_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "visible_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 30,
+      "path": "pixellab/archer-death-3/frames/frame-30.png",
+      "sha256_raw_png": "83c56cdefd20f964df86f109aaefb211b9683451db3875da73dc8a5679b558e3",
+      "alpha_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "visible_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 31,
+      "path": "pixellab/archer-death-3/frames/frame-31.png",
+      "sha256_raw_png": "e2ba17fffee8f68394879247bb13ce90b35122c232e66689a872fb10cc7f86b0",
+      "alpha_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "visible_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 32,
+      "path": "pixellab/archer-death-3/frames/frame-32.png",
+      "sha256_raw_png": "b3bf074556d366557f9852437d2891b0672ee91ce84dbf80037969878ec029ed",
+      "alpha_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "visible_bbox": [
+        43,
+        150,
+        214,
+        218
+      ],
+      "touches_canvas_edge": false
+    }
+  ],
+  "filmstrip": "pixellab/archer-death-3/filmstrip.png",
+  "preview_gif": "pixellab/archer-death-3/preview.gif",
+  "preview_gif_loop": true,
+  "preview_gif_note": "Демонстрационный GIF повторяется; HTML-галерея удерживает последний кадр смерти и способности.",
+  "integration": false,
+  "acceptance": "Не оценено; требуется визуальный просмотр и отдельное решение"
+}

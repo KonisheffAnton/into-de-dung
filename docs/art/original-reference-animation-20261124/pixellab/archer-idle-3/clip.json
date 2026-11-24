@@ -1,0 +1,672 @@
+{
+  "key": "archer-idle-3",
+  "id": "archer",
+  "kind": "idle",
+  "variant": 3,
+  "name_ru": "Лучница",
+  "ability_title": "Выстрел из лука",
+  "prompt": "Animate the exact whole-body reference with its equipment intact. Preserve compact proportions, black eyes, face, costume, palette and pixel clusters. Fixed camera and facing; no zoom, turn, redesign, gore, ground, shadow or duplicate weapons. Entire figure and gear remain inside 8px canvas margins. Relaxed ready waiting cycle. Gentle breath, small grip adjustment and delayed cape or scarf sway, then settle into the initial pose. Feet stay fixed and weapons remain controlled.",
+  "seed": 20261124203,
+  "frame_count": 32,
+  "expected_frames": 33,
+  "endpoint": "animate-pixminimax",
+  "input": "models/archer/input-256.png",
+  "loop": true,
+  "return_to_first": true,
+  "subject_description": "a compact female archer in an olive green hood, red braid, brown boots, bow and quiver",
+  "initial_pose": "standing with bow lowered",
+  "direction": "south-east",
+  "view": "low top-down",
+  "status": "completed",
+  "provider": "PixelLab",
+  "provider_status": "completed",
+  "job_id": "04ff7482-552f-4d60-be07-2b750beeb849",
+  "actual_frames": 33,
+  "canvas": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    200
+  ],
+  "durations_ms": [
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90
+  ],
+  "first_frame_alpha_differing_pixels": 0,
+  "first_frame_visible_rgba_differing_pixels": 0,
+  "frames": [
+    {
+      "index": 0,
+      "path": "pixellab/archer-idle-3/frames/frame-00.png",
+      "sha256_raw_png": "ff8f763ea03fdd3ddeb6319783e61bc6d4049de6759c9a7c653635e3f0837071",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 1,
+      "path": "pixellab/archer-idle-3/frames/frame-01.png",
+      "sha256_raw_png": "69d49f320dd3e165542741c50e2266d367adc20755470f4a1031ab850f132e78",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 2,
+      "path": "pixellab/archer-idle-3/frames/frame-02.png",
+      "sha256_raw_png": "32d4e35453e8fd000cf8faea81db61ab934344cc333868a335c4d845bbe98f35",
+      "alpha_bbox": [
+        66,
+        38,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 3,
+      "path": "pixellab/archer-idle-3/frames/frame-03.png",
+      "sha256_raw_png": "cbd1756ab613755e9f0ab2fd5204c2078415ee1e903d16199db93099c419410c",
+      "alpha_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 4,
+      "path": "pixellab/archer-idle-3/frames/frame-04.png",
+      "sha256_raw_png": "54d01994dace39b1b5d837c234a3ff585ea75ef6a11e6a4a23b8e71e1f1e9d26",
+      "alpha_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 5,
+      "path": "pixellab/archer-idle-3/frames/frame-05.png",
+      "sha256_raw_png": "78604e17f7b9cad91d1178d36513660f934a01b7bc7926c69eda5122f984a328",
+      "alpha_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 6,
+      "path": "pixellab/archer-idle-3/frames/frame-06.png",
+      "sha256_raw_png": "26daebc13ef52b81e96c08c06345020750746293528148e7dfebaf32b0e0ad4f",
+      "alpha_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 7,
+      "path": "pixellab/archer-idle-3/frames/frame-07.png",
+      "sha256_raw_png": "a7ec6adbbc76b5cfb42c7e9ce04b4647cd0ae0f58a779fa5efeabb3ecd2bd417",
+      "alpha_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 8,
+      "path": "pixellab/archer-idle-3/frames/frame-08.png",
+      "sha256_raw_png": "e2ae36220c6ec2da44a19df0015c0cf29bb035e12c76c5ef75c699eba011f49d",
+      "alpha_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 9,
+      "path": "pixellab/archer-idle-3/frames/frame-09.png",
+      "sha256_raw_png": "bf90d13d5521f54da7a951b4b8bb6da59f4ebaedb50c508698bcaed792a772e5",
+      "alpha_bbox": [
+        66,
+        38,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 10,
+      "path": "pixellab/archer-idle-3/frames/frame-10.png",
+      "sha256_raw_png": "6044170be2408dae5f0de0ac4e859ea66e2722806f066a1288328ee5e768817f",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 11,
+      "path": "pixellab/archer-idle-3/frames/frame-11.png",
+      "sha256_raw_png": "56418192cc898807420641e4b279073d3c76d2bb43c35d020aa442c8af1eb6f3",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 12,
+      "path": "pixellab/archer-idle-3/frames/frame-12.png",
+      "sha256_raw_png": "6358185466b030742819e0d4b159c8fbdbe6b65253b9f375a308690f6cb65ee5",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 13,
+      "path": "pixellab/archer-idle-3/frames/frame-13.png",
+      "sha256_raw_png": "0a486d44acbf74c5231b643e6405ecf17686f5f3582b8f895c213a24aaa8a4b5",
+      "alpha_bbox": [
+        66,
+        38,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 14,
+      "path": "pixellab/archer-idle-3/frames/frame-14.png",
+      "sha256_raw_png": "2bbca7e6b41eb0ce7b0d697929f27fb45d2561873ab38a91f68d6a3d8b92647e",
+      "alpha_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 15,
+      "path": "pixellab/archer-idle-3/frames/frame-15.png",
+      "sha256_raw_png": "5115a112a0f16793d6548e172f39f42a5da371ef592d304f9b3348218c4d0aa1",
+      "alpha_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 16,
+      "path": "pixellab/archer-idle-3/frames/frame-16.png",
+      "sha256_raw_png": "bf4466a707a57453b5d902cffae7f99b6812e76c32df049ff1d12148f7e5d176",
+      "alpha_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 17,
+      "path": "pixellab/archer-idle-3/frames/frame-17.png",
+      "sha256_raw_png": "cb25b7f62c5afe3aedc803728d3aca176996527a0acd4d0479de1efe0a508bce",
+      "alpha_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 18,
+      "path": "pixellab/archer-idle-3/frames/frame-18.png",
+      "sha256_raw_png": "81eeba4c80e90b3e0f130bea3629530bd3e93b1629d7caf38c9f4b105c6f5880",
+      "alpha_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 19,
+      "path": "pixellab/archer-idle-3/frames/frame-19.png",
+      "sha256_raw_png": "7fc0b5cb83f9e3c61ba4399147ba72073a66cdd208ae192ea195a679342b379c",
+      "alpha_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 20,
+      "path": "pixellab/archer-idle-3/frames/frame-20.png",
+      "sha256_raw_png": "fafd954e49378753b8b56d3c6ded714c88ee3a3fc61f0083d14b853d9f433538",
+      "alpha_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 21,
+      "path": "pixellab/archer-idle-3/frames/frame-21.png",
+      "sha256_raw_png": "e5479c8acce9909940089f3b3215387bd4ebc1489df7577ec9d738e3b718ebf1",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 22,
+      "path": "pixellab/archer-idle-3/frames/frame-22.png",
+      "sha256_raw_png": "61a45dd8aa5091adec095d6c552bdbea5491e187e5fcfdd6fbd09850f5d4f5bf",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 23,
+      "path": "pixellab/archer-idle-3/frames/frame-23.png",
+      "sha256_raw_png": "cdeb69b6987edc7c2f91747548aaee55ab2c0c9df5eda164fd798e11fa76b373",
+      "alpha_bbox": [
+        66,
+        38,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 24,
+      "path": "pixellab/archer-idle-3/frames/frame-24.png",
+      "sha256_raw_png": "e9939a62483893c6b3899d40947ab4e10c980eb86ae8ecd71e9a3080257c9c75",
+      "alpha_bbox": [
+        66,
+        38,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 25,
+      "path": "pixellab/archer-idle-3/frames/frame-25.png",
+      "sha256_raw_png": "c693bd15a2cd3630678be97882e91a32548e1f727d7cb377ea0fe76af7f5b58c",
+      "alpha_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 26,
+      "path": "pixellab/archer-idle-3/frames/frame-26.png",
+      "sha256_raw_png": "dfa8b9e2d7d05530484f104da24c1158610c563aacacf088765051bc15a41ded",
+      "alpha_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 27,
+      "path": "pixellab/archer-idle-3/frames/frame-27.png",
+      "sha256_raw_png": "b6b202704e62a75c6fc09e81879be8e1ec3edc070a7ae3aa8ba704ee5968d08e",
+      "alpha_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 28,
+      "path": "pixellab/archer-idle-3/frames/frame-28.png",
+      "sha256_raw_png": "2b4b09b56426395b6b71c5de609dd6f75a5bf4d8ed6a612b8605b3b763c8a0b9",
+      "alpha_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 29,
+      "path": "pixellab/archer-idle-3/frames/frame-29.png",
+      "sha256_raw_png": "52ece5b19697d680c81c1bc924fb41603670679c8cf3a847d65a3ad3643aaad4",
+      "alpha_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 30,
+      "path": "pixellab/archer-idle-3/frames/frame-30.png",
+      "sha256_raw_png": "fc9e4278e79add6d3c99a2d163750a1650e57f8f795a9037033fc4c0f45f0a7d",
+      "alpha_bbox": [
+        66,
+        38,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 31,
+      "path": "pixellab/archer-idle-3/frames/frame-31.png",
+      "sha256_raw_png": "d61ffcf205660d8da954aedff358d34db1ad228e59beb3a6aeb24a5465f803cb",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 32,
+      "path": "pixellab/archer-idle-3/frames/frame-32.png",
+      "sha256_raw_png": "e7a04f940e9a642314f78ab49e490c66f7370c8877c1005bd7d4e274856e7e76",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    }
+  ],
+  "filmstrip": "pixellab/archer-idle-3/filmstrip.png",
+  "preview_gif": "pixellab/archer-idle-3/preview.gif",
+  "preview_gif_loop": true,
+  "preview_gif_note": "Демонстрационный GIF повторяется; HTML-галерея удерживает последний кадр смерти и способности.",
+  "integration": false,
+  "acceptance": "Не оценено; требуется визуальный просмотр и отдельное решение"
+}

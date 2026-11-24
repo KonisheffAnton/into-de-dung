@@ -1,0 +1,49 @@
+{
+  "source_preparation": [
+    {
+      "id": "archer",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "billing_usage": null
+    },
+    {
+      "id": "fighter",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "billing_usage": null
+    },
+    {
+      "id": "mage",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "billing_usage": null
+    },
+    {
+      "id": "rogue",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "billing_usage": null
+    },
+    {
+      "id": "shieldbearer",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "billing_usage": null
+    }
+  ],
+  "animation_generations": 225,
+  "total_generations": 230.0,
+  "usd_change": 0.0,
+  "animation_jobs": 45,
+  "duplicate_posts": 0
+}

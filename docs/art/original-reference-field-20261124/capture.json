@@ -1,0 +1,168 @@
+{
+	"camera_zoom": 1.0,
+	"failed_checks": [],
+	"figures": [
+		{
+			"anchor": [
+				128.0,
+				194.0
+			],
+			"canvas_origin": [
+				243.0,
+				283.0
+			],
+			"canvas_scale": [
+				0.600000023841858,
+				0.600000023841858
+			],
+			"cell": [
+				1,
+				6
+			],
+			"feet_screen": [
+				319.799987792969,
+				399.399993896484
+			],
+			"id": "fighter",
+			"scale": 0.6,
+			"source": "D:\\Games\\into-de-dung\\docs\\art\\original-reference-animation-20261124\\models/fighter/input-256.png",
+			"source_sha256": "0370b6d7684fb3284e61de0cb5efdcd0961a2e80fbd943a26967dbc5a6b775c2",
+			"tile_center_screen": [
+				320.0,
+				399.5
+			]
+		},
+		{
+			"anchor": [
+				128.0,
+				196.0
+			],
+			"canvas_origin": [
+				371.0,
+				282.0
+			],
+			"canvas_scale": [
+				0.600000023841858,
+				0.600000023841858
+			],
+			"cell": [
+				2,
+				5
+			],
+			"feet_screen": [
+				447.799987792969,
+				399.600006103516
+			],
+			"id": "shieldbearer",
+			"scale": 0.6,
+			"source": "D:\\Games\\into-de-dung\\docs\\art\\original-reference-animation-20261124\\models/shieldbearer/input-256.png",
+			"source_sha256": "6adf20fe7360550fad756219bf128f18a281c69967b08c463d879fedd3d77dfe",
+			"tile_center_screen": [
+				448.0,
+				399.5
+			]
+		},
+		{
+			"anchor": [
+				128.0,
+				196.0
+			],
+			"canvas_origin": [
+				499.0,
+				282.0
+			],
+			"canvas_scale": [
+				0.600000023841858,
+				0.600000023841858
+			],
+			"cell": [
+				3,
+				4
+			],
+			"feet_screen": [
+				575.799987792969,
+				399.600006103516
+			],
+			"id": "archer",
+			"scale": 0.6,
+			"source": "D:\\Games\\into-de-dung\\docs\\art\\original-reference-animation-20261124\\models/archer/input-256.png",
+			"source_sha256": "853eaa8a5a325d213b6b9a461c1d4fe29abf11b573205dfd30aeade0597a3b23",
+			"tile_center_screen": [
+				576.0,
+				399.5
+			]
+		},
+		{
+			"anchor": [
+				128.0,
+				198.0
+			],
+			"canvas_origin": [
+				627.0,
+				281.0
+			],
+			"canvas_scale": [
+				0.600000023841858,
+				0.600000023841858
+			],
+			"cell": [
+				4,
+				3
+			],
+			"feet_screen": [
+				703.799987792969,
+				399.799987792969
+			],
+			"id": "mage",
+			"scale": 0.6,
+			"source": "D:\\Games\\into-de-dung\\docs\\art\\original-reference-animation-20261124\\models/mage/input-256.png",
+			"source_sha256": "f51e495b793b6a49f075bac2bc3b2c7d18ea08e38a1f261988d6ecf8ddbd3f4b",
+			"tile_center_screen": [
+				704.0,
+				399.5
+			]
+		},
+		{
+			"anchor": [
+				128.0,
+				196.0
+			],
+			"canvas_origin": [
+				755.0,
+				282.0
+			],
+			"canvas_scale": [
+				0.600000023841858,
+				0.600000023841858
+			],
+			"cell": [
+				5,
+				2
+			],
+			"feet_screen": [
+				831.799987792969,
+				399.600006103516
+			],
+			"id": "rogue",
+			"scale": 0.6,
+			"source": "D:\\Games\\into-de-dung\\docs\\art\\original-reference-animation-20261124\\models/rogue/input-256.png",
+			"source_sha256": "49bd0974a294be3e704cc3ff56f2530662160fcd105037ac9acde2255ce690a5",
+			"tile_center_screen": [
+				832.0,
+				399.5
+			]
+		}
+	],
+	"renderer": "mobile",
+	"runtime_integration": false,
+	"snapshot_unchanged": true,
+	"tile_size": [
+		128,
+		64
+	],
+	"trial_scale_accepted": false,
+	"viewport": [
+		1280,
+		720
+	]
+}

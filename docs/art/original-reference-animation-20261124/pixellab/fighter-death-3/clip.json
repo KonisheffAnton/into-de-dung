@@ -1,0 +1,675 @@
+{
+  "key": "fighter-death-3",
+  "id": "fighter",
+  "kind": "death",
+  "variant": 3,
+  "name_ru": "Воин",
+  "ability_title": "Рассекающий удар",
+  "prompt": "Animate the exact whole-body reference with its equipment intact. Preserve compact proportions, black eyes, face, costume, palette and pixel clusters. Fixed camera and facing; no zoom, turn, redesign, gore, ground, shadow or duplicate weapons. Entire figure and gear remain inside 8px canvas margins. One death: shoulders sag, knees give way, body collapses forward and ends prone near the original feet. End lying down, not kneeling, completely still. No recovery or loop.",
+  "seed": 20261124006,
+  "frame_count": 32,
+  "expected_frames": 33,
+  "endpoint": "animate-pixminimax",
+  "input": "models/fighter/input-256.png",
+  "loop": false,
+  "return_to_first": false,
+  "subject_description": "a compact brown haired bearded swordsman in steel armor, burgundy scarf and cream tabard",
+  "initial_pose": "standing with sword lowered",
+  "direction": "south-east",
+  "view": "low top-down",
+  "review_notes": [
+    "Падение получилось на спину, а не вперёд; во время подготовки заметны мелкие красные пиксели."
+  ],
+  "status": "completed",
+  "provider": "PixelLab",
+  "provider_status": "completed",
+  "job_id": "86ae2411-85fa-4aac-83a8-36c72f72dffb",
+  "actual_frames": 33,
+  "canvas": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    200
+  ],
+  "durations_ms": [
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    1500
+  ],
+  "first_frame_alpha_differing_pixels": 0,
+  "first_frame_visible_rgba_differing_pixels": 0,
+  "frames": [
+    {
+      "index": 0,
+      "path": "pixellab/fighter-death-3/frames/frame-00.png",
+      "sha256_raw_png": "b370925a51a404495e0359da609afcd8158c229b38a8bddf4c9fed6dec869746",
+      "alpha_bbox": [
+        69,
+        26,
+        193,
+        195
+      ],
+      "visible_bbox": [
+        69,
+        26,
+        193,
+        195
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 1,
+      "path": "pixellab/fighter-death-3/frames/frame-01.png",
+      "sha256_raw_png": "4a8f881a9e9f9091700e0ff82c13dc305ee6d5f5e510a2bbaef5151ab87a9b3b",
+      "alpha_bbox": [
+        69,
+        26,
+        193,
+        195
+      ],
+      "visible_bbox": [
+        69,
+        26,
+        193,
+        195
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 2,
+      "path": "pixellab/fighter-death-3/frames/frame-02.png",
+      "sha256_raw_png": "19515f95cb8dd2ec18436163c96575af8191c9ead08dcef3fcc53b0258775a59",
+      "alpha_bbox": [
+        69,
+        26,
+        193,
+        195
+      ],
+      "visible_bbox": [
+        69,
+        26,
+        193,
+        195
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 3,
+      "path": "pixellab/fighter-death-3/frames/frame-03.png",
+      "sha256_raw_png": "f3985ae88fe7258fc94c1537de9b9ca0c105618f3c1c2276c79942aea7c101cd",
+      "alpha_bbox": [
+        69,
+        26,
+        193,
+        195
+      ],
+      "visible_bbox": [
+        69,
+        26,
+        193,
+        195
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 4,
+      "path": "pixellab/fighter-death-3/frames/frame-04.png",
+      "sha256_raw_png": "822c59c3897bb321fb14cf087691f8999041ccdac92875833bb0783b7f517603",
+      "alpha_bbox": [
+        69,
+        26,
+        193,
+        195
+      ],
+      "visible_bbox": [
+        69,
+        26,
+        193,
+        195
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 5,
+      "path": "pixellab/fighter-death-3/frames/frame-05.png",
+      "sha256_raw_png": "b0bcac0d8bd1033c2173add00a67a3c3a27358e84217adfb41a75e82c98245d1",
+      "alpha_bbox": [
+        69,
+        26,
+        193,
+        195
+      ],
+      "visible_bbox": [
+        69,
+        26,
+        193,
+        195
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 6,
+      "path": "pixellab/fighter-death-3/frames/frame-06.png",
+      "sha256_raw_png": "af2cd1cee46e5c0df54c72685cb0f22516438f9d54b6868c5b8820bf5cd82d11",
+      "alpha_bbox": [
+        69,
+        26,
+        193,
+        195
+      ],
+      "visible_bbox": [
+        69,
+        26,
+        193,
+        195
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 7,
+      "path": "pixellab/fighter-death-3/frames/frame-07.png",
+      "sha256_raw_png": "9888f6f0fbaf7f709a7698dc61697289ec6dd3648fa707fa182a8231542b4088",
+      "alpha_bbox": [
+        67,
+        26,
+        193,
+        201
+      ],
+      "visible_bbox": [
+        67,
+        26,
+        193,
+        201
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 8,
+      "path": "pixellab/fighter-death-3/frames/frame-08.png",
+      "sha256_raw_png": "37c4685473e01df3909a29ad12c852ffed6965dad5c0aa5d431f078295ba6703",
+      "alpha_bbox": [
+        67,
+        26,
+        193,
+        201
+      ],
+      "visible_bbox": [
+        67,
+        26,
+        193,
+        201
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 9,
+      "path": "pixellab/fighter-death-3/frames/frame-09.png",
+      "sha256_raw_png": "49b20edd1d4e82698a08c1c2c94da921a5b6d6de12b9567eb0fc939fe2c3f7f4",
+      "alpha_bbox": [
+        67,
+        26,
+        193,
+        201
+      ],
+      "visible_bbox": [
+        67,
+        26,
+        193,
+        201
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 10,
+      "path": "pixellab/fighter-death-3/frames/frame-10.png",
+      "sha256_raw_png": "df305501973b5cf180936179ea8b54030f59eaefc63f7b2a2f87e4fb6c3c5c3e",
+      "alpha_bbox": [
+        67,
+        26,
+        193,
+        201
+      ],
+      "visible_bbox": [
+        67,
+        26,
+        193,
+        201
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 11,
+      "path": "pixellab/fighter-death-3/frames/frame-11.png",
+      "sha256_raw_png": "4de66f68f0ff792e5baa049e86a77d8bfc4da75bc7d658d7aea07f5acd2d7683",
+      "alpha_bbox": [
+        67,
+        26,
+        193,
+        201
+      ],
+      "visible_bbox": [
+        67,
+        26,
+        193,
+        201
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 12,
+      "path": "pixellab/fighter-death-3/frames/frame-12.png",
+      "sha256_raw_png": "a183de63cee425f8d66d5eeb32e30b2d733f220ef252bb2d90a34464b730a76e",
+      "alpha_bbox": [
+        67,
+        26,
+        193,
+        201
+      ],
+      "visible_bbox": [
+        67,
+        26,
+        193,
+        201
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 13,
+      "path": "pixellab/fighter-death-3/frames/frame-13.png",
+      "sha256_raw_png": "9e9e812e5a21dbb29848a05d079740e37bed88cfb8aee3a3ffb5ae843868f246",
+      "alpha_bbox": [
+        67,
+        27,
+        193,
+        201
+      ],
+      "visible_bbox": [
+        67,
+        27,
+        193,
+        201
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 14,
+      "path": "pixellab/fighter-death-3/frames/frame-14.png",
+      "sha256_raw_png": "71e9f195a85a00c05effbe490b876700e08105bf168c200c44f91ef83eaa6f1b",
+      "alpha_bbox": [
+        67,
+        28,
+        192,
+        201
+      ],
+      "visible_bbox": [
+        67,
+        28,
+        192,
+        201
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 15,
+      "path": "pixellab/fighter-death-3/frames/frame-15.png",
+      "sha256_raw_png": "756944006613843576ee49be60eed113edb0611e754864e9c4b8ceb11c01412b",
+      "alpha_bbox": [
+        67,
+        28,
+        192,
+        201
+      ],
+      "visible_bbox": [
+        67,
+        28,
+        192,
+        201
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 16,
+      "path": "pixellab/fighter-death-3/frames/frame-16.png",
+      "sha256_raw_png": "09156502e081a2d91e4b0b74db820a88eda2d910fffaf11bb7145c89613f41ef",
+      "alpha_bbox": [
+        66,
+        30,
+        192,
+        201
+      ],
+      "visible_bbox": [
+        66,
+        30,
+        192,
+        201
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 17,
+      "path": "pixellab/fighter-death-3/frames/frame-17.png",
+      "sha256_raw_png": "085f0a20ade0d14211457e81f89fa89173391e43fb56d597dcb73362d839d41b",
+      "alpha_bbox": [
+        66,
+        31,
+        192,
+        201
+      ],
+      "visible_bbox": [
+        66,
+        31,
+        192,
+        201
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 18,
+      "path": "pixellab/fighter-death-3/frames/frame-18.png",
+      "sha256_raw_png": "b3eb1f4155b7c9177661b3a088d871493c829c4e8a2faf6ee7f15f18e5bdfebd",
+      "alpha_bbox": [
+        64,
+        34,
+        192,
+        201
+      ],
+      "visible_bbox": [
+        64,
+        34,
+        192,
+        201
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 19,
+      "path": "pixellab/fighter-death-3/frames/frame-19.png",
+      "sha256_raw_png": "b37448a388f99b2624fa89a0bcab187eeffa68a3337b98c1daff14e1430cee2b",
+      "alpha_bbox": [
+        48,
+        59,
+        204,
+        206
+      ],
+      "visible_bbox": [
+        48,
+        59,
+        204,
+        206
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 20,
+      "path": "pixellab/fighter-death-3/frames/frame-20.png",
+      "sha256_raw_png": "dda8c8ac20f8d81d4090cf97440f2e4ab9edff224cb0d568a541cd6147b602c5",
+      "alpha_bbox": [
+        45,
+        101,
+        206,
+        225
+      ],
+      "visible_bbox": [
+        45,
+        101,
+        206,
+        225
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 21,
+      "path": "pixellab/fighter-death-3/frames/frame-21.png",
+      "sha256_raw_png": "86c26daa8d2fd62a06e8d45348a5b4a1204c57078d66979aa4c9e938fe171408",
+      "alpha_bbox": [
+        46,
+        110,
+        208,
+        227
+      ],
+      "visible_bbox": [
+        46,
+        110,
+        208,
+        227
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 22,
+      "path": "pixellab/fighter-death-3/frames/frame-22.png",
+      "sha256_raw_png": "7c8d452b4a578c59423eae49433a96a079fe0726ac7941e59db4aa93ed302650",
+      "alpha_bbox": [
+        46,
+        114,
+        210,
+        228
+      ],
+      "visible_bbox": [
+        46,
+        114,
+        210,
+        228
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 23,
+      "path": "pixellab/fighter-death-3/frames/frame-23.png",
+      "sha256_raw_png": "2937704ae8a57cd883c73a6301dd3333793337dbd6ab057ba05b6c37ddf68e0c",
+      "alpha_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "visible_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 24,
+      "path": "pixellab/fighter-death-3/frames/frame-24.png",
+      "sha256_raw_png": "d5bc2356140c49c5ab2b9d888772128d059d57540b3218160b39094cf9d1fcd9",
+      "alpha_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "visible_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 25,
+      "path": "pixellab/fighter-death-3/frames/frame-25.png",
+      "sha256_raw_png": "8457671c651187b82073f3683440a25a68d1b300283f69faa95cdc5de40a6739",
+      "alpha_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "visible_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 26,
+      "path": "pixellab/fighter-death-3/frames/frame-26.png",
+      "sha256_raw_png": "21b5e951ddf752e60ebdcd22a2846dc9d94655e59a7a75c38f49cdc69e3d4610",
+      "alpha_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "visible_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 27,
+      "path": "pixellab/fighter-death-3/frames/frame-27.png",
+      "sha256_raw_png": "60adc892bca8dabd132c67addc123b5c22153971341ff3eb4ef3aed7aeb47f09",
+      "alpha_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "visible_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 28,
+      "path": "pixellab/fighter-death-3/frames/frame-28.png",
+      "sha256_raw_png": "f42b40910bbe39ada436e3b3743a78df841eeee675059b1cb149315e538a8501",
+      "alpha_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "visible_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 29,
+      "path": "pixellab/fighter-death-3/frames/frame-29.png",
+      "sha256_raw_png": "3ed737d4337d6a2cb4f20088d3701b9fbf613a2d9f2e123e51fc564e06f933a5",
+      "alpha_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "visible_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 30,
+      "path": "pixellab/fighter-death-3/frames/frame-30.png",
+      "sha256_raw_png": "dcf33210e8046ee9ac098571db94ea0dbfbb2cb71d65a0f9eb09f3f9d874fa44",
+      "alpha_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "visible_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 31,
+      "path": "pixellab/fighter-death-3/frames/frame-31.png",
+      "sha256_raw_png": "067ccc6464acdf75a4388760032c6c16472b1c3cbc7588be690f1d180fd1077b",
+      "alpha_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "visible_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 32,
+      "path": "pixellab/fighter-death-3/frames/frame-32.png",
+      "sha256_raw_png": "6dd2d4587727b6647ed81c85cfd1e2857a16caaf5fb9ae63ce80b6d1dca5dff6",
+      "alpha_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "visible_bbox": [
+        46,
+        113,
+        210,
+        228
+      ],
+      "touches_canvas_edge": false
+    }
+  ],
+  "filmstrip": "pixellab/fighter-death-3/filmstrip.png",
+  "preview_gif": "pixellab/fighter-death-3/preview.gif",
+  "preview_gif_loop": true,
+  "preview_gif_note": "Демонстрационный GIF повторяется; HTML-галерея удерживает последний кадр смерти и способности.",
+  "integration": false,
+  "acceptance": "Не оценено; требуется визуальный просмотр и отдельное решение"
+}

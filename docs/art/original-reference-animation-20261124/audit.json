@@ -1,0 +1,405 @@
+{
+  "completed": 45,
+  "expected": 45,
+  "raw_frames_checked": 1485,
+  "raw_png_byte_exact": true,
+  "gif_timing_checked": 45,
+  "clips": [
+    {
+      "key": "fighter-idle-1",
+      "job_id": "0031d39c-38bc-48ba-9979-44eca5ff678e",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "fighter-idle-2",
+      "job_id": "239d8443-1f19-460b-9fd3-1f0a76db096b",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": [
+        "В движении PixelLab усилил контраст и добавил мелкие яркие пиксели. Сравните с более спокойными вариантами 1 и 3."
+      ]
+    },
+    {
+      "key": "fighter-idle-3",
+      "job_id": "b323d185-eac4-4270-9c0b-247ed20be175",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "fighter-death-1",
+      "job_id": "a6ba3c68-d9b3-4c4b-8159-ce08e69f318a",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": [
+        "PixelLab добавил красную вспышку и шлейф перед падением; в исходном персонаже этого эффекта нет."
+      ]
+    },
+    {
+      "key": "fighter-death-2",
+      "job_id": "d0c52358-4763-4b47-977a-218b9b4b022a",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "fighter-death-3",
+      "job_id": "86ae2411-85fa-4aac-83a8-36c72f72dffb",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": [
+        "Падение получилось на спину, а не вперёд; во время подготовки заметны мелкие красные пиксели."
+      ]
+    },
+    {
+      "key": "fighter-ability-1",
+      "job_id": "3f60062d-4697-4d13-8529-354a16dff94b",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "fighter-ability-2",
+      "job_id": "a55c0740-9f18-4069-8c73-36140476db92",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "fighter-ability-3",
+      "job_id": "c5e0455b-488d-4cc7-b7e6-bf015cf74f6d",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": [
+        "PixelLab добавил серую дугу следа меча; она входит в исходные кадры."
+      ]
+    },
+    {
+      "key": "shieldbearer-idle-1",
+      "job_id": "0246250d-3780-4b4c-a527-e5ba442c6a97",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "shieldbearer-idle-2",
+      "job_id": "37332f78-2560-46be-8ebf-e46913ddb8bd",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "shieldbearer-idle-3",
+      "job_id": "1f8d9169-600d-4845-b2f4-4a3658433d6d",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "shieldbearer-death-1",
+      "job_id": "4a0ef569-c283-4a78-b8cd-599bfc0cb0ae",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "shieldbearer-death-2",
+      "job_id": "37333385-f6cc-4198-ba74-4347b2c31b16",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "shieldbearer-death-3",
+      "job_id": "eade7dd0-bc6d-42eb-a437-e831c54dc11e",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": [
+        "Падение получилось на спину, а не вперёд, как было задано."
+      ]
+    },
+    {
+      "key": "shieldbearer-ability-1",
+      "job_id": "5a2ee5db-cdb5-4257-a3c3-1508a9c1fd60",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "shieldbearer-ability-2",
+      "job_id": "4bc62b4d-646f-4dfe-9388-ca7ba524cf47",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "shieldbearer-ability-3",
+      "job_id": "712a3908-6bae-4b94-8efe-29f72b6cae53",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "archer-idle-1",
+      "job_id": "36e62fb5-85ee-4603-be99-a7803b2152ad",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "archer-idle-2",
+      "job_id": "78056adc-b8bd-41e3-be3e-2cd4a2e6e8d5",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "archer-idle-3",
+      "job_id": "04ff7482-552f-4d60-be07-2b750beeb849",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "archer-death-1",
+      "job_id": "3d7cd466-5bb8-42d4-ba92-bd72cb4c0fb7",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "archer-death-2",
+      "job_id": "a4ebccde-1246-46c7-913e-8732ad46f20b",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "archer-death-3",
+      "job_id": "087e3ad2-8462-4249-87b9-21b33dbdb522",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "archer-ability-1",
+      "job_id": "d8d860a1-811e-4ffb-bfd6-fc474af4ec6c",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [
+        21
+      ],
+      "review_notes": [
+        "Стрела достигает правого края кадра 21 и обрезается; внешнего летящего снаряда в задании не было."
+      ]
+    },
+    {
+      "key": "archer-ability-2",
+      "job_id": "f3f68508-19c9-4a5c-882a-a23e61491328",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [
+        15,
+        16
+      ],
+      "review_notes": [
+        "Стрела достигает правого края кадров 15–16 и обрезается; внешнего летящего снаряда в задании не было."
+      ]
+    },
+    {
+      "key": "archer-ability-3",
+      "job_id": "5d4e9489-e6bf-4021-b8b1-8dd25e134bd3",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [
+        19
+      ],
+      "review_notes": [
+        "Стрела достигает правого края кадра 19 и обрезается; внешнего летящего снаряда в задании не было."
+      ]
+    },
+    {
+      "key": "mage-idle-1",
+      "job_id": "1a4c3d43-4e31-43ed-ab69-00fedeb68100",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "mage-idle-2",
+      "job_id": "e458f3e5-e0bf-4700-ba18-693a8b870014",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "mage-idle-3",
+      "job_id": "6c00c51a-89bc-4d93-8a18-8d218997c955",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": [
+        "PixelLab добавил тонкие светлые всполохи у посоха и края одежды."
+      ]
+    },
+    {
+      "key": "mage-death-1",
+      "job_id": "624df265-1d47-42eb-bc14-3da7232ab636",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": [
+        "Падение получилось на спину, а не на бок; основное движение находится в конце клипа."
+      ]
+    },
+    {
+      "key": "mage-death-2",
+      "job_id": "c75c22c1-3c7e-400e-a056-4160c61a0c46",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "mage-death-3",
+      "job_id": "00a90d03-ad7c-434e-91f4-a6f0b9396671",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": [
+        "PixelLab добавил красную лужу под персонажем вопреки заданию без крови и нарисованного пола."
+      ]
+    },
+    {
+      "key": "mage-ability-1",
+      "job_id": "f4485536-fc80-4735-9eec-180a657693fc",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "mage-ability-2",
+      "job_id": "2e517bea-611a-4eec-b7a1-af4380ae26e9",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": [
+        "PixelLab добавил светлые всполохи у посоха и одежды, хотя внешние эффекты не запрашивались."
+      ]
+    },
+    {
+      "key": "mage-ability-3",
+      "job_id": "a06884c4-6fc1-4412-abfa-5d2e00a0e84e",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "rogue-idle-1",
+      "job_id": "fc89fa06-d73a-4d1e-9a6f-aa636327c92c",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "rogue-idle-2",
+      "job_id": "44f1edaf-ad56-41fe-8b65-ca6cfd01df4f",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "rogue-idle-3",
+      "job_id": "94f33235-3047-4cc2-9fad-d99ebf832c3b",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "rogue-death-1",
+      "job_id": "6a426893-1b49-46bd-8469-17192228554d",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "rogue-death-2",
+      "job_id": "1e32f6bf-98f4-47c3-a016-dc108db2b7dd",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "rogue-death-3",
+      "job_id": "52a10990-474a-43ad-a7f5-2ad5e88c1ce3",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": [
+        "Падение получилось на спину, а не вперёд, как было задано."
+      ]
+    },
+    {
+      "key": "rogue-ability-1",
+      "job_id": "ddc8ce47-0462-45be-8304-fc804f59dad3",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "rogue-ability-2",
+      "job_id": "155787f8-7eb6-4db4-bf4a-21adbf942851",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    },
+    {
+      "key": "rogue-ability-3",
+      "job_id": "687f1df3-3592-468a-bc74-3a4d752982fc",
+      "first_alpha_diff": 0,
+      "first_visible_rgba_diff": 0,
+      "edge_frames": [],
+      "review_notes": []
+    }
+  ],
+  "billing_generations": 225,
+  "billing_usd": 0.0,
+  "complete": true
+}

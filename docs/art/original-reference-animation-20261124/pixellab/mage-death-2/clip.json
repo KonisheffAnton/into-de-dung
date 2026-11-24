@@ -1,0 +1,672 @@
+{
+  "key": "mage-death-2",
+  "id": "mage",
+  "kind": "death",
+  "variant": 2,
+  "name_ru": "Маг",
+  "ability_title": "Заклинание",
+  "prompt": "Animate the exact whole-body reference with its equipment intact. Preserve compact proportions, black eyes, face, costume, palette and pixel clusters. Fixed camera and facing; no zoom, turn, redesign, gore, ground, shadow or duplicate weapons. Entire figure and gear remain inside 8px canvas margins. One death: short backward recoil, knees give way, body falls backward onto its back near the original position. End fully supine and still. No recovery, no loop.",
+  "seed": 20261124305,
+  "frame_count": 32,
+  "expected_frames": 33,
+  "endpoint": "animate-pixminimax",
+  "input": "models/mage/input-256.png",
+  "loop": false,
+  "return_to_first": false,
+  "subject_description": "a compact elderly gray haired bearded wizard in a blue robe with wooden blue-gem staff",
+  "initial_pose": "standing with staff upright and free hand lowered",
+  "direction": "south-east",
+  "view": "low top-down",
+  "status": "completed",
+  "provider": "PixelLab",
+  "provider_status": "completed",
+  "job_id": "c75c22c1-3c7e-400e-a056-4160c61a0c46",
+  "actual_frames": 33,
+  "canvas": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    200
+  ],
+  "durations_ms": [
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    1500
+  ],
+  "first_frame_alpha_differing_pixels": 0,
+  "first_frame_visible_rgba_differing_pixels": 0,
+  "frames": [
+    {
+      "index": 0,
+      "path": "pixellab/mage-death-2/frames/frame-00.png",
+      "sha256_raw_png": "9dfbc84c253caa067882057e6e3e2b289ed8b0f700082062332200338a86f8a3",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 1,
+      "path": "pixellab/mage-death-2/frames/frame-01.png",
+      "sha256_raw_png": "e02b8a5cfb2c87c75e480fc682e33ea33e76876c406a6386acb900eea135f739",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 2,
+      "path": "pixellab/mage-death-2/frames/frame-02.png",
+      "sha256_raw_png": "ec69bfe8da1fdebc9a19da212162bb325ad4e75ef35fade44ece7ea47be0d15b",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 3,
+      "path": "pixellab/mage-death-2/frames/frame-03.png",
+      "sha256_raw_png": "ec69bfe8da1fdebc9a19da212162bb325ad4e75ef35fade44ece7ea47be0d15b",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 4,
+      "path": "pixellab/mage-death-2/frames/frame-04.png",
+      "sha256_raw_png": "ec69bfe8da1fdebc9a19da212162bb325ad4e75ef35fade44ece7ea47be0d15b",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 5,
+      "path": "pixellab/mage-death-2/frames/frame-05.png",
+      "sha256_raw_png": "33c5d82c71f6e07b7724c830ee0910f74b9ea7c397e334ed68ce541596a805c3",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 6,
+      "path": "pixellab/mage-death-2/frames/frame-06.png",
+      "sha256_raw_png": "5046a48498790b46e9cbbc0e7c215ff26c5446049c0df0ef586511fb10e039dc",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 7,
+      "path": "pixellab/mage-death-2/frames/frame-07.png",
+      "sha256_raw_png": "d061db9ed687d7097828c077ebc87c2ea37b14727a88b68e94063a9bec6bd584",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 8,
+      "path": "pixellab/mage-death-2/frames/frame-08.png",
+      "sha256_raw_png": "772fa17951bf382878085ec2c76bfc1adf9fcecd8f5a2316b5474e081be60104",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 9,
+      "path": "pixellab/mage-death-2/frames/frame-09.png",
+      "sha256_raw_png": "3d1037a94599a43d9eb9201a4a559fda3020b60e1bfbdb31bd675177783ae1d0",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 10,
+      "path": "pixellab/mage-death-2/frames/frame-10.png",
+      "sha256_raw_png": "e0f3c14306d3c0739ab0b49eb6389649e62d4b432f45b889b2585d356a7c4435",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 11,
+      "path": "pixellab/mage-death-2/frames/frame-11.png",
+      "sha256_raw_png": "c61db3a93851926f4120768c4db2f6e6f5242caac51542937188930cf6fdc305",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 12,
+      "path": "pixellab/mage-death-2/frames/frame-12.png",
+      "sha256_raw_png": "cbafb10dfc758d55c659bde1c7784d0ac1ff75a194322f492a2f27f96adad077",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 13,
+      "path": "pixellab/mage-death-2/frames/frame-13.png",
+      "sha256_raw_png": "6fcdb57b21900f6bda936ebb6a96509b8f055e80b45b1551146150ec49138021",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 14,
+      "path": "pixellab/mage-death-2/frames/frame-14.png",
+      "sha256_raw_png": "5176b823d7c02c1c848414370b6c702be04bae42efff5afda4f056949262505d",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 15,
+      "path": "pixellab/mage-death-2/frames/frame-15.png",
+      "sha256_raw_png": "ec0bc3a4b54fcf2866302eab7601d35391bc2b91d47eb08533fc76690db86cbf",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 16,
+      "path": "pixellab/mage-death-2/frames/frame-16.png",
+      "sha256_raw_png": "652ff72e829ee9d0ea5dd3fd1029dcf3ee5a91655b73c7227dc9ce88a5d58cce",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 17,
+      "path": "pixellab/mage-death-2/frames/frame-17.png",
+      "sha256_raw_png": "c4f2192bbdcfa6ac0f56779284860d8556682af03b8ec059246b9c22a8c9ea62",
+      "alpha_bbox": [
+        65,
+        21,
+        199,
+        199
+      ],
+      "visible_bbox": [
+        65,
+        21,
+        199,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 18,
+      "path": "pixellab/mage-death-2/frames/frame-18.png",
+      "sha256_raw_png": "41ae8898222dcacb0c7f8f539099dad95529afa254f0f9577e678892192bba3a",
+      "alpha_bbox": [
+        67,
+        21,
+        200,
+        199
+      ],
+      "visible_bbox": [
+        67,
+        21,
+        200,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 19,
+      "path": "pixellab/mage-death-2/frames/frame-19.png",
+      "sha256_raw_png": "c9de390dde40111056e9f0bcb5cf02bed0bb90785efe9aa671d8027dce5c9cea",
+      "alpha_bbox": [
+        69,
+        21,
+        202,
+        199
+      ],
+      "visible_bbox": [
+        69,
+        21,
+        202,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 20,
+      "path": "pixellab/mage-death-2/frames/frame-20.png",
+      "sha256_raw_png": "0aae584a5a5bbdede14ab1aadfd6fd6b35b245f25447168db506075330067518",
+      "alpha_bbox": [
+        71,
+        22,
+        205,
+        199
+      ],
+      "visible_bbox": [
+        71,
+        22,
+        205,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 21,
+      "path": "pixellab/mage-death-2/frames/frame-21.png",
+      "sha256_raw_png": "bb3e2102117be438a79328cdf8f63b9973ea25d2dc0057412868368e2a0039dc",
+      "alpha_bbox": [
+        73,
+        22,
+        208,
+        199
+      ],
+      "visible_bbox": [
+        73,
+        22,
+        208,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 22,
+      "path": "pixellab/mage-death-2/frames/frame-22.png",
+      "sha256_raw_png": "34b4ce51c3e5e76e65a196b4dca5619d05365a10c284c251e06cb1d560743b55",
+      "alpha_bbox": [
+        64,
+        21,
+        200,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        200,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 23,
+      "path": "pixellab/mage-death-2/frames/frame-23.png",
+      "sha256_raw_png": "5172490ad13f36c84d5bec785ba146f8c60dec30019e14d588db67122bf57370",
+      "alpha_bbox": [
+        49,
+        20,
+        193,
+        201
+      ],
+      "visible_bbox": [
+        49,
+        20,
+        193,
+        201
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 24,
+      "path": "pixellab/mage-death-2/frames/frame-24.png",
+      "sha256_raw_png": "eb022e36a5262f3131ba05fa57ff2ad402045e250ec8125ef51dca12bdcc0778",
+      "alpha_bbox": [
+        46,
+        49,
+        221,
+        204
+      ],
+      "visible_bbox": [
+        46,
+        49,
+        221,
+        204
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 25,
+      "path": "pixellab/mage-death-2/frames/frame-25.png",
+      "sha256_raw_png": "84fa624ad8b967f2c70c8160ca49d830b5d210746ece1711acb6563f1964a886",
+      "alpha_bbox": [
+        29,
+        88,
+        222,
+        216
+      ],
+      "visible_bbox": [
+        29,
+        88,
+        222,
+        216
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 26,
+      "path": "pixellab/mage-death-2/frames/frame-26.png",
+      "sha256_raw_png": "8607a4e638a6ed5b4f05fede4f5bfd49d4567eb2287179923b7dbe39fe0819b6",
+      "alpha_bbox": [
+        26,
+        100,
+        226,
+        231
+      ],
+      "visible_bbox": [
+        26,
+        100,
+        226,
+        231
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 27,
+      "path": "pixellab/mage-death-2/frames/frame-27.png",
+      "sha256_raw_png": "30fc66a6ed95a27aead10f5c70f741feae15450f59b19407db5eec31684cc078",
+      "alpha_bbox": [
+        24,
+        109,
+        229,
+        236
+      ],
+      "visible_bbox": [
+        24,
+        109,
+        229,
+        236
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 28,
+      "path": "pixellab/mage-death-2/frames/frame-28.png",
+      "sha256_raw_png": "b8e804eac578158af50f81fff54b72a6d692c86ba5a4b54754031e726a48b098",
+      "alpha_bbox": [
+        24,
+        113,
+        231,
+        236
+      ],
+      "visible_bbox": [
+        24,
+        113,
+        231,
+        236
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 29,
+      "path": "pixellab/mage-death-2/frames/frame-29.png",
+      "sha256_raw_png": "7a110deb9552e3b9d4b10f8e9518e7680ce5cbf247f7a32d2b90e20d00fc58f3",
+      "alpha_bbox": [
+        24,
+        113,
+        231,
+        236
+      ],
+      "visible_bbox": [
+        24,
+        113,
+        231,
+        236
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 30,
+      "path": "pixellab/mage-death-2/frames/frame-30.png",
+      "sha256_raw_png": "e7d3d0972e1c6618e072fc60f172ad8827e0445cf7ad7dee3960a7c656cb65a1",
+      "alpha_bbox": [
+        24,
+        113,
+        231,
+        236
+      ],
+      "visible_bbox": [
+        24,
+        113,
+        231,
+        236
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 31,
+      "path": "pixellab/mage-death-2/frames/frame-31.png",
+      "sha256_raw_png": "a5fb7bdb426da139b2cb87098b7dc3629c4970d37d2f9034a22c51b0b3999412",
+      "alpha_bbox": [
+        24,
+        113,
+        231,
+        236
+      ],
+      "visible_bbox": [
+        24,
+        113,
+        231,
+        236
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 32,
+      "path": "pixellab/mage-death-2/frames/frame-32.png",
+      "sha256_raw_png": "5c648dee361dc948567fb3e0e33aebbd3a406dfa97d538433a0555941c0e89dd",
+      "alpha_bbox": [
+        24,
+        113,
+        231,
+        236
+      ],
+      "visible_bbox": [
+        24,
+        113,
+        231,
+        236
+      ],
+      "touches_canvas_edge": false
+    }
+  ],
+  "filmstrip": "pixellab/mage-death-2/filmstrip.png",
+  "preview_gif": "pixellab/mage-death-2/preview.gif",
+  "preview_gif_loop": true,
+  "preview_gif_note": "Демонстрационный GIF повторяется; HTML-галерея удерживает последний кадр смерти и способности.",
+  "integration": false,
+  "acceptance": "Не оценено; требуется визуальный просмотр и отдельное решение"
+}

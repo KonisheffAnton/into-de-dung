@@ -1,0 +1,672 @@
+{
+  "key": "rogue-idle-1",
+  "id": "rogue",
+  "kind": "idle",
+  "variant": 1,
+  "name_ru": "Разбойник",
+  "ability_title": "Двойной удар",
+  "prompt": "Animate the exact whole-body reference with its equipment intact. Preserve compact proportions, black eyes, face, costume, palette and pixel clusters. Fixed camera and facing; no zoom, turn, redesign, gore, ground, shadow or duplicate weapons. Entire figure and gear remain inside 8px canvas margins. Very quiet breathing cycle. Feet fixed. Chest rises subtly and shoulders settle, cloth follows gently. No bounce or whole-body scale. Return to the exact initial pose.",
+  "seed": 20261124401,
+  "frame_count": 32,
+  "expected_frames": 33,
+  "endpoint": "animate-pixminimax",
+  "input": "models/rogue/input-256.png",
+  "loop": true,
+  "return_to_first": true,
+  "subject_description": "a compact charcoal hooded rogue with burgundy scarf and two silver daggers",
+  "initial_pose": "standing with two daggers lowered",
+  "direction": "south-east",
+  "view": "low top-down",
+  "status": "completed",
+  "provider": "PixelLab",
+  "provider_status": "completed",
+  "job_id": "fc89fa06-d73a-4d1e-9a6f-aa636327c92c",
+  "actual_frames": 33,
+  "canvas": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    200
+  ],
+  "durations_ms": [
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90
+  ],
+  "first_frame_alpha_differing_pixels": 0,
+  "first_frame_visible_rgba_differing_pixels": 0,
+  "frames": [
+    {
+      "index": 0,
+      "path": "pixellab/rogue-idle-1/frames/frame-00.png",
+      "sha256_raw_png": "66088a254b05b3c1694e4625ca200814ef80f36854a192afc2df49cceed92dfc",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 1,
+      "path": "pixellab/rogue-idle-1/frames/frame-01.png",
+      "sha256_raw_png": "2e8388b9b466b32b478a8f73ab122701f92b16fbc1f350d05e2ab1cfc4d8fa72",
+      "alpha_bbox": [
+        57,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        57,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 2,
+      "path": "pixellab/rogue-idle-1/frames/frame-02.png",
+      "sha256_raw_png": "b19308867ad4cd50a6a8e70473c6bbd2a6b86e758edf122807e921db198ec589",
+      "alpha_bbox": [
+        57,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        57,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 3,
+      "path": "pixellab/rogue-idle-1/frames/frame-03.png",
+      "sha256_raw_png": "28d8271d20daff7791d94b9efb2bd1fd6bab22506e4de30598f5ad33f4fdcc8a",
+      "alpha_bbox": [
+        58,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        58,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 4,
+      "path": "pixellab/rogue-idle-1/frames/frame-04.png",
+      "sha256_raw_png": "2ab1afac7c859387e245a1abd8149429547ccee65b260aec671efce9c6807eb5",
+      "alpha_bbox": [
+        58,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        58,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 5,
+      "path": "pixellab/rogue-idle-1/frames/frame-05.png",
+      "sha256_raw_png": "b3c9935cac7530ffc0feb865a593a6e0574f22944cbd902f84545410f32fd85e",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 6,
+      "path": "pixellab/rogue-idle-1/frames/frame-06.png",
+      "sha256_raw_png": "d5c9877652c9447e3e5bf5fa1ce318cf9eb8a50b0cc96ef460b252b87f9cedc0",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 7,
+      "path": "pixellab/rogue-idle-1/frames/frame-07.png",
+      "sha256_raw_png": "b9de9e9a8c5d65f40d08134572f2ad08a35882c2d83f6956da7617479d587134",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 8,
+      "path": "pixellab/rogue-idle-1/frames/frame-08.png",
+      "sha256_raw_png": "621bb8c5a71b6e4ee40b2fa274a0840b5a3af0910346d29b2d4ec710f1b5739c",
+      "alpha_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 9,
+      "path": "pixellab/rogue-idle-1/frames/frame-09.png",
+      "sha256_raw_png": "39f65be327d4b365f161b1a9e09357ceb4f645fc423010cf2b184c7395bd76c9",
+      "alpha_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 10,
+      "path": "pixellab/rogue-idle-1/frames/frame-10.png",
+      "sha256_raw_png": "dc10d34a5b8859d9b44fd077f81d3abd6c594d1de73d63da9062a12e322e0c21",
+      "alpha_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 11,
+      "path": "pixellab/rogue-idle-1/frames/frame-11.png",
+      "sha256_raw_png": "9de584424591c85ae55c40394603a40a4f70731cd71eacb54b097158ea6efd9b",
+      "alpha_bbox": [
+        62,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        62,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 12,
+      "path": "pixellab/rogue-idle-1/frames/frame-12.png",
+      "sha256_raw_png": "9352fc678cf59a42306cedcee0bf0ccdb7f62c60d6f0a0b22c4a41ef1f13c32d",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 13,
+      "path": "pixellab/rogue-idle-1/frames/frame-13.png",
+      "sha256_raw_png": "25c48b36dad86c085f07058d03dabfd3316a48d344bb71e62cc131acf1653bed",
+      "alpha_bbox": [
+        58,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        58,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 14,
+      "path": "pixellab/rogue-idle-1/frames/frame-14.png",
+      "sha256_raw_png": "60affada35a31dd4fbeb035363dee090c7a503b71f61a456f00c9f3aefcddb7b",
+      "alpha_bbox": [
+        55,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        55,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 15,
+      "path": "pixellab/rogue-idle-1/frames/frame-15.png",
+      "sha256_raw_png": "7c8939c0a8d362c57f9f209a4b0e09f932c3442026672b15855efca3612cb722",
+      "alpha_bbox": [
+        57,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        57,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 16,
+      "path": "pixellab/rogue-idle-1/frames/frame-16.png",
+      "sha256_raw_png": "8ffe0fa85272fa50ce0765e8c8f27668ace65e9ea7d32835afad7c3b9128561e",
+      "alpha_bbox": [
+        58,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        58,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 17,
+      "path": "pixellab/rogue-idle-1/frames/frame-17.png",
+      "sha256_raw_png": "e3692c35d22876e4048506008aa7eba10d3de58b4324ad5cb439a0d97ec448d7",
+      "alpha_bbox": [
+        58,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        58,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 18,
+      "path": "pixellab/rogue-idle-1/frames/frame-18.png",
+      "sha256_raw_png": "90ea5c3d80bd8f8ba899124836c9ec1d192e426371fae030f582b200ae6a897a",
+      "alpha_bbox": [
+        57,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        57,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 19,
+      "path": "pixellab/rogue-idle-1/frames/frame-19.png",
+      "sha256_raw_png": "5af10b0de4e8c1702845c656e0a0bc2bf141fa833ae05645f46199bd9050b6d4",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 20,
+      "path": "pixellab/rogue-idle-1/frames/frame-20.png",
+      "sha256_raw_png": "4e6557e1ecdeab8898308efbe4b6241161c2827956940453aba582a681cf9f7a",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 21,
+      "path": "pixellab/rogue-idle-1/frames/frame-21.png",
+      "sha256_raw_png": "ee03bbfeba82e54efcc68dd83ed26bcfb0b7f830715d289576a2275ef30bd832",
+      "alpha_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 22,
+      "path": "pixellab/rogue-idle-1/frames/frame-22.png",
+      "sha256_raw_png": "78f747a32f94cec0de946df5606ee8f71d14738a080c1a91f998873a8190ff35",
+      "alpha_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 23,
+      "path": "pixellab/rogue-idle-1/frames/frame-23.png",
+      "sha256_raw_png": "681f4c77d8d3e9f9672b4f19b9aff0c4bfcd575dbe99af61e07450c3e54654fd",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 24,
+      "path": "pixellab/rogue-idle-1/frames/frame-24.png",
+      "sha256_raw_png": "19f11aa5681ef68d6d5d910b04e831c183915e8001f937aefe90e40b439d3d6d",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 25,
+      "path": "pixellab/rogue-idle-1/frames/frame-25.png",
+      "sha256_raw_png": "eeadca8e7ae295e47bc933b18686aeada7262a74d62c0feb19fb7d8514384282",
+      "alpha_bbox": [
+        56,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        56,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 26,
+      "path": "pixellab/rogue-idle-1/frames/frame-26.png",
+      "sha256_raw_png": "75413b28da1f1ef0941974c44c9a36178e7c73ccf025f90fcb73a64ee1b75810",
+      "alpha_bbox": [
+        58,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        58,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 27,
+      "path": "pixellab/rogue-idle-1/frames/frame-27.png",
+      "sha256_raw_png": "cf53c3ec7e634be34a29048e2a5837288522502c71f58ce90859649bcea59bcc",
+      "alpha_bbox": [
+        58,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        58,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 28,
+      "path": "pixellab/rogue-idle-1/frames/frame-28.png",
+      "sha256_raw_png": "c067c30a728bc68162cb68d01c8b1ef58bcaeb1a905f702c966d43ce34e83da8",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 29,
+      "path": "pixellab/rogue-idle-1/frames/frame-29.png",
+      "sha256_raw_png": "67e10ec43c6afc763ec0a292dedbdf4d899c84c4a14304897d26431f4ba0043a",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 30,
+      "path": "pixellab/rogue-idle-1/frames/frame-30.png",
+      "sha256_raw_png": "ea07f57b8fd375e4a812673929e5e9411ecad5a1a3087843b67a8e6b316a84d6",
+      "alpha_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 31,
+      "path": "pixellab/rogue-idle-1/frames/frame-31.png",
+      "sha256_raw_png": "85968b310d71f56a8ef99b1e3399a76ce09f5a3214d72b5f2ba1f2fd0132e3b4",
+      "alpha_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 32,
+      "path": "pixellab/rogue-idle-1/frames/frame-32.png",
+      "sha256_raw_png": "51a6a92740f83f371e64e35dd65add671ea6ffdbf5eadb7025d40d5ffe91dda2",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    }
+  ],
+  "filmstrip": "pixellab/rogue-idle-1/filmstrip.png",
+  "preview_gif": "pixellab/rogue-idle-1/preview.gif",
+  "preview_gif_loop": true,
+  "preview_gif_note": "Демонстрационный GIF повторяется; HTML-галерея удерживает последний кадр смерти и способности.",
+  "integration": false,
+  "acceptance": "Не оценено; требуется визуальный просмотр и отдельное решение"
+}

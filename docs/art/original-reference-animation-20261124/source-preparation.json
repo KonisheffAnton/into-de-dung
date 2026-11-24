@@ -1,0 +1,67 @@
+[
+  {
+    "id": "fighter",
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\original-reference-characters-20261124\\five-classes-concept-v2.png",
+    "source_sha256": "ab64acd30f8e4e33339548deb172b8e25051094d64436c520c8043a450acae0d",
+    "crop": [
+      57,
+      688,
+      313,
+      944
+    ],
+    "rescale": false,
+    "description": "brown haired bearded warrior, steel armor, burgundy scarf, cream tabard, sword"
+  },
+  {
+    "id": "shieldbearer",
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\original-reference-characters-20261124\\five-classes-concept-v2.png",
+    "source_sha256": "ab64acd30f8e4e33339548deb172b8e25051094d64436c520c8043a450acae0d",
+    "crop": [
+      319,
+      688,
+      575,
+      944
+    ],
+    "rescale": false,
+    "description": "helmeted knight, dark blue cloth, wooden shield and short sword"
+  },
+  {
+    "id": "archer",
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\original-reference-characters-20261124\\five-classes-concept-v2.png",
+    "source_sha256": "ab64acd30f8e4e33339548deb172b8e25051094d64436c520c8043a450acae0d",
+    "crop": [
+      599,
+      688,
+      855,
+      944
+    ],
+    "rescale": false,
+    "description": "female archer with olive green hood, red braid, bow and quiver"
+  },
+  {
+    "id": "mage",
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\original-reference-characters-20261124\\five-classes-concept-v2.png",
+    "source_sha256": "ab64acd30f8e4e33339548deb172b8e25051094d64436c520c8043a450acae0d",
+    "crop": [
+      858,
+      688,
+      1114,
+      944
+    ],
+    "rescale": false,
+    "description": "old gray haired blue robed wizard with wooden staff and blue gem"
+  },
+  {
+    "id": "rogue",
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\original-reference-characters-20261124\\five-classes-concept-v2.png",
+    "source_sha256": "ab64acd30f8e4e33339548deb172b8e25051094d64436c520c8043a450acae0d",
+    "crop": [
+      1140,
+      688,
+      1396,
+      944
+    ],
+    "rescale": false,
+    "description": "charcoal hooded rogue, burgundy scarf, two silver daggers"
+  }
+]

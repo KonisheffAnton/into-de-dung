@@ -1,0 +1,12 @@
+{
+  "handoff_chars_before": 2210,
+  "handoff_chars_after": 2398,
+  "archive_byte_exact": true,
+  "archive_sha256": "c8422e8083fdbb3ca85e6266019c76d5f88a15478a1dcc83d217673cedbe5de6",
+  "links_missing": [],
+  "protected_paths_unchanged": true,
+  "review": "APPROVE",
+  "full_core_manual_acceptance": false,
+  "browser_qa": "not run: file URL policy",
+  "palette_acceptance": "open"
+}

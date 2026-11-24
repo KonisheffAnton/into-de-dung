@@ -1,0 +1,672 @@
+{
+  "key": "rogue-death-1",
+  "id": "rogue",
+  "kind": "death",
+  "variant": 1,
+  "name_ru": "Разбойник",
+  "ability_title": "Двойной удар",
+  "prompt": "Animate the exact whole-body reference with its equipment intact. Preserve compact proportions, black eyes, face, costume, palette and pixel clusters. Fixed camera and facing; no zoom, turn, redesign, gore, ground, shadow or duplicate weapons. Entire figure and gear remain inside 8px canvas margins. One death: knees buckle, body sinks and tips onto its near side beside the original feet. End fully lying on side, motionless. Keep equipment attached. Never get up or loop.",
+  "seed": 20261124404,
+  "frame_count": 32,
+  "expected_frames": 33,
+  "endpoint": "animate-pixminimax",
+  "input": "models/rogue/input-256.png",
+  "loop": false,
+  "return_to_first": false,
+  "subject_description": "a compact charcoal hooded rogue with burgundy scarf and two silver daggers",
+  "initial_pose": "standing with two daggers lowered",
+  "direction": "south-east",
+  "view": "low top-down",
+  "status": "completed",
+  "provider": "PixelLab",
+  "provider_status": "completed",
+  "job_id": "6a426893-1b49-46bd-8469-17192228554d",
+  "actual_frames": 33,
+  "canvas": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    200
+  ],
+  "durations_ms": [
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    1500
+  ],
+  "first_frame_alpha_differing_pixels": 0,
+  "first_frame_visible_rgba_differing_pixels": 0,
+  "frames": [
+    {
+      "index": 0,
+      "path": "pixellab/rogue-death-1/frames/frame-00.png",
+      "sha256_raw_png": "66088a254b05b3c1694e4625ca200814ef80f36854a192afc2df49cceed92dfc",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 1,
+      "path": "pixellab/rogue-death-1/frames/frame-01.png",
+      "sha256_raw_png": "f9efaa95a1f1448fcb7da1075348ae621952341d4a7a473f1cc8257e662f44a5",
+      "alpha_bbox": [
+        58,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        58,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 2,
+      "path": "pixellab/rogue-death-1/frames/frame-02.png",
+      "sha256_raw_png": "09739d0e7c1ab08ba9ac059f5edd76c00e831408608edd48429fe44f0c33e3fd",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 3,
+      "path": "pixellab/rogue-death-1/frames/frame-03.png",
+      "sha256_raw_png": "f0b63109db13e80509cbb96458ac5a0598dc9922997726631e9334d70885accd",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 4,
+      "path": "pixellab/rogue-death-1/frames/frame-04.png",
+      "sha256_raw_png": "a7a6e4fe5f0aa47b87b9e6e19da58a3d0fc80c0c4068f816f4d1592a43f2cdc5",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 5,
+      "path": "pixellab/rogue-death-1/frames/frame-05.png",
+      "sha256_raw_png": "439587ef8393c0137430b6fe49f916ae02c6e1c8d1437c2db45a0220bc5672d3",
+      "alpha_bbox": [
+        57,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        57,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 6,
+      "path": "pixellab/rogue-death-1/frames/frame-06.png",
+      "sha256_raw_png": "5f2ed3b88587ecbb7f89893573ff71cff416359bc52088af85d0adc115d59894",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 7,
+      "path": "pixellab/rogue-death-1/frames/frame-07.png",
+      "sha256_raw_png": "bb31e99aa65ff51c14a7ce6800d5ff7058a5b707639b207ba19d7ab51c81e245",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 8,
+      "path": "pixellab/rogue-death-1/frames/frame-08.png",
+      "sha256_raw_png": "a54830da4309c8c20e4fe75859c3febc6bbd037eb57b3c57f941a3431353e8c5",
+      "alpha_bbox": [
+        58,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        58,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 9,
+      "path": "pixellab/rogue-death-1/frames/frame-09.png",
+      "sha256_raw_png": "f675be45926f20323d5ad7a9a03c6dc6654d5df348fe209558313653e87c8a89",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 10,
+      "path": "pixellab/rogue-death-1/frames/frame-10.png",
+      "sha256_raw_png": "12f7fe689b414f51c74f2692848a6f42885d9409185a4bffe634401fd68aad5c",
+      "alpha_bbox": [
+        59,
+        48,
+        198,
+        197
+      ],
+      "visible_bbox": [
+        59,
+        48,
+        198,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 11,
+      "path": "pixellab/rogue-death-1/frames/frame-11.png",
+      "sha256_raw_png": "5d7fd7ced283098ac6df4ab694224ef17ccf2a7ff3be78482d3255d851011203",
+      "alpha_bbox": [
+        57,
+        52,
+        200,
+        196
+      ],
+      "visible_bbox": [
+        57,
+        52,
+        200,
+        196
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 12,
+      "path": "pixellab/rogue-death-1/frames/frame-12.png",
+      "sha256_raw_png": "cdf1617b003262c5003bb53979abbeec3d24c5696bf56d5a25cd819c10d62df1",
+      "alpha_bbox": [
+        56,
+        68,
+        197,
+        192
+      ],
+      "visible_bbox": [
+        56,
+        68,
+        197,
+        192
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 13,
+      "path": "pixellab/rogue-death-1/frames/frame-13.png",
+      "sha256_raw_png": "4211290db997c257b991bbe1d972da033001ca8f21d6fb6813140d7ead872958",
+      "alpha_bbox": [
+        44,
+        91,
+        193,
+        184
+      ],
+      "visible_bbox": [
+        44,
+        91,
+        193,
+        184
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 14,
+      "path": "pixellab/rogue-death-1/frames/frame-14.png",
+      "sha256_raw_png": "40887f94b1176f0d7772548653a2d2027bf560ce28e050ea9b4712b4766ed3e5",
+      "alpha_bbox": [
+        32,
+        92,
+        192,
+        190
+      ],
+      "visible_bbox": [
+        32,
+        92,
+        192,
+        190
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 15,
+      "path": "pixellab/rogue-death-1/frames/frame-15.png",
+      "sha256_raw_png": "dc8f7dfecbd52f7a164057cf5ddcad78bb51ed4dba3f0b3ccbb4dfc0730b6292",
+      "alpha_bbox": [
+        30,
+        100,
+        195,
+        199
+      ],
+      "visible_bbox": [
+        30,
+        100,
+        195,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 16,
+      "path": "pixellab/rogue-death-1/frames/frame-16.png",
+      "sha256_raw_png": "18a54b9a8dc08c5c055d7ec370739c98a54837e10d9e7b55a7bfd8942e4dfa0d",
+      "alpha_bbox": [
+        30,
+        101,
+        195,
+        199
+      ],
+      "visible_bbox": [
+        30,
+        101,
+        195,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 17,
+      "path": "pixellab/rogue-death-1/frames/frame-17.png",
+      "sha256_raw_png": "2a27a88b7ac66598abdb3c525c03df7e63abf2bcf98e85ac40545f4e24585c94",
+      "alpha_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "visible_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 18,
+      "path": "pixellab/rogue-death-1/frames/frame-18.png",
+      "sha256_raw_png": "54a2b3e322db83c3eb121643b79375f0eed966a57200706990805f08d8f6dde1",
+      "alpha_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "visible_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 19,
+      "path": "pixellab/rogue-death-1/frames/frame-19.png",
+      "sha256_raw_png": "5876f3f09c7e836527a0814f3b9c31c2397242e6e6545580e2529d4d9628e2ea",
+      "alpha_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "visible_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 20,
+      "path": "pixellab/rogue-death-1/frames/frame-20.png",
+      "sha256_raw_png": "fb1b87a874bea6996272ff1fe4486ba3c19ca8cbdcb8ff16fc8265720e88b47c",
+      "alpha_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "visible_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 21,
+      "path": "pixellab/rogue-death-1/frames/frame-21.png",
+      "sha256_raw_png": "a020efeb164d11f0b4e6d8dfb1ff12ccfeacd819216288f199f5bd4a4c573439",
+      "alpha_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "visible_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 22,
+      "path": "pixellab/rogue-death-1/frames/frame-22.png",
+      "sha256_raw_png": "2fb26dab6ae6bce233d538009b981e879cad7bc0fa53a486c359d543b6473272",
+      "alpha_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "visible_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 23,
+      "path": "pixellab/rogue-death-1/frames/frame-23.png",
+      "sha256_raw_png": "ffde745e0889f2549d82943606337ae7a8512ba00ae6255627aef30531cce417",
+      "alpha_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "visible_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 24,
+      "path": "pixellab/rogue-death-1/frames/frame-24.png",
+      "sha256_raw_png": "74cff66c271845f7efc4a563dc8804396e1ac58ee2211a673578da30eaf11f68",
+      "alpha_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "visible_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 25,
+      "path": "pixellab/rogue-death-1/frames/frame-25.png",
+      "sha256_raw_png": "74295cdde9898d5f483edc3975cead03be26c47b8a55b19e1a09a326401ac4c9",
+      "alpha_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "visible_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 26,
+      "path": "pixellab/rogue-death-1/frames/frame-26.png",
+      "sha256_raw_png": "99ed8a8a9875e657546a543888169295b44022b8f08fbdb7fd4ec473c098239b",
+      "alpha_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "visible_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 27,
+      "path": "pixellab/rogue-death-1/frames/frame-27.png",
+      "sha256_raw_png": "3a1d05b3e29ad256980375f273c789d582ed031908e324816bf4dea25eaab937",
+      "alpha_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "visible_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 28,
+      "path": "pixellab/rogue-death-1/frames/frame-28.png",
+      "sha256_raw_png": "de466725cac5864819e9d85c75f4774fee6d5614bec6cb5163b4620a6cac621c",
+      "alpha_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "visible_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 29,
+      "path": "pixellab/rogue-death-1/frames/frame-29.png",
+      "sha256_raw_png": "32e2f260caf1fb70b854d2cd392307c991f73369876fc2be4c37496348f888ae",
+      "alpha_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "visible_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 30,
+      "path": "pixellab/rogue-death-1/frames/frame-30.png",
+      "sha256_raw_png": "e8a854c1269ec9c14f1c58a69ee13bae3c1d3e33ebb7f9c05f20645782732b27",
+      "alpha_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "visible_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 31,
+      "path": "pixellab/rogue-death-1/frames/frame-31.png",
+      "sha256_raw_png": "54a80bcda130f59e65d42f52247aa5f78515ba086a11b992e554c944c43ffe40",
+      "alpha_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "visible_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 32,
+      "path": "pixellab/rogue-death-1/frames/frame-32.png",
+      "sha256_raw_png": "0f39a1c32700fbfa6ebd190c58493a874a886932b7f931dcdec6db0fd97cd96d",
+      "alpha_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "visible_bbox": [
+        30,
+        102,
+        196,
+        199
+      ],
+      "touches_canvas_edge": false
+    }
+  ],
+  "filmstrip": "pixellab/rogue-death-1/filmstrip.png",
+  "preview_gif": "pixellab/rogue-death-1/preview.gif",
+  "preview_gif_loop": true,
+  "preview_gif_note": "Демонстрационный GIF повторяется; HTML-галерея удерживает последний кадр смерти и способности.",
+  "integration": false,
+  "acceptance": "Не оценено; требуется визуальный просмотр и отдельное решение"
+}

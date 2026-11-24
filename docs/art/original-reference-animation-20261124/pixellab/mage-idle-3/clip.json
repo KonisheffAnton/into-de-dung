@@ -1,0 +1,675 @@
+{
+  "key": "mage-idle-3",
+  "id": "mage",
+  "kind": "idle",
+  "variant": 3,
+  "name_ru": "Маг",
+  "ability_title": "Заклинание",
+  "prompt": "Animate the exact whole-body reference with its equipment intact. Preserve compact proportions, black eyes, face, costume, palette and pixel clusters. Fixed camera and facing; no zoom, turn, redesign, gore, ground, shadow or duplicate weapons. Entire figure and gear remain inside 8px canvas margins. Relaxed ready waiting cycle. Gentle breath, small grip adjustment and delayed cape or scarf sway, then settle into the initial pose. Feet stay fixed and weapons remain controlled.",
+  "seed": 20261124303,
+  "frame_count": 32,
+  "expected_frames": 33,
+  "endpoint": "animate-pixminimax",
+  "input": "models/mage/input-256.png",
+  "loop": true,
+  "return_to_first": true,
+  "subject_description": "a compact elderly gray haired bearded wizard in a blue robe with wooden blue-gem staff",
+  "initial_pose": "standing with staff upright and free hand lowered",
+  "direction": "south-east",
+  "view": "low top-down",
+  "review_notes": [
+    "PixelLab добавил тонкие светлые всполохи у посоха и края одежды."
+  ],
+  "status": "completed",
+  "provider": "PixelLab",
+  "provider_status": "completed",
+  "job_id": "6c00c51a-89bc-4d93-8a18-8d218997c955",
+  "actual_frames": 33,
+  "canvas": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    200
+  ],
+  "durations_ms": [
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90
+  ],
+  "first_frame_alpha_differing_pixels": 0,
+  "first_frame_visible_rgba_differing_pixels": 0,
+  "frames": [
+    {
+      "index": 0,
+      "path": "pixellab/mage-idle-3/frames/frame-00.png",
+      "sha256_raw_png": "9dfbc84c253caa067882057e6e3e2b289ed8b0f700082062332200338a86f8a3",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 1,
+      "path": "pixellab/mage-idle-3/frames/frame-01.png",
+      "sha256_raw_png": "eeda84d24d3c41e404f6f8a0df041037d0ab22327dddd1e5e545c379219c271a",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 2,
+      "path": "pixellab/mage-idle-3/frames/frame-02.png",
+      "sha256_raw_png": "c1f7da71bcfd4add445acbbc11537d3b2b2c1ce13d85337a124f50c976d50204",
+      "alpha_bbox": [
+        64,
+        21,
+        200,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        200,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 3,
+      "path": "pixellab/mage-idle-3/frames/frame-03.png",
+      "sha256_raw_png": "e4bf9dbba1c5a0b55d52f7c75a5d589d3adc6cbb393075dc9c66a51633adb46e",
+      "alpha_bbox": [
+        64,
+        19,
+        203,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        19,
+        203,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 4,
+      "path": "pixellab/mage-idle-3/frames/frame-04.png",
+      "sha256_raw_png": "aa7132ced6492aadc912941be6dfe2fe854c7dff0d196a876818539b4cb1944b",
+      "alpha_bbox": [
+        64,
+        19,
+        205,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        19,
+        205,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 5,
+      "path": "pixellab/mage-idle-3/frames/frame-05.png",
+      "sha256_raw_png": "babd4a6ccfd6e396961638b5e88abccbefc37b3d2df4135dd561919be9caae3c",
+      "alpha_bbox": [
+        63,
+        18,
+        207,
+        199
+      ],
+      "visible_bbox": [
+        63,
+        18,
+        207,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 6,
+      "path": "pixellab/mage-idle-3/frames/frame-06.png",
+      "sha256_raw_png": "e760986c68e7ee71d0c144e70891916e848f1d206b76dbca8fe7d1f5bd2536eb",
+      "alpha_bbox": [
+        60,
+        15,
+        209,
+        199
+      ],
+      "visible_bbox": [
+        60,
+        15,
+        209,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 7,
+      "path": "pixellab/mage-idle-3/frames/frame-07.png",
+      "sha256_raw_png": "fb3666004c90e02aa6ff915271cbf462cbc237e486c3a522f8f7bd509ab9a8af",
+      "alpha_bbox": [
+        64,
+        21,
+        208,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        208,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 8,
+      "path": "pixellab/mage-idle-3/frames/frame-08.png",
+      "sha256_raw_png": "623ce69d1105394ffc3f195720abd7d85fd5a9257078dea23ca5dfd690885f3d",
+      "alpha_bbox": [
+        64,
+        19,
+        207,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        19,
+        207,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 9,
+      "path": "pixellab/mage-idle-3/frames/frame-09.png",
+      "sha256_raw_png": "e199c0ab70aa0b9b328b423018b44cf67f757f06f76b33175f5ca48b20d80c1f",
+      "alpha_bbox": [
+        64,
+        18,
+        204,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        18,
+        204,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 10,
+      "path": "pixellab/mage-idle-3/frames/frame-10.png",
+      "sha256_raw_png": "8bb7370f8c0b06818c1be60e7fcd4308513fe1885b2c57a9c1d3bef3310c06a4",
+      "alpha_bbox": [
+        62,
+        18,
+        202,
+        199
+      ],
+      "visible_bbox": [
+        62,
+        18,
+        202,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 11,
+      "path": "pixellab/mage-idle-3/frames/frame-11.png",
+      "sha256_raw_png": "ef555820b22f13c1accf840a87db3c13a0badb31bda012a7f288f7de76a48f9d",
+      "alpha_bbox": [
+        64,
+        21,
+        199,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        199,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 12,
+      "path": "pixellab/mage-idle-3/frames/frame-12.png",
+      "sha256_raw_png": "dac1e3337b7d9c92ef8e5970d6aedd36f6291686b8e7b78d78713b0c0b45b0e0",
+      "alpha_bbox": [
+        59,
+        12,
+        197,
+        199
+      ],
+      "visible_bbox": [
+        59,
+        12,
+        197,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 13,
+      "path": "pixellab/mage-idle-3/frames/frame-13.png",
+      "sha256_raw_png": "8fbcf5a2f43ead305a3ec8b05c21d5d72e25f6d3fec7ebfb813be1fd44b7bea7",
+      "alpha_bbox": [
+        56,
+        13,
+        195,
+        199
+      ],
+      "visible_bbox": [
+        56,
+        13,
+        195,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 14,
+      "path": "pixellab/mage-idle-3/frames/frame-14.png",
+      "sha256_raw_png": "052c28c2366eddfd5ff993b7d05b288c744f1c2e6dfcfd18c89aa4c5813c889e",
+      "alpha_bbox": [
+        64,
+        14,
+        195,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        14,
+        195,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 15,
+      "path": "pixellab/mage-idle-3/frames/frame-15.png",
+      "sha256_raw_png": "c1bbcece2b63816018548dc0bba0368b694203ef9ea4f2709b0add06817422e3",
+      "alpha_bbox": [
+        64,
+        18,
+        195,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        18,
+        195,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 16,
+      "path": "pixellab/mage-idle-3/frames/frame-16.png",
+      "sha256_raw_png": "c8723dcc715a9bff0417e61fb66e4d2fd6027cc53a0891c19de7eb5974dc23fa",
+      "alpha_bbox": [
+        64,
+        16,
+        197,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        16,
+        197,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 17,
+      "path": "pixellab/mage-idle-3/frames/frame-17.png",
+      "sha256_raw_png": "8c4fe94057c51b3be99034955cc82250f9d353d04ea1644c80b05e164afbbf00",
+      "alpha_bbox": [
+        63,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        63,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 18,
+      "path": "pixellab/mage-idle-3/frames/frame-18.png",
+      "sha256_raw_png": "4114dea559ee8f394fd435eb98abfd8c5e1b86ca6ed1c7b231d7d3ed3f2afa31",
+      "alpha_bbox": [
+        64,
+        21,
+        200,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        200,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 19,
+      "path": "pixellab/mage-idle-3/frames/frame-19.png",
+      "sha256_raw_png": "e3a9386453368367ca588facbdcd6ad1f0c278a4e84ad2015e9de83bf15e3be0",
+      "alpha_bbox": [
+        64,
+        21,
+        203,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        203,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 20,
+      "path": "pixellab/mage-idle-3/frames/frame-20.png",
+      "sha256_raw_png": "a41fa4f9d261caf33e1899175d8ccb0125e326854df49c4149f982ababad557f",
+      "alpha_bbox": [
+        64,
+        21,
+        206,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        206,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 21,
+      "path": "pixellab/mage-idle-3/frames/frame-21.png",
+      "sha256_raw_png": "0e57e3adf93e5c6429005006588bad0979b01a8fa8ccf9475fe2203ef91e09d4",
+      "alpha_bbox": [
+        64,
+        19,
+        208,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        19,
+        208,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 22,
+      "path": "pixellab/mage-idle-3/frames/frame-22.png",
+      "sha256_raw_png": "fb9181ccb5afe6160a82f50964cd0e20c30677de5e6a1e52160848e91d2a7c0b",
+      "alpha_bbox": [
+        64,
+        19,
+        209,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        19,
+        209,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 23,
+      "path": "pixellab/mage-idle-3/frames/frame-23.png",
+      "sha256_raw_png": "9370c2402665a9282768e988858eb84f225ade9b873ceb2d9b49cf7af2bfa7b9",
+      "alpha_bbox": [
+        64,
+        21,
+        208,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        208,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 24,
+      "path": "pixellab/mage-idle-3/frames/frame-24.png",
+      "sha256_raw_png": "1faf91ed5d9fe8aa4c52503dbdddb910daa040f1cdbdfd16238f4a8fef20038c",
+      "alpha_bbox": [
+        64,
+        18,
+        206,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        18,
+        206,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 25,
+      "path": "pixellab/mage-idle-3/frames/frame-25.png",
+      "sha256_raw_png": "e67e676ad0393af9f81b696e8866f1be9b9c305b5d2bcc558991a041abab6361",
+      "alpha_bbox": [
+        64,
+        18,
+        204,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        18,
+        204,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 26,
+      "path": "pixellab/mage-idle-3/frames/frame-26.png",
+      "sha256_raw_png": "bbd8f81cb31c13d2d7fcf873a3652f469a19bf0d12c91f469117ad8bb67e7a5b",
+      "alpha_bbox": [
+        62,
+        21,
+        202,
+        199
+      ],
+      "visible_bbox": [
+        62,
+        21,
+        202,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 27,
+      "path": "pixellab/mage-idle-3/frames/frame-27.png",
+      "sha256_raw_png": "b0ffafbf7fa472c9d095544bd326f6dade69d1dd9a1bf645feabde5e6df494e1",
+      "alpha_bbox": [
+        59,
+        21,
+        199,
+        199
+      ],
+      "visible_bbox": [
+        59,
+        21,
+        199,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 28,
+      "path": "pixellab/mage-idle-3/frames/frame-28.png",
+      "sha256_raw_png": "ad3a4bd7ad978fbc32c9a7a198d22bca09f51526aa52d5823a47d3daa3b8ef8d",
+      "alpha_bbox": [
+        56,
+        13,
+        197,
+        199
+      ],
+      "visible_bbox": [
+        56,
+        13,
+        197,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 29,
+      "path": "pixellab/mage-idle-3/frames/frame-29.png",
+      "sha256_raw_png": "90801a39f127093413f3e0dd12cb1cc336690841f6f8ef2f49819b310eb5b228",
+      "alpha_bbox": [
+        64,
+        14,
+        195,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        14,
+        195,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 30,
+      "path": "pixellab/mage-idle-3/frames/frame-30.png",
+      "sha256_raw_png": "ebf2b831d95b23d9d7ff2944169f088d0470cb07a2242d04b216602468060500",
+      "alpha_bbox": [
+        64,
+        20,
+        195,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        20,
+        195,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 31,
+      "path": "pixellab/mage-idle-3/frames/frame-31.png",
+      "sha256_raw_png": "d097ea9cdec49d63219141ccc5577ddcb8f366456c0d4f2f9ec34ec7f582ef45",
+      "alpha_bbox": [
+        64,
+        16,
+        195,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        16,
+        195,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 32,
+      "path": "pixellab/mage-idle-3/frames/frame-32.png",
+      "sha256_raw_png": "73c32cbaa79ce44e04ec9156960c3d309c92dc1f39d5f75e2ea65a8529f44256",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    }
+  ],
+  "filmstrip": "pixellab/mage-idle-3/filmstrip.png",
+  "preview_gif": "pixellab/mage-idle-3/preview.gif",
+  "preview_gif_loop": true,
+  "preview_gif_note": "Демонстрационный GIF повторяется; HTML-галерея удерживает последний кадр смерти и способности.",
+  "integration": false,
+  "acceptance": "Не оценено; требуется визуальный просмотр и отдельное решение"
+}
