@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "deeper-cloth-v1",
+  "reference": "../original-reference-field-20261124/palette-deeper-v1.png",
+  "contrast": 0.55,
+  "midtone_depth": 0.06,
+  "saturation": 0.65,
+  "black_preserve_max_byte": 32,
+  "skin_contrast_protection": 0.65,
+  "skin_depth_protection": 0.8,
+  "skin_saturation_protection": 0.85,
+  "neutral_contrast_protection": 0.45,
+  "neutral_depth_protection": 0.4,
+  "alpha": "unchanged",
+  "geometry": "unchanged",
+  "mapping": "one global injective RGB lookup for all models and frames",
+  "runtime_integration": false
+}

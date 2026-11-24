@@ -1,0 +1,24 @@
+{
+  "evidence": "Coder executed inline checks through tools; separate raw logs were not saved",
+  "python_compile": "PASS",
+  "node_syntax": "PASS",
+  "node_vm_mock_dom": {
+    "status": "PASS",
+    "clips": 45,
+    "paired_frame_paths": 2970,
+    "cases": ["same-frame palette switch", "pause", "replay", "speed", "scrub", "idle loop", "nonloop final hold", "missing image", "review notes"]
+  },
+  "previews": {
+    "status": "PASS",
+    "gif_count": 45,
+    "gif_size": [256, 256],
+    "gif_total_durations_equal_manifest": true,
+    "filmstrip_count": 45,
+    "filmstrip_size": [1280, 256],
+    "models_comparison_size": [1390, 560]
+  },
+  "independent_code_review": "APPROVE",
+  "real_browser_qa": false,
+  "real_browser_qa_reason": "Local file URLs were blocked by browser policy; no workaround used",
+  "user_art_acceptance": "open"
+}

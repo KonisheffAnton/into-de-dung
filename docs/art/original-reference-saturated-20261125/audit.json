@@ -1,0 +1,132 @@
+{
+  "images_checked": 1490,
+  "source_hashes_unchanged": true,
+  "alpha_differing_pixels": 0,
+  "invisible_rgba_differing_pixels": 0,
+  "mapping_mismatches": 0,
+  "merged_adjacent_color_edges": 0,
+  "near_black_changed_pixels": 0,
+  "unique_source_rgb": 38967,
+  "unique_target_rgb": 38967,
+  "visible_rgb_changed_pixels": 16252418,
+  "visible_pixels": 18168919,
+  "models": [
+    {
+      "id": "fighter",
+      "before": {
+        "mean_hsv_saturation": 0.3363,
+        "mean_value": 0.4151
+      },
+      "after": {
+        "mean_hsv_saturation": 0.3897,
+        "mean_value": 0.4023
+      },
+      "sha256_png": "3d039aa9f1a491d5cfa299a500bdacdb2dce8b48991d0339528c2df53608687b",
+      "original_sha256": "0370b6d7684fb3284e61de0cb5efdcd0961a2e80fbd943a26967dbc5a6b775c2",
+      "alpha_bbox": [
+        69,
+        26,
+        193,
+        195
+      ],
+      "palette_verified": true
+    },
+    {
+      "id": "shieldbearer",
+      "before": {
+        "mean_hsv_saturation": 0.3349,
+        "mean_value": 0.3789
+      },
+      "after": {
+        "mean_hsv_saturation": 0.391,
+        "mean_value": 0.3599
+      },
+      "sha256_png": "fb7294a2b6751f4ab94a0b12bc52af78f10db93315592c5492903079bb6539f7",
+      "original_sha256": "6adf20fe7360550fad756219bf128f18a281c69967b08c463d879fedd3d77dfe",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "id": "archer",
+      "before": {
+        "mean_hsv_saturation": 0.3982,
+        "mean_value": 0.3542
+      },
+      "after": {
+        "mean_hsv_saturation": 0.4763,
+        "mean_value": 0.3339
+      },
+      "sha256_png": "53d5a23eed70a9baf2cac02fd1ba39f98197836d7aa1645697adc84f4b04ecbf",
+      "original_sha256": "853eaa8a5a325d213b6b9a461c1d4fe29abf11b573205dfd30aeade0597a3b23",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "id": "mage",
+      "before": {
+        "mean_hsv_saturation": 0.5136,
+        "mean_value": 0.3947
+      },
+      "after": {
+        "mean_hsv_saturation": 0.5889,
+        "mean_value": 0.3774
+      },
+      "sha256_png": "ea3851776bff3930c6566df9d29458a9247d51d84de248a852329f0cb1ebd89e",
+      "original_sha256": "f51e495b793b6a49f075bac2bc3b2c7d18ea08e38a1f261988d6ecf8ddbd3f4b",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "palette_verified": true
+    },
+    {
+      "id": "rogue",
+      "before": {
+        "mean_hsv_saturation": 0.3689,
+        "mean_value": 0.329
+      },
+      "after": {
+        "mean_hsv_saturation": 0.4271,
+        "mean_value": 0.3083
+      },
+      "sha256_png": "bc11f77fadac0a2bd2dada24482e43c7a2b1754685972d26bf3095315e040585",
+      "original_sha256": "49bd0974a294be3e704cc3ff56f2530662160fcd105037ac9acde2255ce690a5",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    }
+  ],
+  "sheet": {
+    "size": [
+      1448,
+      1086
+    ],
+    "mask_pixels": 62426,
+    "outside_mask_changed_pixels": 0,
+    "alpha_changed_pixels": 0,
+    "upper_row_unchanged": true,
+    "source_sha256": "ab64acd30f8e4e33339548deb172b8e25051094d64436c520c8043a450acae0d",
+    "output_sha256": "8ddc031a8fc24a25135be2c50a836a6208e0d84fadf11e608ecc2db45464f1bf"
+  },
+  "clips_checked": 45,
+  "animation_frames_checked": 1485,
+  "first_frames_equal_models": 45,
+  "timing_order_anchor_preserved": true,
+  "passed": true
+}

@@ -1,0 +1,1107 @@
+{
+  "key": "shieldbearer-idle-3",
+  "id": "shieldbearer",
+  "kind": "idle",
+  "variant": 3,
+  "name_ru": "Щитоносец",
+  "ability_title": "Поднять щиты",
+  "frame_count": 32,
+  "expected_frames": 33,
+  "input": "models/shieldbearer/input-256.png",
+  "loop": true,
+  "return_to_first": true,
+  "subject_description": "a compact helmeted knight with blue cloth, wooden shield and short sword",
+  "initial_pose": "standing with shield forward and sword lowered",
+  "direction": "south-east",
+  "view": "low top-down",
+  "status": "completed",
+  "provider": "local_palette_transfer",
+  "actual_frames": 33,
+  "canvas": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    200
+  ],
+  "durations_ms": [
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90
+  ],
+  "first_frame_alpha_differing_pixels": 0,
+  "first_frame_visible_rgba_differing_pixels": 0,
+  "preview_gif_loop": true,
+  "integration": false,
+  "original_input": "../original-reference-animation-20261124/models/shieldbearer/input-256.png",
+  "original_frames": [
+    {
+      "index": 0,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-00.png",
+      "sha256_raw_png": "fa3571e1ab113eefce82b67e0599d2e945193385e513587587d7ada39737eeba",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 1,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-01.png",
+      "sha256_raw_png": "467849669c56346163f0ac4157f6bf8b41dfda5b7ae08a75e13ad9831b57c92f",
+      "alpha_bbox": [
+        71,
+        33,
+        196,
+        197
+      ],
+      "visible_bbox": [
+        71,
+        33,
+        196,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 2,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-02.png",
+      "sha256_raw_png": "2067eb32567859843b5f054411d1c3bf3fbc21ab5af7545b6a06a9fe135404d6",
+      "alpha_bbox": [
+        72,
+        33,
+        196,
+        197
+      ],
+      "visible_bbox": [
+        72,
+        33,
+        196,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 3,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-03.png",
+      "sha256_raw_png": "28badb181045ef70670b434430bcf531d3d812bb0c661bfd0791f952f5c37aee",
+      "alpha_bbox": [
+        72,
+        33,
+        196,
+        197
+      ],
+      "visible_bbox": [
+        72,
+        33,
+        196,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 4,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-04.png",
+      "sha256_raw_png": "d5d09793d6f27b00fa09562178f534ad0a7c606ea24ef8276d48961d2eb0af77",
+      "alpha_bbox": [
+        70,
+        33,
+        196,
+        197
+      ],
+      "visible_bbox": [
+        70,
+        33,
+        196,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 5,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-05.png",
+      "sha256_raw_png": "48d3bbdc4a77ca1a4467804822c5d94b34671e236fdae7673fef3b03fb63609d",
+      "alpha_bbox": [
+        68,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        68,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 6,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-06.png",
+      "sha256_raw_png": "00edfd1ae4a5bdd3fb6ba5b28fbc1da02d801b2050c33473f74190ee3a6a4600",
+      "alpha_bbox": [
+        65,
+        33,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        65,
+        33,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 7,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-07.png",
+      "sha256_raw_png": "3c833362b28ec26c2f2c734f94ec82ba60e122527d3139f957a1089dc3ffd27d",
+      "alpha_bbox": [
+        59,
+        33,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        59,
+        33,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 8,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-08.png",
+      "sha256_raw_png": "10ec284394701db0fdc8f4bbfb91812d87336dd92184f2422a663e5f6dae2735",
+      "alpha_bbox": [
+        56,
+        33,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        56,
+        33,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 9,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-09.png",
+      "sha256_raw_png": "36bd1d04a3fc423bf212836b6505c29cc83946ed2852ba1f7551139e5d9bc314",
+      "alpha_bbox": [
+        56,
+        33,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        56,
+        33,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 10,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-10.png",
+      "sha256_raw_png": "d69bfb37141e783acc18bd325e3ed6b44666210a2cd27d8c3633f32673283d1b",
+      "alpha_bbox": [
+        58,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        58,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 11,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-11.png",
+      "sha256_raw_png": "ca31695871cc799478caf684e856269108ca1af715b5cc17e92126a2151b8e0d",
+      "alpha_bbox": [
+        63,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        63,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 12,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-12.png",
+      "sha256_raw_png": "6132da46a3ab958f2aef2e4fd12a60578b8eda8dc2a28b806a20f0f7e0db60e5",
+      "alpha_bbox": [
+        71,
+        33,
+        196,
+        197
+      ],
+      "visible_bbox": [
+        71,
+        33,
+        196,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 13,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-13.png",
+      "sha256_raw_png": "e031cf5a61937ad2cf82960c1a873652f313c6cdab0c1e7ff652c38e8423514f",
+      "alpha_bbox": [
+        72,
+        33,
+        196,
+        197
+      ],
+      "visible_bbox": [
+        72,
+        33,
+        196,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 14,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-14.png",
+      "sha256_raw_png": "81ca56f86b8e0bf6ca74dfd8d4107b8164116b0cb1d89ce2b5810af991ab5f2e",
+      "alpha_bbox": [
+        71,
+        33,
+        196,
+        197
+      ],
+      "visible_bbox": [
+        71,
+        33,
+        196,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 15,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-15.png",
+      "sha256_raw_png": "5bda2f1033134357669c5f0f1216aa3b90c8f10f48559a91a3ed1c9f7c83a110",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 16,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-16.png",
+      "sha256_raw_png": "8d0e4f6d9cb57e7eea8b2cb70fa35211156e909f78790b2c4017abc54bb34a70",
+      "alpha_bbox": [
+        67,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        67,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 17,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-17.png",
+      "sha256_raw_png": "ea2abb8f5a2f1e89825b694cc660d7c79fbae0d9e71595f191255c1aac6ee8a8",
+      "alpha_bbox": [
+        65,
+        33,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        65,
+        33,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 18,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-18.png",
+      "sha256_raw_png": "b7f0094138dd4a3119e21c5b7cd1fbcf50d6b0841934f2223cda44c71de392b7",
+      "alpha_bbox": [
+        64,
+        33,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        64,
+        33,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 19,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-19.png",
+      "sha256_raw_png": "4f1b0683f11a46b2f5a9e289e7e9fae21d694743f35a7fb891fa6e7557265dc6",
+      "alpha_bbox": [
+        64,
+        33,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        64,
+        33,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 20,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-20.png",
+      "sha256_raw_png": "c87f76c53a1828a66f931c72c0ec0291e708be9d9cd3544ef441e300c6bd5072",
+      "alpha_bbox": [
+        67,
+        33,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        67,
+        33,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 21,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-21.png",
+      "sha256_raw_png": "a7adbd894d0abd5667f8f2c0e7acaa0ff114a774c630cf0011abf6af527ea007",
+      "alpha_bbox": [
+        65,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        65,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 22,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-22.png",
+      "sha256_raw_png": "814ffa2147f7d9858ad7ddf4cd3f306c67d6f4e3de3f688e281409aa3685af40",
+      "alpha_bbox": [
+        59,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        59,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 23,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-23.png",
+      "sha256_raw_png": "77152c638e545c849442e7a43a2ec10501c2108c3fffa1a14380f65d6980fa2b",
+      "alpha_bbox": [
+        56,
+        33,
+        196,
+        197
+      ],
+      "visible_bbox": [
+        56,
+        33,
+        196,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 24,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-24.png",
+      "sha256_raw_png": "35f5de5788cf04755b4b46eb1634077ec1e5149445cdbf9e8c930458d8b0753a",
+      "alpha_bbox": [
+        56,
+        33,
+        196,
+        197
+      ],
+      "visible_bbox": [
+        56,
+        33,
+        196,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 25,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-25.png",
+      "sha256_raw_png": "1304f4e052262ce78cead35000dd73289e69e4eb5e3da56f38d3524b4becff0c",
+      "alpha_bbox": [
+        58,
+        33,
+        196,
+        197
+      ],
+      "visible_bbox": [
+        58,
+        33,
+        196,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 26,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-26.png",
+      "sha256_raw_png": "b90b91a0cea3400d06fbbf585b891d0be0fd0ffed980500b1400d694da872769",
+      "alpha_bbox": [
+        62,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        62,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 27,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-27.png",
+      "sha256_raw_png": "4062a3a04254635936874c92935d866da90d02d0e3224014c780a7567fd59600",
+      "alpha_bbox": [
+        66,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 28,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-28.png",
+      "sha256_raw_png": "319e8a6ea9e9a93b5cbd9dd631c48a31a32228a5f4de69459cae101b5a452944",
+      "alpha_bbox": [
+        65,
+        33,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        65,
+        33,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 29,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-29.png",
+      "sha256_raw_png": "59f4fa8f948a1120929ec81f916c816c9e9a0148ad29747234ea2f72a363db95",
+      "alpha_bbox": [
+        64,
+        33,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        64,
+        33,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 30,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-30.png",
+      "sha256_raw_png": "1d3d405d5709c567b1e6d86d5566a7073cd30bab92494b5d7a2d3ac9b96e1d3e",
+      "alpha_bbox": [
+        65,
+        33,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        65,
+        33,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 31,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-31.png",
+      "sha256_raw_png": "8681462dc00d3e91c3002e8b58ac1463a092cee604843259c8b83abb72d431ed",
+      "alpha_bbox": [
+        67,
+        33,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        67,
+        33,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 32,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-idle-3/frames/frame-32.png",
+      "sha256_raw_png": "410a71e162936f53bf1776f7ff1c580655026b86fd8a7fbe80ca255dc1ebd774",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    }
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "path": "clips/shieldbearer-idle-3/frames/frame-00.png",
+      "original_sha256": "fa3571e1ab113eefce82b67e0599d2e945193385e513587587d7ada39737eeba",
+      "sha256_png": "fb7294a2b6751f4ab94a0b12bc52af78f10db93315592c5492903079bb6539f7",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 1,
+      "path": "clips/shieldbearer-idle-3/frames/frame-01.png",
+      "original_sha256": "467849669c56346163f0ac4157f6bf8b41dfda5b7ae08a75e13ad9831b57c92f",
+      "sha256_png": "1a504e0e99eb8d0eb2257fec894d91a5f11de44a6f34cbc3b92994a0036ff547",
+      "alpha_bbox": [
+        71,
+        33,
+        196,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 2,
+      "path": "clips/shieldbearer-idle-3/frames/frame-02.png",
+      "original_sha256": "2067eb32567859843b5f054411d1c3bf3fbc21ab5af7545b6a06a9fe135404d6",
+      "sha256_png": "315009b13efab5e6ed8af29d6e5af163f3e2f65b86581dfb3cb9fb1b32ef4b4d",
+      "alpha_bbox": [
+        72,
+        33,
+        196,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 3,
+      "path": "clips/shieldbearer-idle-3/frames/frame-03.png",
+      "original_sha256": "28badb181045ef70670b434430bcf531d3d812bb0c661bfd0791f952f5c37aee",
+      "sha256_png": "e5cf8acae1e3d226b47d1cb41b926a351c773c8cf538fd6b18f17955e4e6eea4",
+      "alpha_bbox": [
+        72,
+        33,
+        196,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 4,
+      "path": "clips/shieldbearer-idle-3/frames/frame-04.png",
+      "original_sha256": "d5d09793d6f27b00fa09562178f534ad0a7c606ea24ef8276d48961d2eb0af77",
+      "sha256_png": "72a8f11e155797b8be742457ae27a99a74d0a739f9ddf2b9c18d15bd50a9535c",
+      "alpha_bbox": [
+        70,
+        33,
+        196,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 5,
+      "path": "clips/shieldbearer-idle-3/frames/frame-05.png",
+      "original_sha256": "48d3bbdc4a77ca1a4467804822c5d94b34671e236fdae7673fef3b03fb63609d",
+      "sha256_png": "2bdd3aca48d1ff17ae0ad36423ea124ca84f5772410af44c1f8a1d29fecf8d0e",
+      "alpha_bbox": [
+        68,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 6,
+      "path": "clips/shieldbearer-idle-3/frames/frame-06.png",
+      "original_sha256": "00edfd1ae4a5bdd3fb6ba5b28fbc1da02d801b2050c33473f74190ee3a6a4600",
+      "sha256_png": "a0b5b6bca8da53a2b82c4c2359552fdf061f73aaddf4f860566c3885482e77ef",
+      "alpha_bbox": [
+        65,
+        33,
+        194,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 7,
+      "path": "clips/shieldbearer-idle-3/frames/frame-07.png",
+      "original_sha256": "3c833362b28ec26c2f2c734f94ec82ba60e122527d3139f957a1089dc3ffd27d",
+      "sha256_png": "4c5560a0cbd4818113b51e9c01b023f17cbd0f5e862b864b5daf78f5d6135b63",
+      "alpha_bbox": [
+        59,
+        33,
+        194,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 8,
+      "path": "clips/shieldbearer-idle-3/frames/frame-08.png",
+      "original_sha256": "10ec284394701db0fdc8f4bbfb91812d87336dd92184f2422a663e5f6dae2735",
+      "sha256_png": "3c6cf9663207823bcc062e675ba7279f6fda7ae38b40773ea8f93377fc1ed48c",
+      "alpha_bbox": [
+        56,
+        33,
+        194,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 9,
+      "path": "clips/shieldbearer-idle-3/frames/frame-09.png",
+      "original_sha256": "36bd1d04a3fc423bf212836b6505c29cc83946ed2852ba1f7551139e5d9bc314",
+      "sha256_png": "809386adb6e01489d185889d60710c3a792e9242cb5eb046022c6170f90f27f0",
+      "alpha_bbox": [
+        56,
+        33,
+        194,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 10,
+      "path": "clips/shieldbearer-idle-3/frames/frame-10.png",
+      "original_sha256": "d69bfb37141e783acc18bd325e3ed6b44666210a2cd27d8c3633f32673283d1b",
+      "sha256_png": "2cea4d17b50f16d5a34bcda5de3ecc4bdb51f371b9aaf3fb12b287e6727a08a8",
+      "alpha_bbox": [
+        58,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 11,
+      "path": "clips/shieldbearer-idle-3/frames/frame-11.png",
+      "original_sha256": "ca31695871cc799478caf684e856269108ca1af715b5cc17e92126a2151b8e0d",
+      "sha256_png": "a22759398d3b08045fe90b6af46dfc729621d77103bbac21e0d231797f8bc483",
+      "alpha_bbox": [
+        63,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 12,
+      "path": "clips/shieldbearer-idle-3/frames/frame-12.png",
+      "original_sha256": "6132da46a3ab958f2aef2e4fd12a60578b8eda8dc2a28b806a20f0f7e0db60e5",
+      "sha256_png": "7735e751a7a2ebbb0ee6f5733a93b990c9fe1e9198600266e588718130680d03",
+      "alpha_bbox": [
+        71,
+        33,
+        196,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 13,
+      "path": "clips/shieldbearer-idle-3/frames/frame-13.png",
+      "original_sha256": "e031cf5a61937ad2cf82960c1a873652f313c6cdab0c1e7ff652c38e8423514f",
+      "sha256_png": "1f8e8f449d00765c9bfedc6cbb6269cff55d0010c4204a5532a2ddf422a44575",
+      "alpha_bbox": [
+        72,
+        33,
+        196,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 14,
+      "path": "clips/shieldbearer-idle-3/frames/frame-14.png",
+      "original_sha256": "81ca56f86b8e0bf6ca74dfd8d4107b8164116b0cb1d89ce2b5810af991ab5f2e",
+      "sha256_png": "1c6396f0c219ceaad3dc695216fb715fc8f22d3fda6463d7d5160904e9090291",
+      "alpha_bbox": [
+        71,
+        33,
+        196,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 15,
+      "path": "clips/shieldbearer-idle-3/frames/frame-15.png",
+      "original_sha256": "5bda2f1033134357669c5f0f1216aa3b90c8f10f48559a91a3ed1c9f7c83a110",
+      "sha256_png": "497a1f21727f50c05e36ad9d47f91492b95e144d5acc6bdc4c5454c42bf22526",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 16,
+      "path": "clips/shieldbearer-idle-3/frames/frame-16.png",
+      "original_sha256": "8d0e4f6d9cb57e7eea8b2cb70fa35211156e909f78790b2c4017abc54bb34a70",
+      "sha256_png": "a0142dde50d05b95a418b277eadbaaab1b5afe77c48fc3bd7ba5dddaf653189b",
+      "alpha_bbox": [
+        67,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 17,
+      "path": "clips/shieldbearer-idle-3/frames/frame-17.png",
+      "original_sha256": "ea2abb8f5a2f1e89825b694cc660d7c79fbae0d9e71595f191255c1aac6ee8a8",
+      "sha256_png": "a8e9fc8dc74b04ee83992470f57ef17cec9dd024daddb260beeb78e40f8eb099",
+      "alpha_bbox": [
+        65,
+        33,
+        194,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 18,
+      "path": "clips/shieldbearer-idle-3/frames/frame-18.png",
+      "original_sha256": "b7f0094138dd4a3119e21c5b7cd1fbcf50d6b0841934f2223cda44c71de392b7",
+      "sha256_png": "6305bbbc40b99336f7899ede05b16fb6364ef93ced67a270c54fc5b48f54c622",
+      "alpha_bbox": [
+        64,
+        33,
+        194,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 19,
+      "path": "clips/shieldbearer-idle-3/frames/frame-19.png",
+      "original_sha256": "4f1b0683f11a46b2f5a9e289e7e9fae21d694743f35a7fb891fa6e7557265dc6",
+      "sha256_png": "1b0e506840b907da7763fd4dcbc956d0739148a4d79f15eb808285d3d5cab94a",
+      "alpha_bbox": [
+        64,
+        33,
+        194,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 20,
+      "path": "clips/shieldbearer-idle-3/frames/frame-20.png",
+      "original_sha256": "c87f76c53a1828a66f931c72c0ec0291e708be9d9cd3544ef441e300c6bd5072",
+      "sha256_png": "75871fd9be10e6b310a50937dbbb88306746bbd33e81ea79cd2f8a91457004a2",
+      "alpha_bbox": [
+        67,
+        33,
+        194,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 21,
+      "path": "clips/shieldbearer-idle-3/frames/frame-21.png",
+      "original_sha256": "a7adbd894d0abd5667f8f2c0e7acaa0ff114a774c630cf0011abf6af527ea007",
+      "sha256_png": "4298f46095c013acfcae7deb08b2c694675ead6abe6bb33b48ce88d7b1355e25",
+      "alpha_bbox": [
+        65,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 22,
+      "path": "clips/shieldbearer-idle-3/frames/frame-22.png",
+      "original_sha256": "814ffa2147f7d9858ad7ddf4cd3f306c67d6f4e3de3f688e281409aa3685af40",
+      "sha256_png": "73a5069d4214ef386795dd4ed9aa587b962cecf039c752d3ec9e55b90c0be38d",
+      "alpha_bbox": [
+        59,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 23,
+      "path": "clips/shieldbearer-idle-3/frames/frame-23.png",
+      "original_sha256": "77152c638e545c849442e7a43a2ec10501c2108c3fffa1a14380f65d6980fa2b",
+      "sha256_png": "804e3e6c50ecddb08d7607c2b829921468ccefb175ec14771c38bd2481a00846",
+      "alpha_bbox": [
+        56,
+        33,
+        196,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 24,
+      "path": "clips/shieldbearer-idle-3/frames/frame-24.png",
+      "original_sha256": "35f5de5788cf04755b4b46eb1634077ec1e5149445cdbf9e8c930458d8b0753a",
+      "sha256_png": "27ced61f95e3093969719aef793525f85727e74fd517998dff46b106f990d852",
+      "alpha_bbox": [
+        56,
+        33,
+        196,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 25,
+      "path": "clips/shieldbearer-idle-3/frames/frame-25.png",
+      "original_sha256": "1304f4e052262ce78cead35000dd73289e69e4eb5e3da56f38d3524b4becff0c",
+      "sha256_png": "bc3bb327519654f5b0cd3d9129ae199f4992cb3a47dad3c60954ba0020c137d3",
+      "alpha_bbox": [
+        58,
+        33,
+        196,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 26,
+      "path": "clips/shieldbearer-idle-3/frames/frame-26.png",
+      "original_sha256": "b90b91a0cea3400d06fbbf585b891d0be0fd0ffed980500b1400d694da872769",
+      "sha256_png": "08a1264c31483e426ee2fcbbe7387a6486ab3169c37c48930bdf89479c1bdbdd",
+      "alpha_bbox": [
+        62,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 27,
+      "path": "clips/shieldbearer-idle-3/frames/frame-27.png",
+      "original_sha256": "4062a3a04254635936874c92935d866da90d02d0e3224014c780a7567fd59600",
+      "sha256_png": "cf16371b5a04dafb62cec7c9294a68a8116712f3f982dbe1c74417ed94535186",
+      "alpha_bbox": [
+        66,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 28,
+      "path": "clips/shieldbearer-idle-3/frames/frame-28.png",
+      "original_sha256": "319e8a6ea9e9a93b5cbd9dd631c48a31a32228a5f4de69459cae101b5a452944",
+      "sha256_png": "184dd3b527072d55dff8339cc573aaaf6bb8ac7594b8c66cf0b0c4c839eeb4d0",
+      "alpha_bbox": [
+        65,
+        33,
+        194,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 29,
+      "path": "clips/shieldbearer-idle-3/frames/frame-29.png",
+      "original_sha256": "59f4fa8f948a1120929ec81f916c816c9e9a0148ad29747234ea2f72a363db95",
+      "sha256_png": "859f422cfd36eb7b11dcf9f77b39df4fd5312387be39edb0546d92c44fb9d9cd",
+      "alpha_bbox": [
+        64,
+        33,
+        194,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 30,
+      "path": "clips/shieldbearer-idle-3/frames/frame-30.png",
+      "original_sha256": "1d3d405d5709c567b1e6d86d5566a7073cd30bab92494b5d7a2d3ac9b96e1d3e",
+      "sha256_png": "03b9a5f45885068a7f2940771af8871c48bb9fe7353424c85daf2abc782ea33f",
+      "alpha_bbox": [
+        65,
+        33,
+        194,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 31,
+      "path": "clips/shieldbearer-idle-3/frames/frame-31.png",
+      "original_sha256": "8681462dc00d3e91c3002e8b58ac1463a092cee604843259c8b83abb72d431ed",
+      "sha256_png": "e55ea909a75588137d473a274d4165cc563820d26c0b4b2b8f2439a788c28dd5",
+      "alpha_bbox": [
+        67,
+        33,
+        194,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 32,
+      "path": "clips/shieldbearer-idle-3/frames/frame-32.png",
+      "original_sha256": "410a71e162936f53bf1776f7ff1c580655026b86fd8a7fbe80ca255dc1ebd774",
+      "sha256_png": "eea2b09cc4dcde976c357b7dbfb2975b3c0927f4933608680e9f102ff85d6ae0",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    }
+  ],
+  "source_provider": "PixelLab",
+  "derivation": "shared deterministic RGB palette transfer; original animation retained",
+  "acceptance": "Palette direction selected; exact transfer result awaits visual acceptance",
+  "review_notes": [],
+  "filmstrip": "clips/shieldbearer-idle-3/filmstrip.png",
+  "preview_gif": "clips/shieldbearer-idle-3/preview.gif",
+  "palette_verified": true,
+  "source_job_id": "1f8d9169-600d-4845-b2f4-4a3658433d6d",
+  "source_endpoint": "animate-pixminimax",
+  "source_seed": 20261124103,
+  "source_prompt": "Animate the exact whole-body reference with its equipment intact. Preserve compact proportions, black eyes, face, costume, palette and pixel clusters. Fixed camera and facing; no zoom, turn, redesign, gore, ground, shadow or duplicate weapons. Entire figure and gear remain inside 8px canvas margins. Relaxed ready waiting cycle. Gentle breath, small grip adjustment and delayed cape or scarf sway, then settle into the initial pose. Feet stay fixed and weapons remain controlled.",
+  "source_provider_status": "completed"
+}

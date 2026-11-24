@@ -1,0 +1,1107 @@
+{
+  "key": "rogue-ability-1",
+  "id": "rogue",
+  "kind": "ability",
+  "variant": 1,
+  "name_ru": "Разбойник",
+  "ability_title": "Двойной удар",
+  "frame_count": 32,
+  "expected_frames": 33,
+  "input": "models/rogue/input-256.png",
+  "loop": false,
+  "return_to_first": true,
+  "subject_description": "a compact charcoal hooded rogue with burgundy scarf and two silver daggers",
+  "initial_pose": "standing with two daggers lowered",
+  "direction": "south-east",
+  "view": "low top-down",
+  "status": "completed",
+  "provider": "local_palette_transfer",
+  "actual_frames": 33,
+  "canvas": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    200
+  ],
+  "durations_ms": [
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    700
+  ],
+  "first_frame_alpha_differing_pixels": 0,
+  "first_frame_visible_rgba_differing_pixels": 0,
+  "preview_gif_loop": true,
+  "integration": false,
+  "original_input": "../original-reference-animation-20261124/models/rogue/input-256.png",
+  "original_frames": [
+    {
+      "index": 0,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-00.png",
+      "sha256_raw_png": "66088a254b05b3c1694e4625ca200814ef80f36854a192afc2df49cceed92dfc",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 1,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-01.png",
+      "sha256_raw_png": "d4c499d8f792a33788eb9ad68499e0cda3dcecfbf4e980f29b42b5d432575bac",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 2,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-02.png",
+      "sha256_raw_png": "aa8168fd861205420b3739a6f027130b24e59ced928d676a4873a9c5c0592218",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 3,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-03.png",
+      "sha256_raw_png": "819efb9334f5a30094802277653596bb877fefb1bd13141a9299c2d66730eee5",
+      "alpha_bbox": [
+        63,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        63,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 4,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-04.png",
+      "sha256_raw_png": "c52b3000d035e1d65de5fd2bfdcdc2e37badd0f9b701fda6e3a5d45652e4598b",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 5,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-05.png",
+      "sha256_raw_png": "b4094377f2460b7c357474748b52a6e95d1a38e8fca1af38e8407130c15cda97",
+      "alpha_bbox": [
+        63,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        63,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 6,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-06.png",
+      "sha256_raw_png": "a93a28129c2e9600f8a9a212fe1e70a184b0a148952f1fcde40026e4f0d3fe6b",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 7,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-07.png",
+      "sha256_raw_png": "0cc381c4e2e5a3e49e58392b0f46c3e89df06d3751b903bc6fec2694bcc3d6bd",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 8,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-08.png",
+      "sha256_raw_png": "b5403f42edff1ddb2db94a7ba6088a8ffcc9e6f66ac01b9e4243dce48a5117b7",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 9,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-09.png",
+      "sha256_raw_png": "e95660b6d3724298c96c7e5fa88451d9591481d4f327c0de6658da0baf06b104",
+      "alpha_bbox": [
+        63,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        63,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 10,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-10.png",
+      "sha256_raw_png": "0ef9dd8685271b79922137fbc58d50d974bca6d99569e613dec77d0614c9a1c8",
+      "alpha_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 11,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-11.png",
+      "sha256_raw_png": "6afaf44edf67ceb1338fb508c782e50929287e65e7bf9479a9a677d0970610a8",
+      "alpha_bbox": [
+        62,
+        46,
+        186,
+        197
+      ],
+      "visible_bbox": [
+        62,
+        46,
+        186,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 12,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-12.png",
+      "sha256_raw_png": "52eea58175de99c215411ed3b57a7c4467808721aca04e9f70b5a0a9ecae0d1d",
+      "alpha_bbox": [
+        64,
+        49,
+        184,
+        197
+      ],
+      "visible_bbox": [
+        64,
+        49,
+        184,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 13,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-13.png",
+      "sha256_raw_png": "5e706b670398bf815a3d71fa3bb2a36a1e3a046ef5657f2c25599fcf17d349a9",
+      "alpha_bbox": [
+        49,
+        51,
+        191,
+        195
+      ],
+      "visible_bbox": [
+        49,
+        51,
+        191,
+        195
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 14,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-14.png",
+      "sha256_raw_png": "d61be808f3a42d84fdd553867b576503e5970d4cee60741d6f7fa0742e7efc3b",
+      "alpha_bbox": [
+        52,
+        57,
+        224,
+        195
+      ],
+      "visible_bbox": [
+        52,
+        57,
+        224,
+        195
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 15,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-15.png",
+      "sha256_raw_png": "b1b494b9f1fd100179f97dd2b78e8f25e30aa733258f8e7aecea1c8503a0b1e9",
+      "alpha_bbox": [
+        79,
+        57,
+        221,
+        195
+      ],
+      "visible_bbox": [
+        79,
+        57,
+        221,
+        195
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 16,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-16.png",
+      "sha256_raw_png": "f27a1d9e8775ce94b12e4b941cecfadbcf892dc8fe271cd1f2637374bed5d3c6",
+      "alpha_bbox": [
+        81,
+        58,
+        221,
+        195
+      ],
+      "visible_bbox": [
+        81,
+        58,
+        221,
+        195
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 17,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-17.png",
+      "sha256_raw_png": "9db23e4ef20b7d5f2e56647697286b2dcb7c940fbd5ec9448ca8988cdc220a21",
+      "alpha_bbox": [
+        81,
+        58,
+        221,
+        195
+      ],
+      "visible_bbox": [
+        81,
+        58,
+        221,
+        195
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 18,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-18.png",
+      "sha256_raw_png": "b441c0763ebcd59c67474307cc5fb1c1bb478aee50fef3822d2d58215704af2b",
+      "alpha_bbox": [
+        81,
+        58,
+        221,
+        195
+      ],
+      "visible_bbox": [
+        81,
+        58,
+        221,
+        195
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 19,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-19.png",
+      "sha256_raw_png": "166cfd9cfc0674820941caef25d9446e76dc4cb7119b3599059e8e7b17b00fae",
+      "alpha_bbox": [
+        79,
+        56,
+        207,
+        195
+      ],
+      "visible_bbox": [
+        79,
+        56,
+        207,
+        195
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 20,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-20.png",
+      "sha256_raw_png": "73b179a645cf4cf203b6ec9bcdf82d30d156e57e9e265824bf34c705a3cebc93",
+      "alpha_bbox": [
+        80,
+        53,
+        195,
+        195
+      ],
+      "visible_bbox": [
+        80,
+        53,
+        195,
+        195
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 21,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-21.png",
+      "sha256_raw_png": "3b6e021c1389f4f7ca2c5030e93263250916c2dd89c547c3969b468269bedb6e",
+      "alpha_bbox": [
+        83,
+        50,
+        199,
+        195
+      ],
+      "visible_bbox": [
+        83,
+        50,
+        199,
+        195
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 22,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-22.png",
+      "sha256_raw_png": "aae9fe4898946d0cd063b9a1f52dab81f1b22133cf80d070b68269354db748b3",
+      "alpha_bbox": [
+        80,
+        47,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        80,
+        47,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 23,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-23.png",
+      "sha256_raw_png": "001993b7b28a3c11e803fd850076442f6a356f134431ae2907fa2e7f8c0e537c",
+      "alpha_bbox": [
+        76,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        76,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 24,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-24.png",
+      "sha256_raw_png": "c27f3e4d25800aba15d91dbd240e7328ffa21f472f1c3eb48ed7bb5e90f98b35",
+      "alpha_bbox": [
+        66,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 25,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-25.png",
+      "sha256_raw_png": "b9c386f22dfb45c86561153242e1d3a21a6e272fc226d207ef118842a59e1945",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 26,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-26.png",
+      "sha256_raw_png": "e11c47627e2f77fa70f2ebfb6aa8eda83e8f388206472dfda003707229d36c90",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 27,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-27.png",
+      "sha256_raw_png": "bb24c267cebd9c3a6b7cab634f8c1a98018af452a8dbf0cb7a11b9718e47865d",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 28,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-28.png",
+      "sha256_raw_png": "2e07205a56290a63218fc2f172bcd9d4816359ff2a68738042ad8887a7120438",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 29,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-29.png",
+      "sha256_raw_png": "8cfae3fc3d994c1d2b8be9af469b58dbbe258a79088181f8d9ee19fc249f1e64",
+      "alpha_bbox": [
+        63,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        63,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 30,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-30.png",
+      "sha256_raw_png": "85afd399e05c31bd2ec903be68e2823daf0c81a8622f2b1a9b20873c76fdbfed",
+      "alpha_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 31,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-31.png",
+      "sha256_raw_png": "6981eb4bc85c2b9087c7c0651d21f12652bc8097e30e3e5142ee4d7d0e914a72",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 32,
+      "path": "../original-reference-animation-20261124/pixellab/rogue-ability-1/frames/frame-32.png",
+      "sha256_raw_png": "941f19bf16ad318fb91aa80f64afaa2a1d444e95ab5137087928f3a2cacb3341",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    }
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "path": "clips/rogue-ability-1/frames/frame-00.png",
+      "original_sha256": "66088a254b05b3c1694e4625ca200814ef80f36854a192afc2df49cceed92dfc",
+      "sha256_png": "bc11f77fadac0a2bd2dada24482e43c7a2b1754685972d26bf3095315e040585",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 1,
+      "path": "clips/rogue-ability-1/frames/frame-01.png",
+      "original_sha256": "d4c499d8f792a33788eb9ad68499e0cda3dcecfbf4e980f29b42b5d432575bac",
+      "sha256_png": "dd3642b78e84fe192271ca281690f8aed5bc221628d9c0d8db22da2ca9eeda44",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 2,
+      "path": "clips/rogue-ability-1/frames/frame-02.png",
+      "original_sha256": "aa8168fd861205420b3739a6f027130b24e59ced928d676a4873a9c5c0592218",
+      "sha256_png": "968ac7a9f0c155c7d8c5350415ec2f22a82cf18dba3a47b7c6d9c3f9e4a4d589",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 3,
+      "path": "clips/rogue-ability-1/frames/frame-03.png",
+      "original_sha256": "819efb9334f5a30094802277653596bb877fefb1bd13141a9299c2d66730eee5",
+      "sha256_png": "7bed0236f2fc4e69fa9e7c61bf1fa2f41d4da72175b112d38c6cfda3304a8f97",
+      "alpha_bbox": [
+        63,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 4,
+      "path": "clips/rogue-ability-1/frames/frame-04.png",
+      "original_sha256": "c52b3000d035e1d65de5fd2bfdcdc2e37badd0f9b701fda6e3a5d45652e4598b",
+      "sha256_png": "3aa11d4448ed6311eef93ed0aab1907ed25995f2f735bc5b74f63884cb126314",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 5,
+      "path": "clips/rogue-ability-1/frames/frame-05.png",
+      "original_sha256": "b4094377f2460b7c357474748b52a6e95d1a38e8fca1af38e8407130c15cda97",
+      "sha256_png": "da9934f9bd1e9db1ee5b9b280e380dbb8c5840a41c7cd74cf44dc3ea2bd33c6b",
+      "alpha_bbox": [
+        63,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 6,
+      "path": "clips/rogue-ability-1/frames/frame-06.png",
+      "original_sha256": "a93a28129c2e9600f8a9a212fe1e70a184b0a148952f1fcde40026e4f0d3fe6b",
+      "sha256_png": "fe00d13589291f16cba1e8e0fece4c011a6f30a3f92c18aa6f8fd6af75d68a1d",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 7,
+      "path": "clips/rogue-ability-1/frames/frame-07.png",
+      "original_sha256": "0cc381c4e2e5a3e49e58392b0f46c3e89df06d3751b903bc6fec2694bcc3d6bd",
+      "sha256_png": "803c94f42584c138d423011fd8acedb00592c914965223d2dc71a411b6f91537",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 8,
+      "path": "clips/rogue-ability-1/frames/frame-08.png",
+      "original_sha256": "b5403f42edff1ddb2db94a7ba6088a8ffcc9e6f66ac01b9e4243dce48a5117b7",
+      "sha256_png": "4904f64418198d5ac61315594def57f475d3e8621e2a5c7a254661adb843960f",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 9,
+      "path": "clips/rogue-ability-1/frames/frame-09.png",
+      "original_sha256": "e95660b6d3724298c96c7e5fa88451d9591481d4f327c0de6658da0baf06b104",
+      "sha256_png": "e9724263d8ac7c8523089ae4eade4597220a7c5acd55092cbd64378fc35ec647",
+      "alpha_bbox": [
+        63,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 10,
+      "path": "clips/rogue-ability-1/frames/frame-10.png",
+      "original_sha256": "0ef9dd8685271b79922137fbc58d50d974bca6d99569e613dec77d0614c9a1c8",
+      "sha256_png": "b0f04cea2d32a4ca11181253fa3f08c5d999901340ddce599f8ef8010c020650",
+      "alpha_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 11,
+      "path": "clips/rogue-ability-1/frames/frame-11.png",
+      "original_sha256": "6afaf44edf67ceb1338fb508c782e50929287e65e7bf9479a9a677d0970610a8",
+      "sha256_png": "7426fdb4bcc657c638dea018a8b06ec841e0322d19b2428a4f73f4476c50fff9",
+      "alpha_bbox": [
+        62,
+        46,
+        186,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 12,
+      "path": "clips/rogue-ability-1/frames/frame-12.png",
+      "original_sha256": "52eea58175de99c215411ed3b57a7c4467808721aca04e9f70b5a0a9ecae0d1d",
+      "sha256_png": "e6477f0e68c6ea27f2ba6c0f7bfa738a2499e37bb160df849d9930e7dd8af07e",
+      "alpha_bbox": [
+        64,
+        49,
+        184,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 13,
+      "path": "clips/rogue-ability-1/frames/frame-13.png",
+      "original_sha256": "5e706b670398bf815a3d71fa3bb2a36a1e3a046ef5657f2c25599fcf17d349a9",
+      "sha256_png": "af3adde7d10ee8fb28c04909a053c807565046c679fbb6a1c119523fa87f6c6f",
+      "alpha_bbox": [
+        49,
+        51,
+        191,
+        195
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 14,
+      "path": "clips/rogue-ability-1/frames/frame-14.png",
+      "original_sha256": "d61be808f3a42d84fdd553867b576503e5970d4cee60741d6f7fa0742e7efc3b",
+      "sha256_png": "edc5376bb4a1398eaf87defebbdd06600812cb571e209958cb7742f8092084b0",
+      "alpha_bbox": [
+        52,
+        57,
+        224,
+        195
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 15,
+      "path": "clips/rogue-ability-1/frames/frame-15.png",
+      "original_sha256": "b1b494b9f1fd100179f97dd2b78e8f25e30aa733258f8e7aecea1c8503a0b1e9",
+      "sha256_png": "b979e5a3fca2f6e0e8e990c12fdf06a53417b2a9346629e41aa1123b9dbfb362",
+      "alpha_bbox": [
+        79,
+        57,
+        221,
+        195
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 16,
+      "path": "clips/rogue-ability-1/frames/frame-16.png",
+      "original_sha256": "f27a1d9e8775ce94b12e4b941cecfadbcf892dc8fe271cd1f2637374bed5d3c6",
+      "sha256_png": "a48ab7acf49608588a3afab80ebbb0fd20508e888a95c1fc779a135bd3a33c12",
+      "alpha_bbox": [
+        81,
+        58,
+        221,
+        195
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 17,
+      "path": "clips/rogue-ability-1/frames/frame-17.png",
+      "original_sha256": "9db23e4ef20b7d5f2e56647697286b2dcb7c940fbd5ec9448ca8988cdc220a21",
+      "sha256_png": "4b14e775f41cc8b71a0590305bcb53ea18c4798b0e880c7dd261464785edb10e",
+      "alpha_bbox": [
+        81,
+        58,
+        221,
+        195
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 18,
+      "path": "clips/rogue-ability-1/frames/frame-18.png",
+      "original_sha256": "b441c0763ebcd59c67474307cc5fb1c1bb478aee50fef3822d2d58215704af2b",
+      "sha256_png": "ffed95a63e7c8a00864bb34b1d4c2e7a343e5a01089b1de08ee1b6f1a62bcba1",
+      "alpha_bbox": [
+        81,
+        58,
+        221,
+        195
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 19,
+      "path": "clips/rogue-ability-1/frames/frame-19.png",
+      "original_sha256": "166cfd9cfc0674820941caef25d9446e76dc4cb7119b3599059e8e7b17b00fae",
+      "sha256_png": "48216f223b0ddf2636b37548b428482c951ec2320e7ccdabf40cf78489175c8f",
+      "alpha_bbox": [
+        79,
+        56,
+        207,
+        195
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 20,
+      "path": "clips/rogue-ability-1/frames/frame-20.png",
+      "original_sha256": "73b179a645cf4cf203b6ec9bcdf82d30d156e57e9e265824bf34c705a3cebc93",
+      "sha256_png": "e6b014fe41ed3189ef69e6d85ad686027b64bf82f2c533a675ca4bb3b8c757c2",
+      "alpha_bbox": [
+        80,
+        53,
+        195,
+        195
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 21,
+      "path": "clips/rogue-ability-1/frames/frame-21.png",
+      "original_sha256": "3b6e021c1389f4f7ca2c5030e93263250916c2dd89c547c3969b468269bedb6e",
+      "sha256_png": "c1e9a868e58a83b4dff54ea8041c5140b7f798d5e880432f02414ad8f03d1781",
+      "alpha_bbox": [
+        83,
+        50,
+        199,
+        195
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 22,
+      "path": "clips/rogue-ability-1/frames/frame-22.png",
+      "original_sha256": "aae9fe4898946d0cd063b9a1f52dab81f1b22133cf80d070b68269354db748b3",
+      "sha256_png": "a020df12a7ac421de11c259468d9117291c47640451c5b0d89d43d3d6230074b",
+      "alpha_bbox": [
+        80,
+        47,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 23,
+      "path": "clips/rogue-ability-1/frames/frame-23.png",
+      "original_sha256": "001993b7b28a3c11e803fd850076442f6a356f134431ae2907fa2e7f8c0e537c",
+      "sha256_png": "7697b578fe0da39982baac63186d4227ada985e10f924ebf2e23265aa75f9b14",
+      "alpha_bbox": [
+        76,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 24,
+      "path": "clips/rogue-ability-1/frames/frame-24.png",
+      "original_sha256": "c27f3e4d25800aba15d91dbd240e7328ffa21f472f1c3eb48ed7bb5e90f98b35",
+      "sha256_png": "3680748fa021db32b2efc628ae02678c95018b3490c849025438ede655861588",
+      "alpha_bbox": [
+        66,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 25,
+      "path": "clips/rogue-ability-1/frames/frame-25.png",
+      "original_sha256": "b9c386f22dfb45c86561153242e1d3a21a6e272fc226d207ef118842a59e1945",
+      "sha256_png": "e6070234cc986d2fb3e95dc585042c77351cec2ed6516bc363e4ae70d1145d0d",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 26,
+      "path": "clips/rogue-ability-1/frames/frame-26.png",
+      "original_sha256": "e11c47627e2f77fa70f2ebfb6aa8eda83e8f388206472dfda003707229d36c90",
+      "sha256_png": "f8cb9fc0cfa787fb5e2234a2f61aa43eca014eacc40780267dbdf4734a742329",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 27,
+      "path": "clips/rogue-ability-1/frames/frame-27.png",
+      "original_sha256": "bb24c267cebd9c3a6b7cab634f8c1a98018af452a8dbf0cb7a11b9718e47865d",
+      "sha256_png": "abd41648d669dadd8ee3e55e09027cc2724d5221963728246cf2bd68d99fe6dc",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 28,
+      "path": "clips/rogue-ability-1/frames/frame-28.png",
+      "original_sha256": "2e07205a56290a63218fc2f172bcd9d4816359ff2a68738042ad8887a7120438",
+      "sha256_png": "bfc4f1a9c3ced1c4dff1d44ff1b33dba26fbd6e082e137e1da707bc569f6a418",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 29,
+      "path": "clips/rogue-ability-1/frames/frame-29.png",
+      "original_sha256": "8cfae3fc3d994c1d2b8be9af469b58dbbe258a79088181f8d9ee19fc249f1e64",
+      "sha256_png": "38767f213e4ac4f250e9d9be652b0e6943ed6f6d3849439c26607bddaea78555",
+      "alpha_bbox": [
+        63,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 30,
+      "path": "clips/rogue-ability-1/frames/frame-30.png",
+      "original_sha256": "85afd399e05c31bd2ec903be68e2823daf0c81a8622f2b1a9b20873c76fdbfed",
+      "sha256_png": "42749a450b3300e10bdab18710c3e2a4e298f490e535f89578d06c51d7017223",
+      "alpha_bbox": [
+        61,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 31,
+      "path": "clips/rogue-ability-1/frames/frame-31.png",
+      "original_sha256": "6981eb4bc85c2b9087c7c0651d21f12652bc8097e30e3e5142ee4d7d0e914a72",
+      "sha256_png": "5a565a498a6a826fda90e3b2f9e7d06d61e20fe81f390fc8e032f2b745f5fb0c",
+      "alpha_bbox": [
+        59,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 32,
+      "path": "clips/rogue-ability-1/frames/frame-32.png",
+      "original_sha256": "941f19bf16ad318fb91aa80f64afaa2a1d444e95ab5137087928f3a2cacb3341",
+      "sha256_png": "66d2a7764980a194c3ce9ad9d8ac49eb040ac6148afacd1ce01723ddfc084aff",
+      "alpha_bbox": [
+        60,
+        45,
+        200,
+        197
+      ],
+      "palette_verified": true
+    }
+  ],
+  "source_provider": "PixelLab",
+  "derivation": "shared deterministic RGB palette transfer; original animation retained",
+  "acceptance": "Palette direction selected; exact transfer result awaits visual acceptance",
+  "review_notes": [],
+  "filmstrip": "clips/rogue-ability-1/filmstrip.png",
+  "preview_gif": "clips/rogue-ability-1/preview.gif",
+  "palette_verified": true,
+  "source_job_id": "ddc8ce47-0462-45be-8304-fc804f59dad3",
+  "source_endpoint": "animate-pixminimax",
+  "source_seed": 20261124407,
+  "source_prompt": "Animate the exact whole-body reference with its equipment intact. Preserve compact proportions, black eyes, face, costume, palette and pixel clusters. Fixed camera and facing; no zoom, turn, redesign, gore, ground, shadow or duplicate weapons. Entire figure and gear remain inside 8px canvas margins. Draw the two daggers back, make a quick controlled one-two slashing combination toward screen right, follow through with torso and scarf, then recover to the original lowered dagger stance. Compact controlled motion, clear anticipation and soft recovery.",
+  "source_provider_status": "completed"
+}

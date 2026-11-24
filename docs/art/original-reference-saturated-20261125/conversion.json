@@ -1,0 +1,11 @@
+{
+	"collision_resolutions": 5447,
+	"images_written": 1490,
+	"largest_collision_radius": 3,
+	"lut_sha256": "81c96cd9d35f159ec8a8242f48c42baf6a98ce8a543360080aaa354f704f0376",
+	"models_only": false,
+	"profile_sha256": "e6389c80488b545a8c42e18658a069570bc6bbf0d481518f962493e2fbf1b219",
+	"runtime_integration": false,
+	"unique_output_rgb": 38967,
+	"unique_source_rgb": 38967
+}

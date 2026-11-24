@@ -1,0 +1,17 @@
+{
+  "base_commit": "e88a31e5654321d9a94df806adbb8272e18fe100",
+  "handoff_chars_before": 2398,
+  "handoff_chars_after": 2467,
+  "archive": {
+    "archive": "docs/CODEX_HANDOFF.history-20261125-2.md",
+    "sha256": "cd271d2d0f46ee135fcbd1e8324f1d2fd34aa98c4d3c1641b67e3d2bedeb418f",
+    "bytes": 3519,
+    "handoff_chars_before": 2398
+  },
+  "links_verified": true,
+  "runtime_diff_empty": true,
+  "independent_review": "APPROVE conversion and gallery",
+  "palette_acceptance": "exact result awaits user review",
+  "browser_qa": "not run; file URL policy restriction",
+  "full_core_manual_f5_editor_dpi_performance": "not run"
+}

@@ -1,0 +1,1109 @@
+{
+  "key": "archer-ability-3",
+  "id": "archer",
+  "kind": "ability",
+  "variant": 3,
+  "name_ru": "Лучница",
+  "ability_title": "Выстрел из лука",
+  "frame_count": 32,
+  "expected_frames": 33,
+  "input": "models/archer/input-256.png",
+  "loop": false,
+  "return_to_first": true,
+  "subject_description": "a compact female archer in an olive green hood, red braid, brown boots, bow and quiver",
+  "initial_pose": "standing with bow lowered",
+  "direction": "south-east",
+  "view": "low top-down",
+  "review_notes": [
+    "Стрела достигает правого края кадра 19 и обрезается; внешнего летящего снаряда в задании не было."
+  ],
+  "status": "completed",
+  "provider": "local_palette_transfer",
+  "actual_frames": 33,
+  "canvas": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    200
+  ],
+  "durations_ms": [
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    700
+  ],
+  "first_frame_alpha_differing_pixels": 0,
+  "first_frame_visible_rgba_differing_pixels": 0,
+  "preview_gif_loop": true,
+  "integration": false,
+  "original_input": "../original-reference-animation-20261124/models/archer/input-256.png",
+  "original_frames": [
+    {
+      "index": 0,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-00.png",
+      "sha256_raw_png": "ff8f763ea03fdd3ddeb6319783e61bc6d4049de6759c9a7c653635e3f0837071",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 1,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-01.png",
+      "sha256_raw_png": "a7b4e7dd6fd77d4cc737f6674caf526ab65e8e3ce6bbd3a915e7e705284188cd",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 2,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-02.png",
+      "sha256_raw_png": "a7b4e7dd6fd77d4cc737f6674caf526ab65e8e3ce6bbd3a915e7e705284188cd",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 3,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-03.png",
+      "sha256_raw_png": "a7b4e7dd6fd77d4cc737f6674caf526ab65e8e3ce6bbd3a915e7e705284188cd",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 4,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-04.png",
+      "sha256_raw_png": "a7b4e7dd6fd77d4cc737f6674caf526ab65e8e3ce6bbd3a915e7e705284188cd",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 5,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-05.png",
+      "sha256_raw_png": "a7b4e7dd6fd77d4cc737f6674caf526ab65e8e3ce6bbd3a915e7e705284188cd",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 6,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-06.png",
+      "sha256_raw_png": "a7b4e7dd6fd77d4cc737f6674caf526ab65e8e3ce6bbd3a915e7e705284188cd",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 7,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-07.png",
+      "sha256_raw_png": "a7b4e7dd6fd77d4cc737f6674caf526ab65e8e3ce6bbd3a915e7e705284188cd",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 8,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-08.png",
+      "sha256_raw_png": "371708bc48212c6ba0ecbf6446f896b5459fb822b825f61632bcb8f037af951b",
+      "alpha_bbox": [
+        68,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        68,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 9,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-09.png",
+      "sha256_raw_png": "e3155049bd4678d0c5008305fce2dd34c047924753909639e98a684888eae982",
+      "alpha_bbox": [
+        71,
+        38,
+        196,
+        197
+      ],
+      "visible_bbox": [
+        71,
+        38,
+        196,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 10,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-10.png",
+      "sha256_raw_png": "dd626540d11487889c659ca0f4ae889d838d191225fccc1923780ff416089682",
+      "alpha_bbox": [
+        73,
+        38,
+        202,
+        197
+      ],
+      "visible_bbox": [
+        73,
+        38,
+        202,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 11,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-11.png",
+      "sha256_raw_png": "62bdecd9906a430e13295dd3ad3221663de998a9e968e653c163c197002c6fd3",
+      "alpha_bbox": [
+        73,
+        38,
+        240,
+        197
+      ],
+      "visible_bbox": [
+        73,
+        38,
+        240,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 12,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-12.png",
+      "sha256_raw_png": "da8601f9e7ed48c949f3b914ab69e2e5113e6849d8b0fba40998e9e71602f7d2",
+      "alpha_bbox": [
+        70,
+        39,
+        225,
+        197
+      ],
+      "visible_bbox": [
+        70,
+        39,
+        225,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 13,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-13.png",
+      "sha256_raw_png": "5e370381ac80208cfd58c563a33fb86a0ed167a4d70b1df8d7f618267121b403",
+      "alpha_bbox": [
+        68,
+        39,
+        211,
+        197
+      ],
+      "visible_bbox": [
+        68,
+        39,
+        211,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 14,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-14.png",
+      "sha256_raw_png": "7fd64ea0009092e9aea1ea8d498eb16a68f5cc99ed9e6491726d83f9d6d83168",
+      "alpha_bbox": [
+        66,
+        40,
+        202,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        40,
+        202,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 15,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-15.png",
+      "sha256_raw_png": "fc5fdcf1be45f5e04996738a0d6171f5f1ac3e58b074faa44df03bcc353d6c3b",
+      "alpha_bbox": [
+        66,
+        40,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        40,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 16,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-16.png",
+      "sha256_raw_png": "f36fde9a99420caf12d0e5fb7a8fc77000b9df982b46c57ef1b6b07b674bf5c8",
+      "alpha_bbox": [
+        66,
+        40,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        40,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 17,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-17.png",
+      "sha256_raw_png": "95df337627e835e521fdf087a962bfc2937f5099e44848e77a98211dac685048",
+      "alpha_bbox": [
+        66,
+        40,
+        200,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        40,
+        200,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 18,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-18.png",
+      "sha256_raw_png": "2c2041781cdbff6c47fb0fc462e8a28331c90a7b1f0cf63a464d035b629d2465",
+      "alpha_bbox": [
+        63,
+        40,
+        189,
+        197
+      ],
+      "visible_bbox": [
+        63,
+        40,
+        189,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 19,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-19.png",
+      "sha256_raw_png": "b5b5ae7b487f66ef15f0e5d14769cdac7f680d57c99df78ce427e143f1d7120c",
+      "alpha_bbox": [
+        67,
+        39,
+        256,
+        197
+      ],
+      "visible_bbox": [
+        67,
+        39,
+        256,
+        197
+      ],
+      "touches_canvas_edge": true
+    },
+    {
+      "index": 20,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-20.png",
+      "sha256_raw_png": "f4bf5b698949d06c6f0d4c1d0408618ed1d2888a6e1a6f83e53d1e74a92375a8",
+      "alpha_bbox": [
+        64,
+        39,
+        198,
+        197
+      ],
+      "visible_bbox": [
+        64,
+        39,
+        198,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 21,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-21.png",
+      "sha256_raw_png": "fc4e4511b5bebb9358ec1398cd36db8c3e3ccd8d99c70847240e5f04571c149e",
+      "alpha_bbox": [
+        61,
+        39,
+        196,
+        197
+      ],
+      "visible_bbox": [
+        61,
+        39,
+        196,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 22,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-22.png",
+      "sha256_raw_png": "6da151f9516003c2c7975ee61211eecca36270849d538a32e8d3089d43e15680",
+      "alpha_bbox": [
+        60,
+        39,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        60,
+        39,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 23,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-23.png",
+      "sha256_raw_png": "0ce01f80560205e8d9b04780e9612980c8fff0d4f5b0b9d4cbd5162184cdbd3b",
+      "alpha_bbox": [
+        64,
+        38,
+        192,
+        197
+      ],
+      "visible_bbox": [
+        64,
+        38,
+        192,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 24,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-24.png",
+      "sha256_raw_png": "fe066ba90e71f37c23a9de9771f1f6089a14f23a5655dda667bb3ddc1cb9b686",
+      "alpha_bbox": [
+        67,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        67,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 25,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-25.png",
+      "sha256_raw_png": "a9546ceb475828edc0f55e9fc7f8269ec07b9a8ee0255f78cb6de0a4f5ade316",
+      "alpha_bbox": [
+        67,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        67,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 26,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-26.png",
+      "sha256_raw_png": "c28edf027284609ae14cb8e6e00eed30f760b3e008a360971d968f6a14ba2023",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 27,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-27.png",
+      "sha256_raw_png": "c28edf027284609ae14cb8e6e00eed30f760b3e008a360971d968f6a14ba2023",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 28,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-28.png",
+      "sha256_raw_png": "c28edf027284609ae14cb8e6e00eed30f760b3e008a360971d968f6a14ba2023",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 29,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-29.png",
+      "sha256_raw_png": "c28edf027284609ae14cb8e6e00eed30f760b3e008a360971d968f6a14ba2023",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 30,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-30.png",
+      "sha256_raw_png": "c28edf027284609ae14cb8e6e00eed30f760b3e008a360971d968f6a14ba2023",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 31,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-31.png",
+      "sha256_raw_png": "c28edf027284609ae14cb8e6e00eed30f760b3e008a360971d968f6a14ba2023",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 32,
+      "path": "../original-reference-animation-20261124/pixellab/archer-ability-3/frames/frame-32.png",
+      "sha256_raw_png": "c28edf027284609ae14cb8e6e00eed30f760b3e008a360971d968f6a14ba2023",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    }
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "path": "clips/archer-ability-3/frames/frame-00.png",
+      "original_sha256": "ff8f763ea03fdd3ddeb6319783e61bc6d4049de6759c9a7c653635e3f0837071",
+      "sha256_png": "53d5a23eed70a9baf2cac02fd1ba39f98197836d7aa1645697adc84f4b04ecbf",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 1,
+      "path": "clips/archer-ability-3/frames/frame-01.png",
+      "original_sha256": "a7b4e7dd6fd77d4cc737f6674caf526ab65e8e3ce6bbd3a915e7e705284188cd",
+      "sha256_png": "ade2630fd8c3906cf0be76e90918a37941ceae7dec70add0490a2c9c41c91ac2",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 2,
+      "path": "clips/archer-ability-3/frames/frame-02.png",
+      "original_sha256": "a7b4e7dd6fd77d4cc737f6674caf526ab65e8e3ce6bbd3a915e7e705284188cd",
+      "sha256_png": "ade2630fd8c3906cf0be76e90918a37941ceae7dec70add0490a2c9c41c91ac2",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 3,
+      "path": "clips/archer-ability-3/frames/frame-03.png",
+      "original_sha256": "a7b4e7dd6fd77d4cc737f6674caf526ab65e8e3ce6bbd3a915e7e705284188cd",
+      "sha256_png": "ade2630fd8c3906cf0be76e90918a37941ceae7dec70add0490a2c9c41c91ac2",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 4,
+      "path": "clips/archer-ability-3/frames/frame-04.png",
+      "original_sha256": "a7b4e7dd6fd77d4cc737f6674caf526ab65e8e3ce6bbd3a915e7e705284188cd",
+      "sha256_png": "ade2630fd8c3906cf0be76e90918a37941ceae7dec70add0490a2c9c41c91ac2",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 5,
+      "path": "clips/archer-ability-3/frames/frame-05.png",
+      "original_sha256": "a7b4e7dd6fd77d4cc737f6674caf526ab65e8e3ce6bbd3a915e7e705284188cd",
+      "sha256_png": "ade2630fd8c3906cf0be76e90918a37941ceae7dec70add0490a2c9c41c91ac2",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 6,
+      "path": "clips/archer-ability-3/frames/frame-06.png",
+      "original_sha256": "a7b4e7dd6fd77d4cc737f6674caf526ab65e8e3ce6bbd3a915e7e705284188cd",
+      "sha256_png": "ade2630fd8c3906cf0be76e90918a37941ceae7dec70add0490a2c9c41c91ac2",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 7,
+      "path": "clips/archer-ability-3/frames/frame-07.png",
+      "original_sha256": "a7b4e7dd6fd77d4cc737f6674caf526ab65e8e3ce6bbd3a915e7e705284188cd",
+      "sha256_png": "ade2630fd8c3906cf0be76e90918a37941ceae7dec70add0490a2c9c41c91ac2",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 8,
+      "path": "clips/archer-ability-3/frames/frame-08.png",
+      "original_sha256": "371708bc48212c6ba0ecbf6446f896b5459fb822b825f61632bcb8f037af951b",
+      "sha256_png": "cba532a3d3b2f1d107b6cd815b082be12f39d698ba3daabd5c69b3353727b4ef",
+      "alpha_bbox": [
+        68,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 9,
+      "path": "clips/archer-ability-3/frames/frame-09.png",
+      "original_sha256": "e3155049bd4678d0c5008305fce2dd34c047924753909639e98a684888eae982",
+      "sha256_png": "303fbb9b3be6f15338cc2200a32ef09ed9c988d48124d5e8076ad6bb7b96ad2f",
+      "alpha_bbox": [
+        71,
+        38,
+        196,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 10,
+      "path": "clips/archer-ability-3/frames/frame-10.png",
+      "original_sha256": "dd626540d11487889c659ca0f4ae889d838d191225fccc1923780ff416089682",
+      "sha256_png": "8de140d15f467ad8922115425bde4b357bd08d8efc03a5cbd73596464777c584",
+      "alpha_bbox": [
+        73,
+        38,
+        202,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 11,
+      "path": "clips/archer-ability-3/frames/frame-11.png",
+      "original_sha256": "62bdecd9906a430e13295dd3ad3221663de998a9e968e653c163c197002c6fd3",
+      "sha256_png": "0f2db332930a46e36f2e21184ef99b7099419b90be4e6d0f5bdf886fe685e251",
+      "alpha_bbox": [
+        73,
+        38,
+        240,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 12,
+      "path": "clips/archer-ability-3/frames/frame-12.png",
+      "original_sha256": "da8601f9e7ed48c949f3b914ab69e2e5113e6849d8b0fba40998e9e71602f7d2",
+      "sha256_png": "e972c2a2ce4ffe2f9010df790e172e0ddb1067cb39d2d31209f8f361c666d8d8",
+      "alpha_bbox": [
+        70,
+        39,
+        225,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 13,
+      "path": "clips/archer-ability-3/frames/frame-13.png",
+      "original_sha256": "5e370381ac80208cfd58c563a33fb86a0ed167a4d70b1df8d7f618267121b403",
+      "sha256_png": "d07985cc2dffb091cdd6a16d715b1efb0f4957ac655f5e182686d5b8f900b5ec",
+      "alpha_bbox": [
+        68,
+        39,
+        211,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 14,
+      "path": "clips/archer-ability-3/frames/frame-14.png",
+      "original_sha256": "7fd64ea0009092e9aea1ea8d498eb16a68f5cc99ed9e6491726d83f9d6d83168",
+      "sha256_png": "b026417b42f2972f1baed0a12ed56de094f3de27cd32c703542ff24061e22f1b",
+      "alpha_bbox": [
+        66,
+        40,
+        202,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 15,
+      "path": "clips/archer-ability-3/frames/frame-15.png",
+      "original_sha256": "fc5fdcf1be45f5e04996738a0d6171f5f1ac3e58b074faa44df03bcc353d6c3b",
+      "sha256_png": "3f6c55394651aab05f5edb951003bcf7c81399669585e7eaad8cc0f04297fd5e",
+      "alpha_bbox": [
+        66,
+        40,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 16,
+      "path": "clips/archer-ability-3/frames/frame-16.png",
+      "original_sha256": "f36fde9a99420caf12d0e5fb7a8fc77000b9df982b46c57ef1b6b07b674bf5c8",
+      "sha256_png": "22c132ccd5be8674f7f66a589c0cba67d54e4d8993a744c2635e2468d16a0dbd",
+      "alpha_bbox": [
+        66,
+        40,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 17,
+      "path": "clips/archer-ability-3/frames/frame-17.png",
+      "original_sha256": "95df337627e835e521fdf087a962bfc2937f5099e44848e77a98211dac685048",
+      "sha256_png": "48e0a69314f427e7742c23f7ced399a142a15179845af4768bb63eb2fd25926f",
+      "alpha_bbox": [
+        66,
+        40,
+        200,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 18,
+      "path": "clips/archer-ability-3/frames/frame-18.png",
+      "original_sha256": "2c2041781cdbff6c47fb0fc462e8a28331c90a7b1f0cf63a464d035b629d2465",
+      "sha256_png": "cb70374e9d8ca879586678c1db1eb62160b66c68ca377b37ce61e8a3141c2550",
+      "alpha_bbox": [
+        63,
+        40,
+        189,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 19,
+      "path": "clips/archer-ability-3/frames/frame-19.png",
+      "original_sha256": "b5b5ae7b487f66ef15f0e5d14769cdac7f680d57c99df78ce427e143f1d7120c",
+      "sha256_png": "ecac89084e26f222a79ae1e9fb146f267b8aad6d2e8e4bd929f17733c5185268",
+      "alpha_bbox": [
+        67,
+        39,
+        256,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 20,
+      "path": "clips/archer-ability-3/frames/frame-20.png",
+      "original_sha256": "f4bf5b698949d06c6f0d4c1d0408618ed1d2888a6e1a6f83e53d1e74a92375a8",
+      "sha256_png": "04d2ec76e37f34aa71067285834c9a0fb99e06214aa0bc89c9f368e0a0e24166",
+      "alpha_bbox": [
+        64,
+        39,
+        198,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 21,
+      "path": "clips/archer-ability-3/frames/frame-21.png",
+      "original_sha256": "fc4e4511b5bebb9358ec1398cd36db8c3e3ccd8d99c70847240e5f04571c149e",
+      "sha256_png": "c8a16f2152b8944adbadd2385680304313b2bff393afd74b96732ed4962a5745",
+      "alpha_bbox": [
+        61,
+        39,
+        196,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 22,
+      "path": "clips/archer-ability-3/frames/frame-22.png",
+      "original_sha256": "6da151f9516003c2c7975ee61211eecca36270849d538a32e8d3089d43e15680",
+      "sha256_png": "557869d4768f351bb8bdc883bd919efe8b8349a2da7834b42fb17a847e68a54d",
+      "alpha_bbox": [
+        60,
+        39,
+        194,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 23,
+      "path": "clips/archer-ability-3/frames/frame-23.png",
+      "original_sha256": "0ce01f80560205e8d9b04780e9612980c8fff0d4f5b0b9d4cbd5162184cdbd3b",
+      "sha256_png": "e7f740654b1506359bbaec0a7f3d648a562b945c526a40f6c9dd2e95c570a525",
+      "alpha_bbox": [
+        64,
+        38,
+        192,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 24,
+      "path": "clips/archer-ability-3/frames/frame-24.png",
+      "original_sha256": "fe066ba90e71f37c23a9de9771f1f6089a14f23a5655dda667bb3ddc1cb9b686",
+      "sha256_png": "b6bb16998cda7679aebf4728509e2b58afeff5581543d9f6d17f2dd917c4e8fe",
+      "alpha_bbox": [
+        67,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 25,
+      "path": "clips/archer-ability-3/frames/frame-25.png",
+      "original_sha256": "a9546ceb475828edc0f55e9fc7f8269ec07b9a8ee0255f78cb6de0a4f5ade316",
+      "sha256_png": "850763118367e490fd851eca2d9e6dcdff83004f7adca050e5189370e9287169",
+      "alpha_bbox": [
+        67,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 26,
+      "path": "clips/archer-ability-3/frames/frame-26.png",
+      "original_sha256": "c28edf027284609ae14cb8e6e00eed30f760b3e008a360971d968f6a14ba2023",
+      "sha256_png": "3b4081474e9b364376203b2a8d4069b954fe72a90f5ef1946aa71f24a9a70d77",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 27,
+      "path": "clips/archer-ability-3/frames/frame-27.png",
+      "original_sha256": "c28edf027284609ae14cb8e6e00eed30f760b3e008a360971d968f6a14ba2023",
+      "sha256_png": "3b4081474e9b364376203b2a8d4069b954fe72a90f5ef1946aa71f24a9a70d77",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 28,
+      "path": "clips/archer-ability-3/frames/frame-28.png",
+      "original_sha256": "c28edf027284609ae14cb8e6e00eed30f760b3e008a360971d968f6a14ba2023",
+      "sha256_png": "3b4081474e9b364376203b2a8d4069b954fe72a90f5ef1946aa71f24a9a70d77",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 29,
+      "path": "clips/archer-ability-3/frames/frame-29.png",
+      "original_sha256": "c28edf027284609ae14cb8e6e00eed30f760b3e008a360971d968f6a14ba2023",
+      "sha256_png": "3b4081474e9b364376203b2a8d4069b954fe72a90f5ef1946aa71f24a9a70d77",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 30,
+      "path": "clips/archer-ability-3/frames/frame-30.png",
+      "original_sha256": "c28edf027284609ae14cb8e6e00eed30f760b3e008a360971d968f6a14ba2023",
+      "sha256_png": "3b4081474e9b364376203b2a8d4069b954fe72a90f5ef1946aa71f24a9a70d77",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 31,
+      "path": "clips/archer-ability-3/frames/frame-31.png",
+      "original_sha256": "c28edf027284609ae14cb8e6e00eed30f760b3e008a360971d968f6a14ba2023",
+      "sha256_png": "3b4081474e9b364376203b2a8d4069b954fe72a90f5ef1946aa71f24a9a70d77",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 32,
+      "path": "clips/archer-ability-3/frames/frame-32.png",
+      "original_sha256": "c28edf027284609ae14cb8e6e00eed30f760b3e008a360971d968f6a14ba2023",
+      "sha256_png": "3b4081474e9b364376203b2a8d4069b954fe72a90f5ef1946aa71f24a9a70d77",
+      "alpha_bbox": [
+        66,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    }
+  ],
+  "source_provider": "PixelLab",
+  "derivation": "shared deterministic RGB palette transfer; original animation retained",
+  "acceptance": "Palette direction selected; exact transfer result awaits visual acceptance",
+  "filmstrip": "clips/archer-ability-3/filmstrip.png",
+  "preview_gif": "clips/archer-ability-3/preview.gif",
+  "palette_verified": true,
+  "source_job_id": "5d4e9489-e6bf-4021-b8b1-8dd25e134bd3",
+  "source_endpoint": "animate-pixminimax",
+  "source_seed": 20261124209,
+  "source_prompt": "Animate the exact whole-body reference with its equipment intact. Preserve compact proportions, black eyes, face, costume, palette and pixel clusters. Fixed camera and facing; no zoom, turn, redesign, gore, ground, shadow or duplicate weapons. Entire figure and gear remain inside 8px canvas margins. Raise the bow toward screen right, draw the string with clear anticipation, release one shot without a travelling projectile, let the bow arm settle and return to the original pose. Quicker action, brief held emphasis, then gentle settle and recovery.",
+  "source_provider_status": "completed"
+}

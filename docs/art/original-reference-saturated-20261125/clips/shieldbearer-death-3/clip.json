@@ -1,0 +1,1109 @@
+{
+  "key": "shieldbearer-death-3",
+  "id": "shieldbearer",
+  "kind": "death",
+  "variant": 3,
+  "name_ru": "Щитоносец",
+  "ability_title": "Поднять щиты",
+  "frame_count": 32,
+  "expected_frames": 33,
+  "input": "models/shieldbearer/input-256.png",
+  "loop": false,
+  "return_to_first": false,
+  "subject_description": "a compact helmeted knight with blue cloth, wooden shield and short sword",
+  "initial_pose": "standing with shield forward and sword lowered",
+  "direction": "south-east",
+  "view": "low top-down",
+  "review_notes": [
+    "Падение получилось на спину, а не вперёд, как было задано."
+  ],
+  "status": "completed",
+  "provider": "local_palette_transfer",
+  "actual_frames": 33,
+  "canvas": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    200
+  ],
+  "durations_ms": [
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    1500
+  ],
+  "first_frame_alpha_differing_pixels": 0,
+  "first_frame_visible_rgba_differing_pixels": 0,
+  "preview_gif_loop": true,
+  "integration": false,
+  "original_input": "../original-reference-animation-20261124/models/shieldbearer/input-256.png",
+  "original_frames": [
+    {
+      "index": 0,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-00.png",
+      "sha256_raw_png": "fa3571e1ab113eefce82b67e0599d2e945193385e513587587d7ada39737eeba",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 1,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-01.png",
+      "sha256_raw_png": "d67610d5d752eb003f2eca97b5fb08532ff832e92648f7323dbc88649a9627f7",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 2,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-02.png",
+      "sha256_raw_png": "8a3e8b924b2920d11c9c832907f6eae2d70b759480ce821b16fdb1825baef986",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 3,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-03.png",
+      "sha256_raw_png": "5b7a12037c938371ac5ec91c9a4eda4b9a01c46fa05abb5fc00ce6d627bb7d84",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 4,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-04.png",
+      "sha256_raw_png": "0b133c817afb111a951356bf83287c7dd141ad2af98ecd8c1d6f0f7032e446a4",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 5,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-05.png",
+      "sha256_raw_png": "740c637ad9652c22e20a880cdf1de80b2efb0903825b0090d225407d8c625a0a",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 6,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-06.png",
+      "sha256_raw_png": "d782248d77557da914a581999e8eedcd91b17b36bbb273efde172c30c8cf651a",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 7,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-07.png",
+      "sha256_raw_png": "d70692d44319fb1094615dc16c0a53dbf7ef12e2bd82cbb5a6921447c7de558a",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 8,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-08.png",
+      "sha256_raw_png": "3e68dc3ed1f7796e143b17979b21261676f2a6e2d6eefb6e069651bc22c89dbf",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 9,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-09.png",
+      "sha256_raw_png": "186640de4f10cdb70071e48679e6099314f227f5c81cbdbf6ebc0b15b3bc483b",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 10,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-10.png",
+      "sha256_raw_png": "590d1feb997b4cb0710f2d4be47fe7d075ea9eb3aa276745e6ba2543a675c0ac",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 11,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-11.png",
+      "sha256_raw_png": "590d1feb997b4cb0710f2d4be47fe7d075ea9eb3aa276745e6ba2543a675c0ac",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 12,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-12.png",
+      "sha256_raw_png": "6e26df465c348bdff69bbda88870e4b5f3f05acc39a6ec3079313b50823e70c6",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 13,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-13.png",
+      "sha256_raw_png": "f087f54c733c35adcbafca85f25f915da737df3e8df79bb30b1c07922645a3b7",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 14,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-14.png",
+      "sha256_raw_png": "96025e79d63545e281f0fd1352ec841f05e9412cbae0f254fc27cfe76ec25e95",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 15,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-15.png",
+      "sha256_raw_png": "2798ff6bb8693977eef96337c887d5d8c0813cfdfd6c1e9104e6795ff4978d0c",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 16,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-16.png",
+      "sha256_raw_png": "dbcd23c107c38443ea03b219e47af021fbc86be4d69fe51979b0571c75d900e0",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 17,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-17.png",
+      "sha256_raw_png": "13ebbb2cd642b65fa02538eeee1ec78e83b43a9f3f008aeaf9e3f11fc8f2a8a5",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 18,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-18.png",
+      "sha256_raw_png": "f7d5e445150fb1d7525711601c0fcd59dc878032e9fab6769f84f18f1483f418",
+      "alpha_bbox": [
+        69,
+        34,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        69,
+        34,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 19,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-19.png",
+      "sha256_raw_png": "0311660c5efbf78aa5131257398dc938779d0a24d29b69b85b7cf3acc8b3ec4e",
+      "alpha_bbox": [
+        68,
+        34,
+        195,
+        197
+      ],
+      "visible_bbox": [
+        68,
+        34,
+        195,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 20,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-20.png",
+      "sha256_raw_png": "b88a6559033d421be2ef6dbb1648d002196fcfab57cf0859d0ec774e82f139db",
+      "alpha_bbox": [
+        68,
+        36,
+        194,
+        197
+      ],
+      "visible_bbox": [
+        68,
+        36,
+        194,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 21,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-21.png",
+      "sha256_raw_png": "a6e066c4d96667708fdbc2d09cbf6ce10310c350c1a2bda6299bc8ae4a62f53a",
+      "alpha_bbox": [
+        67,
+        37,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        67,
+        37,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 22,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-22.png",
+      "sha256_raw_png": "8d0be015182c4729de36b54fb30b3381bfb59fe55971fdb4d04bc95a08b4d04b",
+      "alpha_bbox": [
+        67,
+        38,
+        193,
+        197
+      ],
+      "visible_bbox": [
+        67,
+        38,
+        193,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 23,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-23.png",
+      "sha256_raw_png": "cabf5ad730b33dd610033b6316541ad824a4a2e418968af9e0e093b28d088f50",
+      "alpha_bbox": [
+        66,
+        39,
+        192,
+        197
+      ],
+      "visible_bbox": [
+        66,
+        39,
+        192,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 24,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-24.png",
+      "sha256_raw_png": "8805309aa22ecc154a308479e7620d78dc040239b2fa2662afd6d17311494e33",
+      "alpha_bbox": [
+        65,
+        40,
+        192,
+        197
+      ],
+      "visible_bbox": [
+        65,
+        40,
+        192,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 25,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-25.png",
+      "sha256_raw_png": "b9f2c9fbdea930fbf506a91de4076478eeda6f74eadc235f10608003ad33e6ce",
+      "alpha_bbox": [
+        65,
+        41,
+        191,
+        197
+      ],
+      "visible_bbox": [
+        65,
+        41,
+        191,
+        197
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 26,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-26.png",
+      "sha256_raw_png": "d0ad5778fffb4cb28cd44ca63d61e813a83f1855bcdedbd225e03e55d75636fd",
+      "alpha_bbox": [
+        58,
+        59,
+        201,
+        214
+      ],
+      "visible_bbox": [
+        58,
+        59,
+        201,
+        214
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 27,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-27.png",
+      "sha256_raw_png": "abd808e13cefb3cc6ceef1b4ede0b7f831229fef27640f4679ac68e27adea943",
+      "alpha_bbox": [
+        53,
+        96,
+        213,
+        219
+      ],
+      "visible_bbox": [
+        53,
+        96,
+        213,
+        219
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 28,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-28.png",
+      "sha256_raw_png": "ac6f21f74cfd5afaac9caf6f128c75ae52d999adb06118d798c744a5aef7637b",
+      "alpha_bbox": [
+        48,
+        120,
+        212,
+        222
+      ],
+      "visible_bbox": [
+        48,
+        120,
+        212,
+        222
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 29,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-29.png",
+      "sha256_raw_png": "e49f0a5694dd603fc2540fb5689bc504c3aa045a2f0f71e51eaec241e2dad2dc",
+      "alpha_bbox": [
+        45,
+        122,
+        213,
+        222
+      ],
+      "visible_bbox": [
+        45,
+        122,
+        213,
+        222
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 30,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-30.png",
+      "sha256_raw_png": "e71f08f2520b259cde4c035845d944cfe8e5bfcbda9a4c28005b5bc1817159e3",
+      "alpha_bbox": [
+        45,
+        122,
+        213,
+        222
+      ],
+      "visible_bbox": [
+        45,
+        122,
+        213,
+        222
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 31,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-31.png",
+      "sha256_raw_png": "1341972a1027de1f487996294bb1f4a0d8fc78cebede1565b7f300480c888c0d",
+      "alpha_bbox": [
+        45,
+        122,
+        213,
+        222
+      ],
+      "visible_bbox": [
+        45,
+        122,
+        213,
+        222
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 32,
+      "path": "../original-reference-animation-20261124/pixellab/shieldbearer-death-3/frames/frame-32.png",
+      "sha256_raw_png": "c4d8d220bed2e56184925aad59653f60cf072ca54dcf4436e1b17588e70a1c38",
+      "alpha_bbox": [
+        45,
+        122,
+        213,
+        222
+      ],
+      "visible_bbox": [
+        45,
+        122,
+        213,
+        222
+      ],
+      "touches_canvas_edge": false
+    }
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "path": "clips/shieldbearer-death-3/frames/frame-00.png",
+      "original_sha256": "fa3571e1ab113eefce82b67e0599d2e945193385e513587587d7ada39737eeba",
+      "sha256_png": "fb7294a2b6751f4ab94a0b12bc52af78f10db93315592c5492903079bb6539f7",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 1,
+      "path": "clips/shieldbearer-death-3/frames/frame-01.png",
+      "original_sha256": "d67610d5d752eb003f2eca97b5fb08532ff832e92648f7323dbc88649a9627f7",
+      "sha256_png": "ecb9d4a6f364cc3628011e5b1424a66b26d9560e9d34029627c5d811ee15131c",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 2,
+      "path": "clips/shieldbearer-death-3/frames/frame-02.png",
+      "original_sha256": "8a3e8b924b2920d11c9c832907f6eae2d70b759480ce821b16fdb1825baef986",
+      "sha256_png": "d12fd050cab1ffe2e45b77ca10fb764dc954c5cccb9dc35565b09edb8f6d697d",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 3,
+      "path": "clips/shieldbearer-death-3/frames/frame-03.png",
+      "original_sha256": "5b7a12037c938371ac5ec91c9a4eda4b9a01c46fa05abb5fc00ce6d627bb7d84",
+      "sha256_png": "cc1948ffa66cef4a7d402fa02df2ed5c575ae76240d7dbdfe1e0347b14ae279f",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 4,
+      "path": "clips/shieldbearer-death-3/frames/frame-04.png",
+      "original_sha256": "0b133c817afb111a951356bf83287c7dd141ad2af98ecd8c1d6f0f7032e446a4",
+      "sha256_png": "4b09bd578c3df4bfdac68214b4b465aae6ae11eea9c35c52d4121f5492676274",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 5,
+      "path": "clips/shieldbearer-death-3/frames/frame-05.png",
+      "original_sha256": "740c637ad9652c22e20a880cdf1de80b2efb0903825b0090d225407d8c625a0a",
+      "sha256_png": "1068d69b008f73b992347ff31ca924d526e9ad6cfc74d024ce50db30de52d7fe",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 6,
+      "path": "clips/shieldbearer-death-3/frames/frame-06.png",
+      "original_sha256": "d782248d77557da914a581999e8eedcd91b17b36bbb273efde172c30c8cf651a",
+      "sha256_png": "43f54f43d6dca4af45fce4dfc73f8e3b7d18e8e2c092fe9b6f468aa7d217c425",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 7,
+      "path": "clips/shieldbearer-death-3/frames/frame-07.png",
+      "original_sha256": "d70692d44319fb1094615dc16c0a53dbf7ef12e2bd82cbb5a6921447c7de558a",
+      "sha256_png": "7c1a316c7cf3e335bf89e8736727fe2fe162baef300c413d24fe71eeadc10820",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 8,
+      "path": "clips/shieldbearer-death-3/frames/frame-08.png",
+      "original_sha256": "3e68dc3ed1f7796e143b17979b21261676f2a6e2d6eefb6e069651bc22c89dbf",
+      "sha256_png": "d6f5d772dae9908d1a8d2c62deb019c916c17a34ca04b0380737617d7c5650ff",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 9,
+      "path": "clips/shieldbearer-death-3/frames/frame-09.png",
+      "original_sha256": "186640de4f10cdb70071e48679e6099314f227f5c81cbdbf6ebc0b15b3bc483b",
+      "sha256_png": "14f722fa288d6d2b1759a85c412baaaf162d758ae620670cb6a5cad452c44455",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 10,
+      "path": "clips/shieldbearer-death-3/frames/frame-10.png",
+      "original_sha256": "590d1feb997b4cb0710f2d4be47fe7d075ea9eb3aa276745e6ba2543a675c0ac",
+      "sha256_png": "88579eddd7dfce7dc51591451629b0ddc81a8e27d2a3d56e2c72a3675f4fc3fa",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 11,
+      "path": "clips/shieldbearer-death-3/frames/frame-11.png",
+      "original_sha256": "590d1feb997b4cb0710f2d4be47fe7d075ea9eb3aa276745e6ba2543a675c0ac",
+      "sha256_png": "88579eddd7dfce7dc51591451629b0ddc81a8e27d2a3d56e2c72a3675f4fc3fa",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 12,
+      "path": "clips/shieldbearer-death-3/frames/frame-12.png",
+      "original_sha256": "6e26df465c348bdff69bbda88870e4b5f3f05acc39a6ec3079313b50823e70c6",
+      "sha256_png": "ebe5c01ee71e2123ea599e2e40a075388ebe2fc80af6fb6a0c6cadfc5db308f7",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 13,
+      "path": "clips/shieldbearer-death-3/frames/frame-13.png",
+      "original_sha256": "f087f54c733c35adcbafca85f25f915da737df3e8df79bb30b1c07922645a3b7",
+      "sha256_png": "bf606ca64ca514c6a9e684c8e7172a762089224d3a2e1f066788813c0a3e762f",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 14,
+      "path": "clips/shieldbearer-death-3/frames/frame-14.png",
+      "original_sha256": "96025e79d63545e281f0fd1352ec841f05e9412cbae0f254fc27cfe76ec25e95",
+      "sha256_png": "835b7655ba792a4966a6229c5889f2d4c0129371b5e1eccb9e07e11d6c828a26",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 15,
+      "path": "clips/shieldbearer-death-3/frames/frame-15.png",
+      "original_sha256": "2798ff6bb8693977eef96337c887d5d8c0813cfdfd6c1e9104e6795ff4978d0c",
+      "sha256_png": "40415e0bdd79e9d2ba0b4f68e2c8b294753169920f933804ab1967c37508c369",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 16,
+      "path": "clips/shieldbearer-death-3/frames/frame-16.png",
+      "original_sha256": "dbcd23c107c38443ea03b219e47af021fbc86be4d69fe51979b0571c75d900e0",
+      "sha256_png": "520b732564ab6c96a4b303d02c6c097e870aedd4eba4537004ff7cf44aeb38fc",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 17,
+      "path": "clips/shieldbearer-death-3/frames/frame-17.png",
+      "original_sha256": "13ebbb2cd642b65fa02538eeee1ec78e83b43a9f3f008aeaf9e3f11fc8f2a8a5",
+      "sha256_png": "8d595904a61e29516f3db3ec724de67885e3cb5ed3edc02a416046bf68dc9fdd",
+      "alpha_bbox": [
+        69,
+        33,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 18,
+      "path": "clips/shieldbearer-death-3/frames/frame-18.png",
+      "original_sha256": "f7d5e445150fb1d7525711601c0fcd59dc878032e9fab6769f84f18f1483f418",
+      "sha256_png": "c0947efea19957d6ec86e8039987dde2452d1d7468f15cb7de7849501db90385",
+      "alpha_bbox": [
+        69,
+        34,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 19,
+      "path": "clips/shieldbearer-death-3/frames/frame-19.png",
+      "original_sha256": "0311660c5efbf78aa5131257398dc938779d0a24d29b69b85b7cf3acc8b3ec4e",
+      "sha256_png": "686e6bc36e0607efefd8ed7421ef48f4426bee0d4d1aa848d2d448b89a9a9b57",
+      "alpha_bbox": [
+        68,
+        34,
+        195,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 20,
+      "path": "clips/shieldbearer-death-3/frames/frame-20.png",
+      "original_sha256": "b88a6559033d421be2ef6dbb1648d002196fcfab57cf0859d0ec774e82f139db",
+      "sha256_png": "3149304cf428ba66f87814680d7fa1bd692b6a232efaa88268073bafb645fe3a",
+      "alpha_bbox": [
+        68,
+        36,
+        194,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 21,
+      "path": "clips/shieldbearer-death-3/frames/frame-21.png",
+      "original_sha256": "a6e066c4d96667708fdbc2d09cbf6ce10310c350c1a2bda6299bc8ae4a62f53a",
+      "sha256_png": "7ce6875c341f365c5c48a9f7cb90ed4b0d88dd66aa5a8e0f1d4757a636b595d9",
+      "alpha_bbox": [
+        67,
+        37,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 22,
+      "path": "clips/shieldbearer-death-3/frames/frame-22.png",
+      "original_sha256": "8d0be015182c4729de36b54fb30b3381bfb59fe55971fdb4d04bc95a08b4d04b",
+      "sha256_png": "da1f64f83004480d85daf4c79ace54d303193af69e1fb074711928cddf149d7b",
+      "alpha_bbox": [
+        67,
+        38,
+        193,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 23,
+      "path": "clips/shieldbearer-death-3/frames/frame-23.png",
+      "original_sha256": "cabf5ad730b33dd610033b6316541ad824a4a2e418968af9e0e093b28d088f50",
+      "sha256_png": "6cb4ed259703c8af12675c6fe74571055371000ce357b03c15b50e59749c9507",
+      "alpha_bbox": [
+        66,
+        39,
+        192,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 24,
+      "path": "clips/shieldbearer-death-3/frames/frame-24.png",
+      "original_sha256": "8805309aa22ecc154a308479e7620d78dc040239b2fa2662afd6d17311494e33",
+      "sha256_png": "654d7b8153b967fe88a9ed2b3d032ba24c4ddfa37334454cb2d2ee87ea5a0f1e",
+      "alpha_bbox": [
+        65,
+        40,
+        192,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 25,
+      "path": "clips/shieldbearer-death-3/frames/frame-25.png",
+      "original_sha256": "b9f2c9fbdea930fbf506a91de4076478eeda6f74eadc235f10608003ad33e6ce",
+      "sha256_png": "a0514ad1526f2c5a36ac2fc1f7dfebc69ba260be9193d9c641dc0689ac90ef10",
+      "alpha_bbox": [
+        65,
+        41,
+        191,
+        197
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 26,
+      "path": "clips/shieldbearer-death-3/frames/frame-26.png",
+      "original_sha256": "d0ad5778fffb4cb28cd44ca63d61e813a83f1855bcdedbd225e03e55d75636fd",
+      "sha256_png": "4aea050671626e08aae9e0f3911783e3e91290e72528caaee33580f97342648b",
+      "alpha_bbox": [
+        58,
+        59,
+        201,
+        214
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 27,
+      "path": "clips/shieldbearer-death-3/frames/frame-27.png",
+      "original_sha256": "abd808e13cefb3cc6ceef1b4ede0b7f831229fef27640f4679ac68e27adea943",
+      "sha256_png": "fa2a2c3e920a4c6ec2c0e19801f33c251fad030fbc50d3fb2f32f43307269cd8",
+      "alpha_bbox": [
+        53,
+        96,
+        213,
+        219
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 28,
+      "path": "clips/shieldbearer-death-3/frames/frame-28.png",
+      "original_sha256": "ac6f21f74cfd5afaac9caf6f128c75ae52d999adb06118d798c744a5aef7637b",
+      "sha256_png": "34b44adbafa8cee8a919ab32d27bafa18077c62cf204f3c3a770eeddee7ea939",
+      "alpha_bbox": [
+        48,
+        120,
+        212,
+        222
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 29,
+      "path": "clips/shieldbearer-death-3/frames/frame-29.png",
+      "original_sha256": "e49f0a5694dd603fc2540fb5689bc504c3aa045a2f0f71e51eaec241e2dad2dc",
+      "sha256_png": "9ac3bd27d0286118c091dabfdf6e7af8302122f307f6d703530b1dcf50e92c25",
+      "alpha_bbox": [
+        45,
+        122,
+        213,
+        222
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 30,
+      "path": "clips/shieldbearer-death-3/frames/frame-30.png",
+      "original_sha256": "e71f08f2520b259cde4c035845d944cfe8e5bfcbda9a4c28005b5bc1817159e3",
+      "sha256_png": "be1e3f33a2da072070686618552d5dfd1f967172d4bb1dc1b3e9dbaf8771886f",
+      "alpha_bbox": [
+        45,
+        122,
+        213,
+        222
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 31,
+      "path": "clips/shieldbearer-death-3/frames/frame-31.png",
+      "original_sha256": "1341972a1027de1f487996294bb1f4a0d8fc78cebede1565b7f300480c888c0d",
+      "sha256_png": "d575b930fb6cb67def9838b895034bb78a86cc755b204b003e2981312a7f1b8e",
+      "alpha_bbox": [
+        45,
+        122,
+        213,
+        222
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 32,
+      "path": "clips/shieldbearer-death-3/frames/frame-32.png",
+      "original_sha256": "c4d8d220bed2e56184925aad59653f60cf072ca54dcf4436e1b17588e70a1c38",
+      "sha256_png": "29e92aa349c2f450c411aa95a5c170b022a783d1f490228fa355819cf8649091",
+      "alpha_bbox": [
+        45,
+        122,
+        213,
+        222
+      ],
+      "palette_verified": true
+    }
+  ],
+  "source_provider": "PixelLab",
+  "derivation": "shared deterministic RGB palette transfer; original animation retained",
+  "acceptance": "Palette direction selected; exact transfer result awaits visual acceptance",
+  "filmstrip": "clips/shieldbearer-death-3/filmstrip.png",
+  "preview_gif": "clips/shieldbearer-death-3/preview.gif",
+  "palette_verified": true,
+  "source_job_id": "eade7dd0-bc6d-42eb-a437-e831c54dc11e",
+  "source_endpoint": "animate-pixminimax",
+  "source_seed": 20261124106,
+  "source_prompt": "Animate the exact whole-body reference with its equipment intact. Preserve compact proportions, black eyes, face, costume, palette and pixel clusters. Fixed camera and facing; no zoom, turn, redesign, gore, ground, shadow or duplicate weapons. Entire figure and gear remain inside 8px canvas margins. One death: shoulders sag, knees give way, body collapses forward and ends prone near the original feet. End lying down, not kneeling, completely still. No recovery or loop.",
+  "source_provider_status": "completed"
+}

@@ -1,0 +1,1109 @@
+{
+  "key": "mage-death-3",
+  "id": "mage",
+  "kind": "death",
+  "variant": 3,
+  "name_ru": "Маг",
+  "ability_title": "Заклинание",
+  "frame_count": 32,
+  "expected_frames": 33,
+  "input": "models/mage/input-256.png",
+  "loop": false,
+  "return_to_first": false,
+  "subject_description": "a compact elderly gray haired bearded wizard in a blue robe with wooden blue-gem staff",
+  "initial_pose": "standing with staff upright and free hand lowered",
+  "direction": "south-east",
+  "view": "low top-down",
+  "review_notes": [
+    "PixelLab добавил красную лужу под персонажем вопреки заданию без крови и нарисованного пола."
+  ],
+  "status": "completed",
+  "provider": "local_palette_transfer",
+  "actual_frames": 33,
+  "canvas": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    200
+  ],
+  "durations_ms": [
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    1500
+  ],
+  "first_frame_alpha_differing_pixels": 0,
+  "first_frame_visible_rgba_differing_pixels": 0,
+  "preview_gif_loop": true,
+  "integration": false,
+  "original_input": "../original-reference-animation-20261124/models/mage/input-256.png",
+  "original_frames": [
+    {
+      "index": 0,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-00.png",
+      "sha256_raw_png": "9dfbc84c253caa067882057e6e3e2b289ed8b0f700082062332200338a86f8a3",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 1,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-01.png",
+      "sha256_raw_png": "7b9db1431b762a406d6b97e7f0f0d819eabfbb851ab4eb9ea76d32e4436823cb",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 2,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-02.png",
+      "sha256_raw_png": "f906c31f831603360011529a0e5f7287a1c6a3d5ae5c031e7c20886a25f89b28",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        201
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        201
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 3,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-03.png",
+      "sha256_raw_png": "fc730a43384686ccb7afbdd65b302fa40982587f45f4aab6f96ea540abc972c3",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        211
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        211
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 4,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-04.png",
+      "sha256_raw_png": "417faf42d183a90082ef321a1a5f97dd0bc27821b0f92df864783fa8f5ebbbc5",
+      "alpha_bbox": [
+        63,
+        21,
+        198,
+        218
+      ],
+      "visible_bbox": [
+        63,
+        21,
+        198,
+        218
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 5,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-05.png",
+      "sha256_raw_png": "34b8f95c99a83465dd01c7bf853e4efe4b5572f80f0e3c6f390352d9d67c3286",
+      "alpha_bbox": [
+        43,
+        21,
+        218,
+        229
+      ],
+      "visible_bbox": [
+        43,
+        21,
+        218,
+        229
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 6,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-06.png",
+      "sha256_raw_png": "b1a4e96f5771a48bafb1c3fb143f43073025cf2f194f45751f1bf44465fa6016",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 7,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-07.png",
+      "sha256_raw_png": "14113722256da4c68284f947c429d01d94c0286722e85e54e8924336c910e07d",
+      "alpha_bbox": [
+        26,
+        21,
+        235,
+        237
+      ],
+      "visible_bbox": [
+        26,
+        21,
+        235,
+        237
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 8,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-08.png",
+      "sha256_raw_png": "cf175d2915288425ca1d6b7948258382b3a8acd92c27dbb4dc9fab39d8f1bcba",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 9,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-09.png",
+      "sha256_raw_png": "9798540d17e85ffbb0be751fea8b828faf2048b12ab3c926978257e1f506fba2",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 10,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-10.png",
+      "sha256_raw_png": "d52b78f104fd3a54a66c6f2b472f7755c607bdfe375d2f53cfc927b9880d60c9",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 11,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-11.png",
+      "sha256_raw_png": "8743430dd1138fd298f08823daa020dc66bd8becbad357f1ebce721ad0bb0ae6",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 12,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-12.png",
+      "sha256_raw_png": "ef3bb1e84459f3f3ee825b51bf2f334c2a1f9f6efe0b069d924430855a23f78e",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 13,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-13.png",
+      "sha256_raw_png": "f395216ce6930403674849d78ee13afb5c317c0ca00a4d6c68e3e894ceafd783",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 14,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-14.png",
+      "sha256_raw_png": "6cb6811016abff37572054e6b1852469f3f6cfb534fdaa0a288b61451f5697a4",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 15,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-15.png",
+      "sha256_raw_png": "80fdec5e41b69302fab7df4ce1f796026220d7d576c65b9ef4c6857f3d4f6a8d",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 16,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-16.png",
+      "sha256_raw_png": "0dadbb928e11024967f2d1bea656f2e7fdcabb16733fb52697506670d187c6ec",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 17,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-17.png",
+      "sha256_raw_png": "f0c14e057bae876ad7c375163e4156f7b6c940429f2166f9ad3cc9c93997f2f3",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 18,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-18.png",
+      "sha256_raw_png": "3f7cd8728dac3337f7be92cc1ba1391bcba36145d23559624868ce0ec18ecb5d",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 19,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-19.png",
+      "sha256_raw_png": "911c2c6ae16e32bfd8f0cbeb41267259ab0b3301c4e9b0a29cec78e6751fc7c2",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 20,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-20.png",
+      "sha256_raw_png": "22ae695b02974fd6735a2b4d79cf3f72931d21ad52155f9826fcc0bba3fa447e",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 21,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-21.png",
+      "sha256_raw_png": "c656994fda1164da5988cf58808994ca81cdd2264fb83bb7d06ecf2c49f0ee35",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 22,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-22.png",
+      "sha256_raw_png": "b16ef4bc5456ef0a85d2115e3ed21918fe2cefc7eba496560d0b635751073c77",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 23,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-23.png",
+      "sha256_raw_png": "90d0599e93d71a902f4105e6aa9574f837c0884bfe40512122bc4f2bbe3b140a",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 24,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-24.png",
+      "sha256_raw_png": "60ad413082379901a99b0389f72cc76e04147cd7d96267e33b15539681e3383b",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 25,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-25.png",
+      "sha256_raw_png": "1f60d11e94df26a0498251fc9d47565410acb125284d49b05d1bd17a67599918",
+      "alpha_bbox": [
+        29,
+        22,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        22,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 26,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-26.png",
+      "sha256_raw_png": "3924f20654d04a82e99d1ea915eca3c0f08e223e8a4966960173b24eccb8801c",
+      "alpha_bbox": [
+        29,
+        39,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        29,
+        39,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 27,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-27.png",
+      "sha256_raw_png": "e67c51de302e581e2c6ed99139fec6e17a80110bfa9e62f128176c94b78c01d7",
+      "alpha_bbox": [
+        24,
+        127,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        24,
+        127,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 28,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-28.png",
+      "sha256_raw_png": "1f76697023d45f7d29067dfe06926719d3a66d9d028a325394e530247fce84df",
+      "alpha_bbox": [
+        23,
+        130,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        23,
+        130,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 29,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-29.png",
+      "sha256_raw_png": "4df0ab127c7b17230ed3cacc136feae92580c3ea08dbd6c1cce9310d23557caf",
+      "alpha_bbox": [
+        24,
+        133,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        24,
+        133,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 30,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-30.png",
+      "sha256_raw_png": "360c21a4477e5b2c6d691069b2de4b215762755d9ba17338575ab37c3c8a05a1",
+      "alpha_bbox": [
+        24,
+        133,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        24,
+        133,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 31,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-31.png",
+      "sha256_raw_png": "d6c478e45bc1f3f28af58d47f4044fe83534a38a3da2bca7bf3ca9ee3aaa8fa4",
+      "alpha_bbox": [
+        24,
+        133,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        24,
+        133,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 32,
+      "path": "../original-reference-animation-20261124/pixellab/mage-death-3/frames/frame-32.png",
+      "sha256_raw_png": "ad38231ca9f4d91c83bb65f03faa10c101551aae07c8dfbbe5eaeb64a2223a74",
+      "alpha_bbox": [
+        24,
+        133,
+        232,
+        235
+      ],
+      "visible_bbox": [
+        24,
+        133,
+        232,
+        235
+      ],
+      "touches_canvas_edge": false
+    }
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "path": "clips/mage-death-3/frames/frame-00.png",
+      "original_sha256": "9dfbc84c253caa067882057e6e3e2b289ed8b0f700082062332200338a86f8a3",
+      "sha256_png": "ea3851776bff3930c6566df9d29458a9247d51d84de248a852329f0cb1ebd89e",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 1,
+      "path": "clips/mage-death-3/frames/frame-01.png",
+      "original_sha256": "7b9db1431b762a406d6b97e7f0f0d819eabfbb851ab4eb9ea76d32e4436823cb",
+      "sha256_png": "04f40bcf15cbb77b0c506d41e878d8183bcd6de4d856ff95fc4fa5a27109f504",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 2,
+      "path": "clips/mage-death-3/frames/frame-02.png",
+      "original_sha256": "f906c31f831603360011529a0e5f7287a1c6a3d5ae5c031e7c20886a25f89b28",
+      "sha256_png": "79fb580e23ea6aca4587bfe79734356c28961a82963d715a29b5814f2565a2dd",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        201
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 3,
+      "path": "clips/mage-death-3/frames/frame-03.png",
+      "original_sha256": "fc730a43384686ccb7afbdd65b302fa40982587f45f4aab6f96ea540abc972c3",
+      "sha256_png": "b445dec9e52137ea6a6f1940c036186bdd37e6aabb3d5c41d4eaff9e67093425",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        211
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 4,
+      "path": "clips/mage-death-3/frames/frame-04.png",
+      "original_sha256": "417faf42d183a90082ef321a1a5f97dd0bc27821b0f92df864783fa8f5ebbbc5",
+      "sha256_png": "b85044be4eb15f5715d6dd82d4d0e54b3bdbc30e0be79924c52f62a07d24340d",
+      "alpha_bbox": [
+        63,
+        21,
+        198,
+        218
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 5,
+      "path": "clips/mage-death-3/frames/frame-05.png",
+      "original_sha256": "34b8f95c99a83465dd01c7bf853e4efe4b5572f80f0e3c6f390352d9d67c3286",
+      "sha256_png": "877e3ae272b3ee7011ce4cb8446657497e7c6080075e31c575bb788120f22638",
+      "alpha_bbox": [
+        43,
+        21,
+        218,
+        229
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 6,
+      "path": "clips/mage-death-3/frames/frame-06.png",
+      "original_sha256": "b1a4e96f5771a48bafb1c3fb143f43073025cf2f194f45751f1bf44465fa6016",
+      "sha256_png": "6349ccc82a9a0afc866ef60213984aec83af37a3dd4b9985b141ee9d6fb15816",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 7,
+      "path": "clips/mage-death-3/frames/frame-07.png",
+      "original_sha256": "14113722256da4c68284f947c429d01d94c0286722e85e54e8924336c910e07d",
+      "sha256_png": "e7c2d46b669d04f32e480098d5862cb9d49fd6c75e219deb23da1e18e72be05f",
+      "alpha_bbox": [
+        26,
+        21,
+        235,
+        237
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 8,
+      "path": "clips/mage-death-3/frames/frame-08.png",
+      "original_sha256": "cf175d2915288425ca1d6b7948258382b3a8acd92c27dbb4dc9fab39d8f1bcba",
+      "sha256_png": "b9787f4e1d8de6b3b7ba6a58a1fac4507ce0f8998341bc5e7d6f9825c2da371b",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 9,
+      "path": "clips/mage-death-3/frames/frame-09.png",
+      "original_sha256": "9798540d17e85ffbb0be751fea8b828faf2048b12ab3c926978257e1f506fba2",
+      "sha256_png": "f69bfa90cd2e65da0f31e622dca7d62c5a25d33aee999a2f17ba4c4d0f7f08c0",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 10,
+      "path": "clips/mage-death-3/frames/frame-10.png",
+      "original_sha256": "d52b78f104fd3a54a66c6f2b472f7755c607bdfe375d2f53cfc927b9880d60c9",
+      "sha256_png": "a7c78bbf0fc91833bcbc94683f3449308c89b8cc06ff6445f62d493ba0d995d1",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 11,
+      "path": "clips/mage-death-3/frames/frame-11.png",
+      "original_sha256": "8743430dd1138fd298f08823daa020dc66bd8becbad357f1ebce721ad0bb0ae6",
+      "sha256_png": "371c2a495be13e37978781306cf47ba53636086d3589f49d47a45b7434201efa",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 12,
+      "path": "clips/mage-death-3/frames/frame-12.png",
+      "original_sha256": "ef3bb1e84459f3f3ee825b51bf2f334c2a1f9f6efe0b069d924430855a23f78e",
+      "sha256_png": "cf28abfcd03e06b45f515e41b0703beddd900786a6a6423efcf0a637c94806a0",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 13,
+      "path": "clips/mage-death-3/frames/frame-13.png",
+      "original_sha256": "f395216ce6930403674849d78ee13afb5c317c0ca00a4d6c68e3e894ceafd783",
+      "sha256_png": "09b41f1aa7a2769acfabe11016d847ca91e2181a2e71194936f1a2f933920fa7",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 14,
+      "path": "clips/mage-death-3/frames/frame-14.png",
+      "original_sha256": "6cb6811016abff37572054e6b1852469f3f6cfb534fdaa0a288b61451f5697a4",
+      "sha256_png": "6b85c529acc407a29a291d4ba39325734331485e4485d29d64a7ceec54c895d4",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 15,
+      "path": "clips/mage-death-3/frames/frame-15.png",
+      "original_sha256": "80fdec5e41b69302fab7df4ce1f796026220d7d576c65b9ef4c6857f3d4f6a8d",
+      "sha256_png": "4b9ab609aaf8d7178186a734bddfa70bb58881ce501f49ee9148b68c45c3f81a",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 16,
+      "path": "clips/mage-death-3/frames/frame-16.png",
+      "original_sha256": "0dadbb928e11024967f2d1bea656f2e7fdcabb16733fb52697506670d187c6ec",
+      "sha256_png": "86c49cc79bb11aa4fa3d8ef961ebf5fa98c79e833daa431c18255895aaa7db94",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 17,
+      "path": "clips/mage-death-3/frames/frame-17.png",
+      "original_sha256": "f0c14e057bae876ad7c375163e4156f7b6c940429f2166f9ad3cc9c93997f2f3",
+      "sha256_png": "a9ef7ab1db720fbbd031144a07874ca73a1bce4289f1009f1404920b378927d8",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 18,
+      "path": "clips/mage-death-3/frames/frame-18.png",
+      "original_sha256": "3f7cd8728dac3337f7be92cc1ba1391bcba36145d23559624868ce0ec18ecb5d",
+      "sha256_png": "a0a2025eaec00f172753aed23e96f6deaea426c2178e8791ca5f3641a064ee93",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 19,
+      "path": "clips/mage-death-3/frames/frame-19.png",
+      "original_sha256": "911c2c6ae16e32bfd8f0cbeb41267259ab0b3301c4e9b0a29cec78e6751fc7c2",
+      "sha256_png": "7f57a54feabdc27c9f7faf36c4e663c60c08093a8a87eb6a4f37bea519b771bd",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 20,
+      "path": "clips/mage-death-3/frames/frame-20.png",
+      "original_sha256": "22ae695b02974fd6735a2b4d79cf3f72931d21ad52155f9826fcc0bba3fa447e",
+      "sha256_png": "a3bb8849f20f422349583e7c86bf69604b8c4538f0d0b3911c5bf97c0f3a1ae2",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 21,
+      "path": "clips/mage-death-3/frames/frame-21.png",
+      "original_sha256": "c656994fda1164da5988cf58808994ca81cdd2264fb83bb7d06ecf2c49f0ee35",
+      "sha256_png": "12ad858628258889a5ea25161d529c195001472fee62fbe31f5282cdfabc51a3",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 22,
+      "path": "clips/mage-death-3/frames/frame-22.png",
+      "original_sha256": "b16ef4bc5456ef0a85d2115e3ed21918fe2cefc7eba496560d0b635751073c77",
+      "sha256_png": "5ae249fc731735356df2ac67183e651db70b64bebefe2e79f24393c52bbc1567",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 23,
+      "path": "clips/mage-death-3/frames/frame-23.png",
+      "original_sha256": "90d0599e93d71a902f4105e6aa9574f837c0884bfe40512122bc4f2bbe3b140a",
+      "sha256_png": "399bf660beb80d9a37540d21ebb2e35bbb30c3bbf4787aa7abd626bb43ff5d6a",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 24,
+      "path": "clips/mage-death-3/frames/frame-24.png",
+      "original_sha256": "60ad413082379901a99b0389f72cc76e04147cd7d96267e33b15539681e3383b",
+      "sha256_png": "97fe52dccde26f71c9b718605af26411b438fce502a42a5a418e5cadfe5c8a59",
+      "alpha_bbox": [
+        29,
+        21,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 25,
+      "path": "clips/mage-death-3/frames/frame-25.png",
+      "original_sha256": "1f60d11e94df26a0498251fc9d47565410acb125284d49b05d1bd17a67599918",
+      "sha256_png": "13e1674d24fb637d5c8f5e51ef943d326850e726b695a12fa99449efd2642d18",
+      "alpha_bbox": [
+        29,
+        22,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 26,
+      "path": "clips/mage-death-3/frames/frame-26.png",
+      "original_sha256": "3924f20654d04a82e99d1ea915eca3c0f08e223e8a4966960173b24eccb8801c",
+      "sha256_png": "f1d1ae516b603916d7825a29ca4bfef9f2ade17b0398776b5b34e0097647256d",
+      "alpha_bbox": [
+        29,
+        39,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 27,
+      "path": "clips/mage-death-3/frames/frame-27.png",
+      "original_sha256": "e67c51de302e581e2c6ed99139fec6e17a80110bfa9e62f128176c94b78c01d7",
+      "sha256_png": "1f897efdb1380d95c43884dd551bc69d09325db13f828e5d16f283e4b45bae95",
+      "alpha_bbox": [
+        24,
+        127,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 28,
+      "path": "clips/mage-death-3/frames/frame-28.png",
+      "original_sha256": "1f76697023d45f7d29067dfe06926719d3a66d9d028a325394e530247fce84df",
+      "sha256_png": "0dfae5b18bc126b889544cbf228dbc6385ff1773bca5a31f24f6614acafd1d89",
+      "alpha_bbox": [
+        23,
+        130,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 29,
+      "path": "clips/mage-death-3/frames/frame-29.png",
+      "original_sha256": "4df0ab127c7b17230ed3cacc136feae92580c3ea08dbd6c1cce9310d23557caf",
+      "sha256_png": "b48bab4c3145c5abfbada2300828210c2054f68be9cea53999c9845b338fabbd",
+      "alpha_bbox": [
+        24,
+        133,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 30,
+      "path": "clips/mage-death-3/frames/frame-30.png",
+      "original_sha256": "360c21a4477e5b2c6d691069b2de4b215762755d9ba17338575ab37c3c8a05a1",
+      "sha256_png": "bd5665ece5a3337d320a922348c7b57cff11582222f8dc58ebeaf81c1f1987ba",
+      "alpha_bbox": [
+        24,
+        133,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 31,
+      "path": "clips/mage-death-3/frames/frame-31.png",
+      "original_sha256": "d6c478e45bc1f3f28af58d47f4044fe83534a38a3da2bca7bf3ca9ee3aaa8fa4",
+      "sha256_png": "98e2d3127228b5217667e7e78bdee081d144dbf4a1c3b15454ab45610e90db56",
+      "alpha_bbox": [
+        24,
+        133,
+        232,
+        235
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 32,
+      "path": "clips/mage-death-3/frames/frame-32.png",
+      "original_sha256": "ad38231ca9f4d91c83bb65f03faa10c101551aae07c8dfbbe5eaeb64a2223a74",
+      "sha256_png": "e7b31324fabe88443c0aeee62be756dca64c9ac7d6757e243780fa3518db2525",
+      "alpha_bbox": [
+        24,
+        133,
+        232,
+        235
+      ],
+      "palette_verified": true
+    }
+  ],
+  "source_provider": "PixelLab",
+  "derivation": "shared deterministic RGB palette transfer; original animation retained",
+  "acceptance": "Palette direction selected; exact transfer result awaits visual acceptance",
+  "filmstrip": "clips/mage-death-3/filmstrip.png",
+  "preview_gif": "clips/mage-death-3/preview.gif",
+  "palette_verified": true,
+  "source_job_id": "00a90d03-ad7c-434e-91f4-a6f0b9396671",
+  "source_endpoint": "animate-pixminimax",
+  "source_seed": 20261124306,
+  "source_prompt": "Animate the exact whole-body reference with its equipment intact. Preserve compact proportions, black eyes, face, costume, palette and pixel clusters. Fixed camera and facing; no zoom, turn, redesign, gore, ground, shadow or duplicate weapons. Entire figure and gear remain inside 8px canvas margins. One death: shoulders sag, knees give way, body collapses forward and ends prone near the original feet. End lying down, not kneeling, completely still. No recovery or loop.",
+  "source_provider_status": "completed"
+}

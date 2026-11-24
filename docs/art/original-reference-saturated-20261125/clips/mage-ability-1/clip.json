@@ -1,0 +1,1107 @@
+{
+  "key": "mage-ability-1",
+  "id": "mage",
+  "kind": "ability",
+  "variant": 1,
+  "name_ru": "Маг",
+  "ability_title": "Заклинание",
+  "frame_count": 32,
+  "expected_frames": 33,
+  "input": "models/mage/input-256.png",
+  "loop": false,
+  "return_to_first": true,
+  "subject_description": "a compact elderly gray haired bearded wizard in a blue robe with wooden blue-gem staff",
+  "initial_pose": "standing with staff upright and free hand lowered",
+  "direction": "south-east",
+  "view": "low top-down",
+  "status": "completed",
+  "provider": "local_palette_transfer",
+  "actual_frames": 33,
+  "canvas": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    200
+  ],
+  "durations_ms": [
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    700
+  ],
+  "first_frame_alpha_differing_pixels": 0,
+  "first_frame_visible_rgba_differing_pixels": 0,
+  "preview_gif_loop": true,
+  "integration": false,
+  "original_input": "../original-reference-animation-20261124/models/mage/input-256.png",
+  "original_frames": [
+    {
+      "index": 0,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-00.png",
+      "sha256_raw_png": "9dfbc84c253caa067882057e6e3e2b289ed8b0f700082062332200338a86f8a3",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 1,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-01.png",
+      "sha256_raw_png": "e32eb799e307a45110d510c20a9607369a2b457f2e128ff15dbb74a2f44260ae",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 2,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-02.png",
+      "sha256_raw_png": "c1a78f90f061e683082a3741c45ba8d62b58ede10dd8a618abc5e324602f0809",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 3,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-03.png",
+      "sha256_raw_png": "aa918ffeb25d0ebdcddc34c9c6b350e4d3f34f83094d1ca02094672111f91791",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 4,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-04.png",
+      "sha256_raw_png": "195ea0fa21ad1197756f4fd2864ddd12afe3f46fea58cc7c4cfd79389d661e41",
+      "alpha_bbox": [
+        64,
+        21,
+        195,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        195,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 5,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-05.png",
+      "sha256_raw_png": "14b61d7550ec3bb68d13bcfdc62b70720b1d498437bbe1a17d3564ed9204d5da",
+      "alpha_bbox": [
+        64,
+        21,
+        191,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        191,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 6,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-06.png",
+      "sha256_raw_png": "d61db9e7408134eb7c79f7d1fd4a7b6840fb66d7545295c2ba48d8c5312b2f72",
+      "alpha_bbox": [
+        63,
+        21,
+        188,
+        199
+      ],
+      "visible_bbox": [
+        63,
+        21,
+        188,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 7,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-07.png",
+      "sha256_raw_png": "78802f4531a26075452b1235f4e23a1672726267e6260900a3d1a7c0ef747192",
+      "alpha_bbox": [
+        63,
+        21,
+        186,
+        199
+      ],
+      "visible_bbox": [
+        63,
+        21,
+        186,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 8,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-08.png",
+      "sha256_raw_png": "b778d46e424ccd70b4108a5baf5b37deb4d30be7164bb54279120e0f15cf4355",
+      "alpha_bbox": [
+        63,
+        21,
+        186,
+        199
+      ],
+      "visible_bbox": [
+        63,
+        21,
+        186,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 9,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-09.png",
+      "sha256_raw_png": "f2b39c012f0e4d937259f2773704cf67f18048daee9d0c731b36ac102f2efece",
+      "alpha_bbox": [
+        64,
+        21,
+        191,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        191,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 10,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-10.png",
+      "sha256_raw_png": "b879d801b74225e7d89b2f18a637c7c3df7724b56c7af76223ee77891fb53dcc",
+      "alpha_bbox": [
+        66,
+        21,
+        198,
+        200
+      ],
+      "visible_bbox": [
+        66,
+        21,
+        198,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 11,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-11.png",
+      "sha256_raw_png": "b26434eaccfe7e012caa324c8f0797d21c6900124988b7631ec71790feecae4e",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "visible_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 12,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-12.png",
+      "sha256_raw_png": "a8d1c39886fa7b6c121902fcf062d772d629ecf3698d0af6f669bddfaeb79655",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "visible_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 13,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-13.png",
+      "sha256_raw_png": "123c89297d080090813d7574cb754ad402d52e08fc83a9f2743fd3ad25aebfb5",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "visible_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 14,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-14.png",
+      "sha256_raw_png": "7886eab97ebf63ffbe5cf82cdda19f592ba381a1288945df78217aa4bb7cbc9a",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "visible_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 15,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-15.png",
+      "sha256_raw_png": "b63e89ad4d33a12eed3e5e666001c6cb8ec31d0483f3f1c3a14c91fd176d38ec",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "visible_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 16,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-16.png",
+      "sha256_raw_png": "6c9c3f907b5ee6ab59c42b61c757334389ab416a592bac014c913f476fbe81ff",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "visible_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 17,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-17.png",
+      "sha256_raw_png": "02004477058911d25e101ef84a8a1825f5eb8e25c8b560086b1276db74199b1b",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "visible_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 18,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-18.png",
+      "sha256_raw_png": "13b670e701a9dbe86b5d72a0a5b0e02034f0fe8bb94d5955182df11099b3944d",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "visible_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 19,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-19.png",
+      "sha256_raw_png": "5719bac6e6955aeb1fb9d2c20db418490722982827e9dfce704af911f0fd07ad",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "visible_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 20,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-20.png",
+      "sha256_raw_png": "2502cc05f2eefe15819ceb2a6d31f6ed799daee91507c211a1b27d9b7829ff99",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "visible_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 21,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-21.png",
+      "sha256_raw_png": "4574d9dddf5750a5c3c12c4e972983ca309a37e005ef162ec133b06bb4b2d91a",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "visible_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 22,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-22.png",
+      "sha256_raw_png": "3695d887ae12872a8ef31b424774a89dbf6cbcf0552699e011a1d66407919852",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "visible_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 23,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-23.png",
+      "sha256_raw_png": "b122a0413f916c479912cc98a1fa1db0b433deacb955a78691a151af59b0ab77",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "visible_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 24,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-24.png",
+      "sha256_raw_png": "5d53e9e931b709e8600d62311fdba341da843e25945949199d4e16c44d3c9238",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "visible_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 25,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-25.png",
+      "sha256_raw_png": "1bf23c09e0daf4e15fb736854c0b6633495cdd91ca3d33e05a68854def4649dd",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "visible_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 26,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-26.png",
+      "sha256_raw_png": "30ccd777e61a14b8d0af6d4b1f5d46c169216fcfff3b549f37ec470ba0f8ad15",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "visible_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 27,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-27.png",
+      "sha256_raw_png": "394517c3279da7564fc523086801a6f87f0d9d9b3fc18133ac549e100841682f",
+      "alpha_bbox": [
+        66,
+        21,
+        222,
+        200
+      ],
+      "visible_bbox": [
+        66,
+        21,
+        222,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 28,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-28.png",
+      "sha256_raw_png": "5d1cbf9e03b7a74049559279ab04c3faa53653b2af930d52ee30eb3a6e5e6663",
+      "alpha_bbox": [
+        65,
+        21,
+        205,
+        200
+      ],
+      "visible_bbox": [
+        65,
+        21,
+        205,
+        200
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 29,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-29.png",
+      "sha256_raw_png": "75486f815b2a48d51fc914c590da35020f3fd85dd4567647dd8b5fafb9e3209e",
+      "alpha_bbox": [
+        65,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        65,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 30,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-30.png",
+      "sha256_raw_png": "b25423a15f3a5bc4e943d7de54b9cdc252e4384b4e643117b073c148ad305f5a",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 31,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-31.png",
+      "sha256_raw_png": "b25423a15f3a5bc4e943d7de54b9cdc252e4384b4e643117b073c148ad305f5a",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    },
+    {
+      "index": 32,
+      "path": "../original-reference-animation-20261124/pixellab/mage-ability-1/frames/frame-32.png",
+      "sha256_raw_png": "b25423a15f3a5bc4e943d7de54b9cdc252e4384b4e643117b073c148ad305f5a",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "visible_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "touches_canvas_edge": false
+    }
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "path": "clips/mage-ability-1/frames/frame-00.png",
+      "original_sha256": "9dfbc84c253caa067882057e6e3e2b289ed8b0f700082062332200338a86f8a3",
+      "sha256_png": "ea3851776bff3930c6566df9d29458a9247d51d84de248a852329f0cb1ebd89e",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 1,
+      "path": "clips/mage-ability-1/frames/frame-01.png",
+      "original_sha256": "e32eb799e307a45110d510c20a9607369a2b457f2e128ff15dbb74a2f44260ae",
+      "sha256_png": "c8f8c85705624fee711440b03bb02020d37303631421ee2a970042cbe697e841",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 2,
+      "path": "clips/mage-ability-1/frames/frame-02.png",
+      "original_sha256": "c1a78f90f061e683082a3741c45ba8d62b58ede10dd8a618abc5e324602f0809",
+      "sha256_png": "3516c6bc91f1c8e67cbe7789870e73233e268011978483caec0eece193812400",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 3,
+      "path": "clips/mage-ability-1/frames/frame-03.png",
+      "original_sha256": "aa918ffeb25d0ebdcddc34c9c6b350e4d3f34f83094d1ca02094672111f91791",
+      "sha256_png": "f43f66fbf2490ac7eb5e0f974e670d7c9d714359592fc6d6245febb976c7d0e2",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 4,
+      "path": "clips/mage-ability-1/frames/frame-04.png",
+      "original_sha256": "195ea0fa21ad1197756f4fd2864ddd12afe3f46fea58cc7c4cfd79389d661e41",
+      "sha256_png": "b0dd8f63f525fda6dc110e2b6cf2dd289108658acaee10858b286973be1d5dd0",
+      "alpha_bbox": [
+        64,
+        21,
+        195,
+        199
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 5,
+      "path": "clips/mage-ability-1/frames/frame-05.png",
+      "original_sha256": "14b61d7550ec3bb68d13bcfdc62b70720b1d498437bbe1a17d3564ed9204d5da",
+      "sha256_png": "71c84dcb64bbd7741c239433902237f169229091562a650c5bedf532b16835ed",
+      "alpha_bbox": [
+        64,
+        21,
+        191,
+        199
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 6,
+      "path": "clips/mage-ability-1/frames/frame-06.png",
+      "original_sha256": "d61db9e7408134eb7c79f7d1fd4a7b6840fb66d7545295c2ba48d8c5312b2f72",
+      "sha256_png": "d91aba257a7682413abe4bea04f1b5a4209c11adf1b178bd902b317ca547c231",
+      "alpha_bbox": [
+        63,
+        21,
+        188,
+        199
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 7,
+      "path": "clips/mage-ability-1/frames/frame-07.png",
+      "original_sha256": "78802f4531a26075452b1235f4e23a1672726267e6260900a3d1a7c0ef747192",
+      "sha256_png": "1cd11b19113a5479f59e9cc51e0c6766b309cf15e8e44718e7aa02b03933d999",
+      "alpha_bbox": [
+        63,
+        21,
+        186,
+        199
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 8,
+      "path": "clips/mage-ability-1/frames/frame-08.png",
+      "original_sha256": "b778d46e424ccd70b4108a5baf5b37deb4d30be7164bb54279120e0f15cf4355",
+      "sha256_png": "0cea77744271c6305be4dcd8c46e996ee424e914a5accef9a61450aa21bb34db",
+      "alpha_bbox": [
+        63,
+        21,
+        186,
+        199
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 9,
+      "path": "clips/mage-ability-1/frames/frame-09.png",
+      "original_sha256": "f2b39c012f0e4d937259f2773704cf67f18048daee9d0c731b36ac102f2efece",
+      "sha256_png": "a32f37d1f30350c5e5695315f3f2f736a283d1523afedbec5af759b7ab96495e",
+      "alpha_bbox": [
+        64,
+        21,
+        191,
+        199
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 10,
+      "path": "clips/mage-ability-1/frames/frame-10.png",
+      "original_sha256": "b879d801b74225e7d89b2f18a637c7c3df7724b56c7af76223ee77891fb53dcc",
+      "sha256_png": "f937e1290967f72c8d036efdfadcec909f57a3eace1dfa10a1441b56a272830a",
+      "alpha_bbox": [
+        66,
+        21,
+        198,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 11,
+      "path": "clips/mage-ability-1/frames/frame-11.png",
+      "original_sha256": "b26434eaccfe7e012caa324c8f0797d21c6900124988b7631ec71790feecae4e",
+      "sha256_png": "b1dd11bbecda3a371ebaed56d3327d89b55893f02b8d4ed7dba91819f5e36b59",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 12,
+      "path": "clips/mage-ability-1/frames/frame-12.png",
+      "original_sha256": "a8d1c39886fa7b6c121902fcf062d772d629ecf3698d0af6f669bddfaeb79655",
+      "sha256_png": "4c7c9fd488b788940b97ecbef86a5615df462bf1d7c29a6348d610ab891962ed",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 13,
+      "path": "clips/mage-ability-1/frames/frame-13.png",
+      "original_sha256": "123c89297d080090813d7574cb754ad402d52e08fc83a9f2743fd3ad25aebfb5",
+      "sha256_png": "23ec385169a59ca4e4449c18b21ba44da9c21609012158dc0236d2b1a56ccc3c",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 14,
+      "path": "clips/mage-ability-1/frames/frame-14.png",
+      "original_sha256": "7886eab97ebf63ffbe5cf82cdda19f592ba381a1288945df78217aa4bb7cbc9a",
+      "sha256_png": "228636647995eb920cc914b87a55a0e4e91688850337d297b0ff73f149f9cb11",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 15,
+      "path": "clips/mage-ability-1/frames/frame-15.png",
+      "original_sha256": "b63e89ad4d33a12eed3e5e666001c6cb8ec31d0483f3f1c3a14c91fd176d38ec",
+      "sha256_png": "e57e7e62d2887ebc0f0174795b301509af9d88b40fdc533138a52646c56eead6",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 16,
+      "path": "clips/mage-ability-1/frames/frame-16.png",
+      "original_sha256": "6c9c3f907b5ee6ab59c42b61c757334389ab416a592bac014c913f476fbe81ff",
+      "sha256_png": "5bfa7217ad832fa38b3bae0fa681f6152637465caacf55b145dbc236936f0ae0",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 17,
+      "path": "clips/mage-ability-1/frames/frame-17.png",
+      "original_sha256": "02004477058911d25e101ef84a8a1825f5eb8e25c8b560086b1276db74199b1b",
+      "sha256_png": "daee91c1989bb847878caf8d23ec1e7b37bc8c118a5d7df502d6682d6e1aff91",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 18,
+      "path": "clips/mage-ability-1/frames/frame-18.png",
+      "original_sha256": "13b670e701a9dbe86b5d72a0a5b0e02034f0fe8bb94d5955182df11099b3944d",
+      "sha256_png": "0d9deda3801aa6b4a923c4c5707912392229b09f7698bc23940bce097eabd0cb",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 19,
+      "path": "clips/mage-ability-1/frames/frame-19.png",
+      "original_sha256": "5719bac6e6955aeb1fb9d2c20db418490722982827e9dfce704af911f0fd07ad",
+      "sha256_png": "b047c7d36339ed8f5eadb8840f0eaec45de598e76935243dedc03ab2668a568d",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 20,
+      "path": "clips/mage-ability-1/frames/frame-20.png",
+      "original_sha256": "2502cc05f2eefe15819ceb2a6d31f6ed799daee91507c211a1b27d9b7829ff99",
+      "sha256_png": "c3a052e0ddb8c2b548cdc60a8e12f0af2a23f74454fd7bf6b9a6858a0f0b8525",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 21,
+      "path": "clips/mage-ability-1/frames/frame-21.png",
+      "original_sha256": "4574d9dddf5750a5c3c12c4e972983ca309a37e005ef162ec133b06bb4b2d91a",
+      "sha256_png": "9a4f9b8345b6a872cb103e4c220831059a000ac38f85c1ae963ef2bc63f2013b",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 22,
+      "path": "clips/mage-ability-1/frames/frame-22.png",
+      "original_sha256": "3695d887ae12872a8ef31b424774a89dbf6cbcf0552699e011a1d66407919852",
+      "sha256_png": "01484395e165e2c3d6c39c95ba9cbd29a734497cf5068bda14d5bb1d4dbcdeb6",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 23,
+      "path": "clips/mage-ability-1/frames/frame-23.png",
+      "original_sha256": "b122a0413f916c479912cc98a1fa1db0b433deacb955a78691a151af59b0ab77",
+      "sha256_png": "7d6831aa25d0f2ca8fd5d70a7a108dff519f10285c129e0ea6d14e0544647258",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 24,
+      "path": "clips/mage-ability-1/frames/frame-24.png",
+      "original_sha256": "5d53e9e931b709e8600d62311fdba341da843e25945949199d4e16c44d3c9238",
+      "sha256_png": "e4dfe27f84e8376dfb12893ffb73c878623ef5145ef102088e8dd2b55d5db50b",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 25,
+      "path": "clips/mage-ability-1/frames/frame-25.png",
+      "original_sha256": "1bf23c09e0daf4e15fb736854c0b6633495cdd91ca3d33e05a68854def4649dd",
+      "sha256_png": "2b478943ab196de0b926e8925e66db1b16338ec000b3f66c949fc6f25c703ca4",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 26,
+      "path": "clips/mage-ability-1/frames/frame-26.png",
+      "original_sha256": "30ccd777e61a14b8d0af6d4b1f5d46c169216fcfff3b549f37ec470ba0f8ad15",
+      "sha256_png": "a4b868ec5dd9dd5e3f1f6e1a2b654517bf3957820e7099a359cd915d341980a5",
+      "alpha_bbox": [
+        67,
+        21,
+        226,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 27,
+      "path": "clips/mage-ability-1/frames/frame-27.png",
+      "original_sha256": "394517c3279da7564fc523086801a6f87f0d9d9b3fc18133ac549e100841682f",
+      "sha256_png": "850ead5b83ce7d295917a9e1dd809531d1ad5102033f3ab014756f47565b0e81",
+      "alpha_bbox": [
+        66,
+        21,
+        222,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 28,
+      "path": "clips/mage-ability-1/frames/frame-28.png",
+      "original_sha256": "5d1cbf9e03b7a74049559279ab04c3faa53653b2af930d52ee30eb3a6e5e6663",
+      "sha256_png": "382654884609613acc11410608a3a3f6b514ff1a95a465be1fa5175ae18720e0",
+      "alpha_bbox": [
+        65,
+        21,
+        205,
+        200
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 29,
+      "path": "clips/mage-ability-1/frames/frame-29.png",
+      "original_sha256": "75486f815b2a48d51fc914c590da35020f3fd85dd4567647dd8b5fafb9e3209e",
+      "sha256_png": "55b228f34e487569fd91745bc71c67980ddbcd4317b01933ab904f7ea04f05bd",
+      "alpha_bbox": [
+        65,
+        21,
+        198,
+        199
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 30,
+      "path": "clips/mage-ability-1/frames/frame-30.png",
+      "original_sha256": "b25423a15f3a5bc4e943d7de54b9cdc252e4384b4e643117b073c148ad305f5a",
+      "sha256_png": "4d15c25a682681c24e6f3d51eff5b0fcae1ae7c793bc6be0bbe276b4935d79ea",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 31,
+      "path": "clips/mage-ability-1/frames/frame-31.png",
+      "original_sha256": "b25423a15f3a5bc4e943d7de54b9cdc252e4384b4e643117b073c148ad305f5a",
+      "sha256_png": "4d15c25a682681c24e6f3d51eff5b0fcae1ae7c793bc6be0bbe276b4935d79ea",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "palette_verified": true
+    },
+    {
+      "index": 32,
+      "path": "clips/mage-ability-1/frames/frame-32.png",
+      "original_sha256": "b25423a15f3a5bc4e943d7de54b9cdc252e4384b4e643117b073c148ad305f5a",
+      "sha256_png": "4d15c25a682681c24e6f3d51eff5b0fcae1ae7c793bc6be0bbe276b4935d79ea",
+      "alpha_bbox": [
+        64,
+        21,
+        198,
+        199
+      ],
+      "palette_verified": true
+    }
+  ],
+  "source_provider": "PixelLab",
+  "derivation": "shared deterministic RGB palette transfer; original animation retained",
+  "acceptance": "Palette direction selected; exact transfer result awaits visual acceptance",
+  "review_notes": [],
+  "filmstrip": "clips/mage-ability-1/filmstrip.png",
+  "preview_gif": "clips/mage-ability-1/preview.gif",
+  "palette_verified": true,
+  "source_job_id": "f4485536-fc80-4735-9eec-180a657693fc",
+  "source_endpoint": "animate-pixminimax",
+  "source_seed": 20261124307,
+  "source_prompt": "Animate the exact whole-body reference with its equipment intact. Preserve compact proportions, black eyes, face, costume, palette and pixel clusters. Fixed camera and facing; no zoom, turn, redesign, gore, ground, shadow or duplicate weapons. Entire figure and gear remain inside 8px canvas margins. Keep the staff controlled, lift the free hand and trace one deliberate spellcasting gesture toward screen right, hold the outstretched hand briefly and recover to the original stance. No external magic effect. Compact controlled motion, clear anticipation and soft recovery.",
+  "source_provider_status": "completed"
+}
