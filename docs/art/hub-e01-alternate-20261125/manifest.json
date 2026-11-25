@@ -1,0 +1,38 @@
+{
+  "native_calls": 1,
+  "byte_exact_generated_copy": true,
+  "rows": [
+    {
+      "role": "PREVIOUS",
+      "file": "D:\\Games\\into-de-dung\\docs\\art\\hub-all-screens-e01-20261125\\H01-expedition-hub.png",
+      "sha256": "296cc77916683250436d0b9b492db054ffca7512ed88850ba7f4236638e516e4",
+      "size": [
+        1672,
+        941
+      ],
+      "preview": "previous.webp",
+      "preview_sha256": "bd1f2b5913c83903891fc1411e325e4f07a448e006106e73051325a369561756"
+    },
+    {
+      "role": "NEW",
+      "file": "D:\\Games\\into-de-dung\\docs\\art\\hub-e01-alternate-20261125\\B01-expedition.png",
+      "sha256": "a85df82404d7de7f01e47385451a21fccb8561e854b7ce796fd105a2845ff6ed",
+      "size": [
+        1672,
+        941
+      ],
+      "preview": "new.webp",
+      "preview_sha256": "ada3b10a2fe26aada7027a37b184a373ece9d89ac73c17effa92f8d9ed3416b1"
+    }
+  ],
+  "references": {
+    "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H01-expedition-hub.png": "296cc77916683250436d0b9b492db054ffca7512ed88850ba7f4236638e516e4",
+    "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/development/E01-expedition.png": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43"
+  },
+  "inline": "D:\\Codex\\home\\visualizations\\2026\\11\\23\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\hub-e01-alternate-comparison.html",
+  "inline_bytes": 365976,
+  "static_checks": "PASS",
+  "browser_tested": false,
+  "godot_tested": false,
+  "runtime_changed": false
+}
