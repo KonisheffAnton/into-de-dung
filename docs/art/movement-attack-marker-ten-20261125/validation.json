@@ -1,0 +1,298 @@
+{
+  "base": "f0f4756191c28bef6aade188de5189658034f2d4",
+  "integration_parent": "df8e4924f827844a52643795c2d33ffbbc2aa5f1",
+  "delivery": "10 static native proposals; no runtime integration",
+  "render": "PASS Godot4.7.2 Mobile/D3D12 RTX3050 Laptop",
+  "review": {
+    "status": "APPROVE for concept comparison only",
+    "agent": "attack_marker_visual_review",
+    "viewed": "both sheets and all ten 1:1 images",
+    "notes": "A02 close to A01; A03 tiny; targeting/dash/waypoint ambiguity in A07/A08/A09"
+  },
+  "checks": {
+    "pngs": 33,
+    "unique_detail_images": 10,
+    "file_links": 46,
+    "runtime_tracked_paths_unchanged": true,
+    "diff_check": "PASS"
+  },
+  "input_sizes": {
+    "AGENTS.md": {
+      "before_chars_lf": 4565,
+      "after_chars_lf": 4565
+    },
+    "docs/CODEX_HANDOFF.md": {
+      "before_chars_lf": 2423,
+      "after_chars_lf": 2496
+    },
+    "docs/PROJECT_CONTEXT.md": {
+      "before_chars_lf": 3761,
+      "after_chars_lf": 3761
+    },
+    "docs/CODEX_WORKFLOW.md": {
+      "before_chars_lf": 4482,
+      "after_chars_lf": 4482
+    }
+  },
+  "archive": {
+    "path": "docs/CODEX_HANDOFF.history-20261125-22.md",
+    "sha256": "c7d77663c86d105181b9981022d7a9e339eb9aa505586a07866ce002f25fc6d1",
+    "byte_exact": true
+  },
+  "not_checked": [
+    "gameplay movement-attack trigger",
+    "full/core",
+    "manual F5/Editor/DPI",
+    "performance",
+    "complex-board occlusion",
+    "user art acceptance"
+  ],
+  "files": {
+    "build_preview.gd": {
+      "sha256": "81cbda625d5d0cd587db6a9af00c5607e6d33763f8a3c2f4f13fbb41acf8d813"
+    },
+    "index.html": {
+      "sha256": "50b1dfaeac981f6f4cf21d33f93f18a940496d15179c5c5f0f3b0b8b9b88a322"
+    },
+    "marker_draw.gd": {
+      "sha256": "a2047ae634ee7cea2f75b431f032e230a137b342302c7381fab3aef2b7169cc0"
+    },
+    "options-01-06.png": {
+      "sha256": "2158c8ac194f53cec292a3458194df2a3f5e66e726d5bca200d6d49f781c4b20",
+      "size": [
+        1420,
+        1098
+      ]
+    },
+    "options-07-10.png": {
+      "sha256": "78670bad8a0be1d036900b7580745a70018aad7e37028c1f965ae2ad7132b6c1",
+      "size": [
+        1420,
+        774
+      ]
+    },
+    "overview.png": {
+      "sha256": "5caaa7bc21cbd86e7c5eb6a0b9f8dca36824cbe877ed8ed86febef35084d7bfe",
+      "size": [
+        1420,
+        1746
+      ]
+    },
+    "README.md": {
+      "sha256": "3b8d9c481fe8770c373530cd2fd4f7e945033b371ac74428a49fa29924d30d00"
+    },
+    "render.json": {
+      "sha256": "25fd58f176d4f0b293d1362444bf3824700b45cc0557375f2ac9fcb98849e085"
+    },
+    "variants/A01-detail.png": {
+      "sha256": "48af8f8f1769a58d557f3412944bcf10e5c9eaeccb36bbc50047fe259c3ab547",
+      "size": [
+        136,
+        144
+      ]
+    },
+    "variants/A01-full.png": {
+      "sha256": "fea06ef3c5333ca6c21f8d34c7ab29e7eebf28f08affc8b10dba00f6631815e7",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/A01-game.png": {
+      "sha256": "f489f41824da674441ee349d3a102edb391711eb71f9582a63f7272d82215387",
+      "size": [
+        520,
+        240
+      ]
+    },
+    "variants/A02-detail.png": {
+      "sha256": "648516964c3ddfacf040084dc1bab7b45863d769c12712853bf13650ac799fe7",
+      "size": [
+        136,
+        144
+      ]
+    },
+    "variants/A02-full.png": {
+      "sha256": "daf93a3aa9afcd20460afaa0c6353031bc3e4d0621b45ad9768e002d50671c36",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/A02-game.png": {
+      "sha256": "7bfad04b7bd95d9f6490c3a327ab4849d005bcc1bd23b10a74e925b0159160ab",
+      "size": [
+        520,
+        240
+      ]
+    },
+    "variants/A03-detail.png": {
+      "sha256": "ba5781dbbd651d6e1dfa29e098a2db47fdb0b745ac1978aa6db15398ec043531",
+      "size": [
+        136,
+        144
+      ]
+    },
+    "variants/A03-full.png": {
+      "sha256": "ece6ee5688e74f88bcaf2285bb6bb0ee689dd37e3eebb542497b1508e0e4389c",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/A03-game.png": {
+      "sha256": "7fbb65a26bf7c1fe7c45939c86bf41620cf24ab08986530180d08c22c59ed5ae",
+      "size": [
+        520,
+        240
+      ]
+    },
+    "variants/A04-detail.png": {
+      "sha256": "073b651d3def80b3f2e066da3721ce0eb29a894ac1048e6d01f4d6c645c43754",
+      "size": [
+        136,
+        144
+      ]
+    },
+    "variants/A04-full.png": {
+      "sha256": "d1cbe6d45cb5b26e1581bb5ca921fb35045ba88bb79cf67365723c151c3cafd4",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/A04-game.png": {
+      "sha256": "b85321a76a3dd23377921416e6d072d9fc793a227925c416108e744f95c9befb",
+      "size": [
+        520,
+        240
+      ]
+    },
+    "variants/A05-detail.png": {
+      "sha256": "a6c397d21391958d4ad488aedf7ce9e4e63de865e30c65799f538247f23ddb5b",
+      "size": [
+        136,
+        144
+      ]
+    },
+    "variants/A05-full.png": {
+      "sha256": "0af2b035958f3c3303188813cdf3ff2154eaa5d44aad9618100296abbeb58f9b",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/A05-game.png": {
+      "sha256": "4d9ef922bb6162dc8f39ef7947349454f1f770fcc2c01c589adff76ddb6e98bd",
+      "size": [
+        520,
+        240
+      ]
+    },
+    "variants/A06-detail.png": {
+      "sha256": "909c089ee3f1489dbafc1d4a00bc5883a7ab300e00e2baa1ceee6fd34ee0ab2a",
+      "size": [
+        136,
+        144
+      ]
+    },
+    "variants/A06-full.png": {
+      "sha256": "58d915ebcb3f318625b9feccd71a3907fd12f93bcf18e5695603a5f21bc9a76b",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/A06-game.png": {
+      "sha256": "1fb48e76523bc217f35ecb6539e495ae859a1b68d94aa74332c594205c42d534",
+      "size": [
+        520,
+        240
+      ]
+    },
+    "variants/A07-detail.png": {
+      "sha256": "4306bcc22e3aa541a698ac6c95805096c99bf1e6ace7f4a1bc2fa014a6bf516e",
+      "size": [
+        136,
+        144
+      ]
+    },
+    "variants/A07-full.png": {
+      "sha256": "fd59607f2570c8f3b88cb5fd79e1e89ce88728e0be425bca2471625104911cb3",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/A07-game.png": {
+      "sha256": "b9dd3a0468054c6de00325d3ec7d5f2c4ded080440416a92c1ef270b2451ba95",
+      "size": [
+        520,
+        240
+      ]
+    },
+    "variants/A08-detail.png": {
+      "sha256": "5eddd8f2137f18c0d69756d46fa46923c9af2482906966015fbd1038a851cd1b",
+      "size": [
+        136,
+        144
+      ]
+    },
+    "variants/A08-full.png": {
+      "sha256": "cff3033b4a58fd3268c08a82b2a9fc56b5c12a8481cbae6a32bff9627250fa5c",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/A08-game.png": {
+      "sha256": "33c4812fd8be99223db20b623b83168f44a9a213fa1070375c7f98c16e28f7f2",
+      "size": [
+        520,
+        240
+      ]
+    },
+    "variants/A09-detail.png": {
+      "sha256": "99053a08e77e47397a7b2f490cac9186d5d54c17b25ee2336a58a1d0b67f868f",
+      "size": [
+        136,
+        144
+      ]
+    },
+    "variants/A09-full.png": {
+      "sha256": "c0d1c0e78468f4caea41e27e4c6cd71fe07f61b81d3e34db3a111cb1d9efbbf3",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/A09-game.png": {
+      "sha256": "342c628ba50e2b24397a0491a270ae572b3be49f1d24295a0ec592d634829b06",
+      "size": [
+        520,
+        240
+      ]
+    },
+    "variants/A10-detail.png": {
+      "sha256": "3dae88ecfe7e282070e23cc07d71ff0503a0b1858b5476931c706276e7a012ab",
+      "size": [
+        136,
+        144
+      ]
+    },
+    "variants/A10-full.png": {
+      "sha256": "275faafb24e811b5cc5329c1278a5756b20f0845baa12db4cd4402236ed4c84e",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/A10-game.png": {
+      "sha256": "dd807a5561c41ebe18d66fef7c966e62846f77b03b601b929683a1656a05cdea",
+      "size": [
+        520,
+        240
+      ]
+    }
+  }
+}
