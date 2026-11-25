@@ -50,7 +50,7 @@ var _move_forecast_cell := Vector2i(-1, -1)
 var _move_forecast_actor: int = UnitId.NONE
 var _move_forecast_revision: int = -1
 var _move_forecast_retreat: bool = false
-const MOVE_HOVER_SETTLE_MS: int = 60
+const MOVE_HOVER_SETTLE_MS: int = 0
 var _move_forecast_pending: bool = false
 var _move_forecast_due: int = 0
 var _move_forecast_generation: int = 0
@@ -1749,7 +1749,7 @@ func _hover(cell: Vector2i) -> void:
 			_move_forecast_retreat = retreat_mode
 			_forecast_panel.get_v_scroll_bar().value = 0.0
 			board_view.move_forecast_pending = true
-			# Быстрая геометрия не ждёт полного исполнения прогноза в рабочем потоке.
+			# Геометрия нужна для состояния расчёта; видимый путь публикуется только с итогом угроз.
 			if board_view.reachable_cells().has(cell): board_view.pending_move_path = session.path_to(cell)
 			board_view.refresh_forecast()
 	elif not attack_mode or (_battle != null and not _battle.can_player_act()) or not session.board.is_in_bounds(cell):

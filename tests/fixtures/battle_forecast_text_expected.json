@@ -923,7 +923,7 @@
 		"log_heading_visible": false,
 		"log_visible": false,
 		"panel_visible": true,
-		"text": "[font_size=16][color=#f7c97d]Движение к D5[/color][/font_size]\nВыбранный маршрут.\nРассчитываем последствия…"
+		"text": "[font_size=16][color=#f7c97d]Движение к D5[/color][/font_size]\nРассчитываем маршрут и угрозы…"
 	},
 	{
 		"heading": "ПРОГНОЗ · КОЛЕСО НА ЦЕЛИ",
@@ -968,7 +968,7 @@
 		"log_heading_visible": false,
 		"log_visible": false,
 		"panel_visible": true,
-		"text": "[font_size=16][color=#f7c97d]Безопасный отход к D5[/color][/font_size]\nОппортунист не перехватывает этот маршрут. Опасности сохраняются.\nВыбранный маршрут.\nРассчитываем последствия…"
+		"text": "[font_size=16][color=#f7c97d]Безопасный отход к D5[/color][/font_size]\nОппортунист не перехватывает этот маршрут. Опасности сохраняются.\nРассчитываем маршрут и угрозы…"
 	},
 	{
 		"heading": "ПРОГНОЗ · КОЛЕСО НА ЦЕЛИ",

@@ -1,5 +1,15 @@
 # История и свидетельства проверок
 
+## Маршрут разделён с первого показа — 2026-11-25
+
+По U [убран промежуточный золотой маршрут](art/movement-route-first-frame-20261125/README.md).
+Первый рисунок берётся из точного DTO; pending/fallback скрыты, задержка60 мс
+убрана. Worker/live-клик/core/RNG прежние. Import/startup PASS; GPU move91/0,
+reactions57/0, retreat105/0, preparation61/0, current scene59/0; review APPROVE.
+Text golden361/6: те же6 ошибки названий карт на base;10 movement совпадают.
+Full/core/manual F5/Editor/DPI/performance и приёмка открыты.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261125-17.md).
+
 ## Толчок на контакте атаки — 2026-11-25
 
 U: цель начинает отталкивание при попадании, параллельно возврату атакующего.

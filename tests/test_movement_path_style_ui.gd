@@ -80,8 +80,9 @@ func _run() -> void:
 	motion.position = board.global_position + board.cell_center(target)
 	motion.global_position = motion.position
 	_viewport.push_input(motion, true)
-	_check(_demo._move_forecast_pending and board._path.size() > 1, "real hover publishes pending route")
+	_check(_demo._move_forecast_pending and board.pending_move_path == session.path_to(target) and board._path.is_empty() and board._blocked_path.is_empty() and board._movement_stop_cell == Vector2i(-1, -1), "real hover retains requested geometry only as pending metadata")
 	await _capture("route-pending")
+	_check(_demo._move_forecast_pending and board._path.is_empty() and board._blocked_path.is_empty(), "pending render frames show no complete route before exact forecast")
 	_demo.set_process(true)
 	var deadline := Time.get_ticks_msec() + 5000
 	while _demo._move_forecast_pending and Time.get_ticks_msec() < deadline:
@@ -157,8 +158,9 @@ func _threat_stop_scenario(session: BattleCoreReactionsSession) -> void:
 	motion.position = board.global_position + board.cell_center(target)
 	motion.global_position = motion.position
 	_viewport.push_input(motion, true)
-	_check(board.move_forecast_pending and board._blocked_path.is_empty(), "pending threat route does not invent a stop")
+	_check(board.move_forecast_pending and board.pending_move_path == session.path_to(target) and board._path.is_empty() and board._blocked_path.is_empty() and board._movement_stop_cell == Vector2i(-1, -1) and board._movement_requested_cell == Vector2i(-1, -1), "pending threat geometry draws no route or stop markers")
 	await _capture("route-threat-pending")
+	_check(board.move_forecast_pending and board._path.is_empty() and board._blocked_path.is_empty(), "threat pending frames remain route-free until exact result")
 	var deadline := Time.get_ticks_msec() + 5000
 	while _demo._move_forecast_pending and Time.get_ticks_msec() < deadline:
 		_demo._process_move_forecast()
@@ -167,7 +169,7 @@ func _threat_stop_scenario(session: BattleCoreReactionsSession) -> void:
 	var forecast := _demo._move_forecast
 	_check(forecast != null and forecast.status == ActionReceipt.INTERRUPTED and forecast.reason == &"perks/opportunist_stopped", "current scene forecasts nonlethal threat interruption")
 	if forecast == null: return
-	_check(forecast.traversed_path == [Vector2i(4, 1), Vector2i(3, 1), Vector2i(2, 1)] and board._path == forecast.traversed_path, "threat allows a prefix before stopping")
+	_check(forecast.traversed_path == [Vector2i(4, 1), Vector2i(3, 1), Vector2i(2, 1)] and board._path == forecast.traversed_path, "first published threat route is the exact traversed prefix")
 	_check(board._blocked_path == [Vector2i(2, 1), target] and board._movement_stop_cell == Vector2i(2, 1), "blocked suffix starts at actual stop")
 	_check(bool(forecast.units[mover.id].after.alive), "interception does not imply death")
 	_check(board.compact_forecast.label.text.contains("Остановка на C2 вместо B2") and board.compact_forecast.label.text.contains("Оппортунист"), "compact card explains stop and requested target")
@@ -177,6 +179,24 @@ func _threat_stop_scenario(session: BattleCoreReactionsSession) -> void:
 	await _capture("route-threat-stop-75")
 	_frame_route(board, mover.cell, target, 1.4)
 	await _capture("route-threat-stop-140")
+	var published_forecast := board.move_forecast
+	board.move_forecast = null
+	board.refresh_forecast()
+	_check(board.hover_cell == target and board._path.is_empty() and board._blocked_path.is_empty() and board._movement_stop_cell == Vector2i(-1, -1) and board._movement_requested_cell == Vector2i(-1, -1), "valid hover without exact DTO has no fallback gold path or markers")
+	board.move_forecast = published_forecast
+	board.refresh_forecast()
+	var latest_target := Vector2i(3, 1)
+	var rehover := InputEventMouseMotion.new()
+	rehover.position = board.global_position + board.cell_center(latest_target)
+	rehover.global_position = rehover.position
+	_viewport.push_input(rehover, true)
+	_check(board.move_forecast_pending and board.pending_move_path == session.path_to(latest_target) and board._path.is_empty() and board._blocked_path.is_empty() and board._movement_stop_cell == Vector2i(-1, -1) and board._movement_requested_cell == Vector2i(-1, -1), "rapid rehover clears the old exact prefix and blocked stop markers")
+	var rehover_deadline := Time.get_ticks_msec() + 5000
+	while _demo._move_forecast_pending and Time.get_ticks_msec() < rehover_deadline:
+		_demo._process_move_forecast()
+		await preload("res://tests/fixtures/forecast_preparation_wait.gd").settle(self, _demo)
+		await create_timer(0.005).timeout
+	_check(_demo._move_forecast != null and _demo._move_forecast.requested_path[-1] == latest_target and board._path == _demo._move_forecast.traversed_path, "first route after rehover belongs to the latest requested goal")
 
 func _frame_route(board: BattleDemoBoard, start: Vector2i, finish: Vector2i, zoom: float) -> void:
 	board.zoom_camera(zoom, board.size * 0.5)

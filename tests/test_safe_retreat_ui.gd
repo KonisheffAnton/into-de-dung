@@ -139,6 +139,8 @@ func fixture() -> BattleCoreReactionsSession:
 
 func choose_retreat() -> void:
 	await process_frame; await process_frame
+	# Hover запускает подготовку без паузы: перед прямой настройкой fixture возвращаем владельца.
+	await preload("res://tests/fixtures/forecast_preparation_wait.gd").settle(self, demo)
 	var session := demo.session as BattleCoreReactionsSession
 	session.action_slot_overrides[session.selected_id] = [&"safe_retreat", &"healing_item"]
 	demo._refresh()

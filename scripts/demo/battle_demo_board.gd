@@ -1860,8 +1860,7 @@ func _refresh_path() -> void:
 		return
 	_path.clear()
 	if move_forecast_pending:
-		# Маршрут запроса виден сразу, но не обещает пройти опасные клетки до конца.
-		_path = pending_move_path.duplicate()
+		# Первый видимый маршрут уже содержит точную остановку: золотая заготовка вводит в заблуждение.
 		return
 	if move_forecast != null:
 		if move_forecast.status == ActionReceipt.APPLIED:
@@ -1875,7 +1874,6 @@ func _refresh_path() -> void:
 			elif not move_forecast.traversed_path.is_empty(): _movement_stop_cell = move_forecast.traversed_path.back()
 			_blocked_path = BattleMovementPathStyle.blocked_cells(move_forecast.requested_path, move_forecast.traversed_path)
 		return
-	if session != null and not attack_mode and not summoning_mode and not raising_mode and not elemental_mode and inspected_id == UnitId.NONE and _reachable.has(hover_cell): _path = session.path_to(hover_cell)
 
 func _clear_movement_path_markers() -> void:
 	_blocked_path.clear()

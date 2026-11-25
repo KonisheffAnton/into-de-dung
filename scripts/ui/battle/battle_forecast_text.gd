@@ -275,7 +275,7 @@ static func move(
 	var text := "[font_size=16][color=#f7c97d]%s к %s[/color][/font_size]\n" % ["Безопасный отход" if retreat else "Движение", BattleEventText.cell_name(cell)]
 	if retreat: text += "Оппортунист не перехватывает этот маршрут. Опасности сохраняются.\n"
 	if pending:
-		return text + ("Выбранный маршрут.\nРассчитываем последствия…" if has_pending_path else "Расчёт прогноза…")
+		return text + ("Рассчитываем маршрут и угрозы…" if has_pending_path else "Расчёт прогноза…")
 	if forecast.status not in [ActionReceipt.APPLIED, ActionReceipt.INTERRUPTED]:
 		return text + "[color=#f29b9b]Прогноз недоступен[/color]\n" + reason_text(forecast.reason, tactical_mode)
 	if forecast.status == ActionReceipt.INTERRUPTED:

@@ -40,9 +40,11 @@ func _run() -> void:
 	var last := s.last_receipt
 	_demo.set_process(false)
 	_push_hover(target)
-	_check(_demo._move_forecast_pending and _demo._move_forecast == null and not _demo._move_forecast_worker.is_started() and _demo.board_view._path == s.path_to(target), "route available in the input handler before debounce and exact simulation")
+	_check(_demo._move_forecast_pending and _demo._move_forecast == null and not _demo._move_forecast_worker.is_started() and _demo.board_view.pending_move_path == s.path_to(target), "requested route remains metadata before exact simulation")
+	_check(_demo.board_view._path.is_empty() and _demo.board_view._blocked_path.is_empty() and _demo.board_view._movement_stop_cell == Vector2i(-1, -1) and _demo.board_view._movement_requested_cell == Vector2i(-1, -1), "pending hover draws no route or stop markers")
 	_check(_demo.board_view._forecast_entry(actor.id).is_empty(), "provisional path does not invent health outcome")
 	await _capture("move-route-pending")
+	_check(_demo._move_forecast_pending and _demo.board_view._path.is_empty() and _demo.board_view._blocked_path.is_empty(), "pending frames remain route-free until exact forecast publication")
 	_demo.set_process(true)
 	await _settle_forecast()
 	var f := _demo._move_forecast
@@ -84,7 +86,7 @@ func _run() -> void:
 	actor.vitals.set_hp(1)
 	_demo._refresh()
 	_push_hover(target)
-	_check(_demo.board_view.move_forecast_pending and _demo.board_view._path == s.path_to(target) and _demo.board_view._path[-1] == target and _demo.board_view._forecast_entry(actor.id).is_empty(), "lethal route initially shows only requested geometry")
+	_check(_demo.board_view.move_forecast_pending and _demo.board_view.pending_move_path == s.path_to(target) and _demo.board_view._path.is_empty() and _demo.board_view._blocked_path.is_empty() and _demo.board_view._movement_stop_cell == Vector2i(-1, -1) and _demo.board_view._forecast_entry(actor.id).is_empty(), "lethal requested geometry stays metadata while pending")
 	await _settle_forecast()
 	f = _demo._move_forecast
 	_check(f != null and f.status == ActionReceipt.INTERRUPTED and f.traversed_path == [Vector2i(0, 1), Vector2i(1, 1)], "lethal route shows only executed prefix")
@@ -150,11 +152,15 @@ func _run() -> void:
 	quit(0 if _failed == 0 else 1)
 
 func _async_cases() -> void:
+	# Сбрасываем и присоединяем работу предыдущего наведения, чтобы она не смешивалась с проверяемой пачкой.
 	await _key(KEY_R)
+	await _settle_forecast()
+	await _drain_worker()
 	var s := _demo.session
 	var a := Vector2i(0, 1)
 	var b := Vector2i(1, 2)
 	var before := ItemSimulationSnapshot.capture(s.state, []).snapshot.to_dict()
+	var counters := s.context.simulation_counters()
 	var last := s.last_receipt
 	var next_id := UnitId.get_counter()
 	_push_hover(Vector2i(7, 7))
@@ -162,19 +168,20 @@ func _async_cases() -> void:
 	# Пачка событий одного кадра не должна исполнять промежуточные прогнозы.
 	for cell: Vector2i in [a, b, a, b]: _push_hover(cell)
 	_check(_demo.board_view.hover_cell == b and _demo._move_forecast_pending and _demo._move_forecast == null and not _demo._move_forecast_worker.is_started(), "rapid hover coalesces before simulation starts")
-	_check(_demo.board_view.move_forecast_pending and _demo.board_view._path == s.path_to(b) and _demo.board_view._path.size() > 1 and _demo.board_view._forecast_entry(s.selected_id).is_empty(), "latest requested path appears on input before worker, without ready health")
-	_check(_demo._forecast_panel.text.contains("Выбранный маршрут") and _demo._forecast_panel.text.contains("Рассчитываем последствия") and not _demo._forecast_panel.text.contains("HP"), "pending route is labelled separately from consequences")
+	_check(_demo.board_view.move_forecast_pending and _demo.board_view.pending_move_path == s.path_to(b) and _demo.board_view._path.is_empty() and _demo.board_view._blocked_path.is_empty() and _demo.board_view._movement_stop_cell == Vector2i(-1, -1) and _demo.board_view._forecast_entry(s.selected_id).is_empty(), "latest requested geometry is metadata only before worker")
+	_check(_demo._forecast_panel.text.contains("Рассчитываем маршрут и угрозы…") and not _demo._forecast_panel.text.contains("HP"), "pending forecast text describes route and threat calculation")
 	_check(ItemSimulationSnapshot.capture(s.state, []).snapshot.to_dict() == before and s.last_receipt == last and UnitId.get_counter() == next_id, "pending burst keeps live state and allocator")
+	_check(s.context.simulation_counters() == counters, "same-frame hover burst preserves live counters")
 	await _settle_forecast()
 	_check(_demo._move_forecast_cell == b and _demo._move_forecast.requested_path[-1] == b, "only latest target gets a completed result")
 	_push_hover(a)
-	_demo._move_forecast_due = 0
+	_check(_demo._move_forecast_due <= Time.get_ticks_msec(), "zero settle delay makes first start due without overriding deadline")
 	await _tick_forecast()
 	_check(_demo._move_forecast_worker.is_started(), "real worker starts for settled target")
 	_push_hover(b)
-	_check(_demo.board_view._path == s.path_to(b) and _demo._move_forecast == null, "new requested path replaces in-flight target immediately")
+	_check(_demo.board_view.pending_move_path == s.path_to(b) and _demo.board_view._path.is_empty() and _demo.board_view._blocked_path.is_empty() and _demo.board_view._movement_stop_cell == Vector2i(-1, -1) and _demo._move_forecast == null, "rapid rehover clears old route and markers while latest target is pending")
 	await _settle_forecast()
-	_check(_demo._move_forecast_cell == b and _demo._move_forecast.requested_path[-1] == b, "in-flight target change discards stale result")
+	_check(_demo._move_forecast_cell == b and _demo._move_forecast.requested_path[-1] == b and _demo.board_view._path == _demo._move_forecast.traversed_path, "in-flight target change discards stale result and publishes only current exact route")
 	_push_hover(a)
 	_demo._move_forecast_due = 0
 	await _tick_forecast()
