@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "scope": "10 static twin-sword cursor concepts",
+  "initial_base": "8e447be3842f121658717dd999e250b8f3dac92c",
+  "closeout_base": "584d75eb7e38d5d9b6771805883b2b364899c678",
+  "png_count": 44,
+  "unique_cursor_silhouettes": 10,
+  "palette": [
+    "fff7e2",
+    "272622"
+  ],
+  "alpha_bounds_links": "PASS",
+  "isolated_godot_4_7_2_gpu_render": "PASS",
+  "review": "APPROVE",
+  "review_limits": [
+    "T05 resembles parallel bars at1x",
+    "T04/T09 swords separate less clearly",
+    "T07/T08 resemble T01 at field scale"
+  ],
+  "api_calls": 0,
+  "runtime_integration": false,
+  "not_run": [
+    "full/core",
+    "manual F5/Editor",
+    "DPI/zoom",
+    "performance",
+    "live hover/click",
+    "browser"
+  ],
+  "art_acceptance": "OPEN"
+}

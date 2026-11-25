@@ -1,0 +1,493 @@
+{
+  "cursors": [
+    {
+      "id": "T01",
+      "name": "Компактный крест",
+      "note": "Короткие мечи плотно лежат на теле стрелки.",
+      "hotspot_png": [
+        12,
+        12
+      ],
+      "bounds": [
+        11,
+        10,
+        34,
+        37
+      ],
+      "alpha_sha256": "1eb33f809389a6c85a7bc0156af2c759d6652cebf0edc1b9d0e52881a847d46b"
+    },
+    {
+      "id": "T02",
+      "name": "Широкий крест",
+      "note": "Широкая пара пересекается над телом стрелки.",
+      "hotspot_png": [
+        12,
+        12
+      ],
+      "bounds": [
+        11,
+        10,
+        38,
+        42
+      ],
+      "alpha_sha256": "0171aab283b2b661799de547c082b1d07b6159f0aded18f9e6a3b64140913fe1"
+    },
+    {
+      "id": "T03",
+      "name": "Маленькая пара",
+      "note": "Небольшая пара перекрывает хвост стрелки.",
+      "hotspot_png": [
+        12,
+        12
+      ],
+      "bounds": [
+        11,
+        10,
+        38,
+        41
+      ],
+      "alpha_sha256": "2581ac92728361534681f5050e8003c97829ffcfac1311c195306746dab20e4c"
+    },
+    {
+      "id": "T04",
+      "name": "Параллельные диагонали",
+      "note": "Два меча идут рядом по диагонали стрелки.",
+      "hotspot_png": [
+        12,
+        12
+      ],
+      "bounds": [
+        11,
+        10,
+        34,
+        40
+      ],
+      "alpha_sha256": "be77b37f52c75fee4df23528b08d8e3a561569ed0a0dd83ddffe2703946c2a71"
+    },
+    {
+      "id": "T05",
+      "name": "Параллельные вертикали",
+      "note": "Пара вертикальных клинков наложена на хвост стрелки.",
+      "hotspot_png": [
+        12,
+        12
+      ],
+      "bounds": [
+        11,
+        10,
+        31,
+        40
+      ],
+      "alpha_sha256": "1f89faf509b8fd6d09b10a3ad725ea672595089ddbce12312f16d4d21f65c822"
+    },
+    {
+      "id": "T06",
+      "name": "Раскрытая пара",
+      "note": "Клинки расходятся, оставляя просвет между ними.",
+      "hotspot_png": [
+        12,
+        12
+      ],
+      "bounds": [
+        11,
+        10,
+        41,
+        41
+      ],
+      "alpha_sha256": "78a93a5cc7ab93ea66772fbdad38d183b02b089eba713f9197978b272463862b"
+    },
+    {
+      "id": "T07",
+      "name": "Смещённый крест",
+      "note": "Перекрёстие сдвинуто к правому краю стрелки.",
+      "hotspot_png": [
+        12,
+        12
+      ],
+      "bounds": [
+        11,
+        10,
+        37,
+        40
+      ],
+      "alpha_sha256": "8b072a026d5c432b76523fbe09eda325b4060f1a382af2f833db0452b410f403"
+    },
+    {
+      "id": "T08",
+      "name": "Крест у основания",
+      "note": "Клинки сходятся над основанием наконечника.",
+      "hotspot_png": [
+        12,
+        12
+      ],
+      "bounds": [
+        11,
+        10,
+        34,
+        44
+      ],
+      "alpha_sha256": "75259bccbecfc253a7749ad97754fa78970d52d11217d8d7f80766c5cd17cea3"
+    },
+    {
+      "id": "T09",
+      "name": "Тонкий крест",
+      "note": "Тонкая пара с простыми рукоятями поверх стрелки.",
+      "hotspot_png": [
+        12,
+        12
+      ],
+      "bounds": [
+        11,
+        10,
+        32,
+        39
+      ],
+      "alpha_sha256": "27c1f80a44e4e0cb55de9abfd9b0f69c072e30b5610b1a3c24648f368996d907"
+    },
+    {
+      "id": "T10",
+      "name": "Клинки вниз",
+      "note": "Два клинка направлены вниз, рукояти сверху.",
+      "hotspot_png": [
+        12,
+        12
+      ],
+      "bounds": [
+        11,
+        10,
+        39,
+        43
+      ],
+      "alpha_sha256": "4f87b7766192c2750b486b3bf3d76ac25249464d7187b687af51a789b3aa31c6"
+    }
+  ],
+  "png_count": 44,
+  "files": {
+    "build_preview.gd": {
+      "sha256": "25e88c2e7c7fd2bdbd3a3da01b509be13d4dacf05b83b15636e0e5c81cad5737"
+    },
+    "choices.png": {
+      "sha256": "4ad5da8231a34b0d5adb1c90072a7877e0a90184d21db5d17d0ae34bf357a323",
+      "size": [
+        1200,
+        1170
+      ]
+    },
+    "cursor_styles.gd": {
+      "sha256": "b5c7fce51f63e4813f775e94610ee1bb3bb2a9037829a445e4473291107a29b3"
+    },
+    "index.html": {
+      "sha256": "ea9cdfdf62a41aeeea9ceaf9f6675587cc07e617852f1925fd278a0422990536"
+    },
+    "options-01-06.png": {
+      "sha256": "d3f7bacbe73cd422e8e10a2dd90c9f15987520d2d3a25018a49e30593ab24db8",
+      "size": [
+        1440,
+        1098
+      ]
+    },
+    "options-07-10.png": {
+      "sha256": "737ebcac46d203253d662d21686b03b52be3fde74f21cf718af1fd7bcb670278",
+      "size": [
+        1440,
+        774
+      ]
+    },
+    "overview.png": {
+      "sha256": "393fe6dde9e32b18d9f76e6edcf7d86ebf9b97eed3895551a80b69849f6eb2dc",
+      "size": [
+        1440,
+        1746
+      ]
+    },
+    "package.py": {
+      "sha256": "1deb5f1e42bf66a511bef45038f288c81020ca1160a69794bcb146d659a1853f"
+    },
+    "README.md": {
+      "sha256": "024d15f99ca0511121fbc3a0bb79f5541a251b63c373030c24fa0c319f2d79df"
+    },
+    "render.json": {
+      "sha256": "366b96f76e69a6d0d4439be5b728a18310b3b1cec0f3b88c21850498ecefca1b"
+    },
+    "variants/T01-cursor.png": {
+      "sha256": "d7c0911fff8b4c9d58e3b527a895e8fbeec655ea652638225eda8d6de0d247e4",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/T01-detail.png": {
+      "sha256": "3556b7abd7e5f13100e67011606c5fbe7e86d8a75c45e12399316cb515884508",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/T01-full.png": {
+      "sha256": "2b7a2940a4b64f6ce5ebed08f6bfecd579ee1f0f08643c85fafe8bf519f0098c",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/T01-game.png": {
+      "sha256": "a6a3003a8238df066b9bbef0a21419debc736a5ea4ec55e28c2ff0425842fa06",
+      "size": [
+        500,
+        240
+      ]
+    },
+    "variants/T02-cursor.png": {
+      "sha256": "b1a186cccbad65527e8680eac0a9936843354da5b1be8a149cd8a4fb3a8df1c3",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/T02-detail.png": {
+      "sha256": "57848edddadc09290be0edf435072bc1cfd65869c5ab27198fcb8c66583b4092",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/T02-full.png": {
+      "sha256": "c0c3e079fa9284335d23e23b3d78600487ef4f6acb6efd4dfd664ef66dd6282d",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/T02-game.png": {
+      "sha256": "ed047e556f6a2cb3f8f70bcbbf43fd4da1fcea6c3ff35f4c3c71167d552b993e",
+      "size": [
+        500,
+        240
+      ]
+    },
+    "variants/T03-cursor.png": {
+      "sha256": "25767590bc9bdb05d5ae33af7aa55c1e5157efba95335f4bda770496d507cd54",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/T03-detail.png": {
+      "sha256": "7fb031cd4c082ccdbdbd0858d232c8c2f74a6f7d1c06d3bfdae2162e42eb65d3",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/T03-full.png": {
+      "sha256": "33cc9de051fafab330ff35e934d0e6d3f38831f37f2b0c17f40aa4dd953e9c40",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/T03-game.png": {
+      "sha256": "a96bfbb34053acd904cbc2f9175401c4bf015d45c1f74b82ed7121357fcfdf46",
+      "size": [
+        500,
+        240
+      ]
+    },
+    "variants/T04-cursor.png": {
+      "sha256": "40749a482a1b9bdcf04058e2e87b545760300484241de4230bb4b18359144b53",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/T04-detail.png": {
+      "sha256": "0010d3e908e2e571735d6c519e4a14abc0dc32d1c8a48c8e00de0d14233715ac",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/T04-full.png": {
+      "sha256": "7bde67651dc56234e35408013cf12b26b539516b495436575479c3f64731a2c0",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/T04-game.png": {
+      "sha256": "c60ac2abd25e214521b086f9bf4b5ea9386a644d927735341344b01a645979be",
+      "size": [
+        500,
+        240
+      ]
+    },
+    "variants/T05-cursor.png": {
+      "sha256": "68ae31a65258a8b768ec0033a3bace6823cb390ff225997528939826905bb571",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/T05-detail.png": {
+      "sha256": "1e4b9476c9e08556d94bf73aa004d49db0c298ec8337a3aeda0e8f078c0f7967",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/T05-full.png": {
+      "sha256": "f89986fc34a01398b610a2a86d15273e8c450805e9bcbe2359d8a48411beff58",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/T05-game.png": {
+      "sha256": "90cdbc90b2916ff883acebdaebd72d413dc6b4981324d2e8260a92f7c8e16bbb",
+      "size": [
+        500,
+        240
+      ]
+    },
+    "variants/T06-cursor.png": {
+      "sha256": "734df8f3ba4e22b27b0b1416b555ec8ae999730e4bce1b98f8a4553bcfd99d71",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/T06-detail.png": {
+      "sha256": "78cabe78cc1e80fa5aa8d9b582e4908d68870d688e53b990d79e67129cc6f4c6",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/T06-full.png": {
+      "sha256": "73434c0d588c722064095baccb47034554a460dac62ff0463d3db080176cef2c",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/T06-game.png": {
+      "sha256": "61441c59ebaff1947eccf4ee6dbbaf62f20bbafe6271b38d2b6f5a2545a65752",
+      "size": [
+        500,
+        240
+      ]
+    },
+    "variants/T07-cursor.png": {
+      "sha256": "d7d6716e0f6844652c07d47872bc13c49fa56b1154993d664d9f737540c1b302",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/T07-detail.png": {
+      "sha256": "a4cae3a43a69806dd183d4f496ee81c9fa206ba84b07034a0e3f2305f5ecd397",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/T07-full.png": {
+      "sha256": "dcb732f6f6fceb5026bc90edeb2c94863079ee767aa91cb2c0a40616f0f7eadc",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/T07-game.png": {
+      "sha256": "ed82ef358d86689aee90866eaf31db57d7b878b165c78cf8da7f4d6411872d98",
+      "size": [
+        500,
+        240
+      ]
+    },
+    "variants/T08-cursor.png": {
+      "sha256": "5203598c791fa0e102a4105c8e3594561bd258ea750449b41b910b98bf9295f8",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/T08-detail.png": {
+      "sha256": "639c011abb344451056c1863a98806f2df9d4ece2e773a32731c44454fdee73c",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/T08-full.png": {
+      "sha256": "0205839f24636f1522d150b9f6b0b56812d8b4a3dcf0ee3225e53d2e079de65c",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/T08-game.png": {
+      "sha256": "e22c5c1f37748d5947f6fc90700291224dff3228f3f661907e76686476f9cd1c",
+      "size": [
+        500,
+        240
+      ]
+    },
+    "variants/T09-cursor.png": {
+      "sha256": "0cc17f48622d23054f5341df5429a52fbcce3a6a3230a1a56b8aa0dbe7655282",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/T09-detail.png": {
+      "sha256": "5c0f9d3413d94f0297a90d3a84112c7b98cdb4c80e74d7153487030772ce1ebc",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/T09-full.png": {
+      "sha256": "cc24978ca6b2db5184552926d7a433c209ab4f3c852ee205a9a1c4e945640687",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/T09-game.png": {
+      "sha256": "61c94b38478fecc024fd6b2a2e291b89ca42e88cd33cbe239b7db2025996fdf3",
+      "size": [
+        500,
+        240
+      ]
+    },
+    "variants/T10-cursor.png": {
+      "sha256": "26b37b955f07e4391c956f67d1cced155b1d835e86918ecf58ea09d87c23a250",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/T10-detail.png": {
+      "sha256": "c012a79be2b02fcedcef952626af3adbe0bc529a5bd05cf1babab63b3f8c91a1",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/T10-full.png": {
+      "sha256": "2e44f74a6c5672174955cfcf9e023db52e6c671ebdb499b7a5560555fe980fa7",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/T10-game.png": {
+      "sha256": "fec24ad0dbe1f8b0b1c1ec0c4bff1ee793f009a7b0168901ec0f90878fdcbccb",
+      "size": [
+        500,
+        240
+      ]
+    }
+  }
+}
