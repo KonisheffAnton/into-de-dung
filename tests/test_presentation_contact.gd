@@ -492,6 +492,8 @@ func combat_font_pair() -> void:
 		number._tween.pause()
 		numbers.append(number)
 		check(number._label.text == samples[i], "font selection preserves original feedback text")
+		var expected_size := 20 if i == samples.size() - 1 else 24
+		check(number._label.get_theme_font_size("font_size") == expected_size, "feedback keeps assigned font size")
 		var font := number._label.get_theme_font("font")
 		# Проверяем всю строку: наличие glyph в TTF не доказывает отсутствие системной подмены.
 		for text_line: String in samples[i].split("\n"):
@@ -500,10 +502,22 @@ func combat_font_pair() -> void:
 			for glyph: Dictionary in server.shaped_text_get_glyphs(line.get_rid()):
 				var character := text_line.substr(int(glyph.start), 1)
 				if character == " ": continue
-				var expected := "Combat Jersey 20 Numbers" if "0123456789.,+-%−".contains(character) else "Combat Lettering"
+				var expected := "Combat Runic Readable"
 				check(int(glyph.index) != 0 and server.font_get_name(glyph.font_rid) == expected,
 					"combat glyph %s uses %s" % [character, expected])
 		check(number._label.size.x > 0 and number._label.size.y > 0 and not number._label.clip_text, "feedback has measured unclipped bounds")
+	# Отдельная строка проверяет полный набор глифов, не увеличивая скриншотный ряд за пределы экрана.
+	var coverage := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+	coverage += "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя"
+	coverage += " +−-%.,:;/=!?()[]·×—"
+	var coverage_font: Font = numbers[0]._label.get_theme_font("font")
+	for font_size: int in [24, 20]:
+		var line := TextLine.new()
+		check(line.add_string(coverage, coverage_font, font_size), "runic coverage shapes at %d px" % font_size)
+		for glyph: Dictionary in server.shaped_text_get_glyphs(line.get_rid()):
+			var character := coverage.substr(int(glyph.start), 1)
+			check(int(glyph.index) != 0 and server.font_get_name(glyph.font_rid) == "Combat Runic Readable",
+				"runic coverage glyph %s uses requested font at %d px" % [character, font_size])
 	await process_frame
 	await process_frame
 	if not captures.is_empty():

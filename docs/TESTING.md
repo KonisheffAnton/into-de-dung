@@ -407,15 +407,15 @@ hole-transparent и время десяти refresh; это адресная м�
 [Исходники и кадры](art/biomes-showcase-20261028/README.md). Full/core и ручная
 F5/движение/zoom/DPI-приёмка имеют отдельный статус.
 
-Jersey 20 для чисел и Play Bold для букв (2026-10-27): `--render-check --only
+Боевой «Рунный читаемый» №12 (2026-11-25): `--render-check --only
 presentation_contact presentation_consequences battle_presentation battle_camera_ui
 --screen 0` (одна команда). При изменении генерации событий/подписей дополнительно
 выбирать presentation_ranged, presentation_mage и presentation_reactions.
 `presentation_contact` проверяет действительные шрифты glyph в смешанных строках
 урона/крита/лечения/щита, латинском HP, кириллических статусах и многострочных
-последствиях, а также все знаки числового подмножества; сохраняет `combat-font-pair.png`.
-Цифры/числовые знаки требуют Jersey 20, остальные glyph — производный Play Bold
-(`Combat Lettering`), включая среднюю точку, ×, длинное тире, двоеточие и слеш.
+последствиях; сохраняет `combat-font-pair.png`. Отдельно при24/20 проверяет
+52 латинские буквы,66 русских,10 цифр и20 знаков/пробел: каждый glyph требует
+`Combat Runic Readable`, ненулевой индекс; системная подмена отвергается.
 Прежние проверки покрывают
 размещение, задержку контакта, lifetime/fade, ×3, zoom/resize, skip/cancel и RNG;
 `presentation_consequences` также проверяет пиксели верхнего видимого лечения

@@ -1,0 +1,98 @@
+{
+  "base_at_start": "b63242de24ef649013a9b8048e85a3caa7dc8b71",
+  "runtime_base": "790ff4328413aff98efc1ea6470ecc45bda7a9c1",
+  "result": "PASS",
+  "review": "APPROVE",
+  "font_sha256": "0309489b0d95af5a40df4829ebd52666bb58cda61fbe3b9fc0943046a564c61f",
+  "source_board_sha256": "5cd9d31770d8b99c4b16dfec08333c40fc1cd290ebece5c641123f51681073ec",
+  "isolated_report": "test_reports/demo-f0408de81bc54df9985087eb5ee1d8ca",
+  "checks": {
+    "import": {
+      "elapsed_seconds": 36.118082500004675,
+      "status": "PASS"
+    },
+    "startup": {
+      "elapsed_seconds": 4.248252600023989,
+      "status": "PASS"
+    },
+    "battle_presentation": {
+      "elapsed_seconds": 11.731321400031447,
+      "status": "PASS"
+    },
+    "presentation_contact": {
+      "elapsed_seconds": 6.30072180001298,
+      "status": "PASS"
+    },
+    "presentation_consequences": {
+      "elapsed_seconds": 22.348688600002788,
+      "status": "PASS"
+    },
+    "battle_camera_ui": {
+      "elapsed_seconds": 5.311341899971012,
+      "status": "PASS"
+    }
+  },
+  "assertions": {
+    "battle_presentation": {
+      "passed": 68,
+      "failed": 0
+    },
+    "presentation_contact": {
+      "passed": 722,
+      "failed": 0
+    },
+    "presentation_consequences": {
+      "passed": 2217,
+      "failed": 0
+    },
+    "battle_camera_ui": {
+      "passed": 127,
+      "failed": 0
+    }
+  },
+  "matching_runtime_files": 2163,
+  "runtime_mismatches": [],
+  "preserved_legacy_assets": {
+    "assets/ui/combat_fonts/jersey20_numbers.ttf": "ce65411785a3a5632cbf4447dcba78de9ce52285a0c19b17dd778cb2c818f7ea",
+    "assets/ui/combat_fonts/combat_letters.ttf": "2d12eb5cadaaaa135352a0ab82544768f08e8e415b65f07f77c8acf3be8cdbaa",
+    "assets/ui/combat_fonts/play-OFL.txt": "6d216cec166b6e139adaa599053dd49720c053e1f2adb4845de3cc9c3704344d",
+    "assets/ui/combat_fonts/jersey20-OFL.txt": "436d5836064cec796c7ddde6fb4faeabdb6f2f17443a24a30d0c38b75d13f922"
+  },
+  "capture": "GPU result_number over an immutable prior GPU field snapshot; 75/100/140 percent; not a live battle",
+  "capture_log": "test_reports/font-runic-20261125/capture.log",
+  "visual_inspection": [
+    "font-proof.png",
+    "glyph-proof.png",
+    "runtime-field-75.png",
+    "runtime-field-100.png",
+    "runtime-field-140.png",
+    "combat-font-pair.png",
+    "battle-critical.png",
+    "battle-burst.png",
+    "battle-chain-wall.png"
+  ],
+  "not_run": [
+    "full/core",
+    "manual F5/Editor/DPI",
+    "manual moving-text art acceptance"
+  ],
+  "unchanged": [
+    "core/preview/queue/RNG/save/frozen",
+    "result_number scene font sizes 24/20 and outline4",
+    "feedback timing, colors, strings, placement logic",
+    "HUD/status/vitals fonts"
+  ],
+  "outputs": {
+    "battle-burst.png": "c08e99e1e3a53f03ad807ca40784d03216037a02b7c1c2a25b9cafa33c892eaa",
+    "battle-chain-wall.png": "2dbe96b09d9a7f7c8701ce09d1083df9dd8110d7a7a630953c4ca89779f3cadc",
+    "battle-critical.png": "5186c890b6544eb2ba48c5dd6679e05a20cd8ad6fe0cd72a8d30af69f39ef97e",
+    "combat-font-pair.png": "6956e01a1d1c9d0908f287ac908188e3129f1b82d51cb605b6bdb0d0354c4d45",
+    "font-proof.png": "31a312ee3c86b4a03557f60b5cf43d7fe7b306ebf82379e33026d1c1f5a6f3d8",
+    "glyph-proof.png": "3ce9090dae8173a750259b50b3a48af210cabb900021e50aaf029a8bf05479e6",
+    "runtime-detail-100.png": "eec5d39cee9bc74992729a17b17bda3352b261d50eac91956618b054a379fd0a",
+    "runtime-field-100.png": "8abdb914904b0e1b87179381e8d90c1bd1ce283999c9ba4d5ed17080705a5435",
+    "runtime-field-140.png": "a13c3c58fb03ce1b8cf65aeb3f56ab512f76cd8d67bba663071fb2f38845d02a",
+    "runtime-field-75.png": "cd483de891b7ca3785ac5848bec4e938619f1e2ac844bc7cc5943dcb042a368a"
+  },
+  "review_notes": "Independent read-only review: font/cmap/metrics/Unicode mapping, 6 PASS logs, source and runtime SHA, GPU frames and links. Manual movement/DPI acceptance remains open."
+}

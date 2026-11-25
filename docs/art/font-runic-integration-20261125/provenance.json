@@ -1,0 +1,1660 @@
+{
+  "family": "Combat Runic Readable",
+  "source": "docs/art/font-twenty-pixellab-20261125/pixellab/12.png",
+  "source_sha256": "577d59fe068e5208179db6c925b61247b066dc92888c3f614b2bd7a04f658b58",
+  "font_sha256": "0309489b0d95af5a40df4829ebd52666bb58cda61fbe3b9fc0943046a564c61f",
+  "codepoints": 148,
+  "em": 1000,
+  "cap_height": 583,
+  "nominal_cap_at_24": 13.991999999999999,
+  "trace_threshold": 155,
+  "trace_simplification_source_pixels": 0.55,
+  "glyphs": [
+    {
+      "character": "!",
+      "baseline": 22,
+      "scale": 29.15,
+      "source_box": [
+        184,
+        261,
+        188,
+        289
+      ]
+    },
+    {
+      "character": "%",
+      "baseline": 22,
+      "scale": 29.15,
+      "source_box": [
+        151,
+        261,
+        172,
+        289
+      ]
+    },
+    {
+      "character": "(",
+      "baseline": 22,
+      "scale": 29.15,
+      "source_box": [
+        276,
+        261,
+        285,
+        289
+      ]
+    },
+    {
+      "character": ")",
+      "baseline": 22,
+      "scale": 29.15,
+      "source_box": [
+        292,
+        261,
+        301,
+        289
+      ]
+    },
+    {
+      "character": "+",
+      "baseline": 24.0,
+      "scale": 29.15,
+      "source_box": [
+        20,
+        261,
+        35,
+        289
+      ]
+    },
+    {
+      "character": ",",
+      "baseline": 22,
+      "scale": 29.15,
+      "source_box": [
+        231,
+        261,
+        236,
+        289
+      ]
+    },
+    {
+      "character": "-",
+      "baseline": 24.0,
+      "scale": 29.15,
+      "source_box": [
+        47,
+        261,
+        63,
+        289
+      ],
+      "derived_from": "−"
+    },
+    {
+      "character": ".",
+      "baseline": 22,
+      "scale": 29.15,
+      "source_box": [
+        217,
+        261,
+        221,
+        289
+      ]
+    },
+    {
+      "character": "/",
+      "baseline": 22,
+      "scale": 29.15,
+      "source_box": [
+        99,
+        261,
+        115,
+        289
+      ]
+    },
+    {
+      "character": "0",
+      "baseline": 24,
+      "scale": 24.291666666666668,
+      "source_box": [
+        20,
+        24,
+        38,
+        48
+      ]
+    },
+    {
+      "character": "1",
+      "baseline": 24,
+      "scale": 24.291666666666668,
+      "source_box": [
+        42,
+        24,
+        55,
+        48
+      ]
+    },
+    {
+      "character": "2",
+      "baseline": 24,
+      "scale": 24.291666666666668,
+      "source_box": [
+        59,
+        24,
+        76,
+        48
+      ]
+    },
+    {
+      "character": "3",
+      "baseline": 24,
+      "scale": 24.291666666666668,
+      "source_box": [
+        80,
+        24,
+        97,
+        48
+      ]
+    },
+    {
+      "character": "4",
+      "baseline": 24,
+      "scale": 24.291666666666668,
+      "source_box": [
+        100,
+        24,
+        119,
+        48
+      ]
+    },
+    {
+      "character": "5",
+      "baseline": 24,
+      "scale": 24.291666666666668,
+      "source_box": [
+        123,
+        24,
+        139,
+        48
+      ]
+    },
+    {
+      "character": "6",
+      "baseline": 24,
+      "scale": 24.291666666666668,
+      "source_box": [
+        143,
+        24,
+        161,
+        48
+      ]
+    },
+    {
+      "character": "7",
+      "baseline": 24,
+      "scale": 24.291666666666668,
+      "source_box": [
+        164,
+        24,
+        181,
+        48
+      ]
+    },
+    {
+      "character": "8",
+      "baseline": 24,
+      "scale": 24.291666666666668,
+      "source_box": [
+        184,
+        24,
+        202,
+        48
+      ]
+    },
+    {
+      "character": "9",
+      "baseline": 24,
+      "scale": 24.291666666666668,
+      "source_box": [
+        205,
+        24,
+        223,
+        48
+      ]
+    },
+    {
+      "character": ":",
+      "baseline": 22,
+      "scale": 29.15,
+      "source_box": [
+        246,
+        261,
+        251,
+        289
+      ]
+    },
+    {
+      "character": ";",
+      "baseline": 22,
+      "scale": 29.15,
+      "source_box": [
+        261,
+        261,
+        266,
+        289
+      ]
+    },
+    {
+      "character": "=",
+      "baseline": 24.5,
+      "scale": 29.15,
+      "source_box": [
+        125,
+        261,
+        140,
+        289
+      ]
+    },
+    {
+      "character": "?",
+      "baseline": 22,
+      "scale": 29.15,
+      "source_box": [
+        192,
+        261,
+        207,
+        289
+      ]
+    },
+    {
+      "character": "A",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        19,
+        62,
+        36,
+        86
+      ]
+    },
+    {
+      "character": "B",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        39,
+        62,
+        54,
+        86
+      ]
+    },
+    {
+      "character": "C",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        57,
+        62,
+        71,
+        86
+      ]
+    },
+    {
+      "character": "D",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        74,
+        62,
+        90,
+        86
+      ]
+    },
+    {
+      "character": "E",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        93,
+        62,
+        107,
+        86
+      ]
+    },
+    {
+      "character": "F",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        110,
+        62,
+        124,
+        86
+      ]
+    },
+    {
+      "character": "G",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        126,
+        62,
+        143,
+        86
+      ]
+    },
+    {
+      "character": "H",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        145,
+        62,
+        161,
+        86
+      ]
+    },
+    {
+      "character": "I",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        164,
+        62,
+        169,
+        86
+      ]
+    },
+    {
+      "character": "J",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        172,
+        62,
+        183,
+        86
+      ]
+    },
+    {
+      "character": "K",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        186,
+        62,
+        203,
+        86
+      ]
+    },
+    {
+      "character": "L",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        205,
+        62,
+        218,
+        86
+      ]
+    },
+    {
+      "character": "M",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        221,
+        62,
+        242,
+        86
+      ]
+    },
+    {
+      "character": "N",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        244,
+        62,
+        261,
+        86
+      ]
+    },
+    {
+      "character": "O",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        264,
+        62,
+        280,
+        86
+      ]
+    },
+    {
+      "character": "P",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        283,
+        62,
+        299,
+        86
+      ]
+    },
+    {
+      "character": "Q",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        301,
+        62,
+        317,
+        86
+      ]
+    },
+    {
+      "character": "R",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        320,
+        62,
+        336,
+        86
+      ]
+    },
+    {
+      "character": "S",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        338,
+        62,
+        353,
+        86
+      ]
+    },
+    {
+      "character": "T",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        355,
+        62,
+        371,
+        86
+      ]
+    },
+    {
+      "character": "U",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        374,
+        62,
+        390,
+        86
+      ]
+    },
+    {
+      "character": "V",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        392,
+        62,
+        409,
+        86
+      ]
+    },
+    {
+      "character": "W",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        411,
+        62,
+        436,
+        86
+      ]
+    },
+    {
+      "character": "X",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        438,
+        62,
+        455,
+        86
+      ]
+    },
+    {
+      "character": "Y",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        456,
+        62,
+        473,
+        86
+      ]
+    },
+    {
+      "character": "Z",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        475,
+        62,
+        491,
+        86
+      ]
+    },
+    {
+      "character": "[",
+      "baseline": 22,
+      "scale": 29.15,
+      "source_box": [
+        311,
+        261,
+        319,
+        289
+      ]
+    },
+    {
+      "character": "]",
+      "baseline": 22,
+      "scale": 29.15,
+      "source_box": [
+        330,
+        261,
+        338,
+        289
+      ]
+    },
+    {
+      "character": "a",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        20,
+        93,
+        34,
+        122
+      ]
+    },
+    {
+      "character": "b",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        37,
+        93,
+        52,
+        122
+      ]
+    },
+    {
+      "character": "c",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        54,
+        93,
+        68,
+        122
+      ]
+    },
+    {
+      "character": "d",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        70,
+        93,
+        85,
+        122
+      ]
+    },
+    {
+      "character": "e",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        88,
+        93,
+        102,
+        122
+      ]
+    },
+    {
+      "character": "f",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        104,
+        93,
+        115,
+        122
+      ]
+    },
+    {
+      "character": "g",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        117,
+        93,
+        132,
+        122
+      ]
+    },
+    {
+      "character": "h",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        135,
+        93,
+        149,
+        122
+      ]
+    },
+    {
+      "character": "i",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        152,
+        93,
+        157,
+        122
+      ]
+    },
+    {
+      "character": "j",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        158,
+        93,
+        166,
+        122
+      ]
+    },
+    {
+      "character": "k",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        169,
+        93,
+        183,
+        122
+      ]
+    },
+    {
+      "character": "l",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        186,
+        93,
+        191,
+        122
+      ]
+    },
+    {
+      "character": "m",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        194,
+        93,
+        216,
+        122
+      ]
+    },
+    {
+      "character": "n",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        219,
+        93,
+        233,
+        122
+      ]
+    },
+    {
+      "character": "o",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        236,
+        93,
+        251,
+        122
+      ]
+    },
+    {
+      "character": "p",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        254,
+        93,
+        268,
+        122
+      ]
+    },
+    {
+      "character": "q",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        271,
+        93,
+        286,
+        122
+      ]
+    },
+    {
+      "character": "r",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        289,
+        93,
+        300,
+        122
+      ]
+    },
+    {
+      "character": "s",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        302,
+        93,
+        315,
+        122
+      ]
+    },
+    {
+      "character": "t",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        317,
+        93,
+        328,
+        122
+      ]
+    },
+    {
+      "character": "u",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        331,
+        93,
+        345,
+        122
+      ]
+    },
+    {
+      "character": "v",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        347,
+        93,
+        362,
+        122
+      ]
+    },
+    {
+      "character": "w",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        364,
+        93,
+        386,
+        122
+      ]
+    },
+    {
+      "character": "x",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        388,
+        93,
+        403,
+        122
+      ]
+    },
+    {
+      "character": "y",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        405,
+        93,
+        420,
+        122
+      ]
+    },
+    {
+      "character": "z",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        422,
+        93,
+        435,
+        122
+      ]
+    },
+    {
+      "character": "·",
+      "baseline": 31.5,
+      "scale": 29.15,
+      "source_box": [
+        217,
+        261,
+        221,
+        289
+      ],
+      "derived_from": "."
+    },
+    {
+      "character": "×",
+      "baseline": 24.0,
+      "scale": 29.15,
+      "source_box": [
+        75,
+        261,
+        89,
+        289
+      ]
+    },
+    {
+      "character": "Ё",
+      "baseline": 27,
+      "scale": 29.15,
+      "source_box": [
+        132,
+        123,
+        146,
+        155
+      ]
+    },
+    {
+      "character": "А",
+      "baseline": 27,
+      "scale": 29.15,
+      "source_box": [
+        19,
+        123,
+        36,
+        155
+      ]
+    },
+    {
+      "character": "Б",
+      "baseline": 27,
+      "scale": 29.15,
+      "source_box": [
+        39,
+        123,
+        55,
+        155
+      ]
+    },
+    {
+      "character": "В",
+      "baseline": 27,
+      "scale": 29.15,
+      "source_box": [
+        58,
+        123,
+        73,
+        155
+      ]
+    },
+    {
+      "character": "Г",
+      "baseline": 27,
+      "scale": 29.15,
+      "source_box": [
+        76,
+        123,
+        90,
+        155
+      ]
+    },
+    {
+      "character": "Д",
+      "baseline": 27,
+      "scale": 29.15,
+      "source_box": [
+        91,
+        123,
+        112,
+        155
+      ]
+    },
+    {
+      "character": "Е",
+      "baseline": 27,
+      "scale": 29.15,
+      "source_box": [
+        114,
+        123,
+        129,
+        155
+      ]
+    },
+    {
+      "character": "Ж",
+      "baseline": 27,
+      "scale": 29.15,
+      "source_box": [
+        149,
+        123,
+        174,
+        155
+      ]
+    },
+    {
+      "character": "З",
+      "baseline": 27,
+      "scale": 29.15,
+      "source_box": [
+        177,
+        123,
+        191,
+        155
+      ]
+    },
+    {
+      "character": "И",
+      "baseline": 27,
+      "scale": 29.15,
+      "source_box": [
+        194,
+        123,
+        211,
+        155
+      ]
+    },
+    {
+      "character": "Й",
+      "baseline": 27,
+      "scale": 29.15,
+      "source_box": [
+        214,
+        123,
+        231,
+        155
+      ]
+    },
+    {
+      "character": "К",
+      "baseline": 27,
+      "scale": 29.15,
+      "source_box": [
+        234,
+        123,
+        249,
+        155
+      ]
+    },
+    {
+      "character": "Л",
+      "baseline": 27,
+      "scale": 29.15,
+      "source_box": [
+        251,
+        123,
+        268,
+        155
+      ]
+    },
+    {
+      "character": "М",
+      "baseline": 27,
+      "scale": 29.15,
+      "source_box": [
+        271,
+        123,
+        292,
+        155
+      ]
+    },
+    {
+      "character": "Н",
+      "baseline": 27,
+      "scale": 29.15,
+      "source_box": [
+        295,
+        123,
+        311,
+        155
+      ]
+    },
+    {
+      "character": "О",
+      "baseline": 27,
+      "scale": 29.15,
+      "source_box": [
+        315,
+        123,
+        331,
+        155
+      ]
+    },
+    {
+      "character": "П",
+      "baseline": 27,
+      "scale": 29.15,
+      "source_box": [
+        334,
+        123,
+        350,
+        155
+      ]
+    },
+    {
+      "character": "Р",
+      "baseline": 27,
+      "scale": 29.15,
+      "source_box": [
+        353,
+        123,
+        369,
+        155
+      ]
+    },
+    {
+      "character": "С",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        20,
+        163,
+        35,
+        189
+      ]
+    },
+    {
+      "character": "Т",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        37,
+        163,
+        54,
+        189
+      ]
+    },
+    {
+      "character": "У",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        55,
+        163,
+        73,
+        189
+      ]
+    },
+    {
+      "character": "Ф",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        75,
+        163,
+        98,
+        189
+      ]
+    },
+    {
+      "character": "Х",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        100,
+        163,
+        118,
+        189
+      ]
+    },
+    {
+      "character": "Ц",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        121,
+        163,
+        140,
+        189
+      ]
+    },
+    {
+      "character": "Ч",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        141,
+        163,
+        157,
+        189
+      ]
+    },
+    {
+      "character": "Ш",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        161,
+        163,
+        184,
+        189
+      ]
+    },
+    {
+      "character": "Щ",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        188,
+        163,
+        215,
+        189
+      ],
+      "remove_neighbor_box": [
+        212,
+        163,
+        215,
+        180
+      ]
+    },
+    {
+      "character": "Ъ",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        214,
+        163,
+        236,
+        189
+      ],
+      "remove_neighbor_box": [
+        214,
+        180,
+        215,
+        189
+      ]
+    },
+    {
+      "character": "Ы",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        239,
+        163,
+        262,
+        189
+      ]
+    },
+    {
+      "character": "Ь",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        266,
+        163,
+        281,
+        189
+      ]
+    },
+    {
+      "character": "Э",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        285,
+        163,
+        300,
+        189
+      ]
+    },
+    {
+      "character": "Ю",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        303,
+        163,
+        327,
+        189
+      ]
+    },
+    {
+      "character": "Я",
+      "baseline": 20,
+      "scale": 29.15,
+      "source_box": [
+        329,
+        163,
+        346,
+        189
+      ]
+    },
+    {
+      "character": "а",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        20,
+        195,
+        34,
+        224
+      ]
+    },
+    {
+      "character": "б",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        37,
+        195,
+        52,
+        224
+      ]
+    },
+    {
+      "character": "в",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        55,
+        195,
+        69,
+        224
+      ]
+    },
+    {
+      "character": "г",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        72,
+        195,
+        84,
+        224
+      ]
+    },
+    {
+      "character": "д",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        84,
+        195,
+        103,
+        224
+      ]
+    },
+    {
+      "character": "е",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        104,
+        195,
+        119,
+        224
+      ]
+    },
+    {
+      "character": "ж",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        138,
+        195,
+        160,
+        224
+      ]
+    },
+    {
+      "character": "з",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        163,
+        195,
+        176,
+        224
+      ]
+    },
+    {
+      "character": "и",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        179,
+        195,
+        194,
+        224
+      ]
+    },
+    {
+      "character": "й",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        197,
+        195,
+        211,
+        224
+      ]
+    },
+    {
+      "character": "к",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        214,
+        195,
+        228,
+        224
+      ]
+    },
+    {
+      "character": "л",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        230,
+        195,
+        246,
+        224
+      ]
+    },
+    {
+      "character": "м",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        249,
+        195,
+        267,
+        224
+      ]
+    },
+    {
+      "character": "н",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        270,
+        195,
+        285,
+        224
+      ]
+    },
+    {
+      "character": "о",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        288,
+        195,
+        303,
+        224
+      ]
+    },
+    {
+      "character": "п",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        305,
+        195,
+        320,
+        224
+      ]
+    },
+    {
+      "character": "р",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        323,
+        195,
+        338,
+        224
+      ]
+    },
+    {
+      "character": "с",
+      "baseline": 22,
+      "scale": 25.347826086956523,
+      "source_box": [
+        20,
+        229,
+        33,
+        257
+      ]
+    },
+    {
+      "character": "т",
+      "baseline": 22,
+      "scale": 25.347826086956523,
+      "source_box": [
+        35,
+        229,
+        50,
+        257
+      ]
+    },
+    {
+      "character": "у",
+      "baseline": 22,
+      "scale": 25.347826086956523,
+      "source_box": [
+        51,
+        229,
+        67,
+        257
+      ]
+    },
+    {
+      "character": "ф",
+      "baseline": 22,
+      "scale": 25.347826086956523,
+      "source_box": [
+        69,
+        229,
+        91,
+        257
+      ]
+    },
+    {
+      "character": "х",
+      "baseline": 22,
+      "scale": 25.347826086956523,
+      "source_box": [
+        93,
+        229,
+        108,
+        257
+      ]
+    },
+    {
+      "character": "ц",
+      "baseline": 22,
+      "scale": 25.347826086956523,
+      "source_box": [
+        110,
+        229,
+        127,
+        257
+      ]
+    },
+    {
+      "character": "ч",
+      "baseline": 22,
+      "scale": 25.347826086956523,
+      "source_box": [
+        128,
+        229,
+        143,
+        257
+      ]
+    },
+    {
+      "character": "ш",
+      "baseline": 22,
+      "scale": 25.347826086956523,
+      "source_box": [
+        146,
+        229,
+        167,
+        257
+      ]
+    },
+    {
+      "character": "щ",
+      "baseline": 22,
+      "scale": 25.347826086956523,
+      "source_box": [
+        170,
+        229,
+        193,
+        257
+      ],
+      "remove_neighbor_box": [
+        191,
+        229,
+        193,
+        247
+      ]
+    },
+    {
+      "character": "ъ",
+      "baseline": 22,
+      "scale": 25.347826086956523,
+      "source_box": [
+        192,
+        229,
+        209,
+        257
+      ],
+      "remove_neighbor_box": [
+        192,
+        247,
+        193,
+        257
+      ]
+    },
+    {
+      "character": "ы",
+      "baseline": 22,
+      "scale": 25.347826086956523,
+      "source_box": [
+        212,
+        229,
+        231,
+        257
+      ]
+    },
+    {
+      "character": "ь",
+      "baseline": 22,
+      "scale": 25.347826086956523,
+      "source_box": [
+        234,
+        229,
+        247,
+        257
+      ]
+    },
+    {
+      "character": "э",
+      "baseline": 22,
+      "scale": 25.347826086956523,
+      "source_box": [
+        249,
+        229,
+        262,
+        257
+      ]
+    },
+    {
+      "character": "ю",
+      "baseline": 22,
+      "scale": 25.347826086956523,
+      "source_box": [
+        265,
+        229,
+        286,
+        257
+      ]
+    },
+    {
+      "character": "я",
+      "baseline": 22,
+      "scale": 25.347826086956523,
+      "source_box": [
+        289,
+        229,
+        303,
+        257
+      ]
+    },
+    {
+      "character": "ё",
+      "baseline": 23,
+      "scale": 25.347826086956523,
+      "source_box": [
+        121,
+        195,
+        136,
+        224
+      ]
+    },
+    {
+      "character": "—",
+      "baseline": 24.0,
+      "scale": 29.15,
+      "source_box": [
+        47,
+        261,
+        63,
+        289
+      ],
+      "derived_from": "−",
+      "width_factor": 1.8
+    },
+    {
+      "character": "−",
+      "baseline": 24.0,
+      "scale": 29.15,
+      "source_box": [
+        47,
+        261,
+        63,
+        289
+      ]
+    }
+  ],
+  "opencv_version": "5.1.0"
+}
