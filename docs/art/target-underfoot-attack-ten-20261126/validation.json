@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "10 static attack markers under enemy at movement route endpoint",
+  "base": "0f4cb82b686ebaf65169c2d8cdf08fdd0035315d",
+  "png_count": 43,
+  "unique_ground_markers": 10,
+  "marker_and_route_end_cell": [
+    6,
+    3
+  ],
+  "marker_parent": "target terrain visual",
+  "no_mouse_cursor": true,
+  "fixture_vitals_offset_y": -95,
+  "hud_placement_accepted": false,
+  "normal_hud_occludes_marker": true,
+  "isolated_godot_4_7_2_gpu_render": "PASS",
+  "alpha_bounds_sizes_links": "PASS",
+  "review": "APPROVE_STATIC_ONLY",
+  "review_limits": [
+    "Runtime readability not proven: stock vitals occlude emblems",
+    "U05 dots blend with route",
+    "U09 faint at1x",
+    "U01/U03/U07 similar at field scale"
+  ],
+  "api_calls": 0,
+  "runtime_integration": false,
+  "not_run": [
+    "full/core",
+    "manual F5/Editor",
+    "DPI/zoom",
+    "performance",
+    "live hover/click",
+    "browser"
+  ],
+  "art_acceptance": "OPEN"
+}

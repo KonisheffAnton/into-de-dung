@@ -1,0 +1,436 @@
+{
+  "png_count": 43,
+  "markers": [
+    {
+      "id": "U01",
+      "name": "Тонкое кольцо",
+      "bounds": [
+        14,
+        28,
+        186,
+        122
+      ],
+      "sha256": "a77f20cb5f99116d255d1664ea86a0a7e716348feb2993156459d9646989e680"
+    },
+    {
+      "id": "U02",
+      "name": "Широкий обод",
+      "bounds": [
+        6,
+        23,
+        194,
+        127
+      ],
+      "sha256": "4de119dd5956ae64656fc818c980e5cd3aea24ea5200608fbbb27d12c87a14fd"
+    },
+    {
+      "id": "U03",
+      "name": "Двойное кольцо",
+      "bounds": [
+        2,
+        22,
+        198,
+        128
+      ],
+      "sha256": "5426b2c9b977a56ed053388cbfa34ec88bf3e8a7edbd60dd97eddf0df48f9b2d"
+    },
+    {
+      "id": "U04",
+      "name": "Четыре дуги",
+      "bounds": [
+        9,
+        28,
+        191,
+        122
+      ],
+      "sha256": "98f1c2bfe827220e575b1163d80ffdcbf2683b575ab76f3fd110386f5409789b"
+    },
+    {
+      "id": "U05",
+      "name": "Кольцо из точек",
+      "bounds": [
+        5,
+        25,
+        195,
+        125
+      ],
+      "sha256": "a1a60ec5a26f467c523b3acb019d256a69bed484688fbfbc569278ba18becacf"
+    },
+    {
+      "id": "U06",
+      "name": "Мечи по краям",
+      "bounds": [
+        2,
+        25,
+        197,
+        125
+      ],
+      "sha256": "bfd0a3a124f09bc2b3c720151e3db7ce3f112f6a17ac002dbf9e86105288a910"
+    },
+    {
+      "id": "U07",
+      "name": "Разомкнутое кольцо",
+      "bounds": [
+        11,
+        28,
+        189,
+        119
+      ],
+      "sha256": "14279e9164732f8b271315834d573138d68021fe9a326b5625214caae24a8217"
+    },
+    {
+      "id": "U08",
+      "name": "Боковые скобки",
+      "bounds": [
+        4,
+        44,
+        196,
+        112
+      ],
+      "sha256": "c42d7f57cc82357fb16e18ba12cf6fbd1dc60a586a18e182dd36be8a0294d695"
+    },
+    {
+      "id": "U09",
+      "name": "Только знак атаки",
+      "bounds": [
+        62,
+        55,
+        138,
+        115
+      ],
+      "sha256": "29523277370757b6fafdbd2b36a29bfe510e2f2f8c080c522f8d22eeb60f2c78"
+    },
+    {
+      "id": "U10",
+      "name": "Тёмная печать",
+      "bounds": [
+        8,
+        25,
+        192,
+        125
+      ],
+      "sha256": "f43058318234b950c090878dd4c4c575368dc37f5cc1f05e5a1d2bead31bbfd3"
+    }
+  ],
+  "files": {
+    "build_preview.gd": {
+      "sha256": "3c4a46a523a4386962153aebf1b087dc552aac3772d24a0db28d89ad28ee302b"
+    },
+    "index.html": {
+      "sha256": "13416ff2225294ac223a927e00a7f1cd7726c9cd68151f2cefc8636feb09c84f"
+    },
+    "marker_draw.gd": {
+      "sha256": "3355c833c77eea81bdebd6581ad121075e602fbbfb442fe9fa60726416379b23"
+    },
+    "options-01-06.png": {
+      "sha256": "48181bb397cc56f41672abcd5f34a18d52febed45983bf0e76f99089380bbb00",
+      "size": [
+        1560,
+        1278
+      ]
+    },
+    "options-07-10.png": {
+      "sha256": "7f68ddf70fa5adbf5bc4e92befa3a3210f5aad566417759d2d30960d1424b2e2",
+      "size": [
+        1560,
+        894
+      ]
+    },
+    "overview.png": {
+      "sha256": "47f4d0f9a8122694b0466a730962e09043e96dd8900244d51a0118d3dd911bc4",
+      "size": [
+        1560,
+        2046
+      ]
+    },
+    "package.py": {
+      "sha256": "49225599c2c6cf2ee08b3b56015536e4a861cedbe350b8dbac8cc64c47d2c229"
+    },
+    "README.md": {
+      "sha256": "6970539b0375abe701d70cc7110b7ad764dd44346ec739e2ac3d3be8c15de406"
+    },
+    "render.json": {
+      "sha256": "d2290b8d0fb27e1b302953d7ee69898ee4d98833fe30e466be233919c72540ee"
+    },
+    "variants/U01-detail.png": {
+      "sha256": "cd347a7dc3a544d1644a28b43e1290aa73664131486a2ec6bbb7cab329c04b14",
+      "size": [
+        200,
+        280
+      ]
+    },
+    "variants/U01-full.png": {
+      "sha256": "e5d7b53b12218b7249d7ae658ab3771c1b42662d1cbc8ae8e9c258bc9f3a34da",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/U01-game.png": {
+      "sha256": "e9774411234e3e84c9f73bf7e4f074d3ed9b6410902de410359068d248228007",
+      "size": [
+        520,
+        300
+      ]
+    },
+    "variants/U01-marker.png": {
+      "sha256": "b52021a680c356d09b03c225cb5c2f513aeb317bc6fa77ff6c65c95e632874da",
+      "size": [
+        200,
+        150
+      ]
+    },
+    "variants/U02-detail.png": {
+      "sha256": "2bce52fbc20ba567d87b3b4c0a2009698c1f37454a6f091a14d811e4b330149e",
+      "size": [
+        200,
+        280
+      ]
+    },
+    "variants/U02-full.png": {
+      "sha256": "3b142ce493b71d5660acda70b6c011ea0eca4fb24a2b84c66bf4d278c6adf736",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/U02-game.png": {
+      "sha256": "8651206a6ca002c1ee931d7c6265c983c7d15df8cb60442f7ee761aa92d1b6b7",
+      "size": [
+        520,
+        300
+      ]
+    },
+    "variants/U02-marker.png": {
+      "sha256": "1a27246bd01cdaa5d75a61e08cb52d3f04e48277cf871094e35153d7ddf2caa9",
+      "size": [
+        200,
+        150
+      ]
+    },
+    "variants/U03-detail.png": {
+      "sha256": "974b7be2da056ca0de55826e3199c03db9a0653566a6e2c162a71c1857423307",
+      "size": [
+        200,
+        280
+      ]
+    },
+    "variants/U03-full.png": {
+      "sha256": "ce5d94ffdaa8b310e199f33ce12948c9cf181d599a1e3b95de40c47a57c383b5",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/U03-game.png": {
+      "sha256": "7d63c5c125a0298609c966d81c76a2e23ae1fcfb3905020543c0eff9ce39025a",
+      "size": [
+        520,
+        300
+      ]
+    },
+    "variants/U03-marker.png": {
+      "sha256": "30c7d8d7d6e398e6d262d1e105a37e2108919574226102337690141a0cdcefb5",
+      "size": [
+        200,
+        150
+      ]
+    },
+    "variants/U04-detail.png": {
+      "sha256": "d43c1ad15b4b4cb76965a4ab6bc3f0e469802c0aff18f70b070701eedf0b2ec6",
+      "size": [
+        200,
+        280
+      ]
+    },
+    "variants/U04-full.png": {
+      "sha256": "77ae9643a4e0f50b0684f8b5402b7542af5f2f8522e1ffef616adcd10ee7dcf3",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/U04-game.png": {
+      "sha256": "8f197823e49b36cf7b633143cc750307af5e67f129789d4ae0f51b0c603249e7",
+      "size": [
+        520,
+        300
+      ]
+    },
+    "variants/U04-marker.png": {
+      "sha256": "f500657e42102700d7ad27cfc98f246174b8b533162858566e99616befe26216",
+      "size": [
+        200,
+        150
+      ]
+    },
+    "variants/U05-detail.png": {
+      "sha256": "e2e8f54368fbb18d4eb42c2223706da71313205af29538d0a859d46d3da75e72",
+      "size": [
+        200,
+        280
+      ]
+    },
+    "variants/U05-full.png": {
+      "sha256": "003dda4d715a805d7d3f4a9e99bf470d7b058e1ea1e543d587ef5692e81f3a56",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/U05-game.png": {
+      "sha256": "05b68885540e8be7873a29846729e13055866a4a6c0bf8e206893048dd82b8ce",
+      "size": [
+        520,
+        300
+      ]
+    },
+    "variants/U05-marker.png": {
+      "sha256": "594be1d28f0b0440129e6ff0ffd009f2169406747c8377c9e722bcdd95636b0f",
+      "size": [
+        200,
+        150
+      ]
+    },
+    "variants/U06-detail.png": {
+      "sha256": "dfae70e3c265ce2e55a8c4c12b028d41cc3a8e8f380261736730a8a6d54b1404",
+      "size": [
+        200,
+        280
+      ]
+    },
+    "variants/U06-full.png": {
+      "sha256": "68542ea3acced20a447a23e3c4958f34cb15856cee8e988e52cc0bd5f6b2ed80",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/U06-game.png": {
+      "sha256": "ab8949262921ec68e70ef88e086d5f2b0fd071ec67883ea8bec971a568c4ffab",
+      "size": [
+        520,
+        300
+      ]
+    },
+    "variants/U06-marker.png": {
+      "sha256": "570c9e31387ae4ed154ee3514e4037130743a5fd115df32445b8eee47d4dbd96",
+      "size": [
+        200,
+        150
+      ]
+    },
+    "variants/U07-detail.png": {
+      "sha256": "539d7e9c6c30472dfa774ad1f5d00065e7175e90773898c802190e118ed5f08e",
+      "size": [
+        200,
+        280
+      ]
+    },
+    "variants/U07-full.png": {
+      "sha256": "d642fb9706034b0efb398e34b141e54490dbee3536d969b0d01efdc3e2efcb6a",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/U07-game.png": {
+      "sha256": "936f10b35805bb574792bcb178fdd951e9e676e422218ca43a8f32e6cec0f0b8",
+      "size": [
+        520,
+        300
+      ]
+    },
+    "variants/U07-marker.png": {
+      "sha256": "cc01d0e62d770c995070c3cd67e16668e3f3c474e96aa12e12aba7dcbbb6b478",
+      "size": [
+        200,
+        150
+      ]
+    },
+    "variants/U08-detail.png": {
+      "sha256": "95c9960a801e8b7f86281cb6ab29dc642ffcdf3aa28debd51678365b77c78985",
+      "size": [
+        200,
+        280
+      ]
+    },
+    "variants/U08-full.png": {
+      "sha256": "b9422a6e19a577a480bb87d3f701bd552faabca26af4344cf093596edc93b1bb",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/U08-game.png": {
+      "sha256": "a89dacb5f3f9b53893c6c80ab5e74ef58208c128702d8dd1b2ae36c0d643157f",
+      "size": [
+        520,
+        300
+      ]
+    },
+    "variants/U08-marker.png": {
+      "sha256": "29963d6816f5b68f978c1e74afbbce6e7355ab2037577228815bbc21aba568a9",
+      "size": [
+        200,
+        150
+      ]
+    },
+    "variants/U09-detail.png": {
+      "sha256": "519780d0c9a1b2e8bbc2ce06ac9a7938399289352a25cd43ae0e29a6a54dc9b0",
+      "size": [
+        200,
+        280
+      ]
+    },
+    "variants/U09-full.png": {
+      "sha256": "2b87b57e789a38e4dfd78f5b5552f0594f820b2462555738f3f9599a619e0ed6",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/U09-game.png": {
+      "sha256": "46d90b1a0055f6ae005f4cf84f2ea7103382bc4bd72c1cc12c1c938ff6102510",
+      "size": [
+        520,
+        300
+      ]
+    },
+    "variants/U09-marker.png": {
+      "sha256": "c47a1e8d2c68f30a2d77c5e8ac439701b0dc6b4038fd34a1838e00754cb8e57c",
+      "size": [
+        200,
+        150
+      ]
+    },
+    "variants/U10-detail.png": {
+      "sha256": "311fa5edca8d92e19bc0777a39a15683678307c7ec2a94105fe60518be56aa8b",
+      "size": [
+        200,
+        280
+      ]
+    },
+    "variants/U10-full.png": {
+      "sha256": "5b1dd26a127fe81aa4165c70d3ba778d85cf2870865ab4670008b5e9597dff44",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/U10-game.png": {
+      "sha256": "f1415263be38042cb7d08759d57345da6b1f8705a0c32ea033f92c87861d04a0",
+      "size": [
+        520,
+        300
+      ]
+    },
+    "variants/U10-marker.png": {
+      "sha256": "45d8c6b744c2ac5e45c794f29c65322ce3b293ae289bd4ffa2ce9c5e2c25fd8f",
+      "size": [
+        200,
+        150
+      ]
+    }
+  }
+}
