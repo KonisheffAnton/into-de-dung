@@ -1,5 +1,16 @@
 # История и свидетельства проверок
 
+## Стрелки08 и утверждённые модели — 2026-11-25
+
+По замечанию U [галерея стрелок](art/movement-arrow-styles-20261125/README.md)
+пересобрана с текущими игровыми моделями; N08/PL08 вынесены парой.
+Оба варианта понравились U; внедрение/анимация не разрешены этим отзывом.
+Original-reference персонажи/палитра/45 клипов отложены в ART_DIRECTION.
+Изолированный GPU capture PASS,1367 runtime-файлов exact, штатные5 IDs/scales/facing,
+фон/PNG composition/SVG/links/Python PASS;41 исходный PNG стрелок неизменен.
+Новых генераций0; runtime не менялся. Full/core/F5/DPI/performance не проверялись.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261125-8.md).
+
 ## Двадцать начертаний PixelLab — 2026-11-25
 
 По U [20 рисованных вариантов цифр/букв](art/font-twenty-pixellab-20261125/README.md)

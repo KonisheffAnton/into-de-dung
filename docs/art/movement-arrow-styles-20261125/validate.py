@@ -3,8 +3,9 @@ from pathlib import Path
 from html.parser import HTMLParser
 import hashlib
 import json
+import math
 import xml.etree.ElementTree as ET
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageDraw
 
 ROOT=Path(__file__).resolve().parent
 
@@ -19,6 +20,25 @@ def main():
     manifest=json.loads((ROOT/'native-manifest.json').read_text(encoding='utf-8'))
     source=Image.open(ROOT/'board.png').convert('RGBA')
     assert hashlib.sha256((ROOT/'board.png').read_bytes()).hexdigest()==manifest['source_sha256']
+    capture=json.loads((ROOT/'capture-approved.json').read_text(encoding='utf-8'))
+    assert capture['result']=='PASS' and not capture['failures']
+    expected={'fighter':('red_bastion',.8),'shieldbearer':('watch_shield',.8),'archer':('silver_ranger',.72),'mage':('star_hood',.8),'rogue':('short_cape',.72)}
+    assert len(capture['units'])==5
+    background=Image.open(ROOT/'background-only.png').convert('RGBA')
+    original_background=Image.open(ROOT.parents[2]/capture['background_source']).convert('RGBA')
+    assert not any(c.getbbox() for c in ImageChops.difference(background,original_background).split())
+    occupied=Image.new('L',source.size);mask_draw=ImageDraw.Draw(occupied)
+    for unit in capture['units']:
+        skin,scale=expected[unit['class_id']]
+        assert unit['skin_id']==unit['default_skin_id']==skin
+        assert abs(unit['get_unit_art_scale']-scale)<.00001
+        assert unit['texture_scale']==.5 and unit['visible']
+        assert unit['texture_source_path'].startswith('res://assets/art_presets/approved/character_skins_v1/'+skin+'/')
+        t=unit['texture_transform_global'];x,y=t['origin'];sx=t['x'][0]*256;sy=t['y'][1]*256
+        assert (t['x'][0]<0)==(skin=='red_bastion')
+        mask_draw.rectangle((math.floor(min(x,x+sx))-1,math.floor(min(y,y+sy))-1,math.ceil(max(x,x+sx))+1,math.ceil(max(y,y+sy))+1),fill=255)
+    for channel in ImageChops.difference(source,background).split():
+        assert ImageChops.multiply(channel,ImageChops.invert(occupied)).getbbox() is None
     assert len(manifest['variants'])==10
     checks=[];hashes=set()
     for variant in manifest['variants']:
@@ -50,7 +70,7 @@ def main():
         field=Image.open(ROOT/f'provider-field/PL{n:02}.png').convert('RGBA')
         assert not any(c.getbbox() for c in ImageChops.difference(field,Image.alpha_composite(source,layer)).split())
         providers.append({'id':f'PL{n:02}','file':str(path.relative_to(ROOT)),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
-    result={'native':checks,'distinct_native_overlays':len(hashes),'local_html_links':len(links.paths),'missing_links':missing,'provider_images':providers,'visual_review_native':'APPROVE; all10, detailed N03/N04/N07/N10; ITB study included','runtime_changed_by_this_task':False,'godot_tests':'not run; static artifact study','acceptance':'user selection remains open'}
+    result={'native':checks,'distinct_native_overlays':len(hashes),'local_html_links':len(links.paths),'missing_links':missing,'provider_images':providers,'approved_models':capture['units'],'background_gpu_exact':True,'outside_character_canvases_unchanged':True,'runtime_files_verified':capture['runtime_files_verified'],'runtime_changed_by_this_task':False,'godot_tests':'isolated GPU capture PASS; no full/core/F5','acceptance':'user likes N08 and PL08; final version, animation and integration remain open'}
     (ROOT/'validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     print('PASS:10 native overlays; exact compositions; SVG XML; local HTML links;10 provider images')
 

@@ -62,7 +62,7 @@
     }
   ],
   "distinct_native_overlays": 10,
-  "local_html_links": 64,
+  "local_html_links": 65,
   "missing_links": [],
   "provider_images": [
     {
@@ -116,10 +116,212 @@
       "sha256": "aa099cc4a626c8d661c15245a76a4b775250f34f07e66a823a20a3c3dd714729"
     }
   ],
-  "visual_review_native": "APPROVE; all10, detailed N03/N04/N07/N10; ITB study included",
+  "approved_models": [
+    {
+      "class_id": "fighter",
+      "default_skin_id": "red_bastion",
+      "faction": "PLAYER",
+      "feet_screen": [
+        320.0,
+        400.0
+      ],
+      "get_unit_art_scale": 0.8,
+      "mirrored_for_player_facing": true,
+      "rendered_facing": "right",
+      "skin_id": "red_bastion",
+      "source_facing": "left",
+      "source_facing_x": -1,
+      "texture_origin_local": [
+        64.0,
+        -100.0
+      ],
+      "texture_scale": 0.5,
+      "texture_scale_local": [
+        -0.5,
+        0.5
+      ],
+      "texture_source_path": "res://assets/art_presets/approved/character_skins_v1/red_bastion/still.png",
+      "texture_transform_global": {
+        "origin": [
+          371.200012207031,
+          320.0
+        ],
+        "x": [
+          -0.400000005960464,
+          0.0
+        ],
+        "y": [
+          0.0,
+          0.400000005960464
+        ]
+      },
+      "visible": true
+    },
+    {
+      "class_id": "shieldbearer",
+      "default_skin_id": "watch_shield",
+      "faction": "PLAYER",
+      "feet_screen": [
+        448.0,
+        400.0
+      ],
+      "get_unit_art_scale": 0.8,
+      "mirrored_for_player_facing": false,
+      "rendered_facing": "right",
+      "skin_id": "watch_shield",
+      "source_facing": "right",
+      "source_facing_x": 1,
+      "texture_origin_local": [
+        -64.0,
+        -100.0
+      ],
+      "texture_scale": 0.5,
+      "texture_scale_local": [
+        0.5,
+        0.5
+      ],
+      "texture_source_path": "res://assets/art_presets/approved/character_skins_v1/watch_shield/still.png",
+      "texture_transform_global": {
+        "origin": [
+          396.799987792969,
+          320.0
+        ],
+        "x": [
+          0.400000005960464,
+          0.0
+        ],
+        "y": [
+          0.0,
+          0.400000005960464
+        ]
+      },
+      "visible": true
+    },
+    {
+      "class_id": "archer",
+      "default_skin_id": "silver_ranger",
+      "faction": "PLAYER",
+      "feet_screen": [
+        576.0,
+        400.0
+      ],
+      "get_unit_art_scale": 0.72,
+      "mirrored_for_player_facing": false,
+      "rendered_facing": "right",
+      "skin_id": "silver_ranger",
+      "source_facing": "right",
+      "source_facing_x": 1,
+      "texture_origin_local": [
+        -64.0,
+        -100.0
+      ],
+      "texture_scale": 0.5,
+      "texture_scale_local": [
+        0.5,
+        0.5
+      ],
+      "texture_source_path": "res://assets/art_presets/approved/character_skins_v1/silver_ranger/still.png",
+      "texture_transform_global": {
+        "origin": [
+          529.919982910156,
+          328.0
+        ],
+        "x": [
+          0.360000014305115,
+          0.0
+        ],
+        "y": [
+          0.0,
+          0.360000014305115
+        ]
+      },
+      "visible": true
+    },
+    {
+      "class_id": "mage",
+      "default_skin_id": "star_hood",
+      "faction": "PLAYER",
+      "feet_screen": [
+        704.0,
+        400.0
+      ],
+      "get_unit_art_scale": 0.8,
+      "mirrored_for_player_facing": false,
+      "rendered_facing": "right",
+      "skin_id": "star_hood",
+      "source_facing": "right",
+      "source_facing_x": 1,
+      "texture_origin_local": [
+        -64.0,
+        -100.0
+      ],
+      "texture_scale": 0.5,
+      "texture_scale_local": [
+        0.5,
+        0.5
+      ],
+      "texture_source_path": "res://assets/art_presets/approved/character_skins_v1/star_hood/still.png",
+      "texture_transform_global": {
+        "origin": [
+          652.799987792969,
+          320.0
+        ],
+        "x": [
+          0.400000005960464,
+          0.0
+        ],
+        "y": [
+          0.0,
+          0.400000005960464
+        ]
+      },
+      "visible": true
+    },
+    {
+      "class_id": "rogue",
+      "default_skin_id": "short_cape",
+      "faction": "PLAYER",
+      "feet_screen": [
+        832.0,
+        400.0
+      ],
+      "get_unit_art_scale": 0.72,
+      "mirrored_for_player_facing": false,
+      "rendered_facing": "right",
+      "skin_id": "short_cape",
+      "source_facing": "right",
+      "source_facing_x": 1,
+      "texture_origin_local": [
+        -64.0,
+        -100.0
+      ],
+      "texture_scale": 0.5,
+      "texture_scale_local": [
+        0.5,
+        0.5
+      ],
+      "texture_source_path": "res://assets/art_presets/approved/character_skins_v1/short_cape/still.png",
+      "texture_transform_global": {
+        "origin": [
+          785.919982910156,
+          328.0
+        ],
+        "x": [
+          0.360000014305115,
+          0.0
+        ],
+        "y": [
+          0.0,
+          0.360000014305115
+        ]
+      },
+      "visible": true
+    }
+  ],
+  "background_gpu_exact": true,
+  "outside_character_canvases_unchanged": true,
+  "runtime_files_verified": 1367,
   "runtime_changed_by_this_task": false,
-  "godot_tests": "not run; static artifact study",
-  "acceptance": "user selection remains open",
-  "visual_review_provider_gallery": "APPROVE; all10; detailed PL04/PL07/PL09/PL10; HTML links and composite mapping reviewed",
-  "browser_qa": "not performed"
+  "godot_tests": "isolated GPU capture PASS; no full/core/F5",
+  "acceptance": "user likes N08 and PL08; final version, animation and integration remain open"
 }
