@@ -1,0 +1,14 @@
+{
+  "description": "Design ONE complete pixel-game typeface specimen sheet. Redraw ALL glyphs in the reference into a new coherent font. Preserve its exact 14 rows, spelling, order, baseline positions and plain dark #171921 background. The reference only controls text/layout; do NOT copy its font design. STYLE: Antique apothecary serif, compact curved bracketed serifs and old-book rhythm, low stroke contrast for small-size clarity. This is for readable tactical-game damage numbers and UI. Prioritize crisp digits at 14-24 pixel height, generous counters and consistent strokes. White single-color glyphs, warm cream damage row. No glow, blur, gradient, grunge, illustrations, borders, heading, extra text, missing letters or clipped strokes. Cyrillic is mandatory, not Latin lookalikes. Draw every character including Ё ё Й й Ъ ъ Ы ы Ь ь Э э Ю ю Я я. Exact rows top to bottom:\n0123456789\nABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\nАБВГДЕЁЖЗИЙКЛМНОПР\nСТУФХЦЧШЩЪЫЬЭЮЯ\nабвгдеёжзийклмнопр\nстуфхцчшщъыьэюя\n+ − × / = % ! ? . , : ; ( ) [ ]\n0O  1Il  2Z  5S  6б  8B  Ёё  Йй  Щщ\n−8   −24   −137   +32   100%\nКРИТ!   БЛОК   ПРОМАХ   +ЩИТ\nГОРЕНИЕ   ЯД   КРОВОТЕЧЕНИЕ\nHP 100/120   БРОНЯ 24   ХОД 3\nВ БОЙ   ДАЛЕЕ   ОТМЕНА",
+  "image_size": {
+    "width": 512,
+    "height": 512
+  },
+  "no_background": false,
+  "reference_images": [
+    {
+      "path": "../layout-reference.png",
+      "usage_description": "Exact text, order and layout only. Redesign font according to prompt."
+    }
+  ]
+}

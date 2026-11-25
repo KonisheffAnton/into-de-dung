@@ -1,0 +1,15 @@
+{
+  "id": "03",
+  "name": "Узкий боевой",
+  "job_id": "d072f83e-0e40-486d-b89d-7126da9d303c",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "296b8e768d76956b799299e66b426a8377bac31d93daeabe35aca0b847edbfa6",
+  "bytes": 29784,
+  "image": "pixellab/03.png"
+}

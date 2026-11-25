@@ -1,0 +1,125 @@
+{
+  "base_commit": "a24d0efc8b6286768c6e4f6d69b636b29731a8d4",
+  "provider": "PixelLab",
+  "endpoint": "/generate-image-v2",
+  "variants": [
+    {
+      "id": "01",
+      "name": "Чистый пиксель",
+      "style": "Classic crisp pixel sans, clean one-pixel stair steps, medium bold, open counters. No texture."
+    },
+    {
+      "id": "02",
+      "name": "Квадратный гротеск",
+      "style": "Square grotesk, wide squared bowls, sturdy straight strokes, compact angular joins. Solid white."
+    },
+    {
+      "id": "03",
+      "name": "Узкий боевой",
+      "style": "Tall condensed battle sans, narrow but generous inner gaps, forceful bold verticals, clearly narrow proportions."
+    },
+    {
+      "id": "04",
+      "name": "Широкий тяжёлый",
+      "style": "Very wide heavy display sans, squat broad numerals, huge counters and thick strokes, powerful silhouette."
+    },
+    {
+      "id": "05",
+      "name": "Мягкий квадрат",
+      "style": "Friendly rounded-square pixel sans, softly stepped corners, even thick stems, gentle but highly readable."
+    },
+    {
+      "id": "06",
+      "name": "Рубленые углы",
+      "style": "Octagonal chamfered sans, cut 45-degree corners and geometric bowls, sturdy medium bold strokes."
+    },
+    {
+      "id": "07",
+      "name": "Аркада",
+      "style": "Classic 16-bit arcade lettering with angular block forms, distinctive chunky 2 3 5, flat unshaded white.",
+      "selected_source": "07r"
+    },
+    {
+      "id": "08",
+      "name": "Тактический моно",
+      "style": "Compact monospaced tactical readout, equal-width digits, slashed zero, distinct hooked one, squared terminals."
+    },
+    {
+      "id": "09",
+      "name": "Гуманистический",
+      "style": "Humanist game UI sans, open apertures, asymmetric natural forms, double-storey a, friendly strong lowercase."
+    },
+    {
+      "id": "10",
+      "name": "Книжный брусковый",
+      "style": "Sturdy slab serif pixel font, short thick rectangular serifs, generous x-height, booklike medieval readability."
+    },
+    {
+      "id": "11",
+      "name": "Каменная резьба",
+      "style": "Monumental stone-inscription letter shapes, broad wedge serifs, sturdy angular strokes; no stone texture or cracks."
+    },
+    {
+      "id": "12",
+      "name": "Рунный читаемый",
+      "style": "Restrained runic-inspired angular alphabet, normal readable Latin and Cyrillic glyphs, triangular shoulders; never invent runes."
+    },
+    {
+      "id": "13",
+      "name": "Комикс",
+      "style": "Bold lively comic lettering, slightly irregular natural rhythm and round heavy strokes, readable lowercase, no balloons."
+    },
+    {
+      "id": "14",
+      "name": "Трафарет",
+      "style": "Heavy stencil font, exactly one narrow structural cut per closed bowl, large open counters, disciplined upright forms."
+    },
+    {
+      "id": "15",
+      "name": "Аптекарский",
+      "style": "Antique apothecary serif, compact curved bracketed serifs and old-book rhythm, low stroke contrast for small-size clarity.",
+      "selected_source": "15r"
+    },
+    {
+      "id": "16",
+      "name": "Чернильный",
+      "style": "Confident hand-inked upright lettering, subtle calligraphic flared terminals, solid thick strokes, clean readable letters."
+    },
+    {
+      "id": "17",
+      "name": "Рыцарский",
+      "style": "Readable knightly blackletter-inspired font, restrained broken arches, simplified broad forms, no ornamental spikes or swashes."
+    },
+    {
+      "id": "18",
+      "name": "Геометрический круглый",
+      "style": "Geometric circular sans, round bowls and nearly circular zero, straight clean terminals, bold consistent strokes."
+    },
+    {
+      "id": "19",
+      "name": "Сверхчитаемый",
+      "style": "Maximum legibility accessibility sans: very open counters, wide spacing, unique 1 I l and 0 O, separated 3 8 and 5 6."
+    },
+    {
+      "id": "20",
+      "name": "Миниатюрный HUD",
+      "style": "Minimal low-resolution HUD pixel alphabet, compact 7-to-9-pixel letter design enlarged on this sheet, no tiny decoration, open counters."
+    }
+  ],
+  "rows": [
+    "0123456789",
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "abcdefghijklmnopqrstuvwxyz",
+    "АБВГДЕЁЖЗИЙКЛМНОПР",
+    "СТУФХЦЧШЩЪЫЬЭЮЯ",
+    "абвгдеёжзийклмнопр",
+    "стуфхцчшщъыьэюя",
+    "+ − × / = % ! ? . , : ; ( ) [ ]",
+    "0O  1Il  2Z  5S  6б  8B  Ёё  Йй  Щщ",
+    "−8   −24   −137   +32   100%",
+    "КРИТ!   БЛОК   ПРОМАХ   +ЩИТ",
+    "ГОРЕНИЕ   ЯД   КРОВОТЕЧЕНИЕ",
+    "HP 100/120   БРОНЯ 24   ХОД 3",
+    "В БОЙ   ДАЛЕЕ   ОТМЕНА"
+  ]
+}

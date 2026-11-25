@@ -1,0 +1,15 @@
+{
+  "id": "07r",
+  "name": "Аркада — доработка",
+  "job_id": "af243b23-dac4-493b-bdfc-ccd5ad5bc2d7",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "031e1b87d51011f92740a866e96ce2bf22d369cf03960fb4f0f720f646890f96",
+  "bytes": 46156,
+  "image": "pixellab/07r.png"
+}

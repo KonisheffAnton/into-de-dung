@@ -1,0 +1,15 @@
+{
+  "id": "05",
+  "name": "Мягкий квадрат",
+  "job_id": "b289dfac-6c35-46ce-a68f-959abb8c9ed1",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "a896bb1ea8e6cdfd53f90a3524fb79cca7a2e9bab907c7590d6864fc315508d6",
+  "bytes": 68582,
+  "image": "pixellab/05.png"
+}

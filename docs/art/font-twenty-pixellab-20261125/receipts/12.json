@@ -1,0 +1,15 @@
+{
+  "id": "12",
+  "name": "Рунный читаемый",
+  "job_id": "57fdd355-8982-4593-9193-bc2712b7de78",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "577d59fe068e5208179db6c925b61247b066dc92888c3f614b2bd7a04f658b58",
+  "bytes": 55026,
+  "image": "pixellab/12.png"
+}

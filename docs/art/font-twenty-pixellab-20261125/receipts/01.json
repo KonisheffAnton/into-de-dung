@@ -1,0 +1,15 @@
+{
+  "id": "01",
+  "name": "Чистый пиксель",
+  "job_id": "7a4b8349-7dca-4dad-a2a4-ef35a4900e5a",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "62f014937a7a362209d22e6516be9073a7ce952fc3c26f19fadb781c9db755b5",
+  "bytes": 69057,
+  "image": "pixellab/01.png"
+}

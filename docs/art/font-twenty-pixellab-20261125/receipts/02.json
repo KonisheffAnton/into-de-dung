@@ -1,0 +1,15 @@
+{
+  "id": "02",
+  "name": "Квадратный гротеск",
+  "job_id": "5b629868-5cc7-40be-a925-a4743d6dabac",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "c104799f7de0f742b40ef6a55fd6d209da31d21ff832cd3b55116e66860a7585",
+  "bytes": 68398,
+  "image": "pixellab/02.png"
+}

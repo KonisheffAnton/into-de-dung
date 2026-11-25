@@ -1,5 +1,19 @@
 # История и свидетельства проверок
 
+## Двадцать начертаний PixelLab — 2026-11-25
+
+По U [20 рисованных вариантов цифр/букв](art/font-twenty-pixellab-20261125/README.md)
+сравниваются в HTML и при высоте14/20/24px. 22 исходных PNG, включая две
+доработки07r/15r; первые07/15 сохранены. 22 jobs/550 generations по receipts.
+PNG/размеры/SHA/задания/уникальность/usage и33 защищённых SHA PASS.
+Python/JS syntax и mock429-resume/uncertain-no-retry PASS; визуальные замечания
+встроены в карточки. Независимое финальное ревью — APPROVE для концептов;
+отчёт в validation.md пакета.
+Это концепты, не TTF; выбор/арт-приёмка и runtime-проба открыты.
+Browser/Godot/full/core/F5/Editor/DPI/движение/performance не заявлены.
+Игровые код/сцены/шрифты не менялись; локальный этап, без push.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261125-7.md).
+
 ## Десять новых стилей хаба — 2026-11-25
 
 По U [20 новых экранов](art/hub-ui-ten-new-styles-20261125/README.md):

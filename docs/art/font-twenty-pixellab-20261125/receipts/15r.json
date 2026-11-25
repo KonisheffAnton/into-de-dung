@@ -1,0 +1,15 @@
+{
+  "id": "15r",
+  "name": "Аптекарский — доработка",
+  "job_id": "634213fb-aabe-4272-a096-1d9b1b0eb9cd",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "e0f0be4cb8438b5d01fe529c2fa65ffa29e9ee37171adf2da9bec8b877e3e2cd",
+  "bytes": 73546,
+  "image": "pixellab/15r.png"
+}

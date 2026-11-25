@@ -1,0 +1,15 @@
+{
+  "id": "13",
+  "name": "Комикс",
+  "job_id": "e4fb4247-e207-43fd-b0d3-800de1814c23",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "df22462c75b78dd852a0dc08d21b3dd806d102651814c9d8fa40243b12089030",
+  "bytes": 75772,
+  "image": "pixellab/13.png"
+}

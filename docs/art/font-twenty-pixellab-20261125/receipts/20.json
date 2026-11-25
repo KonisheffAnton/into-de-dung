@@ -1,0 +1,15 @@
+{
+  "id": "20",
+  "name": "Миниатюрный HUD",
+  "job_id": "adc94378-bcd8-4c68-8c13-fee06ff295cf",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "950829d4ac4389dd1cad522a76ca4de2a3df284ee90911d510759897be38b8ba",
+  "bytes": 67833,
+  "image": "pixellab/20.png"
+}

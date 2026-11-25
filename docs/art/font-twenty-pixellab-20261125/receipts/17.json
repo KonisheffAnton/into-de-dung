@@ -1,0 +1,15 @@
+{
+  "id": "17",
+  "name": "Рыцарский",
+  "job_id": "c8faeea6-9e8e-4584-aea3-6b79d589ef0e",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "01127b2471620a9cac1ca05a95648586b13fed48fdef3b1c5bc1319fe57480fe",
+  "bytes": 40066,
+  "image": "pixellab/17.png"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "09",
+  "name": "Гуманистический",
+  "job_id": "a4f7ad11-8906-4327-9fa6-ffee898d9dfa",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "f7da2db4c9165b76bd07a4facb8296e2e0e1662e0f4ce8a8c9f77a5cd28117de",
+  "bytes": 57214,
+  "image": "pixellab/09.png"
+}

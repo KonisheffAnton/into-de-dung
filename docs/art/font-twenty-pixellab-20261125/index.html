@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20 шрифтов · PixelLab</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background: #10151c; color: #edf2f7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(1200px, 100% - 32px); margin: 0 auto; padding: 32px 0 56px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.1; }
+    p { max-width: 78ch; margin: 8px 0; color: #bdc8d4; }
+    .notice { padding: 12px 16px; border-left: 3px solid #f1bd58; background: #202630; border-radius: 4px; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px 22px; margin: 18px 0 24px; }
+    a { color: #8fc9ff; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; }
+    .card { min-width: 0; padding: 12px; border: 1px solid #394451; border-radius: 9px; background: #1a222c; color: inherit; text-align: left; cursor: pointer; }
+    .card:hover { border-color: #8fc9ff; background: #222d39; }
+    .card img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #0c1015; border-radius: 4px; }
+    .card-title { display: block; margin-top: 10px; font-weight: 700; }
+    .card-note { display: block; margin-top: 8px; color: #c3ceda; font-size: .85rem; line-height: 1.4; }
+    .card-number { color: #f1bd58; font-variant-numeric: tabular-nums; }
+    dialog { width: min(960px, calc(100% - 24px)); max-width: none; max-height: calc(100% - 24px); padding: 0; border: 1px solid #596675; border-radius: 12px; background: #151c24; color: inherit; }
+    dialog::backdrop { background: rgb(0 0 0 / .78); }
+    .viewer { padding: 16px; }
+    .viewer-head { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+    .viewer h2 { margin: 0; font-size: 1.35rem; }
+    .toolbar, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .toolbar { margin: 12px 0; }
+    .controls { justify-content: space-between; margin-top: 12px; }
+    button, select { min-height: 40px; padding: 7px 12px; border: 1px solid #657487; border-radius: 6px; background: #25303c; color: inherit; font: inherit; cursor: pointer; }
+    button:hover, select:hover { background: #344253; }
+    .image-wrap { overflow: auto; max-height: 65vh; text-align: center; background: #0c1015; }
+    .image-wrap img { display: block; width: 512px; max-width: none; height: auto; margin: 0 auto; }
+    .image-wrap img.pixelated { image-rendering: pixelated; }
+    .hint { font-size: .9rem; color: #bdc8d4; }
+    @media (max-width: 520px) { main { width: calc(100% - 20px); padding-top: 22px; } .viewer { padding: 12px; } .controls { align-items: stretch; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>20 шрифтов · PixelLab</h1>
+  <p>Варианты букв и цифр для боевых чисел и буквенных меток в разных игровых ситуациях. Это растровые концепты для сравнения; размер в галерее не равен размеру в игре.</p>
+  <p class="notice">Это не устанавливаемые шрифты. В сгенерированных надписях возможны ошибки отдельных глифов. Текущая игра использует Jersey 20 для цифр и Play Bold для букв; фактическая высота цифр около 14 px при размере шрифта 24 до приближения камеры. Точный масштаб здесь не обещается. Галерея не выполняет интеграцию.</p>
+  <nav class="links" aria-label="Сводные листы">
+    <a href="digits-overview.png">Все цифры рядом</a>
+    <a href="validation.md">Проверки и замечания</a>
+    <a href="contact-sheet-01-10.png">Контактный лист 01–10</a>
+    <a href="contact-sheet-11-20.png">Контактный лист 11–20</a>
+  </nav>
+  <section id="gallery" class="grid" aria-label="Двадцать вариантов шрифтов"></section>
+</main>
+
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer">
+    <div class="viewer-head">
+      <div><h2 id="viewer-title"></h2><div id="viewer-count" class="hint"></div><p id="viewer-note" class="hint"></p></div>
+      <button id="close" type="button" aria-label="Закрыть просмотр">Закрыть</button>
+    </div>
+    <div class="toolbar" aria-label="Масштаб и сглаживание">
+      <label for="scale">Масштаб:</label>
+      <select id="scale" aria-label="Масштаб изображения">
+        <option value="50">50%</option><option value="100" selected>100%</option><option value="200">200%</option>
+      </select>
+      <button id="rendering" type="button" aria-pressed="true">Пиксельный просмотр</button>
+    </div>
+    <div class="image-wrap"><img id="large-image" alt=""></div>
+    <div class="controls">
+      <button id="previous" type="button" aria-label="Предыдущий вариант">← Предыдущий</button>
+      <span class="hint">Можно использовать ← и →; Escape закрывает окно.</span>
+      <button id="next" type="button" aria-label="Следующий вариант">Следующий →</button>
+    </div>
+  </div>
+</dialog>
+<script>
+"use strict";
+const visualNotes = {
+  "01": "Серая кайма; 0/O, I/l и 6/б различаются слабо.",
+  "02": "Перечёркнутый ноль полезен, но мелкая диагональ добавляет шум.",
+  "03": "PixelLab добавил каменную рамку и уменьшил образец. Цифры сравниваются отдельно в равном размере.",
+  "04": "Латинский верхний регистр перенесён: видны повторные N и O. Набор глифов требует исправления.",
+  "05": "Тяжёлые штрихи; при 14 px формы сближаются. Под частью строк появились тёмные прямоугольники.",
+  "06": "Кандидат для чисел: различимые формы при 14 px. Полная таблица символов ещё не подтверждена.",
+  "07": "Широкие жёсткие аркадные цифры. Нижние строки тоже кремовые; в ОТМЕНА. добавлена точка. Первый малый лист с белой рамкой сохранён.",
+  "08": "Ошибка в примере: +52 вместо +32. Добавлена рамка; просветы 8/9 плотные.",
+  "09": "Кандидат для чисел: спокойный ритм и открытые формы при 14 px.",
+  "10": "Книжный вариант с засечками: цифры читаются, по краям есть сглаживание.",
+  "11": "На фоне появилась фактура; начертание сдержаннее заданной каменной резьбы.",
+  "12": "Кандидат для чисел: различимые угловатые 2/3/4/7 и открытые 0/8.",
+  "13": "Тяжёлые округлые формы; серая кайма смягчает края при уменьшении.",
+  "14": "Заметная прорезь в нуле; PixelLab добавил фактуру фона.",
+  "15": "После доработки строки разделены. Тонкие книжные засечки лучше смотреть крупнее; первая повреждённая выдача сохранена.",
+  "16": "Кандидат для чисел: ровные, различимые формы при 14 px.",
+  "17": "PixelLab добавил замок и уменьшил образец. Цифры сравниваются отдельно в равном размере.",
+  "18": "PixelLab добавил элементы HUD и уменьшил образец. Для сравнения вырезана именно строка цифр.",
+  "19": "Широкие различимые цифры и перечёркнутый ноль; 1/I/l и 6/б всё ещё схожи. Название не подтверждает читаемость всех букв.",
+  "20": "Компактные читаемые цифры; латинская D выглядит как O в ABCOEF. Буквы требуют исправления."
+};
+const variants = [
+  "Чистый пиксель", "Квадратный гротеск", "Узкий боевой", "Широкий тяжёлый", "Мягкий квадрат",
+  "Рубленые углы", "Аркада", "Тактический моно", "Гуманистический", "Книжный брусковый",
+  "Каменная резьба", "Рунный читаемый", "Комикс", "Трафарет", "Аптекарский",
+  "Чернильный", "Рыцарский", "Геометрический круглый", "Сверхчитаемый", "Миниатюрный HUD"
+].map((name, index) => ({ id: String(index + 1).padStart(2, "0"), name }));
+
+const gallery = document.querySelector("#gallery");
+const dialog = document.querySelector("#viewer");
+const image = document.querySelector("#large-image");
+const title = document.querySelector("#viewer-title");
+const count = document.querySelector("#viewer-count");
+const scale = document.querySelector("#scale");
+const rendering = document.querySelector("#rendering");
+let activeIndex = 0;
+let pixelated = true;
+
+const selectedSources = {"07": "07r", "15": "15r"};
+function imagePath(variant) { return `pixellab/${selectedSources[variant.id] || variant.id}.png`; }
+function openVariant(index) {
+  activeIndex = (index + variants.length) % variants.length;
+  const variant = variants[activeIndex];
+  title.textContent = `${variant.id} · ${variant.name}`;
+  count.textContent = `Вариант ${activeIndex + 1} из ${variants.length}`;
+  document.querySelector("#viewer-note").textContent = visualNotes[variant.id];
+  image.src = imagePath(variant);
+  image.alt = `Растровый лист с буквами и цифрами: ${variant.name}`;
+  scale.value = "100";
+  image.style.width = "512px";
+  image.classList.toggle("pixelated", pixelated);
+  if (!dialog.open) dialog.showModal();
+}
+
+variants.forEach((variant, index) => {
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "card";
+  card.setAttribute("aria-label", `Открыть вариант ${variant.id}: ${variant.name}`);
+  const preview = document.createElement("img");
+  preview.src = imagePath(variant);
+  preview.alt = "";
+  preview.loading = "lazy";
+  const label = document.createElement("span");
+  label.className = "card-title";
+  label.innerHTML = `<span class="card-number">${variant.id}</span> · ${variant.name}`;
+  const note = document.createElement("span");
+  note.className = "card-note";
+  note.textContent = visualNotes[variant.id];
+  card.append(preview, label, note);
+  card.addEventListener("click", () => openVariant(index));
+  gallery.append(card);
+});
+
+document.querySelector("#close").addEventListener("click", () => dialog.close());
+document.querySelector("#previous").addEventListener("click", () => openVariant(activeIndex - 1));
+document.querySelector("#next").addEventListener("click", () => openVariant(activeIndex + 1));
+scale.addEventListener("change", () => { image.style.width = `${512 * Number(scale.value) / 100}px`; });
+rendering.addEventListener("click", () => {
+  pixelated = !pixelated;
+  image.classList.toggle("pixelated", pixelated);
+  rendering.textContent = pixelated ? "Пиксельный просмотр" : "Сглаженный просмотр";
+  rendering.setAttribute("aria-pressed", String(pixelated));
+});
+dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+dialog.addEventListener("close", () => { const opened = gallery.querySelectorAll(".card")[activeIndex]; if (opened) opened.focus(); });
+document.addEventListener("keydown", (event) => {
+  if (!dialog.open) return;
+  if (event.key === "ArrowLeft") { event.preventDefault(); openVariant(activeIndex - 1); }
+  if (event.key === "ArrowRight") { event.preventDefault(); openVariant(activeIndex + 1); }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "id": "06",
+  "name": "Рубленые углы",
+  "job_id": "a7caecec-700a-48ba-a84a-5659173c0c5d",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "176a5367609d5c9618158c0af366c0308dc2ad691fa3e6a79068fa5e202d4fcc",
+  "bytes": 62522,
+  "image": "pixellab/06.png"
+}

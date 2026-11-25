@@ -1,0 +1,15 @@
+{
+  "id": "10",
+  "name": "Книжный брусковый",
+  "job_id": "80ede320-9549-44ca-9438-d12e44944637",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "218d53f93cb09d0ef27d16d3eb61f885f5789dd368f2ade80c17d343caa60abb",
+  "bytes": 90806,
+  "image": "pixellab/10.png"
+}

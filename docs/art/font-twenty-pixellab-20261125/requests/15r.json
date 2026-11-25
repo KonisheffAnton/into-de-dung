@@ -1,0 +1,8 @@
+{
+  "description": "Design ONE complete pixel-game typeface specimen sheet. Fill the 512x512 canvas with 14 evenly spaced rows of large readable lettering on plain dark #171921. Use the entire canvas, 12px margins. No inset panel or frame. Design a strongly distinctive new font. STYLE: ANTIQUE BOOK SERIF typeface with bracketed serifs, curved shoulders, moderate stroke contrast, open rounded numerals and old printed-book lowercase. Clear regular-medium weight. All letter rows MUST be separated, no overlap, no inset miniatures. Letters only, no objects or medieval scenery. This is for readable tactical-game damage numbers and UI. Prioritize crisp digits at 14-24 pixel height, generous counters and consistent strokes. White single-color glyphs, warm cream damage row. No glow, blur, gradient, grunge, illustrations, borders, heading, extra text, missing letters or clipped strokes. Cyrillic is mandatory, not Latin lookalikes. Draw every character including Ё ё Й й Ъ ъ Ы ы Ь ь Э э Ю ю Я я. Exact rows top to bottom:\n0123456789\nABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\nАБВГДЕЁЖЗИЙКЛМНОПР\nСТУФХЦЧШЩЪЫЬЭЮЯ\nабвгдеёжзийклмнопр\nстуфхцчшщъыьэюя\n+ − × / = % ! ? . , : ; ( ) [ ]\n0O  1Il  2Z  5S  6б  8B  Ёё  Йй  Щщ\n−8   −24   −137   +32   100%\nКРИТ!   БЛОК   ПРОМАХ   +ЩИТ\nГОРЕНИЕ   ЯД   КРОВОТЕЧЕНИЕ\nHP 100/120   БРОНЯ 24   ХОД 3\nВ БОЙ   ДАЛЕЕ   ОТМЕНА",
+  "image_size": {
+    "width": 512,
+    "height": 512
+  },
+  "no_background": false
+}

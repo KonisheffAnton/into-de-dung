@@ -1,0 +1,15 @@
+{
+  "id": "11",
+  "name": "Каменная резьба",
+  "job_id": "564c8542-33c1-4d79-b34b-a8a29ba23807",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "49ef70081c25fd061075a55b9f7c264c3a565c3223a5eafe9f342e4d15f3bc90",
+  "bytes": 82068,
+  "image": "pixellab/11.png"
+}

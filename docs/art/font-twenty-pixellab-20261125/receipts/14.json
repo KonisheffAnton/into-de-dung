@@ -1,0 +1,15 @@
+{
+  "id": "14",
+  "name": "Трафарет",
+  "job_id": "651e35dc-75d9-4c8a-a662-e258562b9061",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "a9626968d5b8ae581a7b73a3798b5ce85b88d59665bf5b6e42b650c04e11d38d",
+  "bytes": 92028,
+  "image": "pixellab/14.png"
+}

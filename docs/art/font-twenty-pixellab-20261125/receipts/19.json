@@ -1,0 +1,15 @@
+{
+  "id": "19",
+  "name": "Сверхчитаемый",
+  "job_id": "b7b061bf-b882-44c0-b15b-f57ed2e997d3",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "9d62c32fff3b9ad45c0863dba585254f1c60edc7e55d17647f6e6263aa2327bb",
+  "bytes": 66123,
+  "image": "pixellab/19.png"
+}

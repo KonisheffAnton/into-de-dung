@@ -1,0 +1,15 @@
+{
+  "id": "04",
+  "name": "Широкий тяжёлый",
+  "job_id": "21ed40c2-77a9-4d02-bb14-2066bfd8a985",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "40fda3be35e144c84b9cba884961a92ce69e0457d21180b8bf6ab5ee315d7d7b",
+  "bytes": 76279,
+  "image": "pixellab/04.png"
+}

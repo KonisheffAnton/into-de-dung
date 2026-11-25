@@ -1,0 +1,15 @@
+{
+  "id": "18",
+  "name": "Геометрический круглый",
+  "job_id": "0dc65e4e-86ad-4afe-a836-4e9ed5958a51",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "4b023cef287007a2a9faf9f60ea09dbfcb3ec60054ffad1a8deb252b9b3787c4",
+  "bytes": 32958,
+  "image": "pixellab/18.png"
+}

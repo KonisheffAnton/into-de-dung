@@ -1,0 +1,15 @@
+{
+  "id": "16",
+  "name": "Чернильный",
+  "job_id": "b80f7d55-93a2-4106-bfe4-aced44c66391",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "8765b3b4a2878a424c9e3db1ec6d82c4d9b5ad0d6e62c6ac72296b5608e079a0",
+  "bytes": 97085,
+  "image": "pixellab/16.png"
+}

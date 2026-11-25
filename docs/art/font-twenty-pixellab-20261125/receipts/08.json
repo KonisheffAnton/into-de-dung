@@ -1,0 +1,15 @@
+{
+  "id": "08",
+  "name": "Тактический моно",
+  "job_id": "9b1e7db7-1b59-4114-a34d-c1e597bf6d55",
+  "status": "completed",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "post_usage": null,
+  "sha256": "9fa5802f491b6f54cba829c1a3098e97e2508f95f5d3b3af504f0580c089d3db",
+  "bytes": 56173,
+  "image": "pixellab/08.png"
+}
