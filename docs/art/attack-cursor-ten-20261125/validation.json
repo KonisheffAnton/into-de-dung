@@ -1,0 +1,50 @@
+{
+  "base": "685c2c10cabff3cabc277f7b9814889e4b657836",
+  "delivery": "10 complete attack mouse cursor concepts; no runtime integration",
+  "render": "PASS Godot4.7.2 Mobile/D3D12 RTX3050 Laptop",
+  "review": {
+    "status": "APPROVE concept comparison",
+    "agent": "attack_marker_visual_review",
+    "notes": "C03 weak contrast; weapon cursors can imply specific weapon; C09/C10 may imply movement/aim; some overlap enemy weapon"
+  },
+  "checks": {
+    "pngs": 43,
+    "unique_cursor_alpha_shapes": 10,
+    "alpha_and_bounds": "PASS",
+    "file_links": 57,
+    "runtime_tracked_paths_unchanged": true,
+    "diff_check": "PASS"
+  },
+  "input_sizes": {
+    "AGENTS.md": {
+      "before_chars_lf": 4565,
+      "after_chars_lf": 4565
+    },
+    "docs/CODEX_HANDOFF.md": {
+      "before_chars_lf": 2428,
+      "after_chars_lf": 2369
+    },
+    "docs/PROJECT_CONTEXT.md": {
+      "before_chars_lf": 3761,
+      "after_chars_lf": 3761
+    },
+    "docs/CODEX_WORKFLOW.md": {
+      "before_chars_lf": 4482,
+      "after_chars_lf": 4482
+    }
+  },
+  "archive": {
+    "file": "CODEX_HANDOFF.history-20261125-24.md",
+    "sha256": "967c1aef984245c7f940ab5aaafa09df08a89ac84231b57dc38b73db4b9f943d",
+    "byte_exact": true
+  },
+  "manifest_sha256": "52731abf6959a4c7730c81200c064261d9e2b3e1ba21b191c001136b4d6765b5",
+  "not_checked": [
+    "runtime OS cursor behavior",
+    "movement attack trigger",
+    "full/core",
+    "manual F5/Editor/DPI",
+    "performance",
+    "user art acceptance"
+  ]
+}

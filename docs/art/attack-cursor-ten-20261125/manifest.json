@@ -1,0 +1,486 @@
+{
+  "cursors": [
+    {
+      "id": "C01",
+      "name": "Стрела и меч",
+      "note": "Классическая стрела с малым мечом сбоку.",
+      "hotspot_png": [
+        16,
+        16
+      ],
+      "bounds": [
+        15,
+        15,
+        49,
+        44
+      ],
+      "alpha_sha256": "196f00ac85c72a363fcd64d6fcd206a9330cf19d5ba7849b980c7ba5bdd53647"
+    },
+    {
+      "id": "C02",
+      "name": "Широкая стрела",
+      "note": "Широкий золотой наконечник с клинком.",
+      "hotspot_png": [
+        16,
+        16
+      ],
+      "bounds": [
+        15,
+        15,
+        47,
+        48
+      ],
+      "alpha_sha256": "36d35ef7a856ee5a8fd79aa79f2027d82ab656ed77dd34ae840dcfb3d2f42b52"
+    },
+    {
+      "id": "C03",
+      "name": "Контурная стрела",
+      "note": "Открытый контур стрелы с ударным штрихом.",
+      "hotspot_png": [
+        16,
+        16
+      ],
+      "bounds": [
+        16,
+        16,
+        47,
+        46
+      ],
+      "alpha_sha256": "592e6172a5e91692d107ff2ddffdd192dbf9981c0e9f5747ffb3dbf3705cead4"
+    },
+    {
+      "id": "C04",
+      "name": "Курсор-меч",
+      "note": "Один меч полностью заменяет стрелу.",
+      "hotspot_png": [
+        16,
+        16
+      ],
+      "bounds": [
+        15,
+        15,
+        44,
+        44
+      ],
+      "alpha_sha256": "bc1096fbdea1def78afa2d507cf7a843b55b22095db8287baa78198da79cb267"
+    },
+    {
+      "id": "C05",
+      "name": "Скрещённые мечи",
+      "note": "Два клинка пересекаются в форме X.",
+      "hotspot_png": [
+        16,
+        16
+      ],
+      "bounds": [
+        14,
+        14,
+        43,
+        44
+      ],
+      "alpha_sha256": "a3fa24aff2514958e11cbafdb109164271c2ae8c6c645bc0c88d1a7ae78ec279"
+    },
+    {
+      "id": "C06",
+      "name": "Тесак",
+      "note": "Широкий асимметричный клинок с рукоятью.",
+      "hotspot_png": [
+        16,
+        16
+      ],
+      "bounds": [
+        15,
+        15,
+        45,
+        44
+      ],
+      "alpha_sha256": "312a80a0888a43486fbab3a660ebaa16b6885bbda569967a7ed05e34384a5738"
+    },
+    {
+      "id": "C07",
+      "name": "Латная перчатка",
+      "note": "Палец задаёт направление, меч отмечает атаку.",
+      "hotspot_png": [
+        16,
+        16
+      ],
+      "bounds": [
+        15,
+        15,
+        51,
+        47
+      ],
+      "alpha_sha256": "f8c5314ad077cc90e6c4a33252d99d72262706ebc054b62cc4f13324c38e35ca"
+    },
+    {
+      "id": "C08",
+      "name": "Копьё с гардой",
+      "note": "Гранёное копьё с отдельной гардой.",
+      "hotspot_png": [
+        16,
+        16
+      ],
+      "bounds": [
+        14,
+        14,
+        41,
+        41
+      ],
+      "alpha_sha256": "2d5cd34f1acc79e9ecd3b7fafd97574f6a549c5dfb85f8e37c555f299a10fe30"
+    },
+    {
+      "id": "C09",
+      "name": "Двойной шеврон",
+      "note": "Два открытых угла и малый меч сбоку.",
+      "hotspot_png": [
+        16,
+        16
+      ],
+      "bounds": [
+        14,
+        14,
+        52,
+        38
+      ],
+      "alpha_sha256": "f57e337c34c10b2e9a4d93c2505ec72e3b04874291194d6ed3f99ce9b3605a19"
+    },
+    {
+      "id": "C10",
+      "name": "Прицельные скобы",
+      "note": "Скобы охватывают центр прицеливания.",
+      "hotspot_png": [
+        16,
+        16
+      ],
+      "bounds": [
+        6,
+        6,
+        32,
+        32
+      ],
+      "alpha_sha256": "16ca230ace2627f36776e5143ff802cca85609e920d72d80b2f49dba18d0eeb4"
+    }
+  ],
+  "png_count": 43,
+  "files": {
+    "build_preview.gd": {
+      "sha256": "e04a4de848b3d5aa462e0fb3c89efa7c4b59ccc2b8a20d42276ad01e08aee97f"
+    },
+    "cursor_styles.gd": {
+      "sha256": "3015c4f81f438c0842c7ff4afc208ef9e2e9cd471096db12e7375121afc1cf4f"
+    },
+    "index.html": {
+      "sha256": "3a127914356f9dc07350b7cc190de6fc36dde002fcad0d2fa7d2f84e8631e2b9"
+    },
+    "options-01-06.png": {
+      "sha256": "8a000e742e1624f94926eaac0d99a1a803d9faa73081d42471a4bd405d489cee",
+      "size": [
+        1440,
+        1098
+      ]
+    },
+    "options-07-10.png": {
+      "sha256": "fc5566debc33e03f2009906b5c1b058cc3b407fe48709032f5ac8154177d9822",
+      "size": [
+        1440,
+        774
+      ]
+    },
+    "overview.png": {
+      "sha256": "ba413fd234e9f1d20a870bc19506a0a9505c4ff75c8c5b7f4019f20d521ad1fc",
+      "size": [
+        1440,
+        1746
+      ]
+    },
+    "package.py": {
+      "sha256": "02b509db2c1dcd2f67cecd0e7052f6d781dee1ad944861ef57ee728cf7930e67"
+    },
+    "README.md": {
+      "sha256": "5b4d5f1745ac97c7aae4a81cac3b055290e78c6f7911f66251df1d077cebb281"
+    },
+    "render.json": {
+      "sha256": "e26bbfc32a4490d6b53a2ac84d019f16fa90943b8f1121494e7b49bf75e202ee"
+    },
+    "variants/C01-cursor.png": {
+      "sha256": "61970f02b0a27e969e1c55f2a3d381c1763489d05f3b6cb0ba8969d81f33f890",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/C01-detail.png": {
+      "sha256": "7dd33e3e2271fcbe290f3f8ed1b4199144d5495db56177fd7fcb41c935f1243b",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/C01-full.png": {
+      "sha256": "6d49de937020dec13481a6759ce5b5c59edbba64204d64f53df9de01b6491692",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/C01-game.png": {
+      "sha256": "90d0e51bf4c4bf5a667c9dc4587935f5ae7ae08a5152f24df3e2ae63af20dd67",
+      "size": [
+        500,
+        240
+      ]
+    },
+    "variants/C02-cursor.png": {
+      "sha256": "4e8e5d20ac46428d0d5c4b831bfcb48fae6f30fde2b486b24fe80dec8b9dd2ef",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/C02-detail.png": {
+      "sha256": "2ad6f9e5fac410cd9553308f7c40f3c85528598e93878a3ef95e17e43409f9d2",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/C02-full.png": {
+      "sha256": "bede45a25a068e03905628a5f0083f4f655161737b96a3d7989c5b2fc886a3ff",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/C02-game.png": {
+      "sha256": "76256871936326171a1e1b831215e12a033ff0b3de9b89d2a55495c44015902f",
+      "size": [
+        500,
+        240
+      ]
+    },
+    "variants/C03-cursor.png": {
+      "sha256": "6f072f2b141c3f6636641eeff5de54fcfa1c2714710459b060ad080f8ec11306",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/C03-detail.png": {
+      "sha256": "2aab91832d94c80a98d4132e4de59ac1a7a6c582d86f3fb8865db41ad171a658",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/C03-full.png": {
+      "sha256": "99043fb54c7700ebfe00a4c71d691c9175c0113f039eccaab565605e1783d112",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/C03-game.png": {
+      "sha256": "5c24572a96ecc848e87b7d960eb96847bed0d22efcf1657dc60d67cb928f83b2",
+      "size": [
+        500,
+        240
+      ]
+    },
+    "variants/C04-cursor.png": {
+      "sha256": "b0819602645ef67c57eeac6414dc369e7af27bf14be2dceb352e3f31e34fb76a",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/C04-detail.png": {
+      "sha256": "27e6b20df559809c82fb54fbcea9574e6773042a131c0efd48221ba1ed73506f",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/C04-full.png": {
+      "sha256": "01980fe3dc52e1f27d96374f00260f26913d438cc472d583e8c35089e4870ae0",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/C04-game.png": {
+      "sha256": "4308fa7a703455cdebe57d4103919f5e35732ebfb0c6cfd6a5e60a2fc819a676",
+      "size": [
+        500,
+        240
+      ]
+    },
+    "variants/C05-cursor.png": {
+      "sha256": "c66f2c777720971ee1be09c3fbe838253e3afa5fcd8d977b9f79f1ba40fdc263",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/C05-detail.png": {
+      "sha256": "6b15f00339296a4503996ccd13661d7b9fe0a0bd12088bbec6c09cb53312c07c",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/C05-full.png": {
+      "sha256": "7f8ce1a239ff8ea21bcb7b3caebd2cc22359d3d8375a53bb22e7e0ad30ef827e",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/C05-game.png": {
+      "sha256": "2f5359e202c3e222e8cb9bd1715ca09c72c8de28f47a82f79677fd6e32b606e8",
+      "size": [
+        500,
+        240
+      ]
+    },
+    "variants/C06-cursor.png": {
+      "sha256": "1d22074083a21a3918da9bc29c5ee30a2f67073b6be87951c9b4301f7a8084e9",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/C06-detail.png": {
+      "sha256": "20462c33ca36354946ed966b1c8a329a274f6ee3347afc7a6c6c4957391a007d",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/C06-full.png": {
+      "sha256": "98ac4ed4cf5ab8366156143c74d50128a72121fedf121f80f797197c061e6613",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/C06-game.png": {
+      "sha256": "7118eca2a7d57c5e91d26bc8ec44ba0cd2e8d2349fd634498a7d617f2cc335ac",
+      "size": [
+        500,
+        240
+      ]
+    },
+    "variants/C07-cursor.png": {
+      "sha256": "2fd00c11bdc26444d16ebe6181f4f9e9dd2347073167a783316ea4dffaf4a834",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/C07-detail.png": {
+      "sha256": "09a5e57f9b4d5d6a71f9c85513b83d39d6a7284d5846dde737a04c185cd1e503",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/C07-full.png": {
+      "sha256": "26c01d502bfd72f8da5d207324d2dbe18e9541390a06db49284750d332a06560",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/C07-game.png": {
+      "sha256": "033a5bff9aa0373b47fe1be5bcd5b66a82f4fdfe7c90cf181cdadc72393fe107",
+      "size": [
+        500,
+        240
+      ]
+    },
+    "variants/C08-cursor.png": {
+      "sha256": "385e19cfce127fe3d8b88e66ef84e662aca8cb4702df12452d992170af9dfde0",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/C08-detail.png": {
+      "sha256": "30f5abdc95343b0ff87c34e0d40d54a39be2c6afb9c0f497098f78040d3503f6",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/C08-full.png": {
+      "sha256": "828e0cf1660f793b4599ec8280413d162673d5a839d59bbb39e8ba6836601240",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/C08-game.png": {
+      "sha256": "2ec3e358b4ec20789652e0fc10c0875796ed2ba5b78038840cba0c72958587f8",
+      "size": [
+        500,
+        240
+      ]
+    },
+    "variants/C09-cursor.png": {
+      "sha256": "0ad8facddcfe46170293221bd6f4c1ea7b0e2b39d0a052aaeb1a9674a9162cd6",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/C09-detail.png": {
+      "sha256": "7ecde192ce76de02e106841552c1791c6e620b230112f5a21d7f5954eb9e8598",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/C09-full.png": {
+      "sha256": "518cdae06faecbc04b7a98f45db8ab5d71e91b202822afc9ce43b97d2e76f4b8",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/C09-game.png": {
+      "sha256": "55b71c05c7864fa38c1c713fe2c492b4073ab438acabd682b29d156b45c1d0bc",
+      "size": [
+        500,
+        240
+      ]
+    },
+    "variants/C10-cursor.png": {
+      "sha256": "a3aef2c34defeed5b972627dc274601da861c26b0adcce8fe7d48ce47d72b769",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "variants/C10-detail.png": {
+      "sha256": "df7b8fbe32ec2d38221c6920c05f590964b4b00c3d7f5c9fbda339decd900dea",
+      "size": [
+        170,
+        170
+      ]
+    },
+    "variants/C10-full.png": {
+      "sha256": "1c573abf890041e903c1d7a6b16076d1b9b164a697e973b1f4fbe19dc2454afc",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "variants/C10-game.png": {
+      "sha256": "a4e477b57e3f8fe389ed9491432d247383439d6f1415614e1a2e26b3a7c720db",
+      "size": [
+        500,
+        240
+      ]
+    }
+  }
+}
