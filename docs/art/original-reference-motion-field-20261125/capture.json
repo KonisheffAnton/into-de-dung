@@ -1,0 +1,1940 @@
+{
+	"canvas": [
+		1280,
+		720
+	],
+	"failed_checks": [],
+	"groups": [
+		{
+			"durations_ms": [
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0
+			],
+			"frames": [
+				{
+					"index": 0,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-00.png",
+					"sha256": "55442feee96288f2b1faed328f7ba17c7fe3cf6d4b822b8a7db411c3f984066e"
+				},
+				{
+					"index": 1,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-01.png",
+					"sha256": "4e641d2e3382ea5395262163c9e2bffba53936b89d881f1b26aa26b40ba6289a"
+				},
+				{
+					"index": 2,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-02.png",
+					"sha256": "7e0224d98ac9f0bccf9ee1f08869e30b4e0bf8eae94393ea3fd59364bbddf177"
+				},
+				{
+					"index": 3,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-03.png",
+					"sha256": "1a183e2e0d083cc7d6b9c1c9675fdcba2b6d81ea23456717ed552910300b3a61"
+				},
+				{
+					"index": 4,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-04.png",
+					"sha256": "56c8a9db3100fa605f227ae2f41b4d3607ad3e39a6c92962583404a17189e50e"
+				},
+				{
+					"index": 5,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-05.png",
+					"sha256": "cebf5b38ce6ec71a4ff109d83acc64125de7b71ec30ba7f8a8cc8427c63f63fa"
+				},
+				{
+					"index": 6,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-06.png",
+					"sha256": "a26a21379bff3d6025a8f998848e5026e8d7c9272790b139cf1e53e88e46af64"
+				},
+				{
+					"index": 7,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-07.png",
+					"sha256": "c7531800276d8530ddcb2e3095a4bd37794c507b39fb6d0ce167afea66dca602"
+				},
+				{
+					"index": 8,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-08.png",
+					"sha256": "2ad0e8df709483728f120876192034a36c30cfb5a84221ebb1ceb57c17eefc5f"
+				},
+				{
+					"index": 9,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-09.png",
+					"sha256": "f9ef4cc55d233d46135a382dd3cc245c710e992e7a624a1473162784726fbb1b"
+				},
+				{
+					"index": 10,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-10.png",
+					"sha256": "ab2aba47c7cc0c8773d89400397a9ad29993f42e2f6f76fea8df7cada3434fbd"
+				},
+				{
+					"index": 11,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-11.png",
+					"sha256": "42b4587ed2c2045c12fbd0472c79023534ae426fd6855b2b9156beee4c32dee0"
+				},
+				{
+					"index": 12,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-12.png",
+					"sha256": "db2347e24c6b0295aa0ad9a74a31e7ca642e82cdc183012a8e70efd7fe196e1c"
+				},
+				{
+					"index": 13,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-13.png",
+					"sha256": "6c0d1c8a4ffbf522291b07c1e6d21c9fb6382fcaf6f6ccfdff1e8d0e17945e0a"
+				},
+				{
+					"index": 14,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-14.png",
+					"sha256": "d3548f287c486a82084dd2db2fc0074c55a983fe589463a38b12126926be04ab"
+				},
+				{
+					"index": 15,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-15.png",
+					"sha256": "fb61c4918346c4b0a2a0fd36bf4e122359c8ca351948e32636becab1c4584534"
+				},
+				{
+					"index": 16,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-16.png",
+					"sha256": "6b9dd276036b777f54f2dd832f9788f458329532f78408b20f599fb921a07006"
+				},
+				{
+					"index": 17,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-17.png",
+					"sha256": "ebda99e31d6f4517a32e63fdd0ae6c1f8e57ffaac5fe430e2c5fea9966d81f44"
+				},
+				{
+					"index": 18,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-18.png",
+					"sha256": "a086a0c3b6540762ba1dc258763f2bf0a26884e492c4c2f93ed79fee790196d2"
+				},
+				{
+					"index": 19,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-19.png",
+					"sha256": "44cca52cd33be4bfdf4d8083b6b6fd7f542e251260e8055bbf23ff74f7c70597"
+				},
+				{
+					"index": 20,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-20.png",
+					"sha256": "ca0155da61216302533b1f80f4e807b5b6592fef999632160f362b9fd8f0300e"
+				},
+				{
+					"index": 21,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-21.png",
+					"sha256": "6e84eff45aec0babc0cf7750edacfa3e71d1eef0b4bf0c97599426533ee00b2a"
+				},
+				{
+					"index": 22,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-22.png",
+					"sha256": "23325724d1344393f0231b9311921acd5579534354e695d437b0cdd8db84d2fe"
+				},
+				{
+					"index": 23,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-23.png",
+					"sha256": "c5fac40cde175e54d6b9b0dc91e6fc35261aaee12b246a434e7b01c19773693c"
+				},
+				{
+					"index": 24,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-24.png",
+					"sha256": "ebb2da73c9b14f7eda47cc1f9bee95c6c9efa21f8d724154de3b7cff7b32c029"
+				},
+				{
+					"index": 25,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-25.png",
+					"sha256": "ff574aec11f260acbbd8d31cfcbb515049029e3e616d0500eda946e801f272de"
+				},
+				{
+					"index": 26,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-26.png",
+					"sha256": "8cb488dd6a7224c4e7860dc3eb46c25045e48a4206ab11aa732c7e300b319a68"
+				},
+				{
+					"index": 27,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-27.png",
+					"sha256": "dfd18116c57cce43c2cfd4d6a0087640cfdcab979df17ac1e119f0cdeefeaabe"
+				},
+				{
+					"index": 28,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-28.png",
+					"sha256": "242b4b2c09a471c4be9fc65df0090afe05218d42f460aa088cc14c7d804e04e6"
+				},
+				{
+					"index": 29,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-29.png",
+					"sha256": "1d3e12940e146c758f65926eed5b633a4125f1c8d8f6003c8a40e647332b709c"
+				},
+				{
+					"index": 30,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-30.png",
+					"sha256": "67d9edea2b37406c94d961c3b970750db4c3c511667228c77e697f7cf17d8331"
+				},
+				{
+					"index": 31,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-31.png",
+					"sha256": "dd027b5821e7f5b19c4392b51fd1d1f0ff92228cbfc68774d279ca1dfc8db8d2"
+				},
+				{
+					"index": 32,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-1/frame-32.png",
+					"sha256": "dcd9df88abc3f4d27414b313dcb6334290fb8edd3076c85d22bfb506da8ff518"
+				}
+			],
+			"key": "idle-1"
+		},
+		{
+			"durations_ms": [
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0
+			],
+			"frames": [
+				{
+					"index": 0,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-00.png",
+					"sha256": "55442feee96288f2b1faed328f7ba17c7fe3cf6d4b822b8a7db411c3f984066e"
+				},
+				{
+					"index": 1,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-01.png",
+					"sha256": "2245a1b55aaa5e6240f9a3af4b962a2562f1e10adab46ea81f93a4e1dd1eb183"
+				},
+				{
+					"index": 2,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-02.png",
+					"sha256": "c00c305e79f9d3fe835a723755a0773d0835132fa2957cee1de10e01bbe58d82"
+				},
+				{
+					"index": 3,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-03.png",
+					"sha256": "254e59732866b0c79d72e1653e34639da77d4427744d2c3dbed706fe6e62762d"
+				},
+				{
+					"index": 4,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-04.png",
+					"sha256": "3ccd595028cb75c9a5e828aded5f1acb60bc6f4316a2eacb53493842ec3bed8e"
+				},
+				{
+					"index": 5,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-05.png",
+					"sha256": "46b1f1875d4344ef00481bc94f6c247755d58c7fc71f361233b15a73dc952feb"
+				},
+				{
+					"index": 6,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-06.png",
+					"sha256": "880b99988f628c37f9259f59e4344b9ad602c1d0e2f40556c8f87e26efad720a"
+				},
+				{
+					"index": 7,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-07.png",
+					"sha256": "03828e0b014c4c4f98a484573fa55b0a1b8c8773d9312ea78734fd6098218975"
+				},
+				{
+					"index": 8,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-08.png",
+					"sha256": "5939ed3a480a00e7782163580e19c6cb1fdb814ac25d16129004a336ee607634"
+				},
+				{
+					"index": 9,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-09.png",
+					"sha256": "d8687365caa944d0c2c5ec3e86035761eac047143a94941ef2389375be678e32"
+				},
+				{
+					"index": 10,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-10.png",
+					"sha256": "a6b1951794b82e3d6456449988cd404ec8b0c934018368a2811fa399b71fd897"
+				},
+				{
+					"index": 11,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-11.png",
+					"sha256": "c33f02495c94684892f931ac14ffb5d2ee530826cbaeccf60c41a0741d9223d7"
+				},
+				{
+					"index": 12,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-12.png",
+					"sha256": "b19b2dad1f1e820d09eb87b94ccaf01a9324aca70f30dbce39294b6f5ddd9969"
+				},
+				{
+					"index": 13,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-13.png",
+					"sha256": "76beb778b501607cbc5d50fcfeb51f902ef36d502b4be1272dbd8633ab6cf87f"
+				},
+				{
+					"index": 14,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-14.png",
+					"sha256": "a07248d69e154e2c983806912bdfdfab316ec48ec898695fbee1f9842da02bef"
+				},
+				{
+					"index": 15,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-15.png",
+					"sha256": "bcd92442d811a458336ebcb6057f32b074a82b6962e8e2893966c432be986173"
+				},
+				{
+					"index": 16,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-16.png",
+					"sha256": "b6fb44a4c86395ee7a5e79f34919a846f1641d0a579d2208e9311cb89cbe244a"
+				},
+				{
+					"index": 17,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-17.png",
+					"sha256": "4e61c63ee252d1229d056398b862c3272b8409b21af0862d28b4b8f95ca4cdc9"
+				},
+				{
+					"index": 18,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-18.png",
+					"sha256": "c4a9a003f4986d3849c5785f1f07361ec281c24b1043dd50edc58b8b95cadd19"
+				},
+				{
+					"index": 19,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-19.png",
+					"sha256": "0f62a22cc35850fc48a3974e3dfb4d7266ee91e571e9ce947372c61def7a27fa"
+				},
+				{
+					"index": 20,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-20.png",
+					"sha256": "8cb2677dbcea88705e8247866eb1feb3cf0f682866f62bc8b11e6a037fef8060"
+				},
+				{
+					"index": 21,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-21.png",
+					"sha256": "0d35cadd36bffc814f0a860f0910cbb628232be5d490b851e29ef3b51e85afeb"
+				},
+				{
+					"index": 22,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-22.png",
+					"sha256": "c7b6dfd5489bd1dd4285795d818a18e211d573252bc71855063e2bce170fab69"
+				},
+				{
+					"index": 23,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-23.png",
+					"sha256": "838a62d59e16671c6937cb2fa35bc2fd1d4b0494ed2fdd0d1cb1cc41024b248c"
+				},
+				{
+					"index": 24,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-24.png",
+					"sha256": "956335f78ea3cbd4859b285fe42b8a8415788af5dd9959a9568726deaad88585"
+				},
+				{
+					"index": 25,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-25.png",
+					"sha256": "476268596a79d29bca3f56eaff3c0085cc70776cf1502de3d368d7189c29c254"
+				},
+				{
+					"index": 26,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-26.png",
+					"sha256": "90d713c1bb004abed3c9518918a7e08bfa7c2f66a52b12b04987a7b312c58358"
+				},
+				{
+					"index": 27,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-27.png",
+					"sha256": "67bfb5ae2e397b22a2cf7e701a8f4e37bd7f57b1577aff734724091eadd09a94"
+				},
+				{
+					"index": 28,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-28.png",
+					"sha256": "f3ff7d030098893229700e90d315103cb9125e353eeaa86d43219cdb9f5d457b"
+				},
+				{
+					"index": 29,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-29.png",
+					"sha256": "94503acd42008f6630fb5da5f3af2930f168c73702bb8f064f57e7d9cfc41e5c"
+				},
+				{
+					"index": 30,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-30.png",
+					"sha256": "8dbed0b294b9c2b806f9f956e5e5b70a9676827a19260dae2dc20926ecfdb4c4"
+				},
+				{
+					"index": 31,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-31.png",
+					"sha256": "f57630fe15855af68f16bd27d04d1349e42bf5082fb2b22af6e46ece8c5f1b7f"
+				},
+				{
+					"index": 32,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-2/frame-32.png",
+					"sha256": "3392f8a6fd2518e6f3fb806e884d26845e0610c15afb7578cd37124fa20814ef"
+				}
+			],
+			"key": "idle-2"
+		},
+		{
+			"durations_ms": [
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0,
+				90.0
+			],
+			"frames": [
+				{
+					"index": 0,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-00.png",
+					"sha256": "55442feee96288f2b1faed328f7ba17c7fe3cf6d4b822b8a7db411c3f984066e"
+				},
+				{
+					"index": 1,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-01.png",
+					"sha256": "a9554a1c39735cf11fd19e79636902b871efb1db78786d4ef0f5bc73b85e472f"
+				},
+				{
+					"index": 2,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-02.png",
+					"sha256": "5e9ef00d44cb02074ca2d5f47a8df98bb4ea98ba4392c61f6e1db723d6497117"
+				},
+				{
+					"index": 3,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-03.png",
+					"sha256": "2a0b8df804ba6d454949ea0be2a553448b26625b4fc1abdf591ffa7b70dbce51"
+				},
+				{
+					"index": 4,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-04.png",
+					"sha256": "d506afee6b39ef4069d7fb69425849e79de2c2681ed2348e970f1228e3cdd3ac"
+				},
+				{
+					"index": 5,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-05.png",
+					"sha256": "b5b047aeb0b499665c7d99c3c736218a843e9742d28c30ba0153f30498ee57eb"
+				},
+				{
+					"index": 6,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-06.png",
+					"sha256": "c186d385210ae72b1e2d6a355069368c531b5cf59ff1ec3574cce23774dfbb5c"
+				},
+				{
+					"index": 7,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-07.png",
+					"sha256": "0328ff0254cac376298c22f655dfc81fc7c90795b787dc1c38cd010023162424"
+				},
+				{
+					"index": 8,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-08.png",
+					"sha256": "ca56d393b19a12cf1c3af572d4da600f067597d22e4d560eb6ba33ba03690f7f"
+				},
+				{
+					"index": 9,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-09.png",
+					"sha256": "55c25fc4610cd29058ae2adf507128a9c9f795ede811232d72d5f233daa05cc2"
+				},
+				{
+					"index": 10,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-10.png",
+					"sha256": "90ac44b33d76b55056e23bfb139f2c825199abcb1f83086ca140f780046f9ecc"
+				},
+				{
+					"index": 11,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-11.png",
+					"sha256": "ab535c88fb6e5c4b1490fddcd28c508860d09ec0b3320a8de92ffd1286f0ecda"
+				},
+				{
+					"index": 12,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-12.png",
+					"sha256": "c0f9703fc34b38b8bcc23824d7c8afbd595aa357aa9bab3aaba4d8570f1ffbb7"
+				},
+				{
+					"index": 13,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-13.png",
+					"sha256": "dd02be2e5c1487190b0634b84310b9a2f93a1b480ba1524c59aa039f94f2e56a"
+				},
+				{
+					"index": 14,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-14.png",
+					"sha256": "1ee6ef1cc30ee441f1c750f92ec1e35d8837ff84f4ebe185ab791d81d50cd62a"
+				},
+				{
+					"index": 15,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-15.png",
+					"sha256": "4dbb3085f36af84e68bad3750c10e771f3800ccadacf61b898b6a8118232c95f"
+				},
+				{
+					"index": 16,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-16.png",
+					"sha256": "be74a306dec0c4cb91b41b50a564dc2419cb4163a7f2392707ac93a09cd4f572"
+				},
+				{
+					"index": 17,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-17.png",
+					"sha256": "ed306d0913883a5f29a6ae292eb4565f0a107f3d7ef80a375854a60cbb727f52"
+				},
+				{
+					"index": 18,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-18.png",
+					"sha256": "08c94cb5cb89beb90a9ca5382293cb776cbd1f0ddc53d550a63fb40b4039cbed"
+				},
+				{
+					"index": 19,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-19.png",
+					"sha256": "8c9343773b1807589a5a44a2197f62c45c69bbc0b995e2a53b6f0ddc372a68fc"
+				},
+				{
+					"index": 20,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-20.png",
+					"sha256": "bc8756a929f190471748454ec737ab62e25cbabe657e93ba67f2c8aaaef055ca"
+				},
+				{
+					"index": 21,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-21.png",
+					"sha256": "5d0c9a50e0642aa610f8084533115049fb0c88de3dc791874808faada0310cd8"
+				},
+				{
+					"index": 22,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-22.png",
+					"sha256": "179007c89a4eee34c25b76531923911d132a820a1a34b47641929ffaf3ca28c5"
+				},
+				{
+					"index": 23,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-23.png",
+					"sha256": "d16ac8ae2538fee7524111badba246f3428fdf05e45bb8c4cf92f5c69acb88e8"
+				},
+				{
+					"index": 24,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-24.png",
+					"sha256": "7daefba542aab31e6b4f8b3940e8f5851851f2d25fe3314cd6aa3be7d9d98d17"
+				},
+				{
+					"index": 25,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-25.png",
+					"sha256": "478253942b3af35aff27d77d06dde14554cb3a7e23f308d253bd3b28c87761a3"
+				},
+				{
+					"index": 26,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-26.png",
+					"sha256": "2f2af4139d4918568de1ae971a0514e0cfbe013cc9d7319d28b38257f12dc7e5"
+				},
+				{
+					"index": 27,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-27.png",
+					"sha256": "602d94b2c4b7f32ccdf5e79273c2efe48d93beefc5861e25fb552477154802e7"
+				},
+				{
+					"index": 28,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-28.png",
+					"sha256": "6735de324b988017dd8aaa4dc1e92e371fdbcdb7b6b1de4f2785208783fc0d4a"
+				},
+				{
+					"index": 29,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-29.png",
+					"sha256": "2948a6debe7a8bfdc793e34498c94a67797921b31cdb13fa34371ad2639a4bb6"
+				},
+				{
+					"index": 30,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-30.png",
+					"sha256": "52b2dfb22331ccb38e3a33dbbe7beaa60213aec2a6d245fbdb2681a50a450b8c"
+				},
+				{
+					"index": 31,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-31.png",
+					"sha256": "2b280322a9725923d8e3550b41d3918e81030eefde66fedda58f322504061772"
+				},
+				{
+					"index": 32,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/idle-3/frame-32.png",
+					"sha256": "05314d585f13727bbdc3d2b3540d78e73e0181ea5ba43d68c38ec2a11a074b61"
+				}
+			],
+			"key": "idle-3"
+		},
+		{
+			"durations_ms": [
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				1500.0
+			],
+			"frames": [
+				{
+					"index": 0,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-00.png",
+					"sha256": "55442feee96288f2b1faed328f7ba17c7fe3cf6d4b822b8a7db411c3f984066e"
+				},
+				{
+					"index": 1,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-01.png",
+					"sha256": "01037b9c00275010359dee9f85603f9ddae1a7106d30cabd45b381daa8dcbc9f"
+				},
+				{
+					"index": 2,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-02.png",
+					"sha256": "d74b79c9d38b8db69ce78a5f7fb6a7aca89c9e4678e012bbed63eb3a829df2fe"
+				},
+				{
+					"index": 3,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-03.png",
+					"sha256": "5ce38b723f72b929cb9cd48b5608c897496d751143b68e581dc3da49514be05d"
+				},
+				{
+					"index": 4,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-04.png",
+					"sha256": "3480bff6d5f4a303d0cda5d0cddca5cd518264bac6fc00700c7c68eb26f08b61"
+				},
+				{
+					"index": 5,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-05.png",
+					"sha256": "f97fdcb4e93cde6a940c8fd30373f49cfe286574848afccd949a83047eaeb176"
+				},
+				{
+					"index": 6,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-06.png",
+					"sha256": "c27a42497fde60f2aadcbdcf54cd32ab4077561032b015bf2b64afa7da56afb7"
+				},
+				{
+					"index": 7,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-07.png",
+					"sha256": "4c4304ed76ddfaff77fcc6349b85747121dcd91db53fceb3162393c14749b755"
+				},
+				{
+					"index": 8,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-08.png",
+					"sha256": "a96b5d49ccb86c10db3ffa61d54a582f82e99f8726315f6e2c7851a1d27ce193"
+				},
+				{
+					"index": 9,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-09.png",
+					"sha256": "fe766ae285f291fce76b4ba5ac5db7f6523acc2b32374102544dfd0f227a2f72"
+				},
+				{
+					"index": 10,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-10.png",
+					"sha256": "0ef19b769e5193486bae4d316759f0308ecaae04f97d1a86191b73d0b7f7a15c"
+				},
+				{
+					"index": 11,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-11.png",
+					"sha256": "d08a09586ddbc878c32730dd5af0e545a4f97415c8803a29636451055818acb7"
+				},
+				{
+					"index": 12,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-12.png",
+					"sha256": "ea6ec4f864a384d5e6481f85d2769f6e4f6884c9cf3f42dea0a904532d17798a"
+				},
+				{
+					"index": 13,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-13.png",
+					"sha256": "2b7f7506f45f5e612051f29f144ac2b9b961c95205b68bbe88b4f7a187db781e"
+				},
+				{
+					"index": 14,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-14.png",
+					"sha256": "ca19c30f447a902bdf6beb53ce08f2a007101ad9dd7b1059da43bf3172cb5b84"
+				},
+				{
+					"index": 15,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-15.png",
+					"sha256": "b8d9358456b74b1cbe7eaaad9d9aa645781ad615e98adc2c87b1114a3c1c6885"
+				},
+				{
+					"index": 16,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-16.png",
+					"sha256": "81a4f5726330dbfe2591d13d8cd339b5227533cd5f55ae5ef39e4b0bf2a76d12"
+				},
+				{
+					"index": 17,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-17.png",
+					"sha256": "67fcb16c9bc12bf20458f3c33ecb17700bb127f8667946fad86a45736c606b19"
+				},
+				{
+					"index": 18,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-18.png",
+					"sha256": "6756725e0760b2058449fefae1e9fb49e37b98f8f57b4258695d05d39268337f"
+				},
+				{
+					"index": 19,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-19.png",
+					"sha256": "86f3276d5ac6359d3ed0cd465786eb7d61a5e4780e54f94cac1fb83c56cd4221"
+				},
+				{
+					"index": 20,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-20.png",
+					"sha256": "64fd54786534855a5d370052d0b36a9e3cee0d20032ac0785bbbcbdeb97fb59e"
+				},
+				{
+					"index": 21,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-21.png",
+					"sha256": "d0747fa8600fa2efc1409b5b0925cc8588f8d33f4dc117d7684cc989e244cfda"
+				},
+				{
+					"index": 22,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-22.png",
+					"sha256": "a79c28af60b7438a63a74a1ee12c00e3b113eb8084c381f882eec92ba3b200d3"
+				},
+				{
+					"index": 23,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-23.png",
+					"sha256": "35c008a4a840cf55da895ce8cba131bb2d57548040b9afd76719431698222142"
+				},
+				{
+					"index": 24,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-24.png",
+					"sha256": "5be085472ebe1bcffc2b42a8683eadb2c810aa9cd1535265808b1a5118bacc2b"
+				},
+				{
+					"index": 25,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-25.png",
+					"sha256": "c1a152218b4249667b6028e0ac58381562f0eacf291e5ab2a70f2736a53dff0d"
+				},
+				{
+					"index": 26,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-26.png",
+					"sha256": "ac39fe3360b72cdc682ab6324d2be713939a879fce768144bea92fb3999855c6"
+				},
+				{
+					"index": 27,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-27.png",
+					"sha256": "60e1c12aed4305d78d312f9ba318ce7410e3c4309828327ba333d8a1bb3a2a09"
+				},
+				{
+					"index": 28,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-28.png",
+					"sha256": "95ef39a444aae2941d7338bf49ce6e12edf21dcfd1805efd15fe21ec7bc0d578"
+				},
+				{
+					"index": 29,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-29.png",
+					"sha256": "556b6737d87cea0fc37f8dbb3cf2bae357136ba9db28babe3dcee063c9a6e554"
+				},
+				{
+					"index": 30,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-30.png",
+					"sha256": "32d373875facc542717e807154d3b3c784308afa0d14ff04866892e38309a0aa"
+				},
+				{
+					"index": 31,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-31.png",
+					"sha256": "5801f2f7ef999f2798f67712e81f94aa48dfc6d55625f26b93c281af28431632"
+				},
+				{
+					"index": 32,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-1/frame-32.png",
+					"sha256": "88f299beb0f9218d4ee6253cbebe1f9d29e28b4d0c5fbf3458bf812319f7d0d8"
+				}
+			],
+			"key": "death-1"
+		},
+		{
+			"durations_ms": [
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				1500.0
+			],
+			"frames": [
+				{
+					"index": 0,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-00.png",
+					"sha256": "55442feee96288f2b1faed328f7ba17c7fe3cf6d4b822b8a7db411c3f984066e"
+				},
+				{
+					"index": 1,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-01.png",
+					"sha256": "18a1c2250d6e91fd191c5e63df10bb2c3ed01a9b936359530de7db984da65b25"
+				},
+				{
+					"index": 2,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-02.png",
+					"sha256": "434cc534b53e5588e3152006ff45fd73d1f9f5812fcc1c706fee3659fd88256f"
+				},
+				{
+					"index": 3,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-03.png",
+					"sha256": "5faf3a3ef61029b8451e35ebcaf72350837bddbfcd72085c7bb0e78cf7f6993f"
+				},
+				{
+					"index": 4,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-04.png",
+					"sha256": "2dd67b6fd1d910216f624e3a8391cf9e9d5df738b55a0642e4cd531f679b5210"
+				},
+				{
+					"index": 5,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-05.png",
+					"sha256": "fbd951df8ae5c184a21ae4b0fe29e6f1c068cd3862aa61ce789ac371363ac618"
+				},
+				{
+					"index": 6,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-06.png",
+					"sha256": "a07716b6ce4e298798b12394b0195af5d63ee275d0595cdb61ed62d31f3a47fd"
+				},
+				{
+					"index": 7,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-07.png",
+					"sha256": "8204fc701d1b14b85b456064bf3cb6f54507f66c875a3c09eb6759f97ea3a189"
+				},
+				{
+					"index": 8,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-08.png",
+					"sha256": "5d6f8c0ec58776b423e49a3f0e1794971ee65fcc70d504118198764a200fc41e"
+				},
+				{
+					"index": 9,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-09.png",
+					"sha256": "1b0fba6960ff5c2fb5389663ec9d4472aa78bcd388df0aec25d7c5668da5471a"
+				},
+				{
+					"index": 10,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-10.png",
+					"sha256": "ba52961677645ba5c05a101d1eb220867150ad221971d4d568c9d599d91eed49"
+				},
+				{
+					"index": 11,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-11.png",
+					"sha256": "3e3902851c0b8db5c6b1656bc420b59bb902fe40dbbf48ef47c59d389c569359"
+				},
+				{
+					"index": 12,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-12.png",
+					"sha256": "4a52ac3ccc12fefd87110bf0319375c6b5b47682d0569c6c57f925955e153968"
+				},
+				{
+					"index": 13,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-13.png",
+					"sha256": "9f8dc1217c14b5a6f9ece38a8fb00da950f4d2ab28b1440949aa196c30a037d0"
+				},
+				{
+					"index": 14,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-14.png",
+					"sha256": "34d7fd76729aea0fc817e7ae17ce560630148076addfdce5098eeacbf22e15a3"
+				},
+				{
+					"index": 15,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-15.png",
+					"sha256": "b8e2028477458c0e1318e0a08e9a89705542b2365dce54e603ce27cfd50afb5c"
+				},
+				{
+					"index": 16,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-16.png",
+					"sha256": "732eba25d8bf340ed8e1c58e1278eaeed833a639a19a6eb73562999740a9b496"
+				},
+				{
+					"index": 17,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-17.png",
+					"sha256": "48e0e7f64626ba10702fe0b7afa80af541451f60b003297cc5845e23e5894084"
+				},
+				{
+					"index": 18,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-18.png",
+					"sha256": "fb3ced48e9b91489652592b33e10736ec5e156c7ff7ae6af2a2e6dfc8e0f7cbc"
+				},
+				{
+					"index": 19,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-19.png",
+					"sha256": "c02ebe36cfd37b4b84bedb6241f98b8a51c2abc43f8d0715606e718e820caa6d"
+				},
+				{
+					"index": 20,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-20.png",
+					"sha256": "0c54b7244fc9b9272f844ffbfd70689d9b27acc0fda645c41e59ffd2c6a8a155"
+				},
+				{
+					"index": 21,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-21.png",
+					"sha256": "c0337894e5d461b3b09ef566df843f6a18dd242dd2042981821f904fe89eac38"
+				},
+				{
+					"index": 22,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-22.png",
+					"sha256": "64eeff28dbe219284b4952e73bd5a44d9c88f929f931f0faf91d95e919aa1bf4"
+				},
+				{
+					"index": 23,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-23.png",
+					"sha256": "0c6adc849423038c19922ffc53c75e588e313006cce313d6da1a30c9551e29f4"
+				},
+				{
+					"index": 24,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-24.png",
+					"sha256": "53b66e6e16394686a7d06a2b0a7bec86b803d8b74c4f94fb92ea4068f940f729"
+				},
+				{
+					"index": 25,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-25.png",
+					"sha256": "c8e172a42e92e9e0750adb2bf76d62ed2b780ea4b0fffedb2fa35fad84d5561e"
+				},
+				{
+					"index": 26,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-26.png",
+					"sha256": "23ae6ab4386bcedd0249e277c6cba188680b250f42c0a096c8777775791c20fe"
+				},
+				{
+					"index": 27,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-27.png",
+					"sha256": "15842da03b8f00eff689070cff7876510fa48177487f9575c0e50bd72339fcae"
+				},
+				{
+					"index": 28,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-28.png",
+					"sha256": "383a956b1fde0d6bb16ebd08f81045eaaf08d87026822262fec2566391047b43"
+				},
+				{
+					"index": 29,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-29.png",
+					"sha256": "93f5d3f1954b0e619b7e689a384c9b5f47ff5fd7d3a91e896f866c10b4d80d7a"
+				},
+				{
+					"index": 30,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-30.png",
+					"sha256": "65c88d5579545bb8b70d19c6921ede2b0afb0a3fbb24d162debed93de0ccf1e0"
+				},
+				{
+					"index": 31,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-31.png",
+					"sha256": "b89096dc6e229096145e5949e93e94a29e3082cfee7aba0e3ce8943145a591f9"
+				},
+				{
+					"index": 32,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-2/frame-32.png",
+					"sha256": "1b11031abf2716e00d019c13640f28d5c6988eae31ee5ea0d500062e017b0b23"
+				}
+			],
+			"key": "death-2"
+		},
+		{
+			"durations_ms": [
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				1500.0
+			],
+			"frames": [
+				{
+					"index": 0,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-00.png",
+					"sha256": "55442feee96288f2b1faed328f7ba17c7fe3cf6d4b822b8a7db411c3f984066e"
+				},
+				{
+					"index": 1,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-01.png",
+					"sha256": "c2613a5714736b074a24780c5421a31fe12b92c5c1bebc00fe51c41b2f96b130"
+				},
+				{
+					"index": 2,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-02.png",
+					"sha256": "b8f6962dc3c60ebba3bf4e18c1036b2ed9a4abdcf7990b7159b4416fa7a3c363"
+				},
+				{
+					"index": 3,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-03.png",
+					"sha256": "6873ac957d6568e3b199eee9f42a978af5fe38141a3f0d391924162a1d9a15a9"
+				},
+				{
+					"index": 4,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-04.png",
+					"sha256": "b9c777f33d363cca2a6cceb1bc7c96961b2ab335332f9261afb42e30936f8930"
+				},
+				{
+					"index": 5,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-05.png",
+					"sha256": "0d0e6e2f1501156dcadaaeed03f87e62df10c52aca7c4ee3d19382fde23983c3"
+				},
+				{
+					"index": 6,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-06.png",
+					"sha256": "80efc56aa59364e5b6d47ce95132e970a1652c62f8b31b013ff1fa194c0023aa"
+				},
+				{
+					"index": 7,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-07.png",
+					"sha256": "db01c54c803644fc9cade31469dcf93bcc751bb65195836619fcd1ef7639817a"
+				},
+				{
+					"index": 8,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-08.png",
+					"sha256": "2440c95f2992ace616b2f2273937edff81fe4fc66d3e670f7cefcc17aa65db7e"
+				},
+				{
+					"index": 9,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-09.png",
+					"sha256": "1c3c9ef2121f87d26bbd5a7163d147716e3dd7ed01f4e3cfb1529fe4d5ad1cb3"
+				},
+				{
+					"index": 10,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-10.png",
+					"sha256": "8b04d13fe2f4e5308bc59a99f9c8c4920632a354ab55998e60b2176f4af858e6"
+				},
+				{
+					"index": 11,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-11.png",
+					"sha256": "fc1df98ea2ba7b31072614ab56bdd8c27b63754188f102a97507d364ff1c814b"
+				},
+				{
+					"index": 12,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-12.png",
+					"sha256": "6d0cb61d826843484415352bbc7826e976600f6f0c762cdc1c55b9673b238bfc"
+				},
+				{
+					"index": 13,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-13.png",
+					"sha256": "0ae7748bfbd4c1c96536046d1382b62c3413e7c8f7ddb33ecefaeb74a041c0e5"
+				},
+				{
+					"index": 14,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-14.png",
+					"sha256": "b6c90a9ab696bcef4f48511d41167241bd3484f7331d0ac29cde1482c3004f6e"
+				},
+				{
+					"index": 15,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-15.png",
+					"sha256": "f109dca3b2fe17a3deadeaa82438e4d2c2c287eb1a8d0b97adfd8177f9c10aa2"
+				},
+				{
+					"index": 16,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-16.png",
+					"sha256": "92d903e17e1d51a5d2d4d6d1c9fac2703d6d4c6d31d946ea9a0bca79e427c3af"
+				},
+				{
+					"index": 17,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-17.png",
+					"sha256": "104be3c13160f03d3f8435ef99ab281be43ee9bc6566e564d19ba76d3cc59638"
+				},
+				{
+					"index": 18,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-18.png",
+					"sha256": "36cb359cfbc7e4139aa395301d0e8191e9ca6bd81e5bd3236075e5f7324dc30e"
+				},
+				{
+					"index": 19,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-19.png",
+					"sha256": "d4dec4f33e299be0d5f473bf388896b7491b297542842250d4dde8b7b15738a6"
+				},
+				{
+					"index": 20,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-20.png",
+					"sha256": "c0eecb58e13edbb1698151141bcd83d7db5c3eebb94251543a66f5fcab2ebe9f"
+				},
+				{
+					"index": 21,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-21.png",
+					"sha256": "488d9e82bccb03284eefc404a7a37973018f7d5819f1bf022d331d265a08cc6d"
+				},
+				{
+					"index": 22,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-22.png",
+					"sha256": "3c676bc1a1489b6ad701ee2ccf9a7579c91b3de041c6f4cd69202fa4514fb0fa"
+				},
+				{
+					"index": 23,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-23.png",
+					"sha256": "eb18a28a934e5787402f6d65255f86f47a86a76e4cbd1040b7e43d590a068292"
+				},
+				{
+					"index": 24,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-24.png",
+					"sha256": "6b6de3133f4d461e392b7e4f985ae6243ed17844d76e6dae6d18ece081e9a2c8"
+				},
+				{
+					"index": 25,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-25.png",
+					"sha256": "98ddba632415bed265774887df270d34c5cc987bfff0a1d48f6b8888a73a25e5"
+				},
+				{
+					"index": 26,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-26.png",
+					"sha256": "9272ab99ec121d119db3afc800a5b96c3dc23a1c48bd1d5e17d29625d0e846fa"
+				},
+				{
+					"index": 27,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-27.png",
+					"sha256": "6bf77984b35b5a40a402582d994c23b356c699d833a71da915c94a48f229b1af"
+				},
+				{
+					"index": 28,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-28.png",
+					"sha256": "57d951e8fcc1cfbcaf824b500028fb6ca3f060b466cb232e6081aae712b8df52"
+				},
+				{
+					"index": 29,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-29.png",
+					"sha256": "adc5142d310a465eeb9fbfc867856fe7362c2a668ab70eeee15f7387d6cbb8ad"
+				},
+				{
+					"index": 30,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-30.png",
+					"sha256": "c9c3a0126b9abce9daea98f68e370ac8a724c8b4dfeec28db09451ae42d6a142"
+				},
+				{
+					"index": 31,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-31.png",
+					"sha256": "1972005add1e0a6e59db6e036b99d9a16309f22d8c4767419f92de35aa4831cf"
+				},
+				{
+					"index": 32,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/death-3/frame-32.png",
+					"sha256": "bbc4f6acab5972e7ebcfabfd43426d2d25ec0a9363fc5d52b5448eed6172b59f"
+				}
+			],
+			"key": "death-3"
+		},
+		{
+			"durations_ms": [
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				700.0
+			],
+			"frames": [
+				{
+					"index": 0,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-00.png",
+					"sha256": "55442feee96288f2b1faed328f7ba17c7fe3cf6d4b822b8a7db411c3f984066e"
+				},
+				{
+					"index": 1,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-01.png",
+					"sha256": "c7259a2f4e5c1d5af6564e45db3451ca2bdb7b8f3a273620f7969192f7d5c5b9"
+				},
+				{
+					"index": 2,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-02.png",
+					"sha256": "624e423b8d2150b57c9109d1d815a9752b2927937a666bfd2d14ef0e127d4806"
+				},
+				{
+					"index": 3,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-03.png",
+					"sha256": "ee7c30c6d60a83afc00827fce235fc7e37260e32097cf1a1aad17624cdb4ad66"
+				},
+				{
+					"index": 4,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-04.png",
+					"sha256": "0a5cad077915218aa3429e5d22fd5014a6b522cea5eec4c4eeaa647649c86fdc"
+				},
+				{
+					"index": 5,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-05.png",
+					"sha256": "7280899d8e73204adba4155843b8f54cc383a3d7e6780227d457efe8d11be9b4"
+				},
+				{
+					"index": 6,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-06.png",
+					"sha256": "5084385de60f79411a74dc6c084077ddcd1054c589480f5a758e65975fd023a8"
+				},
+				{
+					"index": 7,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-07.png",
+					"sha256": "75dae230a8f29987a3a9dafb51b82c07901726e8cd51ba9da45d8271f797eedf"
+				},
+				{
+					"index": 8,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-08.png",
+					"sha256": "8af87bd8e2718de3a2b2c35d19de17eea7263c55ccff404e40fa558042146375"
+				},
+				{
+					"index": 9,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-09.png",
+					"sha256": "2ea42d6948c8b63b4b05533f76f4b0c93dcad8413fe3cfd0232bebd75a5af8b5"
+				},
+				{
+					"index": 10,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-10.png",
+					"sha256": "fb74f877ca2411a907ad036b66f2ffbe78031381215552d2a96a02f15f735c50"
+				},
+				{
+					"index": 11,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-11.png",
+					"sha256": "084755b0d9cf39e053fb8cfc7d146575b4defccbd08841371fd20cfe789f6b2b"
+				},
+				{
+					"index": 12,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-12.png",
+					"sha256": "4deb197b93cb005c060aba43583c9e439000399ffcb613aa67122384ca5eb0f6"
+				},
+				{
+					"index": 13,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-13.png",
+					"sha256": "bbaa5f6c81eb0861135294691e6170c8615ad927273a3b3442288ae04042ef6c"
+				},
+				{
+					"index": 14,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-14.png",
+					"sha256": "e6231589afe4e0ddacb09eb75bd0084cad9e8bc08b0024637aa6c95ce7b3de85"
+				},
+				{
+					"index": 15,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-15.png",
+					"sha256": "19e959c2fdcce087cfcb1953252f1cd9c446ddf65f7d206ebea2ead4528fcc21"
+				},
+				{
+					"index": 16,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-16.png",
+					"sha256": "cc07332466dd12258e9373448a2d9487df1194ffb09a512d1d54c37352d46296"
+				},
+				{
+					"index": 17,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-17.png",
+					"sha256": "48bd1713dd4707537ff0a05f192cfb14d01ac99a77d35d86867a49aa99590aa9"
+				},
+				{
+					"index": 18,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-18.png",
+					"sha256": "68bf9ffd444d28af5bc94002c72150873b5c979848ce41c25bfdf65b7a719075"
+				},
+				{
+					"index": 19,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-19.png",
+					"sha256": "07003311c78e2de968179fd13d2bd5dd032a54202700c3727108be0fdcdbd5b0"
+				},
+				{
+					"index": 20,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-20.png",
+					"sha256": "38f437c3e34fe1e7556d619fe8b2ff4b191b68bd9a07e6a4cb53af26533bf60a"
+				},
+				{
+					"index": 21,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-21.png",
+					"sha256": "f759acc7711f5d1dc20d691f78916052c98e31bf90dc47b6c832c558ee571902"
+				},
+				{
+					"index": 22,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-22.png",
+					"sha256": "c8c26cc80d406a77355b5d7c95d45f9f41932e492d0bbe74d8b0045399279a5c"
+				},
+				{
+					"index": 23,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-23.png",
+					"sha256": "16bf2fd4da2e48144cc4c21c561f2b099e23ca8ff9e8b7f0ead7b6a6ac57e6c0"
+				},
+				{
+					"index": 24,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-24.png",
+					"sha256": "346755651ad4f7582ba6b5cc8081d6ed4181b552c4c52a6dbc54455c4f443e2c"
+				},
+				{
+					"index": 25,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-25.png",
+					"sha256": "48678cadb74072c9ffeca1431a78a87e22857a0739c5c592a3c4cd2c95564fbe"
+				},
+				{
+					"index": 26,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-26.png",
+					"sha256": "5ed9ba275ae1e243e7b3e06815b8fd0c9707247a03af70e548150833dc1b3330"
+				},
+				{
+					"index": 27,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-27.png",
+					"sha256": "3fe6e39e8cd6f6c72adc76b807e2916cab8c21b66b312209d38d4747b72c8234"
+				},
+				{
+					"index": 28,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-28.png",
+					"sha256": "d73637f8632d876a320f648a98f47b235ec80782829f57f2adcfdaf3380a537f"
+				},
+				{
+					"index": 29,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-29.png",
+					"sha256": "25155fb3d2d1d294f1d0311486d5a7cb03ba6de064d8925322160b7702ccd9fe"
+				},
+				{
+					"index": 30,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-30.png",
+					"sha256": "59289e395e93a286ee3690db31063f041bc075b3ef0bcd15b3d2efce3a7df0b9"
+				},
+				{
+					"index": 31,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-31.png",
+					"sha256": "2dc25f440a808d83d22b3d812eb04d7abb8a153821e88d2328f71a00318a2af6"
+				},
+				{
+					"index": 32,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-1/frame-32.png",
+					"sha256": "5583a7bd5c6e3be9586792569c163e522e879c1b6e1ba6fa0e13c89013cb047d"
+				}
+			],
+			"key": "ability-1"
+		},
+		{
+			"durations_ms": [
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				700.0
+			],
+			"frames": [
+				{
+					"index": 0,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-00.png",
+					"sha256": "55442feee96288f2b1faed328f7ba17c7fe3cf6d4b822b8a7db411c3f984066e"
+				},
+				{
+					"index": 1,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-01.png",
+					"sha256": "905b87f2c06addad695c61aad866edf1cd91a732bd772fe13ad53f2ac453beef"
+				},
+				{
+					"index": 2,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-02.png",
+					"sha256": "c29f861cdfc173877a475273acd0957fc3671a016a2d168de494c1c5686f27b6"
+				},
+				{
+					"index": 3,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-03.png",
+					"sha256": "aed19324ab4b33e8efa9e0de50294acd60ad10294456dfbc7c0be3ed47a44660"
+				},
+				{
+					"index": 4,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-04.png",
+					"sha256": "0d3f042d9904341365cd4da86387c1f06f2da283269236e3516682bb4b74c081"
+				},
+				{
+					"index": 5,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-05.png",
+					"sha256": "55815a95ce975cd91b065a37f5392ce68c91795aa88232044405d03ab69040f5"
+				},
+				{
+					"index": 6,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-06.png",
+					"sha256": "7ae6101fe3aa66b87337f88edd297c67f247a57f37ca372944e8264c2366457c"
+				},
+				{
+					"index": 7,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-07.png",
+					"sha256": "f19f44b49b135b467e54c668b7d0b3091bf46bb67c71c3da8b768007070e6c72"
+				},
+				{
+					"index": 8,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-08.png",
+					"sha256": "3a0f5ceb2414a52f716e71fb31cf93d7c1739ec4533afd592d6a55069d897256"
+				},
+				{
+					"index": 9,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-09.png",
+					"sha256": "e0a67e82d9ca87f6072a5f793a5015d938eeb536c3598772b164e8271b9ce1f1"
+				},
+				{
+					"index": 10,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-10.png",
+					"sha256": "ce3b81102227f19d6649c02d180549e64ccee0a4498e9471d3c595e6f407f88e"
+				},
+				{
+					"index": 11,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-11.png",
+					"sha256": "21638f6165af7c41d460be75bdae78969796b06ab0e003f09adb4790ed352380"
+				},
+				{
+					"index": 12,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-12.png",
+					"sha256": "2e17310118d60937c1f6bc3588e6447c91ed06fdf0210187111c892d5080da7a"
+				},
+				{
+					"index": 13,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-13.png",
+					"sha256": "5b80ebdb309293b307e59e39e4a05478fc392152747f7d628b9e0cb5fbcd4af6"
+				},
+				{
+					"index": 14,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-14.png",
+					"sha256": "403936fc286dcacb34b094c60fab1af11952e903cd1035dbf75d2a7ea72ac26b"
+				},
+				{
+					"index": 15,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-15.png",
+					"sha256": "b04e0f44fbd37a5c838fcd6ccaa220c2cec7f996f39b415f7554a346af7b53e0"
+				},
+				{
+					"index": 16,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-16.png",
+					"sha256": "449cd99edadb3174a50dd34e882c5ecb1c3be2417c785f824b80f573918fc6a6"
+				},
+				{
+					"index": 17,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-17.png",
+					"sha256": "6ecdb5c9b6c5ef85681a815cc596dcd22c280f784914958f6477b9769760d2be"
+				},
+				{
+					"index": 18,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-18.png",
+					"sha256": "99fa77cf838ae2c00a6b07d92a89ad75f563387f7e86ca8e247698f85ed937dc"
+				},
+				{
+					"index": 19,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-19.png",
+					"sha256": "e9fede8fe570ca28af9fbbbf63bbadc557c569f59936d7491c0a9cdb7257026d"
+				},
+				{
+					"index": 20,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-20.png",
+					"sha256": "9e69d6f9efd25f08a691e0f1f1170b9400eeb2d9579732ca55c1b23b43b9f52a"
+				},
+				{
+					"index": 21,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-21.png",
+					"sha256": "68de13fea7722329f1b98954c8a1152ec675049b0ee45ce83d92967fba23bd9e"
+				},
+				{
+					"index": 22,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-22.png",
+					"sha256": "f83c56568782e10ce9f32e0cd62901e46b7d5a0e916acaccf4b579b7d13ac021"
+				},
+				{
+					"index": 23,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-23.png",
+					"sha256": "c9e127dfa4af980fc2e7f47b110afe036d85e9755874d08f3223b9d52913c570"
+				},
+				{
+					"index": 24,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-24.png",
+					"sha256": "871e1a76650755438d86d45f7d610e56c2c9f858cb6df099ac39c6e0c131a591"
+				},
+				{
+					"index": 25,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-25.png",
+					"sha256": "894fc9cad1f5bfb34a18475f9d03f3ac169d7134c88d6ef5b4ef8ba432196833"
+				},
+				{
+					"index": 26,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-26.png",
+					"sha256": "7a23a9f615072439552799ee07c9c70ed7b051432ae5950f919f01737615d3b6"
+				},
+				{
+					"index": 27,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-27.png",
+					"sha256": "062386a5fc91edf116629e9fd56321e0ea06901a3090cb9ddc8ccd292cd29edc"
+				},
+				{
+					"index": 28,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-28.png",
+					"sha256": "2506cdea62889d7fc23d76639551024903fa0304b230ea21cdcf2010abf6cdf4"
+				},
+				{
+					"index": 29,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-29.png",
+					"sha256": "f8bada83e89dad686d4ea319e42ad21932cd2fe509e38cc7bec47666a9ba9914"
+				},
+				{
+					"index": 30,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-30.png",
+					"sha256": "242040975dca5e8ffb1fa196567d06bb46c287390f01b95999c35af527e816f2"
+				},
+				{
+					"index": 31,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-31.png",
+					"sha256": "56db9aae10189a4de5a464e1a93abdaf7b480af8d549c1aa0738fccef2a9e6af"
+				},
+				{
+					"index": 32,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-2/frame-32.png",
+					"sha256": "4208393b0c12182f48b206a046cc0ce1ffe4060e0dbd34d7e4bfade44945a28a"
+				}
+			],
+			"key": "ability-2"
+		},
+		{
+			"durations_ms": [
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				70.0,
+				700.0
+			],
+			"frames": [
+				{
+					"index": 0,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-00.png",
+					"sha256": "55442feee96288f2b1faed328f7ba17c7fe3cf6d4b822b8a7db411c3f984066e"
+				},
+				{
+					"index": 1,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-01.png",
+					"sha256": "61d147b6ddadd3a8f842ef441a33ad1fe6078929a26be9b4d71d7a8efe21ff2a"
+				},
+				{
+					"index": 2,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-02.png",
+					"sha256": "45ff851d1f261c734080f4ba863ea5e16d46ac6c50ac8f77fe15c421fadd4093"
+				},
+				{
+					"index": 3,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-03.png",
+					"sha256": "3a465b3a3066ca3d9b24db79544478e2376d2eeb9700c2e45a50cc022df66689"
+				},
+				{
+					"index": 4,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-04.png",
+					"sha256": "eda8e7edd7e2dbd54cda0476635bf19bf2288af8180957c52d4848dd3ffc4b99"
+				},
+				{
+					"index": 5,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-05.png",
+					"sha256": "25007039e119c0c070a99fbcbc649876118ab59b3c6ba3e9a0c70abf253033ff"
+				},
+				{
+					"index": 6,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-06.png",
+					"sha256": "47ce6b598876b96dc07116309dd8f9e7efa6d800b508fd67811e56314e338570"
+				},
+				{
+					"index": 7,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-07.png",
+					"sha256": "63b198b12a4d0fd524f612b4bdd19e557865610da607d7b064aed1beca48ea07"
+				},
+				{
+					"index": 8,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-08.png",
+					"sha256": "a2c3031487932b0ce85746a5e8d8e9ecf464fa67b4cc06d04e08ccbb6d796494"
+				},
+				{
+					"index": 9,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-09.png",
+					"sha256": "ba3c9809a5791750fcb932b832e2de3dac063c36fe68ca8c7d4094ecba4ffa13"
+				},
+				{
+					"index": 10,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-10.png",
+					"sha256": "0a98cf05997feab7ebceffd799b1371766f67272c80f045138c38c980478d130"
+				},
+				{
+					"index": 11,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-11.png",
+					"sha256": "a427fd3e2bde81fcde02ad6a2381630cb4efc42035f2d86a1d6ef561bf29686e"
+				},
+				{
+					"index": 12,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-12.png",
+					"sha256": "b33d366040e483152c629dcc09a700caacae9d96ce9ee29b43c3d969a132611c"
+				},
+				{
+					"index": 13,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-13.png",
+					"sha256": "4ae317993d2b3b2b2089997c47454974a9dc2ecdff3118f219c85e8713d20ba5"
+				},
+				{
+					"index": 14,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-14.png",
+					"sha256": "d6306adb82df208e0d9e78c60160c0f9a04b72fe1db6933f00b75e0f78f3675f"
+				},
+				{
+					"index": 15,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-15.png",
+					"sha256": "65daabe7b378495370a81681b762a2932aec83a27e80edc30009b8adea9b6458"
+				},
+				{
+					"index": 16,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-16.png",
+					"sha256": "441171d7a33b077d1e29c866e24e6caf431e70ecdd1e146125c41e94501c4ef8"
+				},
+				{
+					"index": 17,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-17.png",
+					"sha256": "123e66c074ed3a27cf4633110544d00da920455b87bba8dec4dfe82b89f04fe4"
+				},
+				{
+					"index": 18,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-18.png",
+					"sha256": "258b70fbb4ee0a2b16d971139d2bd78838b3747bd7bdf795c4a0f4b3f1a02209"
+				},
+				{
+					"index": 19,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-19.png",
+					"sha256": "3bf18c8c35c69f2ed44a7bcdcf1d3f6c8c504ad3c40f67d69dc6535d6657922a"
+				},
+				{
+					"index": 20,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-20.png",
+					"sha256": "2eaf5b9c93246e67a1ec65bc4013652fc4d46fbc0e764790cd575a977203afe7"
+				},
+				{
+					"index": 21,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-21.png",
+					"sha256": "82d68ff0b7af0a87e326c22f4041014c039ed40fcc7acea8ac1fbe11277bedf4"
+				},
+				{
+					"index": 22,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-22.png",
+					"sha256": "296d46529b78572f4b3fa93726550fb155a71fb2dd1048f3eb80f0c479ca6753"
+				},
+				{
+					"index": 23,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-23.png",
+					"sha256": "b9a11103b47b6ea95d9e6b7c9b857686542280fc0d935e2961bf9156c5934866"
+				},
+				{
+					"index": 24,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-24.png",
+					"sha256": "39eeffc85dc1341513df42d8588182735ba0dd6540932617aa4791ff26ed9510"
+				},
+				{
+					"index": 25,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-25.png",
+					"sha256": "389f3f4d8717bb00531b70d8536b438aa764799cc9a229e04a3ebcfe12ba9884"
+				},
+				{
+					"index": 26,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-26.png",
+					"sha256": "d1d7a2ac44c77f4f88f79f99c971272879b22419ee8809d95e50bd66810b74ec"
+				},
+				{
+					"index": 27,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-27.png",
+					"sha256": "323db36a4326e8c2513ce75eedfaa6d45cf55bb216f9401a7d4a5dc7a9bb9ab9"
+				},
+				{
+					"index": 28,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-28.png",
+					"sha256": "3b9e5e1edae647a63c40ce3ed86d51cc0731b0bf3abcc1c5bdb5de074ffd5269"
+				},
+				{
+					"index": 29,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-29.png",
+					"sha256": "086cf74604cf846df2df6b14d4c02f433e551f799d5a52ad2333ccf4563ee66d"
+				},
+				{
+					"index": 30,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-30.png",
+					"sha256": "cef068bbfcc37d21894cfbd478bd4f3da660ec20803fe6a176ff5f9a23368bd4"
+				},
+				{
+					"index": 31,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-31.png",
+					"sha256": "0691c8990c9df1f5fd022924e090d1052c01451a11706a9c5d351a0f187c92e6"
+				},
+				{
+					"index": 32,
+					"path": "D:\\Games\\into-de-dung\\test_reports\\original-reference-motion-field-20261125/ability-3/frame-32.png",
+					"sha256": "3680a04862cb10281b6eb9c535df5a5e5148ade7e2655b4f56f081469571bc75"
+				}
+			],
+			"key": "ability-3"
+		}
+	],
+	"placements": [
+		{
+			"anchor": [
+				128.0,
+				194.0
+			],
+			"cell": [
+				1.0,
+				6.0
+			],
+			"id": "fighter",
+			"origin": [
+				243.0,
+				283.0
+			],
+			"scale": 0.6
+		},
+		{
+			"anchor": [
+				128.0,
+				196.0
+			],
+			"cell": [
+				2.0,
+				5.0
+			],
+			"id": "shieldbearer",
+			"origin": [
+				371.0,
+				282.0
+			],
+			"scale": 0.6
+		},
+		{
+			"anchor": [
+				128.0,
+				196.0
+			],
+			"cell": [
+				3.0,
+				4.0
+			],
+			"id": "archer",
+			"origin": [
+				499.0,
+				282.0
+			],
+			"scale": 0.6
+		},
+		{
+			"anchor": [
+				128.0,
+				198.0
+			],
+			"cell": [
+				4.0,
+				3.0
+			],
+			"id": "mage",
+			"origin": [
+				627.0,
+				281.0
+			],
+			"scale": 0.6
+		},
+		{
+			"anchor": [
+				128.0,
+				196.0
+			],
+			"cell": [
+				5.0,
+				2.0
+			],
+			"id": "rogue",
+			"origin": [
+				755.0,
+				282.0
+			],
+			"scale": 0.6
+		}
+	],
+	"renderer": "mobile",
+	"runtime_integration": false,
+	"showcase_actor_relative_z_index": 1,
+	"snapshot_unchanged": true
+}

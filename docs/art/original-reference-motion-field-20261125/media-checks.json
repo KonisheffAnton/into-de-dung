@@ -1,0 +1,216 @@
+{
+  "groups": [
+    {
+      "key": "idle-1",
+      "input_frames": 33,
+      "webp": {
+        "encoded_frames": 33,
+        "duration_ms": 2970,
+        "decoded_rgb_max_error": 0,
+        "decoded_rgb_mean_absolute_error": 0.0,
+        "looped_preview": true,
+        "sha256": "b398d42fb392662d89f05da81c023f587c42ea448b051e6bfda162049738401e",
+        "bytes": 1453530
+      },
+      "gif": {
+        "encoded_frames": 33,
+        "duration_ms": 2970,
+        "decoded_rgb_max_error": 117,
+        "decoded_rgb_mean_absolute_error": 0.6941801368721942,
+        "looped_preview": true,
+        "sha256": "3cc518c7811f2d03e2330e15b2fbdaa74eb270a434b14880600ec9758c26345d",
+        "bytes": 1724701
+      }
+    },
+    {
+      "key": "idle-2",
+      "input_frames": 33,
+      "webp": {
+        "encoded_frames": 33,
+        "duration_ms": 2970,
+        "decoded_rgb_max_error": 0,
+        "decoded_rgb_mean_absolute_error": 0.0,
+        "looped_preview": true,
+        "sha256": "3937a9856df563d1ab6ba54579e7015778eb43105ff1163f53c9f5fd1d8cd446",
+        "bytes": 1464532
+      },
+      "gif": {
+        "encoded_frames": 33,
+        "duration_ms": 2970,
+        "decoded_rgb_max_error": 117,
+        "decoded_rgb_mean_absolute_error": 0.7070169796927609,
+        "looped_preview": true,
+        "sha256": "8270794048f158d78ab4244e1da86af0a08df4b8d882f982e818fe7b2b6d3d4e",
+        "bytes": 1717501
+      }
+    },
+    {
+      "key": "idle-3",
+      "input_frames": 33,
+      "webp": {
+        "encoded_frames": 33,
+        "duration_ms": 2970,
+        "decoded_rgb_max_error": 0,
+        "decoded_rgb_mean_absolute_error": 0.0,
+        "looped_preview": true,
+        "sha256": "8d1214d1d347e7dbbb11863706041e74cddd21d3d293a7cf466338697d590f06",
+        "bytes": 1492368
+      },
+      "gif": {
+        "encoded_frames": 33,
+        "duration_ms": 2970,
+        "decoded_rgb_max_error": 117,
+        "decoded_rgb_mean_absolute_error": 0.6931377906670876,
+        "looped_preview": true,
+        "sha256": "90e7f491180366c51d22d0f65906b1ac8e7c8e1f8005b023c5d8c639c47603b8",
+        "bytes": 1786567
+      }
+    },
+    {
+      "key": "death-1",
+      "input_frames": 33,
+      "webp": {
+        "encoded_frames": 33,
+        "duration_ms": 3740,
+        "decoded_rgb_max_error": 0,
+        "decoded_rgb_mean_absolute_error": 0.0,
+        "looped_preview": true,
+        "sha256": "e7be6157bc3c670a3d0430d00f5bd412663505342a9bdd53fd9de3684b58471c",
+        "bytes": 1506670
+      },
+      "gif": {
+        "encoded_frames": 33,
+        "duration_ms": 3740,
+        "decoded_rgb_max_error": 117,
+        "decoded_rgb_mean_absolute_error": 0.7133182081228956,
+        "looped_preview": true,
+        "sha256": "228910b6b156cebc4eafc1277c222559918f23694906d85eacdb8122828cf89d",
+        "bytes": 1626762
+      }
+    },
+    {
+      "key": "death-2",
+      "input_frames": 33,
+      "webp": {
+        "encoded_frames": 33,
+        "duration_ms": 3740,
+        "decoded_rgb_max_error": 0,
+        "decoded_rgb_mean_absolute_error": 0.0,
+        "looped_preview": true,
+        "sha256": "da4e7ec0d6c8a5312762d5f58aa32bafaa16663bc61dc0d1110516bb29b326ca",
+        "bytes": 1567446
+      },
+      "gif": {
+        "encoded_frames": 33,
+        "duration_ms": 3740,
+        "decoded_rgb_max_error": 117,
+        "decoded_rgb_mean_absolute_error": 0.6919061601255612,
+        "looped_preview": true,
+        "sha256": "0ba1f29a28c8436edf662b1f28d7aaf2ab3f276bef813411f149f822e59aa4ae",
+        "bytes": 1603736
+      }
+    },
+    {
+      "key": "death-3",
+      "input_frames": 33,
+      "webp": {
+        "encoded_frames": 33,
+        "duration_ms": 3740,
+        "decoded_rgb_max_error": 0,
+        "decoded_rgb_mean_absolute_error": 0.0,
+        "looped_preview": true,
+        "sha256": "6311327fef1f8b27c9ad239cf7c28c248ab86c4e9752aef424213ef05bd34844",
+        "bytes": 1530178
+      },
+      "gif": {
+        "encoded_frames": 33,
+        "duration_ms": 3740,
+        "decoded_rgb_max_error": 117,
+        "decoded_rgb_mean_absolute_error": 0.7113826744002525,
+        "looped_preview": true,
+        "sha256": "0401d4f6dd1dfd69b642997f50a1634e99ffe847823a5f11cc14442835b11a65",
+        "bytes": 1826782
+      }
+    },
+    {
+      "key": "ability-1",
+      "input_frames": 33,
+      "webp": {
+        "encoded_frames": 33,
+        "duration_ms": 2940,
+        "decoded_rgb_max_error": 0,
+        "decoded_rgb_mean_absolute_error": 0.0,
+        "looped_preview": true,
+        "sha256": "c8deb6dcd44baed36b1f7da1a39719ec51ed2e408185ccc64f90335270eb0fde",
+        "bytes": 1543928
+      },
+      "gif": {
+        "encoded_frames": 33,
+        "duration_ms": 2940,
+        "decoded_rgb_max_error": 117,
+        "decoded_rgb_mean_absolute_error": 0.6904709310991863,
+        "looped_preview": true,
+        "sha256": "b72291d865168b6c1ebee14a679b4db8a6a47f40d802d89dec85d8bd8b1ae496",
+        "bytes": 1733229
+      }
+    },
+    {
+      "key": "ability-2",
+      "input_frames": 33,
+      "webp": {
+        "encoded_frames": 33,
+        "duration_ms": 2940,
+        "decoded_rgb_max_error": 0,
+        "decoded_rgb_mean_absolute_error": 0.0,
+        "looped_preview": true,
+        "sha256": "b0a96574a0e30dec946dc9221f73b750cda342210f0f6d2fb7b18aa628b01b80",
+        "bytes": 1549780
+      },
+      "gif": {
+        "encoded_frames": 33,
+        "duration_ms": 2940,
+        "decoded_rgb_max_error": 117,
+        "decoded_rgb_mean_absolute_error": 0.6908048694409371,
+        "looped_preview": true,
+        "sha256": "56f9a762c74b8a4af78dd9f5dce1d5a58fd344d3dddc737c0a16b2ca93220141",
+        "bytes": 1734441
+      }
+    },
+    {
+      "key": "ability-3",
+      "input_frames": 33,
+      "webp": {
+        "encoded_frames": 33,
+        "duration_ms": 2940,
+        "decoded_rgb_max_error": 0,
+        "decoded_rgb_mean_absolute_error": 0.0,
+        "looped_preview": true,
+        "sha256": "2f8b67272b5253f38e1ce4ced93c695c0f1e5ca68ad8cfcc98d788bfc89998ce",
+        "bytes": 1539780
+      },
+      "gif": {
+        "encoded_frames": 33,
+        "duration_ms": 2940,
+        "decoded_rgb_max_error": 117,
+        "decoded_rgb_mean_absolute_error": 0.6969203537107183,
+        "looped_preview": true,
+        "sha256": "e61be1d39b949c86d06a7f1e62b32a0a68a1d3d6b2fe6be63f2ae37b1dcb2f4c",
+        "bytes": 1730058
+      }
+    }
+  ],
+  "webp_lossless": true,
+  "gif_shared_palette": true,
+  "gif_palette_sha256": "1cacb99fc858c98fba0bb6c3f93611a4129ee7f158c1e9d59ce1454d75e67473",
+  "full_canvas": [
+    1280,
+    720
+  ],
+  "filmstrip_crop": [
+    240,
+    270,
+    920,
+    450
+  ],
+  "source": "actual Godot GPU screenshots, not a drawn reconstruction"
+}

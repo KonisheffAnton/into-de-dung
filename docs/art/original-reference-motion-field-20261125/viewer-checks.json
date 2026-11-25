@@ -1,0 +1,31 @@
+{
+  "manifest_groups": 9,
+  "groups_by_kind": {
+    "idle": 3,
+    "death": 3,
+    "ability": 3
+  },
+  "actors_per_group": 5,
+  "frame_paths_validated": 1485,
+  "canvas": [
+    1280,
+    720
+  ],
+  "background_validated": "../original-reference-saturated-20261125/field-gpu-empty.png",
+  "preview_formats": {
+    "webp": 9,
+    "gif": 9
+  },
+  "filmstrips": 9,
+  "preload_frames_per_group": 33,
+  "frame_sets_per_group": 5,
+  "clock_waits_for_preload_and_background": true,
+  "partial_frame_sets_drawn": false,
+  "stale_group_loads_ignored": true,
+  "background_and_frame_errors_reported": true,
+  "clip_error_clears_on_group_change": true,
+  "origins_scale_checked_against": "../original-reference-saturated-20261125/capture.json",
+  "manifest_modified": false,
+  "raw_images_modified": false,
+  "integration": false
+}

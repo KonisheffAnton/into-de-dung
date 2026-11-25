@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "gpu_frames": 297,
+  "verified_source_frames": 1485,
+  "compared_full_rgba_pixels": 273715200,
+  "opaque_actor_samples": 6522100,
+  "source_alpha_values": [
+    0,
+    255
+  ],
+  "all_nine_first_frames_match_static_field": true,
+  "field_unchanged": true,
+  "fixed_origins_and_anchors": true,
+  "snapshot_unchanged": true,
+  "groups": [
+    {
+      "key": "idle-1",
+      "frames": 33,
+      "rgba_pixel_mismatches": 0,
+      "changed_pixels_outside_canvases": 0
+    },
+    {
+      "key": "idle-2",
+      "frames": 33,
+      "rgba_pixel_mismatches": 0,
+      "changed_pixels_outside_canvases": 0
+    },
+    {
+      "key": "idle-3",
+      "frames": 33,
+      "rgba_pixel_mismatches": 0,
+      "changed_pixels_outside_canvases": 0
+    },
+    {
+      "key": "death-1",
+      "frames": 33,
+      "rgba_pixel_mismatches": 0,
+      "changed_pixels_outside_canvases": 0
+    },
+    {
+      "key": "death-2",
+      "frames": 33,
+      "rgba_pixel_mismatches": 0,
+      "changed_pixels_outside_canvases": 0
+    },
+    {
+      "key": "death-3",
+      "frames": 33,
+      "rgba_pixel_mismatches": 0,
+      "changed_pixels_outside_canvases": 0
+    },
+    {
+      "key": "ability-1",
+      "frames": 33,
+      "rgba_pixel_mismatches": 0,
+      "changed_pixels_outside_canvases": 0
+    },
+    {
+      "key": "ability-2",
+      "frames": 33,
+      "rgba_pixel_mismatches": 0,
+      "changed_pixels_outside_canvases": 0
+    },
+    {
+      "key": "ability-3",
+      "frames": 33,
+      "rgba_pixel_mismatches": 0,
+      "changed_pixels_outside_canvases": 0
+    }
+  ],
+  "runtime_integration": false
+}
