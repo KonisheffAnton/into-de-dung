@@ -1,0 +1,15 @@
+{
+	"crop": [
+		446,
+		293,
+		580,
+		280
+	],
+	"cursor_anchor": "mouse over enemy torso",
+	"icon": "single basic-attack sword; concept drawing",
+	"route_end_cell": [
+		6,
+		3
+	],
+	"runtime_integration": false
+}

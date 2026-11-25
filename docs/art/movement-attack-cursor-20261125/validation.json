@@ -1,0 +1,62 @@
+{
+  "base": "920cb055d1f1a14358568ae7f9f41601b11352af",
+  "user_confirmed": "attack glyph belongs to mouse cursor; route reaches enemy",
+  "render": "PASS Godot4.7.2 Mobile/D3D12 RTX3050 Laptop",
+  "review": "APPROVE corrected static intent, attack_marker_visual_review",
+  "runtime_changed": false,
+  "checks": {
+    "pngs": 3,
+    "links": 14,
+    "diff_check": "PASS",
+    "handoff_chars_lf": 2428,
+    "prior_handoff_chars_lf": 2496
+  },
+  "archive": {
+    "file": "CODEX_HANDOFF.history-20261125-23.md",
+    "byte_exact": true,
+    "sha256": "b17f594facfc52be8ecf0330e3bae3df8c582033c2de7bfeed933ecde4dff00e"
+  },
+  "not_checked": [
+    "actual hover/click",
+    "movement attack semantics",
+    "full/core",
+    "F5/Editor/DPI",
+    "performance",
+    "user art acceptance"
+  ],
+  "files": {
+    "build_preview.gd": {
+      "sha256": "d55ed773e973b894f5a83a5df440445e765a5eaf8746b219810615e35ece5117"
+    },
+    "cursor_draw.gd": {
+      "sha256": "e76cf67e5a4b152ab608f346190429b2332ed0f4b4cb19d108221110bb4c9422"
+    },
+    "full.png": {
+      "sha256": "6b7c6af263baa6ca738be36afa4a7729dcbe21146cc7a52f381b47a4f650037d",
+      "size": [
+        1280,
+        850
+      ]
+    },
+    "game-1x.png": {
+      "sha256": "1206b70b6e1b664604735501d9312004548aacc8cd4482e05f6879398498b99b",
+      "size": [
+        580,
+        280
+      ]
+    },
+    "preview.png": {
+      "sha256": "c5a0692a0e9e7f49e16b3dd21917cd8d078a50bc35d4bebd0f77050d5479e128",
+      "size": [
+        920,
+        430
+      ]
+    },
+    "README.md": {
+      "sha256": "590eccf3b6c3906c9bc28e856a616c44bb3773c0277e17504f1e42fc21863324"
+    },
+    "render.json": {
+      "sha256": "53795948014386974b33069ca5f7ca1e5841f1901add17ec371c8d6303979e31"
+    }
+  }
+}
