@@ -1,0 +1,13 @@
+{
+  "id": "B06-v2",
+  "request": {
+    "prompt": "Edit this B01-style mage deck screen precisely. Keep the ENTIRE image unchanged except the enabled appearance of the eight plus/add buttons in the open spellbook. The right panel shows a FULL deck10/10 with5types×2, so ALL EIGHT plus buttons must appear DISABLED: matte gray-brown fill, muted pale-gray plus, no green color, no glow. Keep their exact positions/sizes and plus glyphs. Keep minus controls in the right deck list active brown. Preserve exactly8cardillustrations, allRussian titles and costs, exact five deck rows, selected healing row, resource bar, book, thick matte frames, typography, background, green Save and brown Cancel buttons. Do not change any names or numbers or add new text.",
+    "referenced_image_paths": [
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-b01-20261126/B06-mage-deck.png"
+    ],
+    "transparent_background": false
+  },
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-6b3b9a31-43a8-4ff1-bb8f-3ace41215ff2.png",
+  "file": "B06-mage-deck-v2.png",
+  "output_hint": "Generated images are saved to D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458 as D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-6b3b9a31-43a8-4ff1-bb8f-3ace41215ff2.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

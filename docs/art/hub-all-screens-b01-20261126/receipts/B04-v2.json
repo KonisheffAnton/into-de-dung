@@ -1,0 +1,14 @@
+{
+  "id": "B04-v2",
+  "request": {
+    "prompt": "Edit INPUT1 precisely; INPUT2 is the owned hero roster identity reference. Keep the entire development dialog unchanged including five stat rows,2total/2allocated/0left, all typography, buttons, B01 thick frames and position. ONLY correct the two reserve rows visible at bottom LEFT behind the dialog to match INPUT2: Роланд 'Щитоносец · ур.3', blond bearded armored man with BLUE shield and gold emblem; Нора 'Разбойница · ур.2', dark-haired woman with visible ponytail, red scarf and no hood covering hair. All other roster rows unchanged. Do not alter the selected mage, his stats, any other number or layout. Keep full image landscape.",
+    "referenced_image_paths": [
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-b01-20261126/B04-hero-development.png",
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-b01-20261126/B02-mercenaries-owned.png"
+    ],
+    "transparent_background": false
+  },
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-59ce9207-4a60-4cc4-9d20-e77083be4270.png",
+  "file": "B04-hero-development-v2.png",
+  "output_hint": "Generated images are saved to D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458 as D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-59ce9207-4a60-4cc4-9d20-e77083be4270.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

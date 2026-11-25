@@ -1,0 +1,14 @@
+{
+  "id": "B09-v2",
+  "request": {
+    "prompt": "Edit INPUT1 precisely. INPUT2 is B01 style only. Preserve ALL composition, four hero portraits, selected mage, thick matte frames, icons, exact service numbers18/30→25/30 and3/15→6/15, both25%labels, every button and background. Change ONLY both small labels 'Пример: Элвин' to simply 'Элвин'. Keep the name centered or neatly aligned in the same available area. No other new text, no duplicate hero, no thin frames, no extra UI.",
+    "referenced_image_paths": [
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-b01-20261126/B09-expedition-service.png",
+      "D:/Games/into-de-dung/docs/art/hub-e01-alternate-20261125/B01-expedition.png"
+    ],
+    "transparent_background": false
+  },
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-2ff49f22-c6b0-4113-b1b8-e8acd995be31.png",
+  "file": "B09-expedition-service-v2.png",
+  "output_hint": "Generated images are saved to D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458 as D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-2ff49f22-c6b0-4113-b1b8-e8acd995be31.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "B07-v2",
+  "request": {
+    "prompt": "Edit INPUT1 precisely; INPUT2 is the correct OWNED hero identity reference. Keep entire chooser window and dimmed B01 background, same substantial matte frames, exact six unique cards, selected Роланд, names/actions/type size. ONLY correct the bottom middle Роланд and bottom right Нора cards to match INPUT2: Роланд blond bearded armored man with blue shield and gold emblem, label 'Щитоносец · ур.3'; Нора dark-haired woman with visible ponytail and red scarf, label 'Разбойница · ур.2'. Both still 'В резерве'. Do not change Бран, Лира, Элвин, Кай, their levels or statuses, title, buttons or crop. All labels must fit.",
+    "referenced_image_paths": [
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-b01-20261126/B07-party-hero-picker.png",
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-b01-20261126/B02-mercenaries-owned.png"
+    ],
+    "transparent_background": false
+  },
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-1418ee37-f7f3-44f7-b271-f8b918056722.png",
+  "file": "B07-party-hero-picker-v2.png",
+  "output_hint": "Generated images are saved to D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458 as D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-1418ee37-f7f3-44f7-b271-f8b918056722.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

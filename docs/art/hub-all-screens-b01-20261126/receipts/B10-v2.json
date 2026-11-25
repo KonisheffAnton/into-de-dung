@@ -1,0 +1,14 @@
+{
+  "id": "B10-v2",
+  "request": {
+    "prompt": "Edit INPUT1 precisely; INPUT2 shows the correct EXPEDITION header architecture. Keep the full B01 camp scene, four-hero vertical roster, loot, right two decision buttons and map inset unchanged. Replace top hub navigation tabs (Поход/Наёмники/Кузнец/Колода) with the expedition bar like INPUT2: left broad burgundy 'ПОХОД · пройдено 4/7 · добыча 240 золота', right two compact charcoal controls 'Отряд' and 'Колода'. Resource rail below remains as before. Remove the redundant second burgundy expedition title plaque currently floating above the central courtyard, revealing the scene behind it. Exactly one expedition header, no hub 'Наёмники'/'Кузнец' tabs. Keep large readable text, chunky matte B01 frames and all body content.",
+    "referenced_image_paths": [
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-b01-20261126/B10-expedition-return.png",
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-b01-20261126/B08-expedition-route.png"
+    ],
+    "transparent_background": false
+  },
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-13119a4b-e2a9-4217-9f39-e716e3db3847.png",
+  "file": "B10-expedition-return-v2.png",
+  "output_hint": "Generated images are saved to D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458 as D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-13119a4b-e2a9-4217-9f39-e716e3db3847.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

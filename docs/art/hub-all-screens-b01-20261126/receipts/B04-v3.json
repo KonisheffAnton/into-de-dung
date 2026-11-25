@@ -1,0 +1,13 @@
+{
+  "id": "B04-v3",
+  "request": {
+    "prompt": "Edit this image with ONE very limited UI-state correction. The draft has2allocated points and0remaining. Make ALL FIVE '+' buttons in the stat table visibly DISABLED using muted gray-brown fill and gray plus symbols. Also make the MINUS buttons of the first THREE unchanged rows (Мощь10, Ловкость10, Выносливость12) disabled gray-brown. Keep the last TWO minus buttons (Интеллект14→15 and Мастерство11→12) ACTIVE brown with bright minus, because those two draft allocations can be undone. Preserve EVERYTHING ELSE exactly: five rows and all numbers, roster with Роландур3/Нораур2, mage,2/2/0summary, large green Применить and brown Отменить, heavy B01 frames, background and text. No redesign.",
+    "referenced_image_paths": [
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-b01-20261126/B04-hero-development-v2.png"
+    ],
+    "transparent_background": false
+  },
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-9d52e315-9a86-44d5-ad00-9f3b156390db.png",
+  "file": "B04-hero-development-v3.png",
+  "output_hint": "Generated images are saved to D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458 as D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-9d52e315-9a86-44d5-ad00-9f3b156390db.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

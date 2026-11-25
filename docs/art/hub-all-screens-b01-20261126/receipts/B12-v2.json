@@ -1,0 +1,14 @@
+{
+  "id": "B12-v2",
+  "request": {
+    "prompt": "Edit INPUT1 precisely; INPUT2 is the correct B01 four-member party and matte frame reference. Keep reward window, exactly3cards and names/mana2,1,1, bothbuttons and all headings untouched. Fix left 'Отряд' panel to contain exactly FOUR vertically stacked hero rows: Бран Воинур.5, Лира Лучницаур.4, Элвин Магур.5 with2очка, Кай Разбойникур.4, matching input2. Remove Роланд and Нора entirely from this party panel; those are reserves, not part of this illustrated expedition. Redistribute four rows naturally with generous vertical spacing as input2; keep bottom last-expedition summary. Also reduce neon halo around selected fire card to restrained gold/brass selected edging with no luminous bloom. Do not change other spell art, labels, background or heavy frames.",
+    "referenced_image_paths": [
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-b01-20261126/B12-reward-card.png",
+      "D:/Games/into-de-dung/docs/art/hub-e01-alternate-20261125/B01-expedition.png"
+    ],
+    "transparent_background": false
+  },
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-84ff83a8-c816-4894-8902-591ef54af7f0.png",
+  "file": "B12-reward-card-v2.png",
+  "output_hint": "Generated images are saved to D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458 as D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-84ff83a8-c816-4894-8902-591ef54af7f0.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

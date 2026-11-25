@@ -1,0 +1,14 @@
+{
+  "id": "B05-v2",
+  "request": {
+    "prompt": "Edit INPUT1 precisely; INPUT2 only supports the B01 chunky brass-corner button style. Keep the entire blacksmith screen, inventory six icons, hero Бран, large type, background, substantial matte frames and composition. Correct ONLY: (1) checkbox before 'Подходит герою' must be EMPTY unchecked, since shown inventory includes bow/staff. Keep filter text. (2) Show an EMPTY weapon slot beside the warrior, and under 'Надето' in right comparison show an empty item slot with a quiet dash; selected sword remains under 'Выбрано'. This illustrates equipping a sword without falsely comparing identical equipped swords. Armor slot stays occupied. (3) Give the green 'Надеть' and brown 'Снять' buttons the restrained brass corner studs/dark layered edging of input2, no bright glow. Preserve both labels and size. Do not change other content or add numbers/prices/crafting.",
+    "referenced_image_paths": [
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-b01-20261126/B05-blacksmith-equipment.png",
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-b01-20261126/B02-mercenaries-owned.png"
+    ],
+    "transparent_background": false
+  },
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-af690f3d-691c-4147-b1f8-13d245b92717.png",
+  "file": "B05-blacksmith-equipment-v2.png",
+  "output_hint": "Generated images are saved to D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458 as D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-af690f3d-691c-4147-b1f8-13d245b92717.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}
