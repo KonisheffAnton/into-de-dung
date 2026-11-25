@@ -1,0 +1,12 @@
+{
+  "id": "N03",
+  "slug": "black-engraving",
+  "name": "Чёрная гравюра",
+  "biome": "Rainy coastal fortress and a small sheltered camp.",
+  "style": "BLACK WOODCUT PRINT: monochrome ivory/black linocut and engraved hatching, one red-ink selected seal. Heavy slab-serif Cyrillic, rough printed rules, blocky black action labels, handmade medieval broadsheet composition. No brown wood boards, metallic frames or 3D bevel. Navigation as printed headings across top; squad as three stacked illustrated roster rows left, diorama as large engraving right-center, preparation and CTA in a footer band.",
+  "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: BLACK WOODCUT PRINT: monochrome ivory/black linocut and engraved hatching, one red-ink selected seal. Heavy slab-serif Cyrillic, rough printed rules, blocky black action labels, handmade medieval broadsheet composition. No brown wood boards, metallic frames or 3D bevel. Navigation as printed headings across top; squad as three stacked illustrated roster rows left, diorama as large engraving right-center, preparation and CTA in a footer band. DIORAMA ONLY: Rainy coastal fortress and a small sheltered camp.",
+  "provider": "OpenAI imagegen",
+  "references": [],
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-8d205727-48e4-4303-be2d-a066ad0f5e54.png",
+  "file": "imagegen/N03-black-engraving.png"
+}

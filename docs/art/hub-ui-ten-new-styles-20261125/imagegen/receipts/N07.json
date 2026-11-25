@@ -1,0 +1,12 @@
+{
+  "id": "N07",
+  "slug": "paper-theatre",
+  "name": "Бумажный театр",
+  "biome": "Autumn woodland camp beneath large trees.",
+  "style": "CUT-PAPER THEATRE: layered ivory, indigo, dusty coral and sage paper shapes, rounded scalloped edges, small paper-cut pictograms, subtle shadows between flat layers. Friendly rounded serif labels. No drawn outlines, metal, wood, parchment scrolls or literal landscape decorations on UI. Top four index tabs, three envelope-like squad cards left, a compact stacked-paper preparation card right. Diorama contained in a clean cutout window.",
+  "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: CUT-PAPER THEATRE: layered ivory, indigo, dusty coral and sage paper shapes, rounded scalloped edges, small paper-cut pictograms, subtle shadows between flat layers. Friendly rounded serif labels. No drawn outlines, metal, wood, parchment scrolls or literal landscape decorations on UI. Top four index tabs, three envelope-like squad cards left, a compact stacked-paper preparation card right. Diorama contained in a clean cutout window. DIORAMA ONLY: Autumn woodland camp beneath large trees.",
+  "provider": "OpenAI imagegen",
+  "references": [],
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-5216778c-f6d2-4342-80b9-8718bf1afec3.png",
+  "file": "imagegen/N07-paper-theatre.png"
+}

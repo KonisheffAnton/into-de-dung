@@ -1,0 +1,61 @@
+{
+  "task": "hub-ui-ten-new-styles-20261125",
+  "base_commit": "a24d0efc8b6286768c6e4f6d69b636b29731a8d4",
+  "variant_id": "N03",
+  "slug": "black-engraving",
+  "name": "Чёрная гравюра",
+  "style": "BLACK WOODCUT PRINT: monochrome ivory/black linocut and engraved hatching, one red-ink selected seal. Heavy slab-serif Cyrillic, rough printed rules, blocky black action labels, handmade medieval broadsheet composition. No brown wood boards, metallic frames or 3D bevel. Navigation as printed headings across top; squad as three stacked illustrated roster rows left, diorama as large engraving right-center, preparation and CTA in a footer band.",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "job_id": "a7f01c57-e215-429f-b785-fec7d1dfd883",
+  "status": "completed",
+  "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: BLACK WOODCUT PRINT: monochrome ivory/black linocut and engraved hatching, one red-ink selected seal. Heavy slab-serif Cyrillic, rough printed rules, blocky black action labels, handmade medieval broadsheet composition. No brown wood boards, metallic frames or 3D bevel. Navigation as printed headings across top; squad as three stacked illustrated roster rows left, diorama as large engraving right-center, preparation and CTA in a footer band. DIORAMA ONLY: Rainy coastal fortress and a small sheltered camp.",
+  "prompt_characters": 1703,
+  "image_size": {
+    "height": 384,
+    "width": 688
+  },
+  "no_background": false,
+  "reference_images": "omitted by design",
+  "sanitized_request": {
+    "no_background": false,
+    "image_size": {
+      "height": 384,
+      "width": 688
+    },
+    "description": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: BLACK WOODCUT PRINT: monochrome ivory/black linocut and engraved hatching, one red-ink selected seal. Heavy slab-serif Cyrillic, rough printed rules, blocky black action labels, handmade medieval broadsheet composition. No brown wood boards, metallic frames or 3D bevel. Navigation as printed headings across top; squad as three stacked illustrated roster rows left, diorama as large engraving right-center, preparation and CTA in a footer band. DIORAMA ONLY: Rainy coastal fortress and a small sheltered camp."
+  },
+  "request_sha256": "756bc39446d41fa4ca88e96fc8cf934288fe098b3f06c253677843334a58757a",
+  "raw_request": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N03-black-engraving-request.json",
+  "raw_post_response": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N03-black-engraving-post-response.json",
+  "raw_final_job": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N03-black-engraving-final-job.json",
+  "post_usage": null,
+  "final_usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "actual_usage_generations": 25.0,
+  "output": {
+    "path": "N03-black-engraving.png",
+    "sha256": "88f8755581ea651b9eec09a8dfcc29a6e85df1a09ebe83e838ab2db60d97ddb4",
+    "width": 688,
+    "bytes": 144653,
+    "height": 384
+  },
+  "result_keys": [
+    "seed",
+    "type",
+    "action",
+    "images",
+    "progress",
+    "billing_usage",
+    "generation_id",
+    "usage_cost_usd",
+    "billing_charged",
+    "style_reference",
+    "style_selection",
+    "style_reference_path",
+    "generation_started_at",
+    "original_image_n_colors",
+    "quantized_image_n_colors"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "task": "hub-ui-ten-new-styles-20261125",
+  "base_commit": "a24d0efc8b6286768c6e4f6d69b636b29731a8d4",
+  "variant_id": "N06",
+  "slug": "green-console",
+  "name": "Зелёная консоль",
+  "style": "GREEN DOT-MATRIX CONSOLE: two-tone dark-olive/pale-green pixel UI, strict bitmap monospace Cyrillic, stepped rectangular outlines, minimal flat glyphs and 2px rules. No gradients, 3D bevels or medieval material textures. The central diorama alone has muted natural colors, clearly separate from monochrome interface. Vertical left navigation, three roster cartridges in a bottom row, right preparation checklist and rectangular high-contrast CTA. Not a physical handheld device.",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "job_id": "b517de93-edb6-4faa-9355-821883e52a55",
+  "status": "completed",
+  "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: GREEN DOT-MATRIX CONSOLE: two-tone dark-olive/pale-green pixel UI, strict bitmap monospace Cyrillic, stepped rectangular outlines, minimal flat glyphs and 2px rules. No gradients, 3D bevels or medieval material textures. The central diorama alone has muted natural colors, clearly separate from monochrome interface. Vertical left navigation, three roster cartridges in a bottom row, right preparation checklist and rectangular high-contrast CTA. Not a physical handheld device. DIORAMA ONLY: Snowy mountain outpost with a sheltered campfire.",
+  "prompt_characters": 1735,
+  "image_size": {
+    "height": 384,
+    "width": 688
+  },
+  "no_background": false,
+  "reference_images": "omitted by design",
+  "sanitized_request": {
+    "no_background": false,
+    "image_size": {
+      "height": 384,
+      "width": 688
+    },
+    "description": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: GREEN DOT-MATRIX CONSOLE: two-tone dark-olive/pale-green pixel UI, strict bitmap monospace Cyrillic, stepped rectangular outlines, minimal flat glyphs and 2px rules. No gradients, 3D bevels or medieval material textures. The central diorama alone has muted natural colors, clearly separate from monochrome interface. Vertical left navigation, three roster cartridges in a bottom row, right preparation checklist and rectangular high-contrast CTA. Not a physical handheld device. DIORAMA ONLY: Snowy mountain outpost with a sheltered campfire."
+  },
+  "request_sha256": "9722e9ee1b0ae70bdda475c2fd2ae7fb79f63e21cd7ebf656e2c1b933ff53dce",
+  "raw_request": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N06-green-console-request.json",
+  "raw_post_response": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N06-green-console-post-response.json",
+  "raw_final_job": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N06-green-console-final-job.json",
+  "post_usage": null,
+  "final_usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "actual_usage_generations": 25.0,
+  "output": {
+    "path": "N06-green-console.png",
+    "sha256": "06653a6874227b2e781aaa57061fb9a24713eb9351c7371accf05db256c91953",
+    "width": 688,
+    "bytes": 68811,
+    "height": 384
+  },
+  "result_keys": [
+    "seed",
+    "type",
+    "action",
+    "images",
+    "progress",
+    "billing_usage",
+    "generation_id",
+    "usage_cost_usd",
+    "billing_charged",
+    "style_reference",
+    "style_selection",
+    "style_reference_path",
+    "generation_started_at",
+    "original_image_n_colors",
+    "quantized_image_n_colors"
+  ]
+}

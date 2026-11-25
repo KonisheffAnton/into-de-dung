@@ -1,0 +1,61 @@
+{
+  "task": "hub-ui-ten-new-styles-20261125",
+  "base_commit": "a24d0efc8b6286768c6e4f6d69b636b29731a8d4",
+  "variant_id": "N10",
+  "slug": "soft-miniature",
+  "name": "Мягкая миниатюра",
+  "style": "SOFT TACTILE MINIATURE: matte molded clay/rubber UI, rounded chunky capsule buttons, gentle diffuse relief, muted lavender/sage/terracotta and cream. Large friendly rounded sans Cyrillic and simple inset pictograms. No gloss, transparent glass, rough wood or hard metallic borders. Four navigation capsules along BOTTOM, three small rounded roster cards left, preparation right with a prominent pill CTA; central diorama a distinct rounded picture window. Playful toy-like fantasy, no physical device.",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "job_id": "9c1f8a45-fd14-4430-9be4-b6fa3af10bb7",
+  "status": "completed",
+  "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: SOFT TACTILE MINIATURE: matte molded clay/rubber UI, rounded chunky capsule buttons, gentle diffuse relief, muted lavender/sage/terracotta and cream. Large friendly rounded sans Cyrillic and simple inset pictograms. No gloss, transparent glass, rough wood or hard metallic borders. Four navigation capsules along BOTTOM, three small rounded roster cards left, preparation right with a prominent pill CTA; central diorama a distinct rounded picture window. Playful toy-like fantasy, no physical device. DIORAMA ONLY: Cozy subterranean inn carved around a warm mushroom-lit cavern.",
+  "prompt_characters": 1772,
+  "image_size": {
+    "height": 384,
+    "width": 688
+  },
+  "no_background": false,
+  "reference_images": "omitted by design",
+  "sanitized_request": {
+    "no_background": false,
+    "image_size": {
+      "height": 384,
+      "width": 688
+    },
+    "description": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: SOFT TACTILE MINIATURE: matte molded clay/rubber UI, rounded chunky capsule buttons, gentle diffuse relief, muted lavender/sage/terracotta and cream. Large friendly rounded sans Cyrillic and simple inset pictograms. No gloss, transparent glass, rough wood or hard metallic borders. Four navigation capsules along BOTTOM, three small rounded roster cards left, preparation right with a prominent pill CTA; central diorama a distinct rounded picture window. Playful toy-like fantasy, no physical device. DIORAMA ONLY: Cozy subterranean inn carved around a warm mushroom-lit cavern."
+  },
+  "request_sha256": "6686b7df55b54b7fbe43dd7334e0f2d42305051cbacad3fbe94403a1c9701c3f",
+  "raw_request": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N10-soft-miniature-request.json",
+  "raw_post_response": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N10-soft-miniature-post-response.json",
+  "raw_final_job": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N10-soft-miniature-final-job.json",
+  "post_usage": null,
+  "final_usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "actual_usage_generations": 25.0,
+  "output": {
+    "path": "N10-soft-miniature.png",
+    "sha256": "39b8a62844ae9219fca10063ed3553934ca87ee71181572488fe166ea1ae0a1d",
+    "width": 688,
+    "bytes": 85640,
+    "height": 384
+  },
+  "result_keys": [
+    "seed",
+    "type",
+    "action",
+    "images",
+    "progress",
+    "billing_usage",
+    "generation_id",
+    "usage_cost_usd",
+    "billing_charged",
+    "style_reference",
+    "style_selection",
+    "style_reference_path",
+    "generation_started_at",
+    "original_image_n_colors",
+    "quantized_image_n_colors"
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "provider": "OpenAI imagegen",
+  "base_commit": "a24d0efc8b6286768c6e4f6d69b636b29731a8d4",
+  "references": [],
+  "variants": [
+    {
+      "id": "N01",
+      "slug": "light-editorial",
+      "name": "Светлая типографика",
+      "biome": "Misty green woodland expedition camp.",
+      "style": "BRIGHT EDITORIAL: flat ivory and charcoal, one vermilion accent. Oversized clean condensed sans Cyrillic, fine hairline dividers, square flat buttons, generous whitespace, precise pictograms. No bevels, texture, ornament or fake material. Horizontal text tabs on top; wide diorama center-left, three squad cards in a horizontal row below it, compact preparation column right. Sophisticated graphic-design-led fantasy tactics.",
+      "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: BRIGHT EDITORIAL: flat ivory and charcoal, one vermilion accent. Oversized clean condensed sans Cyrillic, fine hairline dividers, square flat buttons, generous whitespace, precise pictograms. No bevels, texture, ornament or fake material. Horizontal text tabs on top; wide diorama center-left, three squad cards in a horizontal row below it, compact preparation column right. Sophisticated graphic-design-led fantasy tactics. DIORAMA ONLY: Misty green woodland expedition camp.",
+      "provider": "OpenAI imagegen",
+      "references": [],
+      "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-078644f9-cb8b-4e98-935a-02e252c7e33c.png",
+      "file": "imagegen/N01-light-editorial.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "65e525203fc92b22c67101114004337120101a184d0b5f58020856c28c3fa29b"
+    },
+    {
+      "id": "N02",
+      "slug": "nocturne-arcana",
+      "name": "Ночной арканум",
+      "biome": "Underground refuge beside a still blue lake.",
+      "style": "NOCTURNE ARCANA: deep ink-blue opaque panels, narrow cyan monoline sigils and violet selected pill. Thin concentric-circle accents, crisp angular glyphs, elegant narrow serif labels. Minimal luminous ink lines, no glossy glass, crystals or particles on UI. Four navigation buttons in a vertical left rail, squad compact below the scene, preparation right. Weightless abstract magical instrument language, not physical dungeon architecture.",
+      "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: NOCTURNE ARCANA: deep ink-blue opaque panels, narrow cyan monoline sigils and violet selected pill. Thin concentric-circle accents, crisp angular glyphs, elegant narrow serif labels. Minimal luminous ink lines, no glossy glass, crystals or particles on UI. Four navigation buttons in a vertical left rail, squad compact below the scene, preparation right. Weightless abstract magical instrument language, not physical dungeon architecture. DIORAMA ONLY: Underground refuge beside a still blue lake.",
+      "provider": "OpenAI imagegen",
+      "references": [],
+      "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-05b728b2-0cab-424b-8643-f211801133fa.png",
+      "file": "imagegen/N02-nocturne-arcana.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "95cce385a7478e3c106ddafa08df85eaae5d93326710b0c9ca87be87edad217c"
+    },
+    {
+      "id": "N03",
+      "slug": "black-engraving",
+      "name": "Чёрная гравюра",
+      "biome": "Rainy coastal fortress and a small sheltered camp.",
+      "style": "BLACK WOODCUT PRINT: monochrome ivory/black linocut and engraved hatching, one red-ink selected seal. Heavy slab-serif Cyrillic, rough printed rules, blocky black action labels, handmade medieval broadsheet composition. No brown wood boards, metallic frames or 3D bevel. Navigation as printed headings across top; squad as three stacked illustrated roster rows left, diorama as large engraving right-center, preparation and CTA in a footer band.",
+      "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: BLACK WOODCUT PRINT: monochrome ivory/black linocut and engraved hatching, one red-ink selected seal. Heavy slab-serif Cyrillic, rough printed rules, blocky black action labels, handmade medieval broadsheet composition. No brown wood boards, metallic frames or 3D bevel. Navigation as printed headings across top; squad as three stacked illustrated roster rows left, diorama as large engraving right-center, preparation and CTA in a footer band. DIORAMA ONLY: Rainy coastal fortress and a small sheltered camp.",
+      "provider": "OpenAI imagegen",
+      "references": [],
+      "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-8d205727-48e4-4303-be2d-a066ad0f5e54.png",
+      "file": "imagegen/N03-black-engraving.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "2111297f256a78fbd69573eabdeaaf3d2f316f260c952acc3a6d5d2b62835d5a"
+    },
+    {
+      "id": "N04",
+      "slug": "cobalt-ceramic",
+      "name": "Синяя керамика",
+      "biome": "Sunny green hilltop sanctuary with tents and flowering grass.",
+      "style": "COBALT CERAMIC: off-white matte porcelain interface tiles, cobalt painted symbols, ochre active inset. Smooth rounded tile corners, tiny imperfect painted edges, soft shallow relief; no chrome, gold, lacquer highlights or wood. Friendly bold hand-lettered Cyrillic. Four large ceramic tab tiles across top, compact portrait tile stack left and preparation tile right. The diorama is a separate picture window; no vines or flowers on interface.",
+      "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: COBALT CERAMIC: off-white matte porcelain interface tiles, cobalt painted symbols, ochre active inset. Smooth rounded tile corners, tiny imperfect painted edges, soft shallow relief; no chrome, gold, lacquer highlights or wood. Friendly bold hand-lettered Cyrillic. Four large ceramic tab tiles across top, compact portrait tile stack left and preparation tile right. The diorama is a separate picture window; no vines or flowers on interface. DIORAMA ONLY: Sunny green hilltop sanctuary with tents and flowering grass.",
+      "provider": "OpenAI imagegen",
+      "references": [],
+      "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-eee6e817-910a-4013-b7ed-2286506f8cf6.png",
+      "file": "imagegen/N04-cobalt-ceramic.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "65c983ad70fd21f8a6d891ccd99154aba0efb80e18c19cc00716e30aeaa770a6"
+    },
+    {
+      "id": "N05",
+      "slug": "adventure-comic",
+      "name": "Приключенческий комикс",
+      "biome": "Busy harbor refuge with boats and an expedition stall.",
+      "style": "BOLD COMIC: heavy charcoal outlines, flat teal/coral/cream blocks, selective halftone dots, offset graphic shadows, expressive condensed block lettering. Slightly tilted tab badges and squad cards, angular speech-banner CTA. No ornate fantasy metal, parchment panels, wood or realistic materials. Top badge navigation, tall three-card squad stack left, diorama big center, compact status stack right. Energetic readable cartoon tactics cover language.",
+      "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: BOLD COMIC: heavy charcoal outlines, flat teal/coral/cream blocks, selective halftone dots, offset graphic shadows, expressive condensed block lettering. Slightly tilted tab badges and squad cards, angular speech-banner CTA. No ornate fantasy metal, parchment panels, wood or realistic materials. Top badge navigation, tall three-card squad stack left, diorama big center, compact status stack right. Energetic readable cartoon tactics cover language. DIORAMA ONLY: Busy harbor refuge with boats and an expedition stall.",
+      "provider": "OpenAI imagegen",
+      "references": [],
+      "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-b1ce5646-3e77-4d94-aed6-7904198f4abb.png",
+      "file": "imagegen/N05-adventure-comic.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "9ebb656af81dd6ae248a293c61465363b53299a75f5e725a327aa5c6abd70ca9"
+    },
+    {
+      "id": "N06",
+      "slug": "green-console",
+      "name": "Зелёная консоль",
+      "biome": "Snowy mountain outpost with a sheltered campfire.",
+      "style": "GREEN DOT-MATRIX CONSOLE: two-tone dark-olive/pale-green pixel UI, strict bitmap monospace Cyrillic, stepped rectangular outlines, minimal flat glyphs and 2px rules. No gradients, 3D bevels or medieval material textures. The central diorama alone has muted natural colors, clearly separate from monochrome interface. Vertical left navigation, three roster cartridges in a bottom row, right preparation checklist and rectangular high-contrast CTA. Not a physical handheld device.",
+      "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: GREEN DOT-MATRIX CONSOLE: two-tone dark-olive/pale-green pixel UI, strict bitmap monospace Cyrillic, stepped rectangular outlines, minimal flat glyphs and 2px rules. No gradients, 3D bevels or medieval material textures. The central diorama alone has muted natural colors, clearly separate from monochrome interface. Vertical left navigation, three roster cartridges in a bottom row, right preparation checklist and rectangular high-contrast CTA. Not a physical handheld device. DIORAMA ONLY: Snowy mountain outpost with a sheltered campfire.",
+      "provider": "OpenAI imagegen",
+      "references": [],
+      "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-4c5826b4-69db-40c4-8031-a4c3dcdcff3c.png",
+      "file": "imagegen/N06-green-console.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "2d9fc76fb77a5906c1f4640488efc154d1f3125098385ba87398657bf6e7e59c"
+    },
+    {
+      "id": "N07",
+      "slug": "paper-theatre",
+      "name": "Бумажный театр",
+      "biome": "Autumn woodland camp beneath large trees.",
+      "style": "CUT-PAPER THEATRE: layered ivory, indigo, dusty coral and sage paper shapes, rounded scalloped edges, small paper-cut pictograms, subtle shadows between flat layers. Friendly rounded serif labels. No drawn outlines, metal, wood, parchment scrolls or literal landscape decorations on UI. Top four index tabs, three envelope-like squad cards left, a compact stacked-paper preparation card right. Diorama contained in a clean cutout window.",
+      "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: CUT-PAPER THEATRE: layered ivory, indigo, dusty coral and sage paper shapes, rounded scalloped edges, small paper-cut pictograms, subtle shadows between flat layers. Friendly rounded serif labels. No drawn outlines, metal, wood, parchment scrolls or literal landscape decorations on UI. Top four index tabs, three envelope-like squad cards left, a compact stacked-paper preparation card right. Diorama contained in a clean cutout window. DIORAMA ONLY: Autumn woodland camp beneath large trees.",
+      "provider": "OpenAI imagegen",
+      "references": [],
+      "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-5216778c-f6d2-4342-80b9-8718bf1afec3.png",
+      "file": "imagegen/N07-paper-theatre.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "9f138d8a022aaa2f806c5ec07204f7317ea56cccdcae0d7b07c7e2879f759853"
+    },
+    {
+      "id": "N08",
+      "slug": "expedition-blueprint",
+      "name": "Чертёж экспедиции",
+      "biome": "Marsh refuge on wooden walkways above dark water.",
+      "style": "BLUEPRINT: matte deep-cobalt sheets, precise thin white technical lines, small orange active tabs, compact geometric sans Cyrillic. Open rectangular corner brackets, understated grid, numbered-looking graphic ticks WITHOUT invented numeric data. Schematic map/key icons and flat outlined buttons, no relief or material ornament. Horizontal top navigation, narrow roster left, expansive bounded diorama center, neatly aligned preparation column right. Field-planning instrument, not sci-fi hologram.",
+      "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: BLUEPRINT: matte deep-cobalt sheets, precise thin white technical lines, small orange active tabs, compact geometric sans Cyrillic. Open rectangular corner brackets, understated grid, numbered-looking graphic ticks WITHOUT invented numeric data. Schematic map/key icons and flat outlined buttons, no relief or material ornament. Horizontal top navigation, narrow roster left, expansive bounded diorama center, neatly aligned preparation column right. Field-planning instrument, not sci-fi hologram. DIORAMA ONLY: Marsh refuge on wooden walkways above dark water.",
+      "provider": "OpenAI imagegen",
+      "references": [],
+      "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-d53ecfc7-497d-4cf5-873c-4d43049b3903.png",
+      "file": "imagegen/N08-expedition-blueprint.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "593919928c533d94a7dbd14fb09b5343b4217c444519100b27d2bc8775291799"
+    },
+    {
+      "id": "N09",
+      "slug": "geometric-deco",
+      "name": "Геометрия ар-деко",
+      "biome": "Snow-covered cliff citadel at blue-hour dusk.",
+      "style": "ART DECO: matte near-black, warm ivory, muted brass-colored flat lines; symmetrical stepped corners, repeated fine fan geometry, tall elegant geometric Cyrillic. Precise restrained decoration, no shiny gold, gems, wood or stone borders. Top four stepped tab panels, three slim squad medallion rows left, preparation right, strong horizontal CTA with a simple radiating-line crest. Central diorama framed by one thin geometric arch, not a physical portal.",
+      "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: ART DECO: matte near-black, warm ivory, muted brass-colored flat lines; symmetrical stepped corners, repeated fine fan geometry, tall elegant geometric Cyrillic. Precise restrained decoration, no shiny gold, gems, wood or stone borders. Top four stepped tab panels, three slim squad medallion rows left, preparation right, strong horizontal CTA with a simple radiating-line crest. Central diorama framed by one thin geometric arch, not a physical portal. DIORAMA ONLY: Snow-covered cliff citadel at blue-hour dusk.",
+      "provider": "OpenAI imagegen",
+      "references": [],
+      "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-d9bb8427-3ca7-4c8a-bd80-decd1ce51be9.png",
+      "file": "imagegen/N09-geometric-deco.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "8c77f5b187037ce6e9e0ad6960786bd77d83b2354d702325b05d14de7c9b9cf4"
+    },
+    {
+      "id": "N10",
+      "slug": "soft-miniature",
+      "name": "Мягкая миниатюра",
+      "biome": "Cozy subterranean inn carved around a warm mushroom-lit cavern.",
+      "style": "SOFT TACTILE MINIATURE: matte molded clay/rubber UI, rounded chunky capsule buttons, gentle diffuse relief, muted lavender/sage/terracotta and cream. Large friendly rounded sans Cyrillic and simple inset pictograms. No gloss, transparent glass, rough wood or hard metallic borders. Four navigation capsules along BOTTOM, three small rounded roster cards left, preparation right with a prominent pill CTA; central diorama a distinct rounded picture window. Playful toy-like fantasy, no physical device.",
+      "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: SOFT TACTILE MINIATURE: matte molded clay/rubber UI, rounded chunky capsule buttons, gentle diffuse relief, muted lavender/sage/terracotta and cream. Large friendly rounded sans Cyrillic and simple inset pictograms. No gloss, transparent glass, rough wood or hard metallic borders. Four navigation capsules along BOTTOM, three small rounded roster cards left, preparation right with a prominent pill CTA; central diorama a distinct rounded picture window. Playful toy-like fantasy, no physical device. DIORAMA ONLY: Cozy subterranean inn carved around a warm mushroom-lit cavern.",
+      "provider": "OpenAI imagegen",
+      "references": [],
+      "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-e3cbff2d-9548-4e4a-9474-b285aadfda8d.png",
+      "file": "imagegen/N10-soft-miniature.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "14859b1da2386eac6e4805664532307e34d36e6511859933c1fc8c6b7f64b768"
+    }
+  ]
+}

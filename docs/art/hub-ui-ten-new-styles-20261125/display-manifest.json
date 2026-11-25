@@ -1,0 +1,682 @@
+[
+  {
+    "provider": "imagegen",
+    "id": "N01",
+    "kind": "full",
+    "file": "previews/imagegen-N01.webp",
+    "size": [
+      960,
+      540
+    ],
+    "bytes": 82710,
+    "sha256": "9bc23ef5d945e2171c04120540b34652670048f793501429afc68b626f1b9eaf",
+    "source_sha256": "65e525203fc92b22c67101114004337120101a184d0b5f58020856c28c3fa29b",
+    "method": "LANCZOS / WebP quality87"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N01",
+    "kind": "cta",
+    "file": "details/imagegen-N01-cta.webp",
+    "size": [
+      546,
+      209
+    ],
+    "box": [
+      1123,
+      700,
+      1669,
+      909
+    ],
+    "bytes": 60862,
+    "sha256": "b8ca479b586f9a3d34b4f77a7eff58bdd5dfc213eb8f54fa7bfce98286f70241",
+    "source_sha256": "65e525203fc92b22c67101114004337120101a184d0b5f58020856c28c3fa29b",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N02",
+    "kind": "full",
+    "file": "previews/imagegen-N02.webp",
+    "size": [
+      960,
+      540
+    ],
+    "bytes": 86740,
+    "sha256": "69905132d21d16a0bb1d79ee08d34a366b3fc4a0552952f61d272bb625743eec",
+    "source_sha256": "95cce385a7478e3c106ddafa08df85eaae5d93326710b0c9ca87be87edad217c",
+    "method": "LANCZOS / WebP quality87"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N02",
+    "kind": "cta",
+    "file": "details/imagegen-N02-cta.webp",
+    "size": [
+      479,
+      233
+    ],
+    "box": [
+      1173,
+      638,
+      1652,
+      871
+    ],
+    "bytes": 83418,
+    "sha256": "12c59af04a5a6f4de84b9a59b076d20bd0224cb648af896bfe2e8b1641096119",
+    "source_sha256": "95cce385a7478e3c106ddafa08df85eaae5d93326710b0c9ca87be87edad217c",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N03",
+    "kind": "full",
+    "file": "previews/imagegen-N03.webp",
+    "size": [
+      960,
+      540
+    ],
+    "bytes": 226922,
+    "sha256": "fedc4c86e057748a8b090259cdd015a5636333b8698436b1c90fe061a1b43057",
+    "source_sha256": "2111297f256a78fbd69573eabdeaaf3d2f316f260c952acc3a6d5d2b62835d5a",
+    "method": "LANCZOS / WebP quality87"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N03",
+    "kind": "cta",
+    "file": "details/imagegen-N03-cta.webp",
+    "size": [
+      419,
+      189
+    ],
+    "box": [
+      1246,
+      738,
+      1665,
+      927
+    ],
+    "bytes": 105930,
+    "sha256": "8815a4a5be408eade1c5abd1c203436faab2af9f50b8655b519196b5e3b0a733",
+    "source_sha256": "2111297f256a78fbd69573eabdeaaf3d2f316f260c952acc3a6d5d2b62835d5a",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N04",
+    "kind": "full",
+    "file": "previews/imagegen-N04.webp",
+    "size": [
+      960,
+      540
+    ],
+    "bytes": 173434,
+    "sha256": "c0b4cf9ca643192cafe5e74d053703ba1796997009c7c4dad816dd336eae80f5",
+    "source_sha256": "65c983ad70fd21f8a6d891ccd99154aba0efb80e18c19cc00716e30aeaa770a6",
+    "method": "LANCZOS / WebP quality87"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N04",
+    "kind": "cta",
+    "file": "details/imagegen-N04-cta.webp",
+    "size": [
+      496,
+      223
+    ],
+    "box": [
+      1170,
+      710,
+      1666,
+      933
+    ],
+    "bytes": 148512,
+    "sha256": "35cfb39cf00635ec9346e81c183d82399470708c3e594aaf29285c8464bca160",
+    "source_sha256": "65c983ad70fd21f8a6d891ccd99154aba0efb80e18c19cc00716e30aeaa770a6",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N05",
+    "kind": "full",
+    "file": "previews/imagegen-N05.webp",
+    "size": [
+      960,
+      540
+    ],
+    "bytes": 200850,
+    "sha256": "f7e65bec05dcf888f39b527d6ebb21091a9025518a087029dfce5ff383529e43",
+    "source_sha256": "9ebb656af81dd6ae248a293c61465363b53299a75f5e725a327aa5c6abd70ca9",
+    "method": "LANCZOS / WebP quality87"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N05",
+    "kind": "cta",
+    "file": "details/imagegen-N05-cta.webp",
+    "size": [
+      510,
+      237
+    ],
+    "box": [
+      1162,
+      704,
+      1672,
+      941
+    ],
+    "bytes": 125442,
+    "sha256": "3adcee14321767b3ddc1a8c00e278ec55569ef18fb2a15b1025577b3204c2cd4",
+    "source_sha256": "9ebb656af81dd6ae248a293c61465363b53299a75f5e725a327aa5c6abd70ca9",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N06",
+    "kind": "full",
+    "file": "previews/imagegen-N06.webp",
+    "size": [
+      960,
+      540
+    ],
+    "bytes": 79246,
+    "sha256": "af6da250b5b5755957b0f334a0d07647ba6891646e0504a96583ffe12f9e892d",
+    "source_sha256": "2d9fc76fb77a5906c1f4640488efc154d1f3125098385ba87398657bf6e7e59c",
+    "method": "LANCZOS / WebP quality87"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N06",
+    "kind": "cta",
+    "file": "details/imagegen-N06-cta.webp",
+    "size": [
+      481,
+      207
+    ],
+    "box": [
+      1189,
+      701,
+      1670,
+      908
+    ],
+    "bytes": 56638,
+    "sha256": "daf58154553d117afc02080aed00620e3ce8e7bd512cda67677bbc874dcda6d2",
+    "source_sha256": "2d9fc76fb77a5906c1f4640488efc154d1f3125098385ba87398657bf6e7e59c",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N07",
+    "kind": "full",
+    "file": "previews/imagegen-N07.webp",
+    "size": [
+      960,
+      540
+    ],
+    "bytes": 124522,
+    "sha256": "a2517adecf395de3d6ccd667d5cfa69ec611cb988f399dbd495fd18601d93216",
+    "source_sha256": "9f138d8a022aaa2f806c5ec07204f7317ea56cccdcae0d7b07c7e2879f759853",
+    "method": "LANCZOS / WebP quality87"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N07",
+    "kind": "cta",
+    "file": "details/imagegen-N07-cta.webp",
+    "size": [
+      603,
+      221
+    ],
+    "box": [
+      1060,
+      703,
+      1663,
+      924
+    ],
+    "bytes": 157940,
+    "sha256": "80c3415ae21efa42e4d7fb5b6f945dddd54201025d72d9e95dbe7c429d31d26c",
+    "source_sha256": "9f138d8a022aaa2f806c5ec07204f7317ea56cccdcae0d7b07c7e2879f759853",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N08",
+    "kind": "full",
+    "file": "previews/imagegen-N08.webp",
+    "size": [
+      960,
+      540
+    ],
+    "bytes": 107658,
+    "sha256": "311bc16eebc06e56d28b46ebd6ad0a805200d969b30e1473c4d67998fed475ba",
+    "source_sha256": "593919928c533d94a7dbd14fb09b5343b4217c444519100b27d2bc8775291799",
+    "method": "LANCZOS / WebP quality87"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N08",
+    "kind": "cta",
+    "file": "details/imagegen-N08-cta.webp",
+    "size": [
+      469,
+      141
+    ],
+    "box": [
+      1190,
+      712,
+      1659,
+      853
+    ],
+    "bytes": 41752,
+    "sha256": "fa2a1a09f7f80cb3ea3302caa8a69a8d616487619547598071d09a51f7d63305",
+    "source_sha256": "593919928c533d94a7dbd14fb09b5343b4217c444519100b27d2bc8775291799",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N09",
+    "kind": "full",
+    "file": "previews/imagegen-N09.webp",
+    "size": [
+      960,
+      540
+    ],
+    "bytes": 103178,
+    "sha256": "3291bdf4b08fe3cdcdc34335b29c702039b08f6662f118269ba761842d678511",
+    "source_sha256": "8c77f5b187037ce6e9e0ad6960786bd77d83b2354d702325b05d14de7c9b9cf4",
+    "method": "LANCZOS / WebP quality87"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N09",
+    "kind": "cta",
+    "file": "details/imagegen-N09-cta.webp",
+    "size": [
+      798,
+      207
+    ],
+    "box": [
+      459,
+      722,
+      1257,
+      929
+    ],
+    "bytes": 162576,
+    "sha256": "cf1ec65cbbce7c512b519c27612862b1143ae17dcb861be613d199344aa90e04",
+    "source_sha256": "8c77f5b187037ce6e9e0ad6960786bd77d83b2354d702325b05d14de7c9b9cf4",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N10",
+    "kind": "full",
+    "file": "previews/imagegen-N10.webp",
+    "size": [
+      960,
+      540
+    ],
+    "bytes": 84148,
+    "sha256": "d861bd90f7e41dc7a7b78fb23f7b9d92723ec95ff6ea93291ba461f1418d73cf",
+    "source_sha256": "14859b1da2386eac6e4805664532307e34d36e6511859933c1fc8c6b7f64b768",
+    "method": "LANCZOS / WebP quality87"
+  },
+  {
+    "provider": "imagegen",
+    "id": "N10",
+    "kind": "cta",
+    "file": "details/imagegen-N10-cta.webp",
+    "size": [
+      449,
+      126
+    ],
+    "box": [
+      1198,
+      622,
+      1647,
+      748
+    ],
+    "bytes": 52578,
+    "sha256": "7d21df551a3280edadb476bac048e780bf97e2fa26706fe0b9f66183b27d1853",
+    "source_sha256": "14859b1da2386eac6e4805664532307e34d36e6511859933c1fc8c6b7f64b768",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N01",
+    "kind": "full",
+    "file": "previews/pixellab-N01.webp",
+    "size": [
+      688,
+      384
+    ],
+    "bytes": 21402,
+    "sha256": "86ac67aeb89ee906b1450843119b9e7a54635942e5f21f36bf89567b45df6850",
+    "source_sha256": "841178ee7daab19f1cf991ca137273f4abd308268d2039c3929e9730673bdf84",
+    "method": "native lossless RGB WebP"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N01",
+    "kind": "cta",
+    "file": "details/pixellab-N01-cta.webp",
+    "size": [
+      176,
+      54
+    ],
+    "box": [
+      501,
+      319,
+      677,
+      373
+    ],
+    "bytes": 406,
+    "sha256": "87d5d2485ff3feab523b1e9eac2674e7e70b6367f98b0caca54eec256199ae9b",
+    "source_sha256": "841178ee7daab19f1cf991ca137273f4abd308268d2039c3929e9730673bdf84",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N02",
+    "kind": "full",
+    "file": "previews/pixellab-N02.webp",
+    "size": [
+      688,
+      384
+    ],
+    "bytes": 23894,
+    "sha256": "56cb16e088d20e79123e489541000b7cfee90a976d201d6c772257c71ed141cd",
+    "source_sha256": "6263a494a7653aab605195a873fc88225233b199be29f4ce039fc099c6b45fbe",
+    "method": "native lossless RGB WebP"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N02",
+    "kind": "cta",
+    "file": "details/pixellab-N02-cta.webp",
+    "size": [
+      154,
+      62
+    ],
+    "box": [
+      521,
+      308,
+      675,
+      370
+    ],
+    "bytes": 932,
+    "sha256": "c20c3497b55d51da1d9383a50580d7053d41eeb9e8246f03a655d23d872ba8be",
+    "source_sha256": "6263a494a7653aab605195a873fc88225233b199be29f4ce039fc099c6b45fbe",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N03",
+    "kind": "full",
+    "file": "previews/pixellab-N03.webp",
+    "size": [
+      688,
+      384
+    ],
+    "bytes": 47122,
+    "sha256": "5097352bae6e6fd0bef9039922c10c06d6e9b886a75b760159cebb9c55e1ad35",
+    "source_sha256": "88f8755581ea651b9eec09a8dfcc29a6e85df1a09ebe83e838ab2db60d97ddb4",
+    "method": "native lossless RGB WebP"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N03",
+    "kind": "cta",
+    "file": "details/pixellab-N03-cta.webp",
+    "size": [
+      112,
+      47
+    ],
+    "box": [
+      558,
+      324,
+      670,
+      371
+    ],
+    "bytes": 484,
+    "sha256": "ad8ceff32856d9270b3163c552c3971320d9504ccfb505ad1b7f209d97eb2115",
+    "source_sha256": "88f8755581ea651b9eec09a8dfcc29a6e85df1a09ebe83e838ab2db60d97ddb4",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N04",
+    "kind": "full",
+    "file": "previews/pixellab-N04.webp",
+    "size": [
+      688,
+      384
+    ],
+    "bytes": 32838,
+    "sha256": "5e2defc945bb909f9f8376e9898a15cd00c6feef725a26a44c495daf6602e32d",
+    "source_sha256": "8c5f8bd4a6e9a45a6e93d577d70809b0540579c906706772a2cd7d84b1dc1f86",
+    "method": "native lossless RGB WebP"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N04",
+    "kind": "cta",
+    "file": "details/pixellab-N04-cta.webp",
+    "size": [
+      160,
+      83
+    ],
+    "box": [
+      523,
+      297,
+      683,
+      380
+    ],
+    "bytes": 1628,
+    "sha256": "63ef54c65cfeda62f29836d96ba87ea2bb8a9a339ae69a49dadcbf387347b81f",
+    "source_sha256": "8c5f8bd4a6e9a45a6e93d577d70809b0540579c906706772a2cd7d84b1dc1f86",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N05",
+    "kind": "full",
+    "file": "previews/pixellab-N05.webp",
+    "size": [
+      688,
+      384
+    ],
+    "bytes": 43020,
+    "sha256": "8606a872453ca7986f7600d330d36874f38925ed30d7ff2f3e9e25ec4922c564",
+    "source_sha256": "a603ac2c491eaf1b2230d4afacb58fb48345b1342542869ca862a9eec125a794",
+    "method": "native lossless RGB WebP"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N05",
+    "kind": "cta",
+    "file": "details/pixellab-N05-cta.webp",
+    "size": [
+      186,
+      110
+    ],
+    "box": [
+      502,
+      274,
+      688,
+      384
+    ],
+    "bytes": 3918,
+    "sha256": "dabe2abae859b24663bf26b35b46a8645ab75a49bfab638d815584f6c8707e19",
+    "source_sha256": "a603ac2c491eaf1b2230d4afacb58fb48345b1342542869ca862a9eec125a794",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N06",
+    "kind": "full",
+    "file": "previews/pixellab-N06.webp",
+    "size": [
+      688,
+      384
+    ],
+    "bytes": 27528,
+    "sha256": "9b9a178f55b4a42f9d7c4b0cab226b2a80db9961a0b4d13f506bd8fe0f008fed",
+    "source_sha256": "06653a6874227b2e781aaa57061fb9a24713eb9351c7371accf05db256c91953",
+    "method": "native lossless RGB WebP"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N06",
+    "kind": "cta",
+    "file": "details/pixellab-N06-cta.webp",
+    "size": [
+      203,
+      82
+    ],
+    "box": [
+      470,
+      291,
+      673,
+      373
+    ],
+    "bytes": 1668,
+    "sha256": "0a608bb74f2af027ee2885dd9cb5a08bb30cbc9ea219e7f071ff3441459791b9",
+    "source_sha256": "06653a6874227b2e781aaa57061fb9a24713eb9351c7371accf05db256c91953",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N07",
+    "kind": "full",
+    "file": "previews/pixellab-N07.webp",
+    "size": [
+      688,
+      384
+    ],
+    "bytes": 28360,
+    "sha256": "e22e0c7704c077d51af6326c97e6999f124be2feb7ac86a2bc9f729067634d68",
+    "source_sha256": "2751f1f29464b28e1b5c051ccb2f8fbde9298cf9a2655e04634e5ae84561feb7",
+    "method": "native lossless RGB WebP"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N07",
+    "kind": "cta",
+    "file": "details/pixellab-N07-cta.webp",
+    "size": [
+      162,
+      70
+    ],
+    "box": [
+      520,
+      300,
+      682,
+      370
+    ],
+    "bytes": 1442,
+    "sha256": "858a641ccef58e11aefad24c9e3607515cf1d35dedf1490788243cfef5741c2d",
+    "source_sha256": "2751f1f29464b28e1b5c051ccb2f8fbde9298cf9a2655e04634e5ae84561feb7",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N08",
+    "kind": "full",
+    "file": "previews/pixellab-N08.webp",
+    "size": [
+      688,
+      384
+    ],
+    "bytes": 32168,
+    "sha256": "67b06dbcfbce780755aa847b8f95fb96b58d13020c7cc79530740381eebd61ea",
+    "source_sha256": "bb42ebd4c2a338af19b86a1f6f64f1f746072a7ebf942557661f9581044f5f75",
+    "method": "native lossless RGB WebP"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N08",
+    "kind": "cta",
+    "file": "details/pixellab-N08-cta.webp",
+    "size": [
+      154,
+      64
+    ],
+    "box": [
+      526,
+      310,
+      680,
+      374
+    ],
+    "bytes": 642,
+    "sha256": "62751ac0d1201a225566cf03bf5c78f8fb3bb5bb2ce6be77fb79341336dff891",
+    "source_sha256": "bb42ebd4c2a338af19b86a1f6f64f1f746072a7ebf942557661f9581044f5f75",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N09",
+    "kind": "full",
+    "file": "previews/pixellab-N09.webp",
+    "size": [
+      688,
+      384
+    ],
+    "bytes": 29222,
+    "sha256": "62e213834c3525241332822ec2292db9be17dd60f251a3a1b42faef06febdfc1",
+    "source_sha256": "dfb3f527684a117ed951c3d8d583e5e4082a4fe272fe325dc14b7b97f0b6bc84",
+    "method": "native lossless RGB WebP"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N09",
+    "kind": "cta",
+    "file": "details/pixellab-N09-cta.webp",
+    "size": [
+      180,
+      88
+    ],
+    "box": [
+      495,
+      282,
+      675,
+      370
+    ],
+    "bytes": 1572,
+    "sha256": "a7a8fd708bee025ce6992e5203c4ed5e166941000da79cc49008a413d308d0e7",
+    "source_sha256": "dfb3f527684a117ed951c3d8d583e5e4082a4fe272fe325dc14b7b97f0b6bc84",
+    "method": "pixel-exact lossless RGB crop"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N10",
+    "kind": "full",
+    "file": "previews/pixellab-N10.webp",
+    "size": [
+      688,
+      384
+    ],
+    "bytes": 31112,
+    "sha256": "91f7e5eff6214085553d1a471373eef9a6a1812a6212c659a8671a5c5c7f928b",
+    "source_sha256": "39b8a62844ae9219fca10063ed3553934ca87ee71181572488fe166ea1ae0a1d",
+    "method": "native lossless RGB WebP"
+  },
+  {
+    "provider": "pixellab",
+    "id": "N10",
+    "kind": "cta",
+    "file": "details/pixellab-N10-cta.webp",
+    "size": [
+      166,
+      59
+    ],
+    "box": [
+      519,
+      270,
+      685,
+      329
+    ],
+    "bytes": 850,
+    "sha256": "61c565f09d1cd55db6b3a1bba8edaa9ebfa2a20a8402ad729a88a947774682f6",
+    "source_sha256": "39b8a62844ae9219fca10063ed3553934ca87ee71181572488fe166ea1ae0a1d",
+    "method": "pixel-exact lossless RGB crop"
+  }
+]

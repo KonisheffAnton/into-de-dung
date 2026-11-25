@@ -1,0 +1,61 @@
+{
+  "task": "hub-ui-ten-new-styles-20261125",
+  "base_commit": "a24d0efc8b6286768c6e4f6d69b636b29731a8d4",
+  "variant_id": "N01",
+  "slug": "light-editorial",
+  "name": "Светлая типографика",
+  "style": "BRIGHT EDITORIAL: flat ivory and charcoal, one vermilion accent. Oversized clean condensed sans Cyrillic, fine hairline dividers, square flat buttons, generous whitespace, precise pictograms. No bevels, texture, ornament or fake material. Horizontal text tabs on top; wide diorama center-left, three squad cards in a horizontal row below it, compact preparation column right. Sophisticated graphic-design-led fantasy tactics.",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "job_id": "6a27c3b4-fdeb-4685-9b99-1e7c13f4356c",
+  "status": "completed",
+  "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: BRIGHT EDITORIAL: flat ivory and charcoal, one vermilion accent. Oversized clean condensed sans Cyrillic, fine hairline dividers, square flat buttons, generous whitespace, precise pictograms. No bevels, texture, ornament or fake material. Horizontal text tabs on top; wide diorama center-left, three squad cards in a horizontal row below it, compact preparation column right. Sophisticated graphic-design-led fantasy tactics. DIORAMA ONLY: Misty green woodland expedition camp.",
+  "prompt_characters": 1670,
+  "image_size": {
+    "height": 384,
+    "width": 688
+  },
+  "no_background": false,
+  "reference_images": "omitted by design",
+  "sanitized_request": {
+    "no_background": false,
+    "image_size": {
+      "height": 384,
+      "width": 688
+    },
+    "description": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: BRIGHT EDITORIAL: flat ivory and charcoal, one vermilion accent. Oversized clean condensed sans Cyrillic, fine hairline dividers, square flat buttons, generous whitespace, precise pictograms. No bevels, texture, ornament or fake material. Horizontal text tabs on top; wide diorama center-left, three squad cards in a horizontal row below it, compact preparation column right. Sophisticated graphic-design-led fantasy tactics. DIORAMA ONLY: Misty green woodland expedition camp."
+  },
+  "request_sha256": "d46b8026211dece4dc94de928274fb17f19fe88ca8841c8edb5ef486fdb5a24d",
+  "raw_request": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N01-light-editorial-request.json",
+  "raw_post_response": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N01-light-editorial-post-response.json",
+  "raw_final_job": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N01-light-editorial-final-job.json",
+  "post_usage": null,
+  "final_usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "actual_usage_generations": 25.0,
+  "output": {
+    "path": "N01-light-editorial.png",
+    "sha256": "841178ee7daab19f1cf991ca137273f4abd308268d2039c3929e9730673bdf84",
+    "width": 688,
+    "bytes": 55808,
+    "height": 384
+  },
+  "result_keys": [
+    "seed",
+    "type",
+    "action",
+    "images",
+    "progress",
+    "billing_usage",
+    "generation_id",
+    "usage_cost_usd",
+    "billing_charged",
+    "style_reference",
+    "style_selection",
+    "style_reference_path",
+    "generation_started_at",
+    "original_image_n_colors",
+    "quantized_image_n_colors"
+  ]
+}

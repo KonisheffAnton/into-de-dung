@@ -1,0 +1,12 @@
+{
+  "id": "N09",
+  "slug": "geometric-deco",
+  "name": "Геометрия ар-деко",
+  "biome": "Snow-covered cliff citadel at blue-hour dusk.",
+  "style": "ART DECO: matte near-black, warm ivory, muted brass-colored flat lines; symmetrical stepped corners, repeated fine fan geometry, tall elegant geometric Cyrillic. Precise restrained decoration, no shiny gold, gems, wood or stone borders. Top four stepped tab panels, three slim squad medallion rows left, preparation right, strong horizontal CTA with a simple radiating-line crest. Central diorama framed by one thin geometric arch, not a physical portal.",
+  "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: ART DECO: matte near-black, warm ivory, muted brass-colored flat lines; symmetrical stepped corners, repeated fine fan geometry, tall elegant geometric Cyrillic. Precise restrained decoration, no shiny gold, gems, wood or stone borders. Top four stepped tab panels, three slim squad medallion rows left, preparation right, strong horizontal CTA with a simple radiating-line crest. Central diorama framed by one thin geometric arch, not a physical portal. DIORAMA ONLY: Snow-covered cliff citadel at blue-hour dusk.",
+  "provider": "OpenAI imagegen",
+  "references": [],
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-d9bb8427-3ca7-4c8a-bd80-decd1ce51be9.png",
+  "file": "imagegen/N09-geometric-deco.png"
+}

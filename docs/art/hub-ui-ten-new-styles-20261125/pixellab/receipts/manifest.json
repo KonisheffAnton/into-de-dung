@@ -1,0 +1,244 @@
+{
+  "task": "hub-ui-ten-new-styles-20261125",
+  "base_commit": "a24d0efc8b6286768c6e4f6d69b636b29731a8d4",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "image_size": {
+    "width": 688,
+    "height": 384
+  },
+  "references": "omitted by design",
+  "requested_variants": 10,
+  "completed_variants": 10,
+  "total_billed_generations": 250.0,
+  "rejected_attempts": [
+    {
+      "variant_id": "N09",
+      "http_status": 429,
+      "count": 2,
+      "accepted_retry_job_id": "43f8a076-59cf-4b45-ad8f-1ed9f7a27ac8"
+    }
+  ],
+  "raw_evidence_dir": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/",
+  "variants": [
+    {
+      "id": "N01",
+      "slug": "light-editorial",
+      "name": "Светлая типографика",
+      "job_id": "6a27c3b4-fdeb-4685-9b99-1e7c13f4356c",
+      "status": "completed",
+      "actual_usage_generations": 25.0,
+      "prompt_characters": 1670,
+      "request_sha256": "d46b8026211dece4dc94de928274fb17f19fe88ca8841c8edb5ef486fdb5a24d",
+      "reference_images": "omitted by design",
+      "output": {
+        "path": "N01-light-editorial.png",
+        "sha256": "841178ee7daab19f1cf991ca137273f4abd308268d2039c3929e9730673bdf84",
+        "width": 688,
+        "bytes": 55808,
+        "height": 384
+      },
+      "receipt": "receipts/N01-light-editorial.json",
+      "raw_request": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N01-light-editorial-request.json",
+      "raw_post_response": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N01-light-editorial-post-response.json",
+      "raw_final_job": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N01-light-editorial-final-job.json"
+    },
+    {
+      "id": "N02",
+      "slug": "nocturne-arcana",
+      "name": "Ночной арканум",
+      "job_id": "0f908e27-6e9d-4889-80a4-9b38e43b21e0",
+      "status": "completed",
+      "actual_usage_generations": 25.0,
+      "prompt_characters": 1691,
+      "request_sha256": "f332ac4cd68bcad49d2ee34ec28f59d1b8bf0781fe7fdc84477a9166f7f67764",
+      "reference_images": "omitted by design",
+      "output": {
+        "path": "N02-nocturne-arcana.png",
+        "sha256": "6263a494a7653aab605195a873fc88225233b199be29f4ce039fc099c6b45fbe",
+        "width": 688,
+        "bytes": 63036,
+        "height": 384
+      },
+      "receipt": "receipts/N02-nocturne-arcana.json",
+      "raw_request": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N02-nocturne-arcana-request.json",
+      "raw_post_response": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N02-nocturne-arcana-post-response.json",
+      "raw_final_job": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N02-nocturne-arcana-final-job.json"
+    },
+    {
+      "id": "N03",
+      "slug": "black-engraving",
+      "name": "Чёрная гравюра",
+      "job_id": "a7f01c57-e215-429f-b785-fec7d1dfd883",
+      "status": "completed",
+      "actual_usage_generations": 25.0,
+      "prompt_characters": 1703,
+      "request_sha256": "756bc39446d41fa4ca88e96fc8cf934288fe098b3f06c253677843334a58757a",
+      "reference_images": "omitted by design",
+      "output": {
+        "path": "N03-black-engraving.png",
+        "sha256": "88f8755581ea651b9eec09a8dfcc29a6e85df1a09ebe83e838ab2db60d97ddb4",
+        "width": 688,
+        "bytes": 144653,
+        "height": 384
+      },
+      "receipt": "receipts/N03-black-engraving.json",
+      "raw_request": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N03-black-engraving-request.json",
+      "raw_post_response": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N03-black-engraving-post-response.json",
+      "raw_final_job": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N03-black-engraving-final-job.json"
+    },
+    {
+      "id": "N04",
+      "slug": "cobalt-ceramic",
+      "name": "Синяя керамика",
+      "job_id": "c707072e-7590-4b2c-9d72-a76711991093",
+      "status": "completed",
+      "actual_usage_generations": 25.0,
+      "prompt_characters": 1712,
+      "request_sha256": "b13ef620fbc0bef7e4e0ab5b47b2b3472298cab50a28a776c0c430532feba7ad",
+      "reference_images": "omitted by design",
+      "output": {
+        "path": "N04-cobalt-ceramic.png",
+        "sha256": "8c5f8bd4a6e9a45a6e93d577d70809b0540579c906706772a2cd7d84b1dc1f86",
+        "width": 688,
+        "bytes": 90286,
+        "height": 384
+      },
+      "receipt": "receipts/N04-cobalt-ceramic.json",
+      "raw_request": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N04-cobalt-ceramic-request.json",
+      "raw_post_response": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N04-cobalt-ceramic-post-response.json",
+      "raw_final_job": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N04-cobalt-ceramic-final-job.json"
+    },
+    {
+      "id": "N05",
+      "slug": "adventure-comic",
+      "name": "Приключенческий комикс",
+      "job_id": "d25bdfb4-3726-41cc-b025-46eae5eb24c7",
+      "status": "completed",
+      "actual_usage_generations": 25.0,
+      "prompt_characters": 1713,
+      "request_sha256": "6ae1cfde76f97fec735dc818b1b43c7ed6104c97656c1437e3d8629f6bff3dbb",
+      "reference_images": "omitted by design",
+      "output": {
+        "path": "N05-adventure-comic.png",
+        "sha256": "a603ac2c491eaf1b2230d4afacb58fb48345b1342542869ca862a9eec125a794",
+        "width": 688,
+        "bytes": 113732,
+        "height": 384
+      },
+      "receipt": "receipts/N05-adventure-comic.json",
+      "raw_request": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N05-adventure-comic-request.json",
+      "raw_post_response": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N05-adventure-comic-post-response.json",
+      "raw_final_job": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N05-adventure-comic-final-job.json"
+    },
+    {
+      "id": "N06",
+      "slug": "green-console",
+      "name": "Зелёная консоль",
+      "job_id": "b517de93-edb6-4faa-9355-821883e52a55",
+      "status": "completed",
+      "actual_usage_generations": 25.0,
+      "prompt_characters": 1735,
+      "request_sha256": "9722e9ee1b0ae70bdda475c2fd2ae7fb79f63e21cd7ebf656e2c1b933ff53dce",
+      "reference_images": "omitted by design",
+      "output": {
+        "path": "N06-green-console.png",
+        "sha256": "06653a6874227b2e781aaa57061fb9a24713eb9351c7371accf05db256c91953",
+        "width": 688,
+        "bytes": 68811,
+        "height": 384
+      },
+      "receipt": "receipts/N06-green-console.json",
+      "raw_request": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N06-green-console-request.json",
+      "raw_post_response": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N06-green-console-post-response.json",
+      "raw_final_job": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N06-green-console-final-job.json"
+    },
+    {
+      "id": "N07",
+      "slug": "paper-theatre",
+      "name": "Бумажный театр",
+      "job_id": "22ce56cc-3fe4-4caa-8fc0-4af5bc311bb1",
+      "status": "completed",
+      "actual_usage_generations": 25.0,
+      "prompt_characters": 1686,
+      "request_sha256": "afcc9311c28b6fe6b3994dfa4353f5650efe01d500855dbed9e81ea26ba7999f",
+      "reference_images": "omitted by design",
+      "output": {
+        "path": "N07-paper-theatre.png",
+        "sha256": "2751f1f29464b28e1b5c051ccb2f8fbde9298cf9a2655e04634e5ae84561feb7",
+        "width": 688,
+        "bytes": 76835,
+        "height": 384
+      },
+      "receipt": "receipts/N07-paper-theatre.json",
+      "raw_request": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N07-paper-theatre-request.json",
+      "raw_post_response": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N07-paper-theatre-post-response.json",
+      "raw_final_job": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N07-paper-theatre-final-job.json"
+    },
+    {
+      "id": "N08",
+      "slug": "expedition-blueprint",
+      "name": "Чертёж экспедиции",
+      "job_id": "6ca9b154-701e-4a22-b117-5c81a64778cc",
+      "status": "completed",
+      "actual_usage_generations": 25.0,
+      "prompt_characters": 1755,
+      "request_sha256": "0eb1a921d78122eb63186fa2dbc1a4ecf7b711a3d9f5c774360ffeeb41e9eab8",
+      "reference_images": "omitted by design",
+      "output": {
+        "path": "N08-expedition-blueprint.png",
+        "sha256": "bb42ebd4c2a338af19b86a1f6f64f1f746072a7ebf942557661f9581044f5f75",
+        "width": 688,
+        "bytes": 88255,
+        "height": 384
+      },
+      "receipt": "receipts/N08-expedition-blueprint.json",
+      "raw_request": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N08-expedition-blueprint-request.json",
+      "raw_post_response": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N08-expedition-blueprint-post-response.json",
+      "raw_final_job": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N08-expedition-blueprint-final-job.json"
+    },
+    {
+      "id": "N09",
+      "slug": "geometric-deco",
+      "name": "Геометрия ар-деко",
+      "job_id": "43f8a076-59cf-4b45-ad8f-1ed9f7a27ac8",
+      "status": "completed",
+      "actual_usage_generations": 25.0,
+      "prompt_characters": 1707,
+      "request_sha256": "8c6594b770f05893916d23080d7c385e421911af79fbd554e9a87235e048211a",
+      "reference_images": "omitted by design",
+      "output": {
+        "path": "N09-geometric-deco.png",
+        "sha256": "dfb3f527684a117ed951c3d8d583e5e4082a4fe272fe325dc14b7b97f0b6bc84",
+        "width": 688,
+        "bytes": 79659,
+        "height": 384
+      },
+      "receipt": "receipts/N09-geometric-deco.json",
+      "raw_request": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N09-geometric-deco-request.json",
+      "raw_post_response": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N09-geometric-deco-post-response.json",
+      "raw_final_job": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N09-geometric-deco-final-job.json"
+    },
+    {
+      "id": "N10",
+      "slug": "soft-miniature",
+      "name": "Мягкая миниатюра",
+      "job_id": "9c1f8a45-fd14-4430-9be4-b6fa3af10bb7",
+      "status": "completed",
+      "actual_usage_generations": 25.0,
+      "prompt_characters": 1772,
+      "request_sha256": "6686b7df55b54b7fbe43dd7334e0f2d42305051cbacad3fbe94403a1c9701c3f",
+      "reference_images": "omitted by design",
+      "output": {
+        "path": "N10-soft-miniature.png",
+        "sha256": "39b8a62844ae9219fca10063ed3553934ca87ee71181572488fe166ea1ae0a1d",
+        "width": 688,
+        "bytes": 85640,
+        "height": 384
+      },
+      "receipt": "receipts/N10-soft-miniature.json",
+      "raw_request": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N10-soft-miniature-request.json",
+      "raw_post_response": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N10-soft-miniature-post-response.json",
+      "raw_final_job": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N10-soft-miniature-final-job.json"
+    }
+  ]
+}

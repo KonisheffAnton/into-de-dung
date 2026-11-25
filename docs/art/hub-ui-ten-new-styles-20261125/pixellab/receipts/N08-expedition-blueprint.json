@@ -1,0 +1,61 @@
+{
+  "task": "hub-ui-ten-new-styles-20261125",
+  "base_commit": "a24d0efc8b6286768c6e4f6d69b636b29731a8d4",
+  "variant_id": "N08",
+  "slug": "expedition-blueprint",
+  "name": "Чертёж экспедиции",
+  "style": "BLUEPRINT: matte deep-cobalt sheets, precise thin white technical lines, small orange active tabs, compact geometric sans Cyrillic. Open rectangular corner brackets, understated grid, numbered-looking graphic ticks WITHOUT invented numeric data. Schematic map/key icons and flat outlined buttons, no relief or material ornament. Horizontal top navigation, narrow roster left, expansive bounded diorama center, neatly aligned preparation column right. Field-planning instrument, not sci-fi hologram.",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "job_id": "6ca9b154-701e-4a22-b117-5c81a64778cc",
+  "status": "completed",
+  "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: BLUEPRINT: matte deep-cobalt sheets, precise thin white technical lines, small orange active tabs, compact geometric sans Cyrillic. Open rectangular corner brackets, understated grid, numbered-looking graphic ticks WITHOUT invented numeric data. Schematic map/key icons and flat outlined buttons, no relief or material ornament. Horizontal top navigation, narrow roster left, expansive bounded diorama center, neatly aligned preparation column right. Field-planning instrument, not sci-fi hologram. DIORAMA ONLY: Marsh refuge on wooden walkways above dark water.",
+  "prompt_characters": 1755,
+  "image_size": {
+    "height": 384,
+    "width": 688
+  },
+  "no_background": false,
+  "reference_images": "omitted by design",
+  "sanitized_request": {
+    "no_background": false,
+    "image_size": {
+      "height": 384,
+      "width": 688
+    },
+    "description": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: BLUEPRINT: matte deep-cobalt sheets, precise thin white technical lines, small orange active tabs, compact geometric sans Cyrillic. Open rectangular corner brackets, understated grid, numbered-looking graphic ticks WITHOUT invented numeric data. Schematic map/key icons and flat outlined buttons, no relief or material ornament. Horizontal top navigation, narrow roster left, expansive bounded diorama center, neatly aligned preparation column right. Field-planning instrument, not sci-fi hologram. DIORAMA ONLY: Marsh refuge on wooden walkways above dark water."
+  },
+  "request_sha256": "0eb1a921d78122eb63186fa2dbc1a4ecf7b711a3d9f5c774360ffeeb41e9eab8",
+  "raw_request": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N08-expedition-blueprint-request.json",
+  "raw_post_response": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N08-expedition-blueprint-post-response.json",
+  "raw_final_job": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N08-expedition-blueprint-final-job.json",
+  "post_usage": null,
+  "final_usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "actual_usage_generations": 25.0,
+  "output": {
+    "path": "N08-expedition-blueprint.png",
+    "sha256": "bb42ebd4c2a338af19b86a1f6f64f1f746072a7ebf942557661f9581044f5f75",
+    "width": 688,
+    "bytes": 88255,
+    "height": 384
+  },
+  "result_keys": [
+    "seed",
+    "type",
+    "action",
+    "images",
+    "progress",
+    "billing_usage",
+    "generation_id",
+    "usage_cost_usd",
+    "billing_charged",
+    "style_reference",
+    "style_selection",
+    "style_reference_path",
+    "generation_started_at",
+    "original_image_n_colors",
+    "quantized_image_n_colors"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "task": "hub-ui-ten-new-styles-20261125",
+  "base_commit": "a24d0efc8b6286768c6e4f6d69b636b29731a8d4",
+  "variant_id": "N04",
+  "slug": "cobalt-ceramic",
+  "name": "Синяя керамика",
+  "style": "COBALT CERAMIC: off-white matte porcelain interface tiles, cobalt painted symbols, ochre active inset. Smooth rounded tile corners, tiny imperfect painted edges, soft shallow relief; no chrome, gold, lacquer highlights or wood. Friendly bold hand-lettered Cyrillic. Four large ceramic tab tiles across top, compact portrait tile stack left and preparation tile right. The diorama is a separate picture window; no vines or flowers on interface.",
+  "endpoint": "https://api.pixellab.ai/v2/generate-image-v2",
+  "job_id": "c707072e-7590-4b2c-9d72-a76711991093",
+  "status": "completed",
+  "prompt": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: COBALT CERAMIC: off-white matte porcelain interface tiles, cobalt painted symbols, ochre active inset. Smooth rounded tile corners, tiny imperfect painted edges, soft shallow relief; no chrome, gold, lacquer highlights or wood. Friendly bold hand-lettered Cyrillic. Four large ceramic tab tiles across top, compact portrait tile stack left and preparation tile right. The diorama is a separate picture window; no vines or flowers on interface. DIORAMA ONLY: Sunny green hilltop sanctuary with tents and flowering grass.",
+  "prompt_characters": 1712,
+  "image_size": {
+    "height": 384,
+    "width": 688
+  },
+  "no_background": false,
+  "reference_images": "omitted by design",
+  "sanitized_request": {
+    "no_background": false,
+    "image_size": {
+      "height": 384,
+      "width": 688
+    },
+    "description": "Use case: ui-mockup. ONE complete polished 16:9 landscape in-game HUB SCREEN for intoDeDung, entirely new art direction. UI is a PORTABLE INDEPENDENT LAYER: opaque readable controls, consistent materials unrelated to the biome. Diorama occupies a clearly bounded replaceable viewport. No terrain, plants, snow, masonry or scene props extend onto UI. No mockup device, outside captions, collage or watermark. A finished fantasy game interface, not a website. Keep all FOUR navigation labels and THREE squad portrait cards; arrange them according to this variant. Exact visible Russian labels: 'Поход','Наёмники','Кузнец','Колода'; 'Золото 100','Эссенция 0'; 'Отряд','Воин','Щитоносец','Лучница','Дополнительно'; 'Подготовка к походу','7 комнат','Отряд: 3/3','Вселение','Носитель: Воин','Выбрать носителя','Огонёк','В путь'. Text large and legible. Primary action 'В путь' clearly prominent; informational rows must not look like clickable buttons. Show three small fantasy heroes within the diorama. Maintain clear selection and contrast. Avoid the previous rustic wooden planks, bulky dungeon portals, ropes, chains and hanging decorations. Do not merely recolor a generic medieval UI. STYLE: COBALT CERAMIC: off-white matte porcelain interface tiles, cobalt painted symbols, ochre active inset. Smooth rounded tile corners, tiny imperfect painted edges, soft shallow relief; no chrome, gold, lacquer highlights or wood. Friendly bold hand-lettered Cyrillic. Four large ceramic tab tiles across top, compact portrait tile stack left and preparation tile right. The diorama is a separate picture window; no vines or flowers on interface. DIORAMA ONLY: Sunny green hilltop sanctuary with tents and flowering grass."
+  },
+  "request_sha256": "b13ef620fbc0bef7e4e0ab5b47b2b3472298cab50a28a776c0c430532feba7ad",
+  "raw_request": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N04-cobalt-ceramic-request.json",
+  "raw_post_response": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N04-cobalt-ceramic-post-response.json",
+  "raw_final_job": "test_reports/hub-ui-ten-new-styles-20261125/pixel-raw/pixel-N04-cobalt-ceramic-final-job.json",
+  "post_usage": null,
+  "final_usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "actual_usage_generations": 25.0,
+  "output": {
+    "path": "N04-cobalt-ceramic.png",
+    "sha256": "8c5f8bd4a6e9a45a6e93d577d70809b0540579c906706772a2cd7d84b1dc1f86",
+    "width": 688,
+    "bytes": 90286,
+    "height": 384
+  },
+  "result_keys": [
+    "seed",
+    "type",
+    "action",
+    "images",
+    "progress",
+    "billing_usage",
+    "generation_id",
+    "usage_cost_usd",
+    "billing_charged",
+    "style_reference",
+    "style_selection",
+    "style_reference_path",
+    "generation_started_at",
+    "original_image_n_colors",
+    "quantized_image_n_colors"
+  ]
+}
