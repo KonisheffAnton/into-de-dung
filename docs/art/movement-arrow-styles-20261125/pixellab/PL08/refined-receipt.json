@@ -1,0 +1,22 @@
+{
+  "background_job_id": "535eeab4-6319-461f-9f1b-03b95c2afe5c",
+  "status": "completed",
+  "usage": {
+    "type": "generations",
+    "generations": 1.0
+  },
+  "saved_image": "refined.png",
+  "sha256": "5d525d26ac26d8ed0fdb13bb292ca66ec24c21afebca8af1b8d11027c390d1b3",
+  "dimensions": [
+    248,
+    96
+  ],
+  "mode": "RGBA",
+  "source_crop": [
+    295,
+    375,
+    670,
+    520
+  ],
+  "source_resize": "LANCZOS 248x96; no padding"
+}

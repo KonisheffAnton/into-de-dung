@@ -1,0 +1,14 @@
+{
+  "game": "Into the Breach",
+  "game_art_credit": "Subset Games",
+  "page": "https://www.myerbyte.com/mb-blog/2018/6/10/into-the-breach",
+  "page_title": "Into the Breach - MyerByte",
+  "page_date": "2018-06-23",
+  "image_url": "https://images.squarespace-cdn.com/content/v1/5667753605f8e29a3f8467ec/1528653832597-2PM9ACSR9Z50C41G05GY/4.gif",
+  "accessed": "2026-11-25",
+  "source_file": "itb-source.gif",
+  "frame_index_zero_based": 0,
+  "frame_file": "itb-movement.png",
+  "dimensions": [600,435],
+  "interpretation": "Visible green bent movement line and green reachable-area fill. Separate diagram generalizes arrowhead and geometry, not a pixel-exact extracted game asset."
+}

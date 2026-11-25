@@ -1,0 +1,12 @@
+{
+  "endpoint": "/create-image-pixflux",
+  "payload": {
+    "description": "Single isolated movement-path UI overlay asset for a dark fantasy isometric pixel-art tactics game. Transparent background. Composition fills most of a 200x200 canvas. Show a 2:1 isometric ground-plane diagram matching 128x64 tiles: begin near lower-left, ascend right along the isometric diagonal (+64,-32) across several tile positions, make exactly one bend near the middle, then turn down-right along the other tile diagonal (+64,+32). The final arrowhead points down-right at the destination. Route needs unmistakable arrowhead at the destination. Clean crisp pixels, limited palette, restrained fantasy, readable at small UI scale. NO characters, hands, text, labels, numerals, icons, full scene, full tile grid, floor texture, frame, border, shadow, or background. Keep every route pixel fully opaque, outside fully transparent. red woven banner with gold edging. A narrow red woven banner strip, with visible crisp gold edging and small alternating weave pixels, follows a route from bottom-left across several isometric tiles, makes one bend near center and ends upper-right in a large unmistakable red-and-gold arrowhead. Flat functional overlay. Required actual board geometry: 128x64 (2:1) isometric tiles, travel first up-right (+64,-32) for several tiles then make one bend and travel down-right (+64,+32), ending with arrowhead pointing down-right.",
+    "image_size": {
+      "width": 200,
+      "height": 200
+    },
+    "no_background": true,
+    "seed": 202611259
+  }
+}

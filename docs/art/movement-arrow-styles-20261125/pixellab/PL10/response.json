@@ -1,0 +1,14 @@
+{
+  "usage": {
+    "type": "generations",
+    "generations": 1.0
+  },
+  "saved_image": "image.png",
+  "sha256": "2a1cac8b536ada324e8af5e1d242234de8bbbca24d2b903f3def4e8b8e22897b",
+  "dimensions": [
+    200,
+    200
+  ],
+  "mode": "RGBA",
+  "raw_base64_response_removed_after_png_extraction": true
+}

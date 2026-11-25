@@ -1,0 +1,15 @@
+{
+  "background_job_id": "3e24c389-2320-44f4-b93d-67abddd7dbbc",
+  "status": "completed",
+  "usage": {
+    "type": "generations",
+    "generations": 1.0
+  },
+  "saved_image": "refined.png",
+  "sha256": "188875ce0489f092026215663d2a2e8873915176b7800412695f656e720ab736",
+  "dimensions": [
+    248,
+    96
+  ],
+  "mode": "RGBA"
+}

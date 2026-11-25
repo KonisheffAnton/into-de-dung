@@ -1,0 +1,133 @@
+{
+  "source": "D:\\Games\\into-de-dung\\docs\\art\\original-reference-saturated-20261125\\field-gpu.png",
+  "source_sha256": "55442feee96288f2b1faed328f7ba17c7fe3cf6d4b822b8a7db411c3f984066e",
+  "projection": "2:1; tile128x64; zoom100%",
+  "route_screen": [
+    [
+      320,
+      400
+    ],
+    [
+      384,
+      432
+    ],
+    [
+      448,
+      464
+    ],
+    [
+      512,
+      496
+    ],
+    [
+      576,
+      464
+    ],
+    [
+      640,
+      432
+    ]
+  ],
+  "variants": [
+    {
+      "id": "N01",
+      "name": "Тактическая",
+      "description": "Тонкая слоновая кость, чёткое остриё",
+      "motion_proposal": "Неподвижная; мягкий пульс цели",
+      "source": "native-ui-primitives",
+      "field": "native/N01-field.png",
+      "overlay": "native/N01-overlay.png",
+      "svg": "native/N01.svg"
+    },
+    {
+      "id": "N02",
+      "name": "Шевроны",
+      "description": "Частые золотые указатели направления",
+      "motion_proposal": "Бегущая волна яркости к цели",
+      "source": "native-ui-primitives",
+      "field": "native/N02-field.png",
+      "overlay": "native/N02-overlay.png",
+      "svg": "native/N02.svg"
+    },
+    {
+      "id": "N03",
+      "name": "Следопыт",
+      "description": "Парные следы сапог и конечная стрелка",
+      "motion_proposal": "Последовательное появление следов",
+      "source": "native-ui-primitives",
+      "field": "native/N03-field.png",
+      "overlay": "native/N03-overlay.png",
+      "svg": "native/N03.svg"
+    },
+    {
+      "id": "N04",
+      "name": "Рунная тропа",
+      "description": "Бирюзовые знаки на каждой клетке",
+      "motion_proposal": "Руны загораются по очереди",
+      "source": "native-ui-primitives",
+      "field": "native/N04-field.png",
+      "overlay": "native/N04-overlay.png",
+      "svg": "native/N04.svg"
+    },
+    {
+      "id": "N05",
+      "name": "Эфирный поток",
+      "description": "Широкая световая лента с разрывами",
+      "motion_proposal": "Свет движется внутри ленты",
+      "source": "native-ui-primitives",
+      "field": "native/N05-field.png",
+      "overlay": "native/N05-overlay.png",
+      "svg": "native/N05.svg"
+    },
+    {
+      "id": "N06",
+      "name": "Картограф",
+      "description": "Пунктир, узлы и компас на конце",
+      "motion_proposal": "Пунктир медленно течёт к цели",
+      "source": "native-ui-primitives",
+      "field": "native/N06-field.png",
+      "overlay": "native/N06-overlay.png",
+      "svg": "native/N06.svg"
+    },
+    {
+      "id": "N07",
+      "name": "Железная цепь",
+      "description": "Стальные звенья и тяжёлое остриё",
+      "motion_proposal": "Один блик проходит по металлу",
+      "source": "native-ui-primitives",
+      "field": "native/N07-field.png",
+      "overlay": "native/N07-overlay.png",
+      "svg": "native/N07.svg"
+    },
+    {
+      "id": "N08",
+      "name": "Светлячки",
+      "description": "Янтарные огоньки и ясный наконечник",
+      "motion_proposal": "Мягкая волна без вспышек",
+      "source": "native-ui-primitives",
+      "field": "native/N08-field.png",
+      "overlay": "native/N08-overlay.png",
+      "svg": "native/N08.svg"
+    },
+    {
+      "id": "N09",
+      "name": "Двойной контур",
+      "description": "Две направляющие, полая стрелка",
+      "motion_proposal": "Световой импульс между линиями",
+      "source": "native-ui-primitives",
+      "field": "native/N09-field.png",
+      "overlay": "native/N09-overlay.png",
+      "svg": "native/N09.svg"
+    },
+    {
+      "id": "N10",
+      "name": "Походное знамя",
+      "description": "Бордовая лента с золотым кантом",
+      "motion_proposal": "Едва заметная волна по канту",
+      "source": "native-ui-primitives",
+      "field": "native/N10-field.png",
+      "overlay": "native/N10-overlay.png",
+      "svg": "native/N10.svg"
+    }
+  ]
+}

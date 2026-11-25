@@ -1,0 +1,519 @@
+{
+  "provider": "PixelLab API v2",
+  "model": "Pixen image edit",
+  "status": "unintegrated static concepts",
+  "selected_file": "PLxx/refined.png",
+  "reference_transform": {
+    "source": "../native/Nxx-overlay.png",
+    "crop_box_xyxy": [
+      295,
+      375,
+      670,
+      520
+    ],
+    "crop_dimensions": [
+      375,
+      145
+    ],
+    "resize_to": [
+      248,
+      96
+    ],
+    "resampling": "LANCZOS",
+    "padding": false,
+    "output_placement_recommended": {
+      "x": 295,
+      "y": 375,
+      "width": 375,
+      "height": 145,
+      "resampling": "nearest-neighbor"
+    }
+  },
+  "selected": [
+    {
+      "id": "PL01",
+      "file": "PL01/refined.png",
+      "description": "Redraw this as a thin ivory-white tactical route line with a narrow dark outline. Preserve the exact bent path and arrowhead. No other marks. Transparent background.",
+      "job_id": "a6011a9c-3bc3-4fa0-a25c-0eeb73f44de6",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "4b5d5939c3d911e82f8a78dc8e6716aac7b70211ec493df782019797bec2ea64",
+      "dimensions": [
+        248,
+        96
+      ],
+      "mode": "RGBA",
+      "alpha": {
+        "fully_transparent_pixels": 22550,
+        "partial_alpha_pixels": 0,
+        "fully_opaque_pixels": 1258,
+        "bbox_alpha_gt_0": [
+          14,
+          14,
+          235,
+          84
+        ]
+      },
+      "request_file": "PL01/refined-request.json",
+      "receipt_file": "PL01/refined-receipt.json",
+      "source_reference": "reference-PL01.png"
+    },
+    {
+      "id": "PL02",
+      "file": "PL02/refined.png",
+      "description": "Redraw this single bent UI arrow as compact repeated warm-gold chevrons, with a distinct larger gold arrowhead. Preserve the exact route shape, bend, direction, and endpoint. No other marks or scenery. Transparent background.",
+      "job_id": "2b362dc1-83e3-41de-acc7-e574d5f7632c",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "362f1fafeb2911db6adcac1e8675e7dcb111b69b9d51ccd3fc901d7d6a9b9b89",
+      "dimensions": [
+        248,
+        96
+      ],
+      "mode": "RGBA",
+      "alpha": {
+        "fully_transparent_pixels": 22784,
+        "partial_alpha_pixels": 0,
+        "fully_opaque_pixels": 1024,
+        "bbox_alpha_gt_0": [
+          22,
+          18,
+          237,
+          84
+        ]
+      },
+      "request_file": "PL02/refined-request.json",
+      "receipt_file": "PL02/refined-receipt.json",
+      "source_reference": "reference-PL02.png"
+    },
+    {
+      "id": "PL03",
+      "file": "PL03/refined.png",
+      "description": "Redraw this single bent UI arrow as alternating ivory boot footprints followed by a clearly visible ivory arrowhead. Preserve the exact route shape, bend, direction, and endpoint. No other marks or scenery. Transparent background.",
+      "job_id": "ac63acfb-6684-4878-bf90-ac677c5fd581",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "18e8e65aa1d5b2c1a3a29abb02422e244c65093509c1187cebd7cfe0c409aece",
+      "dimensions": [
+        248,
+        96
+      ],
+      "mode": "RGBA",
+      "alpha": {
+        "fully_transparent_pixels": 22964,
+        "partial_alpha_pixels": 0,
+        "fully_opaque_pixels": 844,
+        "bbox_alpha_gt_0": [
+          23,
+          17,
+          234,
+          81
+        ]
+      },
+      "request_file": "PL03/refined-request.json",
+      "receipt_file": "PL03/refined-receipt.json",
+      "source_reference": "reference-PL03.png"
+    },
+    {
+      "id": "PL04",
+      "file": "PL04/refined.png",
+      "description": "Redraw this single bent UI arrow as small separated cyan rune-stone marks and a clearly visible cyan arrowhead. Preserve the exact route shape, bend, direction, and endpoint. No other marks or scenery. Transparent background.",
+      "job_id": "c982bc4d-93bd-469d-b857-370aba8e57aa",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "86d8145b96f62e59e2e7c9017599dbceb89602490c219426d00a993bc45abca6",
+      "dimensions": [
+        248,
+        96
+      ],
+      "mode": "RGBA",
+      "alpha": {
+        "fully_transparent_pixels": 22332,
+        "partial_alpha_pixels": 0,
+        "fully_opaque_pixels": 1476,
+        "bbox_alpha_gt_0": [
+          15,
+          16,
+          233,
+          87
+        ]
+      },
+      "request_file": "PL04/refined-request.json",
+      "receipt_file": "PL04/refined-receipt.json",
+      "source_reference": "reference-PL04.png"
+    },
+    {
+      "id": "PL05",
+      "file": "PL05/refined.png",
+      "description": "Redraw this single bent UI arrow as flowing turquoise ribbon made from crisp separated short pixel segments and a clear arrowhead. Preserve the exact route shape, bend, direction, and endpoint. No other marks or scenery. Transparent background.",
+      "job_id": "28a4ba0c-8062-4195-8151-5ba07b0b361b",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "4b52736bbfa4f7e929ef41f9194b2bc4c545b44abd6b8e7d56e3748c0e611e35",
+      "dimensions": [
+        248,
+        96
+      ],
+      "mode": "RGBA",
+      "alpha": {
+        "fully_transparent_pixels": 21496,
+        "partial_alpha_pixels": 0,
+        "fully_opaque_pixels": 2312,
+        "bbox_alpha_gt_0": [
+          13,
+          13,
+          234,
+          85
+        ]
+      },
+      "request_file": "PL05/refined-request.json",
+      "receipt_file": "PL05/refined-receipt.json",
+      "source_reference": "reference-PL05.png"
+    },
+    {
+      "id": "PL06",
+      "file": "PL06/refined.png",
+      "description": "Redraw this single bent UI arrow as pale parchment-ink dotted trail with a distinct ink arrowhead. Preserve the exact route shape, bend, direction, and endpoint. No other marks or scenery. Transparent background.",
+      "job_id": "89bae5de-fb22-4417-b0ff-6c711f542544",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "fe23c8261e3c65fb7429162ff4005962dffcdbc28be700279cf56bf80e0c64ad",
+      "dimensions": [
+        248,
+        96
+      ],
+      "mode": "RGBA",
+      "alpha": {
+        "fully_transparent_pixels": 22916,
+        "partial_alpha_pixels": 0,
+        "fully_opaque_pixels": 892,
+        "bbox_alpha_gt_0": [
+          13,
+          13,
+          245,
+          84
+        ]
+      },
+      "request_file": "PL06/refined-request.json",
+      "receipt_file": "PL06/refined-receipt.json",
+      "source_reference": "reference-PL06.png"
+    },
+    {
+      "id": "PL07",
+      "file": "PL07/refined.png",
+      "description": "Redraw this single bent UI arrow as small iron chain links with silver highlights ending in a clear silver arrowhead. Preserve the exact route shape, bend, direction, and endpoint. No other marks or scenery. Transparent background.",
+      "job_id": "35b4ff73-985a-47b5-8f09-a2ce7e286c32",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "2086de7d96e4904fcc89d1ea98193e302a04506e372a98ca93fbc1dfd5be40db",
+      "dimensions": [
+        248,
+        96
+      ],
+      "mode": "RGBA",
+      "alpha": {
+        "fully_transparent_pixels": 21859,
+        "partial_alpha_pixels": 0,
+        "fully_opaque_pixels": 1949,
+        "bbox_alpha_gt_0": [
+          18,
+          16,
+          234,
+          85
+        ]
+      },
+      "request_file": "PL07/refined-request.json",
+      "receipt_file": "PL07/refined-receipt.json",
+      "source_reference": "reference-PL07.png"
+    },
+    {
+      "id": "PL08",
+      "file": "PL08/refined.png",
+      "description": "Redraw this single bent UI arrow as separated warm amber beads ending in a larger clear amber arrowhead. Preserve the exact route shape, bend, direction, and endpoint. No other marks or scenery. Transparent background.",
+      "job_id": "535eeab4-6319-461f-9f1b-03b95c2afe5c",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "5d525d26ac26d8ed0fdb13bb292ca66ec24c21afebca8af1b8d11027c390d1b3",
+      "dimensions": [
+        248,
+        96
+      ],
+      "mode": "RGBA",
+      "alpha": {
+        "fully_transparent_pixels": 22602,
+        "partial_alpha_pixels": 0,
+        "fully_opaque_pixels": 1206,
+        "bbox_alpha_gt_0": [
+          15,
+          16,
+          234,
+          83
+        ]
+      },
+      "request_file": "PL08/refined-request.json",
+      "receipt_file": "PL08/refined-receipt.json",
+      "source_reference": "reference-PL08.png"
+    },
+    {
+      "id": "PL09",
+      "file": "PL09/refined.png",
+      "description": "Redraw this single bent UI arrow as two slim parallel ivory rails ending in a hollow outlined ivory arrowhead. Preserve the exact route shape, bend, direction, and endpoint. No other marks or scenery. Transparent background.",
+      "job_id": "9a30042a-6c71-454f-a743-cead45acada3",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "6bf40c6f53af2364bf19febccaeba2bd3b2f256b64e8a663298e81af1afa1195",
+      "dimensions": [
+        248,
+        96
+      ],
+      "mode": "RGBA",
+      "alpha": {
+        "fully_transparent_pixels": 21860,
+        "partial_alpha_pixels": 0,
+        "fully_opaque_pixels": 1948,
+        "bbox_alpha_gt_0": [
+          14,
+          14,
+          233,
+          84
+        ]
+      },
+      "request_file": "PL09/refined-request.json",
+      "receipt_file": "PL09/refined-receipt.json",
+      "source_reference": "reference-PL09.png"
+    },
+    {
+      "id": "PL10",
+      "file": "PL10/refined.png",
+      "description": "Redraw this single bent UI arrow as narrow red woven banner strip with gold edging ending in a clear red-and-gold arrowhead. Preserve the exact route shape, bend, direction, and endpoint. No other marks or scenery. Transparent background.",
+      "job_id": "276e3634-4087-472b-9a55-fe5d66a61c82",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "aa099cc4a626c8d661c15245a76a4b775250f34f07e66a823a20a3c3dd714729",
+      "dimensions": [
+        248,
+        96
+      ],
+      "mode": "RGBA",
+      "alpha": {
+        "fully_transparent_pixels": 21448,
+        "partial_alpha_pixels": 0,
+        "fully_opaque_pixels": 2360,
+        "bbox_alpha_gt_0": [
+          13,
+          12,
+          233,
+          85
+        ]
+      },
+      "request_file": "PL10/refined-request.json",
+      "receipt_file": "PL10/refined-receipt.json",
+      "source_reference": "reference-PL10.png"
+    }
+  ],
+  "initial_drafts": [
+    {
+      "id": "PL01",
+      "file": "PL01/image.png",
+      "request_file": "PL01/request.json",
+      "receipt_file": "PL01/response.json",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "0f036ea4d24191e0894c070bb396c4dd0858f5fe1472ddede79846d0b24a5d57",
+      "dimensions": [
+        200,
+        200
+      ],
+      "status": "first-pass draft; parent review found most did not read as arrows"
+    },
+    {
+      "id": "PL02",
+      "file": "PL02/image.png",
+      "request_file": "PL02/request.json",
+      "receipt_file": "PL02/response.json",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "d7edc7bbea1b93613836ac47aa8dec2d91b7638c25700fab4531486f1237db7a",
+      "dimensions": [
+        200,
+        200
+      ],
+      "status": "first-pass draft; parent review found most did not read as arrows"
+    },
+    {
+      "id": "PL03",
+      "file": "PL03/image.png",
+      "request_file": "PL03/request.json",
+      "receipt_file": "PL03/response.json",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "496804ba93e637ece80cff33ad68008107945849ecc4ebb4f45f409985b47755",
+      "dimensions": [
+        200,
+        200
+      ],
+      "status": "first-pass draft; parent review found most did not read as arrows"
+    },
+    {
+      "id": "PL04",
+      "file": "PL04/image.png",
+      "request_file": "PL04/request.json",
+      "receipt_file": "PL04/response.json",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "b7619489d60cd3a98b19b9e3998a57764d41f8b98a699df77900f31e7bc45943",
+      "dimensions": [
+        200,
+        200
+      ],
+      "status": "first-pass draft; parent review found most did not read as arrows"
+    },
+    {
+      "id": "PL05",
+      "file": "PL05/image.png",
+      "request_file": "PL05/request.json",
+      "receipt_file": "PL05/response.json",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "5168daec1dfbc2996a116c544e2b2fb8701eacc9512095210af3fb277e4174d1",
+      "dimensions": [
+        200,
+        200
+      ],
+      "status": "first-pass draft; parent review found most did not read as arrows"
+    },
+    {
+      "id": "PL06",
+      "file": "PL06/image.png",
+      "request_file": "PL06/request.json",
+      "receipt_file": "PL06/response.json",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "0079e4d2d0795139e24296b439ad37e47151e33bf462b49df88da0f561099f82",
+      "dimensions": [
+        200,
+        200
+      ],
+      "status": "first-pass draft; parent review found most did not read as arrows"
+    },
+    {
+      "id": "PL07",
+      "file": "PL07/image.png",
+      "request_file": "PL07/request.json",
+      "receipt_file": "PL07/response.json",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "ffeaad07803a61f79e0d33286466a60f380143b1fe8ba2dda3f08114337af14d",
+      "dimensions": [
+        200,
+        200
+      ],
+      "status": "first-pass draft; parent review found most did not read as arrows"
+    },
+    {
+      "id": "PL08",
+      "file": "PL08/image.png",
+      "request_file": "PL08/request.json",
+      "receipt_file": "PL08/response.json",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "fc1da8cf8d6664f4d1a4a138ef7f5f6f04d80926253bd90b70ea1502f12f77a9",
+      "dimensions": [
+        200,
+        200
+      ],
+      "status": "first-pass draft; parent review found most did not read as arrows"
+    },
+    {
+      "id": "PL09",
+      "file": "PL09/image.png",
+      "request_file": "PL09/request.json",
+      "receipt_file": "PL09/response.json",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "961329678b1088ea3cb2e809d0ca445e20845587b82aa077c6a6ae3a78fa8fcc",
+      "dimensions": [
+        200,
+        200
+      ],
+      "status": "first-pass draft; parent review found most did not read as arrows"
+    },
+    {
+      "id": "PL10",
+      "file": "PL10/image.png",
+      "request_file": "PL10/request.json",
+      "receipt_file": "PL10/response.json",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "2a1cac8b536ada324e8af5e1d242234de8bbbca24d2b903f3def4e8b8e22897b",
+      "dimensions": [
+        200,
+        200
+      ],
+      "status": "first-pass draft; parent review found most did not read as arrows"
+    }
+  ],
+  "discarded_trials": [
+    {
+      "id": "PL01",
+      "file": "PL01/refined-discarded-gold.png",
+      "receipt_file": "PL01/refined-discarded-gold-receipt.json",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "sha256": "188875ce0489f092026215663d2a2e8873915176b7800412695f656e720ab736",
+      "dimensions": [
+        248,
+        96
+      ],
+      "reason": "clean geometry but wrong requested color; retained as discarded test"
+    }
+  ],
+  "totals": {
+    "initial_pixflux_generations": 10.0,
+    "selected_pixen_edit_generations": 10.0,
+    "discarded_pixen_edit_generations": 1.0,
+    "http_429_rejections": 1
+  }
+}

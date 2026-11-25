@@ -1,0 +1,5 @@
+{
+  "first_corrected_post": "HTTP 429 Too Many Requests",
+  "retry_after_header": "not captured by initial runner",
+  "action": "waited 60 seconds then retried identical request; accepted as job a6011a9c-3bc3-4fa0-a25c-0eeb73f44de6"
+}

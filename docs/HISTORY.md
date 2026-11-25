@@ -1,5 +1,16 @@
 # История и свидетельства проверок
 
+## Десять стилей стрелки перемещения — 2026-11-25
+
+По U [пакет сравнения](art/movement-arrow-styles-20261125/README.md):10 native
+UI-макетов и10 выбранных PixelLab-правок на одном GPU-поле; отдельное исследование
+Into the Breach по игровому GIF. Анимация описана как возможность, показ статичный.
+PixelLab21 генерация с промежуточными пробами; исходники/receipts сохранены.
+PNG composition/alpha/SVG/hash/links/Python PASS; два независимых визуальных
+ревью APPROVE. Browser/Godot/full/core/F5/DPI/performance не запускались.
+Выбор U открыт, runtime/игровые ассеты не менялись; без push.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261125-4.md).
+
 ## Движение насыщенных персонажей на поле — 2026-11-25
 
 По U [9 полевых анимационных сцен](art/original-reference-motion-field-20261125/README.md)

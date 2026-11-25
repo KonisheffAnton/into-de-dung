@@ -1,0 +1,125 @@
+{
+  "native": [
+    {
+      "id": "N01",
+      "exact_composition": true,
+      "outside_overlay_unchanged": true,
+      "svg_xml": true
+    },
+    {
+      "id": "N02",
+      "exact_composition": true,
+      "outside_overlay_unchanged": true,
+      "svg_xml": true
+    },
+    {
+      "id": "N03",
+      "exact_composition": true,
+      "outside_overlay_unchanged": true,
+      "svg_xml": true
+    },
+    {
+      "id": "N04",
+      "exact_composition": true,
+      "outside_overlay_unchanged": true,
+      "svg_xml": true
+    },
+    {
+      "id": "N05",
+      "exact_composition": true,
+      "outside_overlay_unchanged": true,
+      "svg_xml": true
+    },
+    {
+      "id": "N06",
+      "exact_composition": true,
+      "outside_overlay_unchanged": true,
+      "svg_xml": true
+    },
+    {
+      "id": "N07",
+      "exact_composition": true,
+      "outside_overlay_unchanged": true,
+      "svg_xml": true
+    },
+    {
+      "id": "N08",
+      "exact_composition": true,
+      "outside_overlay_unchanged": true,
+      "svg_xml": true
+    },
+    {
+      "id": "N09",
+      "exact_composition": true,
+      "outside_overlay_unchanged": true,
+      "svg_xml": true
+    },
+    {
+      "id": "N10",
+      "exact_composition": true,
+      "outside_overlay_unchanged": true,
+      "svg_xml": true
+    }
+  ],
+  "distinct_native_overlays": 10,
+  "local_html_links": 64,
+  "missing_links": [],
+  "provider_images": [
+    {
+      "id": "PL01",
+      "file": "pixellab\\PL01\\refined.png",
+      "sha256": "4b5d5939c3d911e82f8a78dc8e6716aac7b70211ec493df782019797bec2ea64"
+    },
+    {
+      "id": "PL02",
+      "file": "pixellab\\PL02\\refined.png",
+      "sha256": "362f1fafeb2911db6adcac1e8675e7dcb111b69b9d51ccd3fc901d7d6a9b9b89"
+    },
+    {
+      "id": "PL03",
+      "file": "pixellab\\PL03\\refined.png",
+      "sha256": "18e8e65aa1d5b2c1a3a29abb02422e244c65093509c1187cebd7cfe0c409aece"
+    },
+    {
+      "id": "PL04",
+      "file": "pixellab\\PL04\\refined.png",
+      "sha256": "86d8145b96f62e59e2e7c9017599dbceb89602490c219426d00a993bc45abca6"
+    },
+    {
+      "id": "PL05",
+      "file": "pixellab\\PL05\\refined.png",
+      "sha256": "4b52736bbfa4f7e929ef41f9194b2bc4c545b44abd6b8e7d56e3748c0e611e35"
+    },
+    {
+      "id": "PL06",
+      "file": "pixellab\\PL06\\refined.png",
+      "sha256": "fe23c8261e3c65fb7429162ff4005962dffcdbc28be700279cf56bf80e0c64ad"
+    },
+    {
+      "id": "PL07",
+      "file": "pixellab\\PL07\\refined.png",
+      "sha256": "2086de7d96e4904fcc89d1ea98193e302a04506e372a98ca93fbc1dfd5be40db"
+    },
+    {
+      "id": "PL08",
+      "file": "pixellab\\PL08\\refined.png",
+      "sha256": "5d525d26ac26d8ed0fdb13bb292ca66ec24c21afebca8af1b8d11027c390d1b3"
+    },
+    {
+      "id": "PL09",
+      "file": "pixellab\\PL09\\refined.png",
+      "sha256": "6bf40c6f53af2364bf19febccaeba2bd3b2f256b64e8a663298e81af1afa1195"
+    },
+    {
+      "id": "PL10",
+      "file": "pixellab\\PL10\\refined.png",
+      "sha256": "aa099cc4a626c8d661c15245a76a4b775250f34f07e66a823a20a3c3dd714729"
+    }
+  ],
+  "visual_review_native": "APPROVE; all10, detailed N03/N04/N07/N10; ITB study included",
+  "runtime_changed_by_this_task": false,
+  "godot_tests": "not run; static artifact study",
+  "acceptance": "user selection remains open",
+  "visual_review_provider_gallery": "APPROVE; all10; detailed PL04/PL07/PL09/PL10; HTML links and composite mapping reviewed",
+  "browser_qa": "not performed"
+}
