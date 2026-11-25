@@ -1,0 +1,12 @@
+{
+  "id": "H03",
+  "slug": "mercenaries-hire",
+  "references": [
+    "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H03-mercenaries-hire.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Make only the requested visual/text corrections to image1. Preserve its 1672x941 composition, solid thick E01 frames, large Cyrillic typography, colors, spacing and all unrelated artwork. One complete screen output, no comparison/caption. Correct only candidate text and ordering of the two subtabs. The selected armored shieldbearer candidate is NEW, so rename every occurrence of 'Роланд' to 'Гаррик', keep Щитоносец and level1. Candidate Эйлин class must be 'Лучница' (replace Следопыт); candidate Селена class 'Маг' (replace Жрица); candidate Кейл class 'Разбойник' (replace Плут). Keep candidate images unchanged, two differently styled mage candidates are both Маг. Keep top main tab Наёмники selected. The internal subtabs should have 'Мои герои' on the LEFT inactive and 'Найм' on the RIGHT active, matching the owned roster screen. Keep large green 'Нанять бесплатно', no hire price. Nothing else changes.",
+  "provider": "OpenAI imagegen built-in edit",
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-ab9ee524-28af-4609-b54f-33fbad5b2881.png",
+  "file": "H03-mercenaries-hire-v2.png",
+  "output_hint": "Generated images are saved to D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458 as D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-ab9ee524-28af-4609-b54f-33fbad5b2881.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

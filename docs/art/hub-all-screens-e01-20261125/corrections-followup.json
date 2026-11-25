@@ -1,0 +1,31 @@
+[
+  {
+    "id": "H09",
+    "slug": "expedition-service",
+    "version": 2,
+    "references": [
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H09-expedition-service.png",
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H08-expedition-route.png"
+    ],
+    "prompt": "Use case: precise-object-edit. Correct image1, retaining its heavy E01 frames, large Cyrillic, service panels, camp scene, positions and all other artwork. Image2 is reference ONLY for expedition top navigation. Replace the four hub tabs across top of image1 with the same three-section header as image2: long burgundy title 'ПОХОД · пройдено 3/7 · добыча 160 золота', then charcoal 'Отряд' and 'Колода'. Remove the now-duplicate title strip beneath header and show unobtrusive existing sky there; do not shift any main panels. This screen is in the expedition, no Наёмники or Кузнец navigation. In left party HP text only, correct Лира24/24 to24/28, Элвин20/20 to20/30, Кай16/22 to16/28. Adjust the red bars to corresponding partial fills. Keep Бран18/30, all armor values, right healing18/30→30/30 and repair3/8→8/8, buttons and typography unchanged. One full screen, no captions."
+  },
+  {
+    "id": "H10",
+    "slug": "expedition-return",
+    "version": 2,
+    "references": [
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H10-expedition-return.png",
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H08-expedition-route.png"
+    ],
+    "prompt": "Use case: precise-object-edit. Correct ONLY expedition navigation of image1, preserving all lower camp/party/map/loot panels, full typography and solid thick E01 frames. Use image2 only as header reference. Replace image1's four hub tabs with same three-section header as image2: wide burgundy 'ПОХОД · пройдено 4/7 · добыча 240 золота', then charcoal 'Отряд' and 'Колода'. Remove the duplicate count strip beneath the header and fill with existing sky backdrop; do not move the lower panels or alter route map. No Наёмники/Кузнец nav inside expedition. Keep Продолжить поход, Вернуться в хаб, save-loot note, 4/7 progress and240 gold exactly. One complete16:9 screen, no captions."
+  },
+  {
+    "id": "H04",
+    "slug": "hero-development",
+    "version": 3,
+    "references": [
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H04-hero-development-v2.png"
+    ],
+    "prompt": "Use case: precise-object-edit. Change only the five '+' controls in this hero development window to clearly DISABLED appearance, since Свободные очки:0. Each of the five plus buttons becomes muted charcoal-gray with subdued gray plus, no green fill or golden active shine. Leave minus controls, green Apply button, Cancel, all texts/values/layout, large type and heavy E01 frames unchanged. Keep Свободные очки:0 and В распределении:2. No other additions, no remake of the screen. One full image same composition."
+  }
+]

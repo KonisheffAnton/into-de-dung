@@ -1,0 +1,410 @@
+{
+  "decision": "Thin-frame variant rejected; previous solid E01 used as style anchor. Art only, no implementation.",
+  "selected": [
+    {
+      "id": "H01",
+      "name": "Поход — главный экран",
+      "file": "H01-expedition-hub.png",
+      "sha256": "296cc77916683250436d0b9b492db054ffca7512ed88850ba7f4236638e516e4",
+      "preview": "previews\\H01.webp",
+      "preview_sha256": "bd1f2b5913c83903891fc1411e325e4f07a448e006106e73051325a369561756"
+    },
+    {
+      "id": "H02",
+      "name": "Наёмники — мои герои",
+      "file": "H02-mercenaries-owned-v2.png",
+      "sha256": "40963985a9f599a573ff17aae09dca41d8f3566ae9d22e59818f8c6233ebd229",
+      "preview": "previews\\H02.webp",
+      "preview_sha256": "36a40e07184ee2c781d4fd33c5402954fc7b17c7b534f01e56f181f6ba34fc0c"
+    },
+    {
+      "id": "H03",
+      "name": "Наёмники — найм",
+      "file": "H03-mercenaries-hire-v2.png",
+      "sha256": "f65522621dbe044b27db695d40457d197921fc66fa257ce970a95090212bd096",
+      "preview": "previews\\H03.webp",
+      "preview_sha256": "0fba8e9848f6e32800ec936b4a141a93ced3975be231fd4d2838f5ab6e201986"
+    },
+    {
+      "id": "H04",
+      "name": "Развитие героя",
+      "file": "H04-hero-development-v3.png",
+      "sha256": "77357196aeecef5f15f661f4ffb36af5a516427b39b11bfe04500b196363172a",
+      "preview": "previews\\H04.webp",
+      "preview_sha256": "4ad9cc16cd0c1f8d58ae069d564df9259c4d9802a39163ae6972559261dba982"
+    },
+    {
+      "id": "H05",
+      "name": "Кузнец — снаряжение",
+      "file": "H05-blacksmith-equipment-v2.png",
+      "sha256": "cc43354f0965fe8717196d2ce68bee2aac7b9a0785dd060ce9d950058c105d2a",
+      "preview": "previews\\H05.webp",
+      "preview_sha256": "24113559ff9db46d2d5d9193e68da98bcf3779a3f7657c02e7f8a4e6096c01d1"
+    },
+    {
+      "id": "H06",
+      "name": "Колода мага",
+      "file": "H06-mage-deck-v2.png",
+      "sha256": "a66fa8b66dfa834ebcf3fde6256496caa0dda7cb0acbafa4d998b270dc355295",
+      "preview": "previews\\H06.webp",
+      "preview_sha256": "c3ec05f5cb34f4918749418befe8566783e3134e7edae82b67422cf7b3a1801f"
+    },
+    {
+      "id": "H07",
+      "name": "Выбор героя в отряд",
+      "file": "H07-party-hero-picker-v2.png",
+      "sha256": "72264983ee9e20335469eceabcb08c3af68b7c35ce1df44d6a084e201fc279a2",
+      "preview": "previews\\H07.webp",
+      "preview_sha256": "24334440f9b8372fb5d9989b4019254f637c32c873206e05e9a70164bd7cb831"
+    },
+    {
+      "id": "H08",
+      "name": "Маршрут и подготовка",
+      "file": "H08-expedition-route.png",
+      "sha256": "ded7d868f4bc47f848fba6001c41bd599d7c38600be81ecd1bbcc0285cdcdd81",
+      "preview": "previews\\H08.webp",
+      "preview_sha256": "8e788fd9d168fecda7cace263efbc5cb1a98291f4e7a7f14018882c3c74e693f"
+    },
+    {
+      "id": "H09",
+      "name": "Привал — лечение и ремонт",
+      "file": "H09-expedition-service-v2.png",
+      "sha256": "86179c65bbcc8bb7a643810485a108acf07ed652d9969bf571e9a72d8f19c9fc",
+      "preview": "previews\\H09.webp",
+      "preview_sha256": "07ea72c2c65c6b87fe30d86b63e8edd00decd71130dc2f1df8d48712cc679b28"
+    },
+    {
+      "id": "H10",
+      "name": "Лагерь — возвращение",
+      "file": "H10-expedition-return-v2.png",
+      "sha256": "42f1e47a9331ef7a8316119887663829ff39cfb3d85ca3168804f7482edfc45f",
+      "preview": "previews\\H10.webp",
+      "preview_sha256": "d94aa3887d6d3cd99c6a11d5f56ebf17e91958497c719316a570400848e54175"
+    },
+    {
+      "id": "H11",
+      "name": "Награда — артефакт",
+      "file": "H11-reward-artifact.png",
+      "sha256": "99582695f58b915e238283f1a21efde489e26b4d55f9ccb086f367517e3bdd75",
+      "preview": "previews\\H11.webp",
+      "preview_sha256": "911bab3f8dc5d255a934bb8d1b4425a358ac4213cfd494a6773d305105a10765"
+    },
+    {
+      "id": "H12",
+      "name": "Награда — карта",
+      "file": "H12-reward-card.png",
+      "sha256": "02ebcc78a419ae2c4ed8d2b1f5ad339f125c82a41481ccdf15cd107582fd68e9",
+      "preview": "previews\\H12.webp",
+      "preview_sha256": "94448acfe0841a96a0e63e204e79f533d563691d543a6c3868a9c6ed6c803f6f"
+    },
+    {
+      "id": "H13",
+      "name": "Окно ошибки сохранения",
+      "file": "H13-save-error-v2.png",
+      "sha256": "62fc165920caebe65bbfa01e83c5f9982f1ec82d592a9b913f0eca927729a5e5",
+      "preview": "previews\\H13.webp",
+      "preview_sha256": "cd91cc2c7027bdd9e1ef0af025285ed561e6f5922060c24520769ca013e94127"
+    }
+  ],
+  "raw": [
+    {
+      "file": "H01-expedition-hub.png",
+      "sha256": "296cc77916683250436d0b9b492db054ffca7512ed88850ba7f4236638e516e4",
+      "size": [
+        1672,
+        941
+      ],
+      "receipt": "receipts\\H01.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/development/E01-expedition.png": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43",
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/reference/user-original.png": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      }
+    },
+    {
+      "file": "H02-mercenaries-owned-v2.png",
+      "sha256": "40963985a9f599a573ff17aae09dca41d8f3566ae9d22e59818f8c6233ebd229",
+      "size": [
+        1671,
+        941
+      ],
+      "receipt": "receipts\\H02-v2.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H02-mercenaries-owned.png": "6be5d08891d594ba4c812cc26536da9baa643158dbb792af9b567e73f2f28b46"
+      }
+    },
+    {
+      "file": "H02-mercenaries-owned.png",
+      "sha256": "6be5d08891d594ba4c812cc26536da9baa643158dbb792af9b567e73f2f28b46",
+      "size": [
+        1672,
+        941
+      ],
+      "receipt": "receipts\\H02.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/development/E01-expedition.png": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43",
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/reference/user-original.png": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      }
+    },
+    {
+      "file": "H03-mercenaries-hire-v2.png",
+      "sha256": "f65522621dbe044b27db695d40457d197921fc66fa257ce970a95090212bd096",
+      "size": [
+        1671,
+        941
+      ],
+      "receipt": "receipts\\H03-v2.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H03-mercenaries-hire.png": "4289bc7fea2578f47b9d0bb6ef373b627dfbbc952b8e0023cb26b68f6432686a"
+      }
+    },
+    {
+      "file": "H03-mercenaries-hire.png",
+      "sha256": "4289bc7fea2578f47b9d0bb6ef373b627dfbbc952b8e0023cb26b68f6432686a",
+      "size": [
+        1672,
+        941
+      ],
+      "receipt": "receipts\\H03.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/development/E01-expedition.png": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43",
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/reference/user-original.png": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      }
+    },
+    {
+      "file": "H04-hero-development-v2.png",
+      "sha256": "5f8a5f5d35f8464878481e482d19cff500ac9e4ed3e418b89cef9de45eb74191",
+      "size": [
+        1672,
+        941
+      ],
+      "receipt": "receipts\\H04-v2.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H04-hero-development.png": "c503b7bfde7f0b1ddaeaaee2cfead1405500eace2e68d70b093a79911143c1a2"
+      }
+    },
+    {
+      "file": "H04-hero-development-v3.png",
+      "sha256": "77357196aeecef5f15f661f4ffb36af5a516427b39b11bfe04500b196363172a",
+      "size": [
+        1672,
+        941
+      ],
+      "receipt": "receipts\\H04-v3.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H04-hero-development-v2.png": "5f8a5f5d35f8464878481e482d19cff500ac9e4ed3e418b89cef9de45eb74191"
+      }
+    },
+    {
+      "file": "H04-hero-development.png",
+      "sha256": "c503b7bfde7f0b1ddaeaaee2cfead1405500eace2e68d70b093a79911143c1a2",
+      "size": [
+        1672,
+        941
+      ],
+      "receipt": "receipts\\H04.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/development/E01-expedition.png": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43",
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/reference/user-original.png": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      }
+    },
+    {
+      "file": "H05-blacksmith-equipment-v2.png",
+      "sha256": "cc43354f0965fe8717196d2ce68bee2aac7b9a0785dd060ce9d950058c105d2a",
+      "size": [
+        1672,
+        941
+      ],
+      "receipt": "receipts\\H05-v2.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H05-blacksmith-equipment.png": "d5ed4694cd27957635ebb3c70ed7a9b419feb177fb132a2741db087ccbb14581"
+      }
+    },
+    {
+      "file": "H05-blacksmith-equipment.png",
+      "sha256": "d5ed4694cd27957635ebb3c70ed7a9b419feb177fb132a2741db087ccbb14581",
+      "size": [
+        1672,
+        941
+      ],
+      "receipt": "receipts\\H05.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/development/E01-expedition.png": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43",
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/reference/user-original.png": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      }
+    },
+    {
+      "file": "H06-mage-deck-v2.png",
+      "sha256": "a66fa8b66dfa834ebcf3fde6256496caa0dda7cb0acbafa4d998b270dc355295",
+      "size": [
+        1671,
+        941
+      ],
+      "receipt": "receipts\\H06-v2.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H06-mage-deck.png": "fa9df0a20f9e45f5e1e550581787dd9a9a6e277caf500b50ceff94a134c66c90"
+      }
+    },
+    {
+      "file": "H06-mage-deck.png",
+      "sha256": "fa9df0a20f9e45f5e1e550581787dd9a9a6e277caf500b50ceff94a134c66c90",
+      "size": [
+        1672,
+        941
+      ],
+      "receipt": "receipts\\H06.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/development/E01-expedition.png": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43",
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/reference/user-original.png": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      }
+    },
+    {
+      "file": "H07-party-hero-picker-v2.png",
+      "sha256": "72264983ee9e20335469eceabcb08c3af68b7c35ce1df44d6a084e201fc279a2",
+      "size": [
+        1671,
+        941
+      ],
+      "receipt": "receipts\\H07-v2.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H07-party-hero-picker.png": "f8f0aeca30cbd32bf7f22cc516ce9bc7152e9cc797523381e541ae1513aad039",
+        "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H01-expedition-hub.png": "296cc77916683250436d0b9b492db054ffca7512ed88850ba7f4236638e516e4"
+      }
+    },
+    {
+      "file": "H07-party-hero-picker.png",
+      "sha256": "f8f0aeca30cbd32bf7f22cc516ce9bc7152e9cc797523381e541ae1513aad039",
+      "size": [
+        1672,
+        941
+      ],
+      "receipt": "receipts\\H07.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/development/E01-expedition.png": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43",
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/reference/user-original.png": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      }
+    },
+    {
+      "file": "H08-expedition-route.png",
+      "sha256": "ded7d868f4bc47f848fba6001c41bd599d7c38600be81ecd1bbcc0285cdcdd81",
+      "size": [
+        1672,
+        941
+      ],
+      "receipt": "receipts\\H08.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/development/E01-expedition.png": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43",
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/reference/user-original.png": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      }
+    },
+    {
+      "file": "H09-expedition-service-v2.png",
+      "sha256": "86179c65bbcc8bb7a643810485a108acf07ed652d9969bf571e9a72d8f19c9fc",
+      "size": [
+        1671,
+        941
+      ],
+      "receipt": "receipts\\H09-v2.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H09-expedition-service.png": "c3f2135138d92d034173b58d913b07da3994d8bc407deb294b85791e798cf063",
+        "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H08-expedition-route.png": "ded7d868f4bc47f848fba6001c41bd599d7c38600be81ecd1bbcc0285cdcdd81"
+      }
+    },
+    {
+      "file": "H09-expedition-service.png",
+      "sha256": "c3f2135138d92d034173b58d913b07da3994d8bc407deb294b85791e798cf063",
+      "size": [
+        1672,
+        941
+      ],
+      "receipt": "receipts\\H09.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/development/E01-expedition.png": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43",
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/reference/user-original.png": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      }
+    },
+    {
+      "file": "H10-expedition-return-v2.png",
+      "sha256": "42f1e47a9331ef7a8316119887663829ff39cfb3d85ca3168804f7482edfc45f",
+      "size": [
+        1672,
+        941
+      ],
+      "receipt": "receipts\\H10-v2.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H10-expedition-return.png": "98027d039672300ff32451e9d51ef8f3d2aea374f19f594fbd848602b87c5df5",
+        "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H08-expedition-route.png": "ded7d868f4bc47f848fba6001c41bd599d7c38600be81ecd1bbcc0285cdcdd81"
+      }
+    },
+    {
+      "file": "H10-expedition-return.png",
+      "sha256": "98027d039672300ff32451e9d51ef8f3d2aea374f19f594fbd848602b87c5df5",
+      "size": [
+        1672,
+        941
+      ],
+      "receipt": "receipts\\H10.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/development/E01-expedition.png": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43",
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/reference/user-original.png": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      }
+    },
+    {
+      "file": "H11-reward-artifact.png",
+      "sha256": "99582695f58b915e238283f1a21efde489e26b4d55f9ccb086f367517e3bdd75",
+      "size": [
+        1672,
+        941
+      ],
+      "receipt": "receipts\\H11.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/development/E01-expedition.png": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43",
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/reference/user-original.png": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      }
+    },
+    {
+      "file": "H12-reward-card.png",
+      "sha256": "02ebcc78a419ae2c4ed8d2b1f5ad339f125c82a41481ccdf15cd107582fd68e9",
+      "size": [
+        1672,
+        941
+      ],
+      "receipt": "receipts\\H12.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/development/E01-expedition.png": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43",
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/reference/user-original.png": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      }
+    },
+    {
+      "file": "H13-save-error-v2.png",
+      "sha256": "62fc165920caebe65bbfa01e83c5f9982f1ec82d592a9b913f0eca927729a5e5",
+      "size": [
+        1671,
+        941
+      ],
+      "receipt": "receipts\\H13-v2.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H13-save-error.png": "e280093f7718f177e791e3af33c16659b11e9a2dde5911261d37b7cfd82de645",
+        "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H01-expedition-hub.png": "296cc77916683250436d0b9b492db054ffca7512ed88850ba7f4236638e516e4"
+      }
+    },
+    {
+      "file": "H13-save-error.png",
+      "sha256": "e280093f7718f177e791e3af33c16659b11e9a2dde5911261d37b7cfd82de645",
+      "size": [
+        1672,
+        941
+      ],
+      "receipt": "receipts\\H13.json",
+      "reference_sha256": {
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/development/E01-expedition.png": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43",
+        "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/reference/user-original.png": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      }
+    }
+  ],
+  "native_calls": 23,
+  "final_screens": 13,
+  "reference_sha256": {
+    "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/development/E01-expedition.png": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43",
+    "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/reference/user-original.png": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+  }
+}

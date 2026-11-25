@@ -1,0 +1,14 @@
+{
+  "applies_to": [
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H13"
+  ],
+  "additional_prompt": "\nCONTENT LOCK: Use only these five existing class names when any class is labeled: 'Воин', 'Лучница', 'Маг', 'Разбойник', 'Щитоносец'. Never invent priest/healer classes or alternate class names. Keep consistent example heroes Бран=red-scarf Воин, Лира=green Лучница, Элвин=blue Маг, Кай=dark Разбойник, Роланд=armored Щитоносец, Нора=second Разбойник."
+}

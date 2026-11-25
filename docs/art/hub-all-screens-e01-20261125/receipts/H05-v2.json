@@ -1,0 +1,12 @@
+{
+  "id": "H05",
+  "slug": "blacksmith-equipment",
+  "references": [
+    "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H05-blacksmith-equipment.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Make only the requested visual/text corrections to image1. Preserve its 1672x941 composition, solid thick E01 frames, large Cyrillic typography, colors, spacing and all unrelated artwork. One complete screen output, no comparison/caption. Clarify old equipped weapon versus selected inventory weapon. Change ONLY the currently EQUIPPED weapon icon in the small slot immediately LEFT of the central warrior to a visibly worn short rusty iron sword with dull blade and plain crossguard; add small readable label 'Старый меч' below this central equipped slot. Keep selected left inventory 'Стальной меч' and large right silver steel sword unchanged, with existing damage comparison10→12 and green Надеть. The equipped old sword must look distinctly lower-quality and shorter than the selected shining silver steel sword. Do not change any other content, armor, buttons or frames.",
+  "provider": "OpenAI imagegen built-in edit",
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-c7062857-6282-4e24-9ec7-7e3ab18877ac.png",
+  "file": "H05-blacksmith-equipment-v2.png",
+  "output_hint": "Generated images are saved to D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458 as D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-c7062857-6282-4e24-9ec7-7e3ab18877ac.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

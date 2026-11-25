@@ -1,0 +1,60 @@
+[
+  {
+    "id": "H02",
+    "slug": "mercenaries-owned",
+    "references": [
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H02-mercenaries-owned.png"
+    ],
+    "prompt": "Use case: precise-object-edit. Make only the requested visual/text corrections to image1. Preserve its 1672x941 composition, solid thick E01 frames, large Cyrillic typography, colors, spacing and all unrelated artwork. One complete screen output, no comparison/caption. Correct the OWNED roster so names/portraits match our other screens. Top left red-scarf warrior name must read 'Бран' (replace Роланд), green ranger top middle 'Лира' (replace Илия), top right mage 'Элвин' unchanged. Bottom left dark rogue 'Кай' (replace Морин), bottom middle shieldbearer 'Роланд' (replace Бранд). Bottom right is second rogue 'Нора' (replace Селия), change this single red mage portrait to a female dark-hooded rogue with daggers. Keep four top/left roster cards marked 'В отряде', the two reserve cards marked 'В резерве', levels unchanged. Do not change central selected mage Элвин, attributes, navigation, buttons or frames. No added classes or duplicated names."
+  },
+  {
+    "id": "H03",
+    "slug": "mercenaries-hire",
+    "references": [
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H03-mercenaries-hire.png"
+    ],
+    "prompt": "Use case: precise-object-edit. Make only the requested visual/text corrections to image1. Preserve its 1672x941 composition, solid thick E01 frames, large Cyrillic typography, colors, spacing and all unrelated artwork. One complete screen output, no comparison/caption. Correct only candidate text and ordering of the two subtabs. The selected armored shieldbearer candidate is NEW, so rename every occurrence of 'Роланд' to 'Гаррик', keep Щитоносец and level1. Candidate Эйлин class must be 'Лучница' (replace Следопыт); candidate Селена class 'Маг' (replace Жрица); candidate Кейл class 'Разбойник' (replace Плут). Keep candidate images unchanged, two differently styled mage candidates are both Маг. Keep top main tab Наёмники selected. The internal subtabs should have 'Мои герои' on the LEFT inactive and 'Найм' on the RIGHT active, matching the owned roster screen. Keep large green 'Нанять бесплатно', no hire price. Nothing else changes."
+  },
+  {
+    "id": "H04",
+    "slug": "hero-development",
+    "references": [
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H04-hero-development.png"
+    ],
+    "prompt": "Use case: precise-object-edit. Make only the requested visual/text corrections to image1. Preserve its 1672x941 composition, solid thick E01 frames, large Cyrillic typography, colors, spacing and all unrelated artwork. One complete screen output, no comparison/caption. Keep the entire development modal exactly in place. Correct 'Свободные очки: 2' to 'Свободные очки: 0', since two points are already drafted; keep 'В распределении: 2', Интеллект14→15 and Мастерство11→12. Correct the visible dimmed background hero list: armored defender 'Борен Страж' becomes 'Роланд Щитоносец'; red-clad 'Мира Жрица' becomes 'Нора Разбойник' with small dark rogue portrait; green ranger 'Кай Следопыт' becomes 'Лира Лучница'. Do not change the foreground mage, five stat controls, derived values, close button, Apply/Cancel, heavy frames, large type or spacing."
+  },
+  {
+    "id": "H05",
+    "slug": "blacksmith-equipment",
+    "references": [
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H05-blacksmith-equipment.png"
+    ],
+    "prompt": "Use case: precise-object-edit. Make only the requested visual/text corrections to image1. Preserve its 1672x941 composition, solid thick E01 frames, large Cyrillic typography, colors, spacing and all unrelated artwork. One complete screen output, no comparison/caption. Clarify old equipped weapon versus selected inventory weapon. Change ONLY the currently EQUIPPED weapon icon in the small slot immediately LEFT of the central warrior to a visibly worn short rusty iron sword with dull blade and plain crossguard; add small readable label 'Старый меч' below this central equipped slot. Keep selected left inventory 'Стальной меч' and large right silver steel sword unchanged, with existing damage comparison10→12 and green Надеть. The equipped old sword must look distinctly lower-quality and shorter than the selected shining silver steel sword. Do not change any other content, armor, buttons or frames."
+  },
+  {
+    "id": "H06",
+    "slug": "mage-deck",
+    "references": [
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H06-mage-deck.png"
+    ],
+    "prompt": "Use case: precise-object-edit. Make only the requested visual/text corrections to image1. Preserve its 1672x941 composition, solid thick E01 frames, large Cyrillic typography, colors, spacing and all unrelated artwork. One complete screen output, no comparison/caption. The deck is full10/10, five types each×2. Make ALL EIGHT small '+' buttons in the open spellbook visually DISABLED: matte charcoal-gray background, muted gray plus and restrained dark border, NO green fill and NO bright gold highlight. Keep the plus signs visible but clearly unavailable. Do not change the selected spell illustration, green Save button, brown Cancel, active minus buttons in right deck, counts10/10 and ×2, texts, large type, book, layout or E01 solid borders."
+  },
+  {
+    "id": "H07",
+    "slug": "party-hero-picker",
+    "references": [
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H07-party-hero-picker.png",
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H01-expedition-hub.png"
+    ],
+    "prompt": "Use case: precise-object-edit. Make only the requested visual/text corrections to image1. Preserve its 1672x941 composition, solid thick E01 frames, large Cyrillic typography, colors, spacing and all unrelated artwork. One complete screen output, no comparison/caption. Image1 is modal to preserve; image2 is the ACTUAL current hub background to show beneath it. Keep the entire foreground 'Выберите героя' modal, all six cards/names/statuses, large text, its exact position/size and bottom Выбрать/Отмена unchanged. Replace ONLY the dimmed backdrop OUTSIDE modal with a dimmed version of image2's dashboard: top resource strip, left2x2 squad cards and Последний поход summary, right Следующий поход with Отряд готов/Колода10/10, same courtyard. Do not retain old 'Припасы' bread/potion/tent panel from image1. No extra overlay or new text. The modal must stay in front and clearly readable."
+  },
+  {
+    "id": "H13",
+    "slug": "save-error",
+    "references": [
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H13-save-error.png",
+      "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H01-expedition-hub.png"
+    ],
+    "prompt": "Use case: precise-object-edit. Make only the requested visual/text corrections to image1. Preserve its 1672x941 composition, solid thick E01 frames, large Cyrillic typography, colors, spacing and all unrelated artwork. One complete screen output, no comparison/caption. Image1 is error modal to preserve; image2 is the ACTUAL current hub background to show beneath it. Keep the foreground error dialog exactly: book/quill icon, Не удалось сохранить, Изменения ещё не сохранены. Попробуйте снова., Повторить сохранение, В меню, same size/location, large type and heavy frame. Replace ONLY the dimmed background OUTSIDE the modal with image2's dashboard: top resource strip, left2x2 squad and Последний поход summary, right Следующий поход with Отряд готов/Колода10/10, same courtyard. Remove old background Припасы bread/potion/tent block from image1. Keep uniform dimming and foreground readability."
+  }
+]

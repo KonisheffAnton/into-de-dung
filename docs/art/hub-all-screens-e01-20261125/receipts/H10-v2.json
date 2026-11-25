@@ -1,0 +1,14 @@
+{
+  "id": "H10",
+  "slug": "expedition-return",
+  "version": 2,
+  "references": [
+    "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H10-expedition-return.png",
+    "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H08-expedition-route.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Correct ONLY expedition navigation of image1, preserving all lower camp/party/map/loot panels, full typography and solid thick E01 frames. Use image2 only as header reference. Replace image1's four hub tabs with same three-section header as image2: wide burgundy 'ПОХОД · пройдено 4/7 · добыча 240 золота', then charcoal 'Отряд' and 'Колода'. Remove the duplicate count strip beneath the header and fill with existing sky backdrop; do not move the lower panels or alter route map. No Наёмники/Кузнец nav inside expedition. Keep Продолжить поход, Вернуться в хаб, save-loot note, 4/7 progress and240 gold exactly. One complete16:9 screen, no captions.",
+  "provider": "OpenAI imagegen built-in edit",
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-89be547c-d7c2-4d87-b3b5-1c829a688a68.png",
+  "file": "H10-expedition-return-v2.png",
+  "output_hint": "Generated images are saved to D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458 as D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-89be547c-d7c2-4d87-b3b5-1c829a688a68.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

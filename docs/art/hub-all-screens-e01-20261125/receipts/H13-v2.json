@@ -1,0 +1,14 @@
+{
+  "id": "H13",
+  "slug": "save-error",
+  "references": [
+    "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H13-save-error.png",
+    "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H01-expedition-hub.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Make only the requested visual/text corrections to image1. Preserve its 1672x941 composition, solid thick E01 frames, large Cyrillic typography, colors, spacing and all unrelated artwork. One complete screen output, no comparison/caption. Image1 is error modal to preserve; image2 is the ACTUAL current hub background to show beneath it. Keep the foreground error dialog exactly: book/quill icon, Не удалось сохранить, Изменения ещё не сохранены. Попробуйте снова., Повторить сохранение, В меню, same size/location, large type and heavy frame. Replace ONLY the dimmed background OUTSIDE the modal with image2's dashboard: top resource strip, left2x2 squad and Последний поход summary, right Следующий поход with Отряд готов/Колода10/10, same courtyard. Remove old background Припасы bread/potion/tent block from image1. Keep uniform dimming and foreground readability.",
+  "version": 2,
+  "provider": "OpenAI imagegen built-in edit",
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-64c538b9-ef66-495a-8b72-50751769ea72.png",
+  "file": "H13-save-error-v2.png",
+  "output_hint": "Generated images are saved to D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458 as D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-64c538b9-ef66-495a-8b72-50751769ea72.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

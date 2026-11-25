@@ -1,0 +1,12 @@
+{
+  "id": "H02",
+  "slug": "mercenaries-owned",
+  "references": [
+    "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H02-mercenaries-owned.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Make only the requested visual/text corrections to image1. Preserve its 1672x941 composition, solid thick E01 frames, large Cyrillic typography, colors, spacing and all unrelated artwork. One complete screen output, no comparison/caption. Correct the OWNED roster so names/portraits match our other screens. Top left red-scarf warrior name must read 'Бран' (replace Роланд), green ranger top middle 'Лира' (replace Илия), top right mage 'Элвин' unchanged. Bottom left dark rogue 'Кай' (replace Морин), bottom middle shieldbearer 'Роланд' (replace Бранд). Bottom right is second rogue 'Нора' (replace Селия), change this single red mage portrait to a female dark-hooded rogue with daggers. Keep four top/left roster cards marked 'В отряде', the two reserve cards marked 'В резерве', levels unchanged. Do not change central selected mage Элвин, attributes, navigation, buttons or frames. No added classes or duplicated names.",
+  "provider": "OpenAI imagegen built-in edit",
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-98523b2c-157f-4a32-bc95-2c505e7b707c.png",
+  "file": "H02-mercenaries-owned-v2.png",
+  "output_hint": "Generated images are saved to D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458 as D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-98523b2c-157f-4a32-bc95-2c505e7b707c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

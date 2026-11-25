@@ -1,0 +1,12 @@
+{
+  "id": "H04",
+  "slug": "hero-development",
+  "references": [
+    "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H04-hero-development.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Make only the requested visual/text corrections to image1. Preserve its 1672x941 composition, solid thick E01 frames, large Cyrillic typography, colors, spacing and all unrelated artwork. One complete screen output, no comparison/caption. Keep the entire development modal exactly in place. Correct 'Свободные очки: 2' to 'Свободные очки: 0', since two points are already drafted; keep 'В распределении: 2', Интеллект14→15 and Мастерство11→12. Correct the visible dimmed background hero list: armored defender 'Борен Страж' becomes 'Роланд Щитоносец'; red-clad 'Мира Жрица' becomes 'Нора Разбойник' with small dark rogue portrait; green ranger 'Кай Следопыт' becomes 'Лира Лучница'. Do not change the foreground mage, five stat controls, derived values, close button, Apply/Cancel, heavy frames, large type or spacing.",
+  "provider": "OpenAI imagegen built-in edit",
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-bfd4758d-956f-49a7-a45c-922dff198c2a.png",
+  "file": "H04-hero-development-v2.png",
+  "output_hint": "Generated images are saved to D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458 as D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-bfd4758d-956f-49a7-a45c-922dff198c2a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

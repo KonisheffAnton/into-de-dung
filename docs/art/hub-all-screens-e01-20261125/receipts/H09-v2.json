@@ -1,0 +1,14 @@
+{
+  "id": "H09",
+  "slug": "expedition-service",
+  "version": 2,
+  "references": [
+    "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H09-expedition-service.png",
+    "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H08-expedition-route.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Correct image1, retaining its heavy E01 frames, large Cyrillic, service panels, camp scene, positions and all other artwork. Image2 is reference ONLY for expedition top navigation. Replace the four hub tabs across top of image1 with the same three-section header as image2: long burgundy title 'ПОХОД · пройдено 3/7 · добыча 160 золота', then charcoal 'Отряд' and 'Колода'. Remove the now-duplicate title strip beneath header and show unobtrusive existing sky there; do not shift any main panels. This screen is in the expedition, no Наёмники or Кузнец navigation. In left party HP text only, correct Лира24/24 to24/28, Элвин20/20 to20/30, Кай16/22 to16/28. Adjust the red bars to corresponding partial fills. Keep Бран18/30, all armor values, right healing18/30→30/30 and repair3/8→8/8, buttons and typography unchanged. One full screen, no captions.",
+  "provider": "OpenAI imagegen built-in edit",
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-58f46f40-3d3c-49a3-9436-fbbce927f7ef.png",
+  "file": "H09-expedition-service-v2.png",
+  "output_hint": "Generated images are saved to D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458 as D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-58f46f40-3d3c-49a3-9436-fbbce927f7ef.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

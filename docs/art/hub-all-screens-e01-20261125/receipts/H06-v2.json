@@ -1,0 +1,12 @@
+{
+  "id": "H06",
+  "slug": "mage-deck",
+  "references": [
+    "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H06-mage-deck.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Make only the requested visual/text corrections to image1. Preserve its 1672x941 composition, solid thick E01 frames, large Cyrillic typography, colors, spacing and all unrelated artwork. One complete screen output, no comparison/caption. The deck is full10/10, five types each×2. Make ALL EIGHT small '+' buttons in the open spellbook visually DISABLED: matte charcoal-gray background, muted gray plus and restrained dark border, NO green fill and NO bright gold highlight. Keep the plus signs visible but clearly unavailable. Do not change the selected spell illustration, green Save button, brown Cancel, active minus buttons in right deck, counts10/10 and ×2, texts, large type, book, layout or E01 solid borders.",
+  "provider": "OpenAI imagegen built-in edit",
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-566a5526-e4ee-42f5-b294-9dfefd6c02ad.png",
+  "file": "H06-mage-deck-v2.png",
+  "output_hint": "Generated images are saved to D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458 as D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-566a5526-e4ee-42f5-b294-9dfefd6c02ad.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

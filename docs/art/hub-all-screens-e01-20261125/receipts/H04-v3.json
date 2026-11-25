@@ -1,0 +1,13 @@
+{
+  "id": "H04",
+  "slug": "hero-development",
+  "version": 3,
+  "references": [
+    "D:/Games/into-de-dung/docs/art/hub-all-screens-e01-20261125/H04-hero-development-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Change only the five '+' controls in this hero development window to clearly DISABLED appearance, since Свободные очки:0. Each of the five plus buttons becomes muted charcoal-gray with subdued gray plus, no green fill or golden active shine. Leave minus controls, green Apply button, Cancel, all texts/values/layout, large type and heavy E01 frames unchanged. Keep Свободные очки:0 and В распределении:2. No other additions, no remake of the screen. One full image same composition.",
+  "provider": "OpenAI imagegen built-in edit",
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-e3c0d807-e39c-4fb6-b281-d4197f655b11.png",
+  "file": "H04-hero-development-v3.png",
+  "output_hint": "Generated images are saved to D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458 as D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-e3c0d807-e39c-4fb6-b281-d4197f655b11.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}
