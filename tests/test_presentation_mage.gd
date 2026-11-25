@@ -144,8 +144,8 @@ func scenario(spell: StringName, mode: String = "normal", hub: bool = false) -> 
 	if spell == &"mage.fire":
 		var expected_early: int = 1
 		check(board._numbers.get_child_count() == expected_early and publications.is_empty()
-			and board._presentation_visual(target.id).unit.hp == before_view.units[target.id].hp,
-			"external fire shows immediate damage or recovery at its recipient before after")
+			and board._presentation_visual(target.id).unit.hp == demo._presentation_player._frames[demo._presentation_player._index].after.units[target.id].hp,
+			"external fire shows its confirmed HP and number together before full after")
 	var early_results: Array[BattlePresentationNumber] = []
 	for number: BattlePresentationNumber in board._numbers.get_children(): early_results.append(number)
 	var result_counts_at_publication: Array[int] = []
@@ -284,7 +284,7 @@ func healing_fault() -> void:
 	demo._presentation_player._tween.pause()
 	advance(0.35)
 	check(demo.board_view._mage_effect != null and demo.board_view._mage_effect.phase == &"contact" and demo.board_view._impacts.get_child_count() == 1, "healed-only fire prefix confirms a single contact")
-	check(demo.board_view._presentation_visual(target.id).unit.hp == before.units[target.id].hp and demo.board_view._numbers.get_child_count() == 1, "partial healing number appears at contact while HP remains unpublished")
+	check(demo.board_view._presentation_visual(target.id).unit.hp == target.vitals.get_hp() and demo.board_view._numbers.get_child_count() == 1, "faulted fire publishes only its actual written HP and number at contact")
 	await capture("fire-healing-fault-contact")
 	finish()
 	check(snapshot(s) == committed and demo.board_view._presentation_visual(target.id).unit.hp == target.vitals.get_hp(), "partial-healing after preserves actual faulted result")

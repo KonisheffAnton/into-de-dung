@@ -122,10 +122,12 @@ func scenario(mode: String) -> void:
 	check(lunge_end_distance - lunge_three_quarters > lunge_quarter - lunge_start, mode + " lunge accelerates into contact instead of travelling at constant speed")
 	advance(0.001)
 	check(board._impacts.get_child_count() == 1 and not number_texts().is_empty(), mode + " total appears at contact without delay")
-	check(board._presentation_visual(b).unit.hp == data.before.units[b].hp, mode + " immediate number does not publish after early")
+	var hit_after: Dictionary = player._frames[player._index].after.units[b]
+	check(board._presentation_visual(b).unit.hp == hit_after.hp,
+		mode + " HP and number publish the hit together, before later recovery reactions")
 	advance(0.024)
 	check(board._presentation_visual(a).action_offset.length() < lunge_end_distance
-		and board._presentation_visual(b).action_offset.length() > 1.0, mode + " return and recoil begin without hit stop")
+		and (mode == "lethal" or board._presentation_visual(b).action_offset.length() > 1.0), mode + " return and living recoil begin without hit stop")
 	if mode == "hp":
 		var strike: Dictionary = board._pending_strikes.values()[0]
 		var target_support := board._presentation_visual(b).position

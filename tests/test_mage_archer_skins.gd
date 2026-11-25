@@ -121,6 +121,7 @@ func _test_route(route: String) -> void:
 		check(false, route + " has presentation frames")
 		board.free(); session.close(); return
 	board.execution_pending = true
+	board.set_process(false)
 	board.session = null # Проигрывание обязано обойтись отделёнными значениями.
 	if not attack:
 		var frame: Dictionary = frames[0]
@@ -160,6 +161,7 @@ func _test_route(route: String) -> void:
 			var checked_short_death := false
 			for tick: int in 170:
 				if not player.active: break
+				board._death_playback.advance(board, 0.035 / player.speed)
 				if player._tween != null and player._tween.is_valid():
 					player._tween.pause()
 					player._tween.custom_step(0.035 / player.speed)
@@ -175,9 +177,9 @@ func _test_route(route: String) -> void:
 				if lethal and attack and visual._skin_buff_elapsed > 2.1 and not checked_short_death:
 					checked_short_death = true
 					var victim := board._presentation_visual(target.id)
-					check(victim != null and is_equal_approx(victim.death_progress, 1.0) and victim.unit.alive
+					check(victim != null and is_equal_approx(victim.death_progress, 1.0) and not victim.unit.alive and victim.body_is_visible()
 						and not board._view_corpses.any(func(row: Dictionary) -> bool: return int(row.get("source_unit_id", 0)) == target.id),
-						route + " short death completes on time while corpse waits for shooter recovery")
+						route + " short death holds its endpoint without hiding while the shooter recovers")
 				await process_frame
 			check(not player.active and saw_tail and saw_last, route + " complete clip reaches held frame32: " + mode)
 			if attack: check(saw_flight and checked_contact, route + " release/flight/contact route exercised: " + mode)

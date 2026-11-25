@@ -937,72 +937,110 @@ func _test_lethal_skin_deaths() -> void:
 		var committed := _snapshot(session)
 		var playback := BattlePresentationPlayer.new()
 		fixture.demo.add_child(playback)
+		# Время боя фиксируется отдельно от вручную шагаемого Tween пакета.
+		board.set_process(false)
 		var published: Array[Dictionary] = []
+		var renderer_survived_publications: Array[bool] = []
 		playback.frame_finished.connect(func(state: Dictionary) -> void: published.append(state))
+		playback.frame_finished.connect(func(_state: Dictionary) -> void:
+			renderer_survived_publications.append(board._presentation_visual(target_id) == visual))
 		playback.play(board, before, frames, after)
 		if playback._tween != null: playback._tween.pause()
 		check(playback.active and playback._published == before,
-			"%s shows the receipt before state while the death clip is pending" % skin_id)
+			"%s starts the receipt packet at its before state" % skin_id)
 		var approach_steps := 0
-		while playback.active and not visual._skin_dying and approach_steps < 60:
+		while playback.active and not board._death_playback.records.has(target_id) and approach_steps < 60:
 			if playback._tween != null and playback._tween.is_valid():
 				playback._tween.pause()
 				playback._tween.custom_step(0.05)
 			await process_frame
 			approach_steps += 1
-		check(visual._skin_dying and visual.unit != null and visual.unit.alive
-			and not board._view_corpses.any(func(corpse: Dictionary) -> bool: return int(corpse.get("source_unit_id", 0)) == target_id),
-			"%s holds living before-state until the selected death finishes" % skin_id)
-		if visual._skin_dying:
-			for _sample: int in 8:
-				if playback._tween == null or not playback._tween.is_valid(): break
-				playback._tween.pause()
-				playback._tween.custom_step(0.10)
-				await process_frame
-			var death_elapsed := visual.death_progress * visual.death_duration()
-			check(visual._skin_dying and visual.class_still_sprite().texture
-				== _frame_at(visual.skin_definition.animations, &"death", death_elapsed)
-				and visual.class_still_sprite().visible,
-				"%s playback samples selected death3 atlas frame while visible" % skin_id)
-			check(playback.active and visual.unit.alive
-				and not board._view_corpses.any(func(corpse: Dictionary) -> bool: return int(corpse.get("source_unit_id", 0)) == target_id),
-				"%s does not publish death before the death3 hold completes" % skin_id)
-		var final_hold_steps := 0
-		while playback.active and visual._skin_dying and visual.death_progress * visual.death_duration() < death_seconds - 0.055 and final_hold_steps < 100:
+		var has_death_record: bool = board._death_playback.records.has(target_id)
+		check(has_death_record, "%s starts background death at contact" % skin_id)
+		if has_death_record:
+			var record: Dictionary = board._death_playback.records[target_id]
+			check(is_zero_approx(float(record.elapsed)) and is_equal_approx(float(record.duration), death_seconds),
+				"%s death clock records contact start and authored duration" % skin_id)
+		var contact_row: Dictionary = {}
+		for row: Dictionary in board._view_units:
+			if int(row.unit.id) == target_id:
+				contact_row = row
+				break
+		var contact_number_visible := false
+		for child: Node in board._numbers.get_children():
+			var label := child.get_node_or_null("Label") as Label
+			if label != null and label.text.contains("−"):
+				contact_number_visible = true
+		check(contact_row.get("unit", null) != null and not (contact_row.unit as BattleUnitView).alive
+			and is_zero_approx((contact_row.unit as BattleUnitView).hp) and contact_number_visible,
+			"%s publishes lethal damage number and dead HP view at contact" % skin_id)
+		check(board._presentation_visual(target_id) == visual and visual.body_is_visible()
+			and visual._skin_dying and visual.class_still_sprite().visible,
+			"%s keeps the same renderer drawing its death body after contact" % skin_id)
+		var committed_elapsed: float = float(board._death_playback.records.get(target_id, {}).get("elapsed", 0.0))
+		board._death_playback.advance(board, 0.25)
+		var refresh_elapsed: float = float(board._death_playback.records.get(target_id, {}).get("elapsed", -1.0))
+		board.execution_pending = true
+		board.refresh()
+		await process_frame
+		check(board._death_playback.records.has(target_id) and is_equal_approx(refresh_elapsed, committed_elapsed + 0.25)
+			and is_equal_approx(float(board._death_playback.records[target_id].elapsed), refresh_elapsed)
+			and board._presentation_visual(target_id) == visual,
+			"%s refresh retains background death progress and renderer identity" % skin_id)
+		board.size += Vector2(1.0, 1.0)
+		await process_frame
+		check(board._death_playback.records.has(target_id)
+			and is_equal_approx(float(board._death_playback.records[target_id].elapsed), refresh_elapsed)
+			and board._presentation_visual(target_id) == visual,
+			"%s resize preserves the active background death renderer" % skin_id)
+		while playback.active:
 			if playback._tween != null and playback._tween.is_valid():
 				playback._tween.pause()
 				playback._tween.custom_step(0.05)
 			await process_frame
-			final_hold_steps += 1
-		check(visual._skin_dying and visual.class_still_sprite().texture
-			== visual.skin_definition.animations.get_frame_texture(&"death", 32)
-			and playback.active and visual.unit.alive,
-			"%s reaches and holds death3 final frame before publishing the corpse" % skin_id)
-		await _drain_paused_player(playback, 220)
+			if board._death_playback.records.has(target_id): board._death_playback.advance(board, 0.01)
+		check(renderer_survived_publications.all(func(survived: bool) -> bool: return survived),
+			"%s packet frame publications retain the active death renderer" % skin_id)
+		check(not playback.active and board._death_playback.records.has(target_id)
+			and float(board._death_playback.records[target_id].elapsed) < death_seconds
+			and board._presentation_visual(target_id) == visual and visual.body_is_visible()
+			and visual._skin_dying,
+			"%s normal packet completion leaves its death clip running on the same renderer" % skin_id)
+		var elapsed_before_packet: float = float(board._death_playback.records[target_id].elapsed)
+		board.show_presentation_state(after)
+		await process_frame
+		check(board._death_playback.records.has(target_id)
+			and is_equal_approx(float(board._death_playback.records[target_id].elapsed), elapsed_before_packet)
+			and board._presentation_visual(target_id) == visual,
+			"%s subsequent packet publication retains death progress" % skin_id)
+		board._death_playback.advance(board, death_seconds)
+		var corpse_visual := board._presentation_visual(target_id) as BattleCharacterSkinVisual
+		check(not board._death_playback.records.has(target_id) and is_instance_valid(corpse_visual)
+			and corpse_visual.body_is_visible() and corpse_visual._skin_dying
+			and corpse_visual.class_still_sprite().texture == corpse_visual.skin_definition.animations.get_frame_texture(&"death", 32),
+			"%s reaches the authored final death pose after background playback completes" % skin_id)
+		if is_instance_valid(corpse_visual):
+			check(not corpse_visual._vitals_hud.visible and not corpse_visual._status_hud.visible,
+				"%s final corpse presentation has no live HUD" % skin_id)
+			corpse_visual.reset_view_pose()
+			corpse_visual.sync_scene_art()
+			check(not corpse_visual._skin_dying and corpse_visual._skin_buff_elapsed < 0.0,
+				"%s current corpse renderer clears death pose on reset" % skin_id)
+		# Явный пропуск/отмена очищают также независимые часы смерти.
+		board._death_playback.start(board, target_id)
+		playback.play(board, after, [], after, true)
+		playback.skip()
+		check(board._death_playback.records.is_empty(), "%s skip clears background death records" % skin_id)
+		board._death_playback.start(board, target_id)
+		playback.play(board, after, [], after, true)
+		playback.cancel(true)
+		check(board._death_playback.records.is_empty(), "%s cancel(true) clears background death records" % skin_id)
 		var no_live_view_unit := not board._view_units.any(func(row: Dictionary) -> bool:
 			return int(row.unit.id) == target_id and bool(row.unit.alive))
 		check(no_live_view_unit and board._view_corpses.any(func(corpse: Dictionary) -> bool:
 			return int(corpse.get("source_unit_id", 0)) == target_id)
 			and not published.is_empty() and published.back() == after,
-			"%s publishes the real death and after state only at normal completion" % skin_id)
+			"%s publishes the receipt after state while background death remains independent" % skin_id)
 		check(_snapshot(session) == committed, "%s death playback leaves battle snapshot/RNG unchanged" % skin_id)
-		# Между публикацией смерти и появлением fresh corpse старый DTO-node может штатно смениться.
-		var corpse_visual := board._presentation_visual(target_id) as BattleCharacterSkinVisual
-		if is_instance_valid(corpse_visual):
-			var corpse_sprite := corpse_visual.class_still_sprite()
-			check(corpse_visual.unit != null and not corpse_visual.unit.alive and corpse_visual.corpse_pose
-				and corpse_visual.skin_definition != null and corpse_visual.skin_definition.id == skin_id
-				and corpse_visual._skin_dying and corpse_sprite.visible
-				and corpse_sprite.texture == corpse_visual.skin_definition.animations.get_frame_texture(&"death", 32),
-				"%s fresh corpse holds the authored final death frame" % skin_id)
-			check(not corpse_visual._vitals_hud.visible and not corpse_visual._status_hud.visible
-				and not corpse_visual._skin_idle_allowed() and not corpse_visual._idle_sprite.visible,
-				"%s fresh corpse has no live HUD or idle presentation" % skin_id)
-			corpse_visual.reset_view_pose()
-			corpse_visual.sync_scene_art()
-			check(not corpse_visual._skin_dying and corpse_visual._skin_buff_elapsed < 0.0,
-				"%s current corpse renderer clears death pose on reset" % skin_id)
-		else:
-			check(false, "%s fresh corpse renderer exists after death" % skin_id)
 		playback.queue_free()
 		await _close_battle(fixture)

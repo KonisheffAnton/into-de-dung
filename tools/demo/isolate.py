@@ -724,6 +724,10 @@ def main():
             contact_captures.mkdir()
             contact_args += ["--", "--captures=" + str(contact_captures)]
         run("presentation_contact", contact_args, headless=not args.render_check)
+        death_feedback_args = ["--script", "tests/test_death_feedback.gd"]
+        if args.render_check:
+            death_feedback_args += ["--", "--captures=" + str(out / "death-feedback-screenshots")]
+        run("death_feedback", death_feedback_args, headless=not args.render_check)
         style_args = ["--script", "tests/test_presentation_attack_styles.gd"]
         if args.render_check:
             style_captures = out / "attack-style-screenshots"

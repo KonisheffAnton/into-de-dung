@@ -3,6 +3,20 @@
 Актуальный порядок 2026-10-11, сверенный с `tools/demo/isolate.py`.
 Это инструкции проверки; прежние прогоны не считаются результатом нового изменения.
 
+Попадание/неблокирующая смерть (2026-11-25):
+`python tools/demo/isolate.py --render-check --only death_feedback unit_vital_bars
+character_skins mage_archer_skins fresh_remains_visual presentation_contact
+presentation_environment presentation_consequences defender_death_routes
+rogue_death_routes battle_presentation battle_presentation_owned battle_execution_ui
+presentation_ranged presentation_mage presentation_push_slide --screen 0`
+(аргументы одной строкой). `death_feedback` проверяет настоящий H1 UI: HP/цифра
+при контакте, доступное управление и Guard другого бойца при незаконченной смерти,
+тот же renderer на каждой публикации, видимые GPU-пиксели тела и конечную позу.
+Остальные наборы сохраняют fall/VOID, скорость/skip/cancel, порядок after,
+контакт до отдельного лечения реакцией, full-HP без выбора и peer-маску.
+Полосы требуют GPU: `unit_vital_bars` ожидает frame_post_draw, headless для него
+не является проверкой. Core/preview/RNG/save этим визуальным срезом не изменяются.
+
 Носитель и две карты (2026-11-22/23): `python tools/demo/isolate.py --check --full`;
 адресно `--render-check --only host_card_geometry host_cards host_expedition
 host_selection host_ui host_glow mage_deck_models mage_deck_battle mage_deck_expedition

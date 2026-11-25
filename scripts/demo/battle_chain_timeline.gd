@@ -99,9 +99,6 @@ func animate(board: BattleDemoBoard, group: Array[Dictionary], started: Callable
 			var falling: bool = vanish or (moving and board._is_presentation_drop(event.from_cell, event.to_cell))
 			var motion_seconds := BattleFieldPresentation.FALL_SECONDS + (0.0 if vanish else BattleFieldPresentation.LAND_SECONDS) if falling else BattleDemoBoard.FORCED_MOVE_SEGMENT_SECONDS
 			var death_seconds := BattleDemoBoard.OBSTACLE_HOLD_SECONDS
-			if not moving:
-				for result: Dictionary in item.frame.events:
-					if result.kind == &"died": death_seconds = maxf(death_seconds, board._death_seconds(int(result.target_unit_id), BattleDemoBoard.OBSTACLE_HOLD_SECONDS))
 			var end := cursor + (motion_seconds if moving else BattleDemoBoard.OBSTACLE_APPROACH_SECONDS + death_seconds)
 			_clips.append({"event": event, "events": item.frame.events, "start": cursor, "end": end, "death_seconds": death_seconds, "incoming": incoming, "falling": falling, "vanish": vanish})
 			if not moving:
@@ -163,10 +160,5 @@ func _pose(time: float) -> void:
 		offsets[id] = (clip.incoming as Vector2).lerp(direction * 28.0, pow(approach, 3.0)) if time < contact else direction * 28.0 * amount
 		if event.kind == &"collision" and time >= contact:
 			offsets[int(event.blocker_unit_id)] = direction * 10.0 * amount
-		if time >= contact and time < float(clip.end):
-			for result: Dictionary in clip.events:
-				if result.kind != &"died": continue
-				var seconds := _board._death_seconds(int(result.target_unit_id), BattleDemoBoard.OBSTACLE_HOLD_SECONDS)
-				_board._field_presentation.sample_death(clampf((time - contact) / seconds, 0.0, 1.0), _board, int(result.target_unit_id))
 	for id: int in offsets:
 		_board._set_action_offset(id, offsets[id] if _board._obstacle_participant_alive(id) else Vector2.ZERO)

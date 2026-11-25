@@ -14,7 +14,7 @@ var production_enemy_art_for_packet: bool = false
 
 func _initialize() -> void:
 	if "--rogue" in OS.get_cmdline_user_args():
-		# Сохраняем отдельные маршруты и fade старого рисунка при отсутствии skin-ресурса.
+		# Проверяем отдельные legacy-маршруты при отсутствии skin-ресурса.
 		CharacterSkinCatalog._loaded[&"short_cape"] = null
 		visual_class = &"rogue"
 		death_seconds = 3.60
@@ -127,9 +127,12 @@ func route(kind: String) -> void:
 	check(visual != null and visual._death_active, kind + " selects authored death")
 	if visual != null and visual._death_active:
 		advance(0.5)
-		check(player.active and visual.unit.alive and visual.death_progress > 0.48 / death_seconds and visual.death_progress < 0.7 / death_seconds,
-			kind + " holds before and follows the selected death clock")
-		check(not board._view_corpses.any(func(c: Dictionary) -> bool: return c.source_unit_id == victim.id), kind + " corpse waits for clip")
+		check(board._death_playback.records.has(victim.id) and not visual.unit.alive
+			and visual.death_progress > 0.48 / death_seconds and visual.death_progress < 0.7 / death_seconds,
+			kind + " advances the independent selected death clock after contact")
+		check(visual.body_is_visible() and visual._death_active
+			and (visual.get_node(sprite_path) as Sprite2D).visible,
+			kind + " keeps the dead body visible while its death clip continues")
 		var sprite := visual.get_node(sprite_path) as Sprite2D
 		var art := visual.get_node("ArtRoot") as Node2D
 		check(is_zero_approx(art.rotation) and is_equal_approx(art.scale.x, art.scale.y) and visual.modulate.a == 1.0, kind + " no synthetic rotation squash fade")
@@ -142,35 +145,41 @@ func route(kind: String) -> void:
 					and sprite.visible and not visual.class_still_sprite().visible,
 					kind + " new rogue death ordered frame " + str(frame_index))
 				check(sprite.position == Vector2(64 if victim.faction == Faction.Type.ENEMY else -64, -83)
-					and is_equal_approx(sprite.self_modulate.a, 1.0) and visual.unit.alive
-					and not board._view_corpses.any(func(c: Dictionary) -> bool: return c.source_unit_id == victim.id),
-					kind + " fixed anchor, opaque clip and delayed corpse " + str(frame_index))
+					and is_equal_approx(sprite.self_modulate.a, 1.0) and not visual.unit.alive
+					and visual.body_is_visible(),
+					kind + " fixed anchor, opaque clip and visible dead body " + str(frame_index))
 			board._field_presentation.sample_death(actual_progress, board, victim.id)
 			check(is_equal_approx(sprite.self_modulate.a, 1.0), kind + " keeps rogue opaque during fall and hold")
 			var elapsed := visual.death_progress * death_seconds
 			var midpoint_target: float = 2.55 + 0.25 + 0.40
 			if elapsed < midpoint_target: advance(midpoint_target - elapsed)
-			elapsed = visual.death_progress * death_seconds
-			var expected_alpha := 1.0 - clampf((elapsed - 2.55 - 0.25) / 0.80, 0.0, 1.0)
-			check(player.active and visual._death_active and is_equal_approx(sprite.self_modulate.a, expected_alpha)
-				and sprite.self_modulate.a > 0.35 and sprite.self_modulate.a < 0.65,
-				kind + " follows the expected rogue fade alpha through the real Tween near midpoint")
+			check(visual._death_active and is_equal_approx(sprite.self_modulate.a, 1.0)
+				and visual.body_is_visible(), kind + " keeps the published rogue corpse opaque through its former fade interval")
 		check(sprite.scale.x == (-sprite_scale if victim.faction == Faction.Type.ENEMY else sprite_scale), kind + " faction mirror")
 		var texture := sprite.texture
-		var fade_alpha := sprite.self_modulate.a
+		var corpse_alpha := sprite.self_modulate.a
 		board.size += Vector2(17, 11)
 		board.zoom_camera(0.95, board.size * 0.5)
 		check(sprite.texture == texture and visual._death_active
-			and (visual_class != &"rogue" or is_equal_approx(sprite.self_modulate.a, fade_alpha)), kind + " resize preserves frame and fade")
+			and (visual_class != &"rogue" or is_equal_approx(sprite.self_modulate.a, corpse_alpha)), kind + " resize preserves frame and corpse opacity")
 		await capture(("rogue-" if visual_class == &"rogue" else "defender-") + kind)
 		if visual_class == &"rogue":
 			var elapsed := visual.death_progress * death_seconds
 			var end_target: float = death_seconds - 0.01
 			if elapsed < end_target: advance(end_target - elapsed)
-			elapsed = visual.death_progress * death_seconds
-			var expected_alpha := 1.0 - clampf((elapsed - 2.55 - 0.25) / 0.80, 0.0, 1.0)
-			check(player.active and sprite.self_modulate.a < 0.02 and is_equal_approx(sprite.self_modulate.a, expected_alpha),
-				kind + " reaches near-transparent at the end of rogue fade")
+			check(visual._death_active and is_equal_approx(sprite.self_modulate.a, 1.0)
+				and visual.body_is_visible(), kind + " keeps the rogue corpse opaque through its final death frame")
+		var death_speed := board._death_playback.speed
+		board._death_playback.speed = 0.01
+		var packet_steps := 0
+		while player.active and packet_steps < 120:
+			advance(0.10)
+			await process_frame
+			packet_steps += 1
+		check(not player.active and board._death_playback.records.has(victim.id)
+			and float(board._death_playback.records[victim.id].elapsed) < death_seconds,
+			kind + " completes the main packet while its background death continues")
+		board._death_playback.speed = death_speed
 	finish()
 	assert_playback_unchanged(s, saved, data, kind)
 	check(board._view_corpses.any(func(c: Dictionary) -> bool: return c.source_unit_id == victim.id), kind + " publishes real corpse")
@@ -188,7 +197,11 @@ func route(kind: String) -> void:
 	seek_pose(victim.id, [&"death"])
 	player.set_speed(3.0)
 	advance(death_seconds / 3.0 + 0.04)
-	check(not (board._presentation_visual(victim.id) as BattleDefenderIdleVisual)._death_active, kind + " x3 finishes victim at the selected duration")
+	check(board._death_playback.records.has(victim.id)
+		and is_equal_approx(float(board._death_playback.records[victim.id].elapsed), float(board._death_playback.records[victim.id].duration))
+		and (board._presentation_visual(victim.id) as BattleDefenderIdleVisual)._death_active
+		and is_equal_approx((board._presentation_visual(victim.id) as BattleDefenderIdleVisual).death_progress, 1.0),
+		kind + " x3 holds the authored death endpoint until corpse publication")
 	finish()
 	player.cancel()
 	start_packet(data, s, kind + " skip")
@@ -231,9 +244,9 @@ func route(kind: String) -> void:
 				and death_sprite.texture == ENEMY_WARRIOR_DEATH.get_frame_texture(&"death", 0)
 				and death_sprite.visible and not enemy_still.visible
 				and is_zero_approx(art_root.rotation) and is_equal_approx(art_root.scale.x, art_root.scale.y)
-				and enemy_visual.modulate.a == 1.0 and enemy_visual.unit.alive
-				and not board._view_corpses.any(func(c: Dictionary) -> bool: return c.source_unit_id == victim.id),
-				kind + " enemy death samples the first selected frame without synthetic pose")
+				and enemy_visual.modulate.a == 1.0 and not enemy_visual.unit.alive
+				and enemy_visual.body_is_visible(),
+				kind + " enemy death samples its first frame on the visible dead body")
 			var tween_progress := enemy_visual.death_progress
 			var elapsed := 0.0
 			check(not ENEMY_WARRIOR_DEATH.get_animation_loop(&"death")
@@ -274,20 +287,20 @@ func route(kind: String) -> void:
 				and enemy_visual.get_unit_pick_rect() == pick_rect
 				and enemy_visual.get_unit_bars_offset() == bars_offset,
 				kind + " resize restores the same death frame and preserves root, HUD and anchor transforms")
-			# Единственные часы клипа принадлежат общему Tween; состояние боя остаётся before до его завершения.
+			# Проверяем, что corpse pose сохраняется, пока отдельный death clock не достиг endpoint.
 			var remaining_until_2_54 := maxf(0.0, 2.54 - tween_progress * 2.55)
 			advance(remaining_until_2_54)
-			check(player.active and enemy_visual.unit.alive
+			check(board._death_playback.records.has(victim.id) and not enemy_visual.unit.alive
 				and enemy_visual.death_progress < 1.0
-				and not board._view_corpses.any(func(c: Dictionary) -> bool: return c.source_unit_id == victim.id),
-				kind + " enemy holds before state and withholds corpse through 2.54 seconds")
+				and enemy_visual.body_is_visible(),
+				kind + " enemy body remains visible through 2.54 seconds of its background death")
 			finish()
 			# Публикация свежего тела может создать новый renderer после dead-only кадра.
 			enemy_visual = board._presentation_visual(victim.id) as BattleDefenderIdleVisual
 			check(enemy_visual != null and enemy_visual.unit != null and not enemy_visual.unit.alive
 				and board._view_corpses.any(func(c: Dictionary) -> bool: return c.source_unit_id == victim.id)
 				and not published.is_empty() and published.back() == data.after,
-				kind + " enemy publishes after and body only when the death Tween completes")
+				kind + " enemy packet publishes after independently of death completion")
 			_check_fresh_corpse_endpoint(enemy_visual, victim.id,
 				enemy_visual.get_node("ArtRoot/EnemyWarriorIdleSprite") as Sprite2D if enemy_visual != null else null,
 				kind + " enemy natural completion")
@@ -296,8 +309,11 @@ func route(kind: String) -> void:
 			seek_pose(victim.id, [&"death"])
 			player.set_speed(3.0)
 			advance(2.55 / 3.0 + 0.04)
-			check(not (board._presentation_visual(victim.id) as BattleDefenderIdleVisual)._death_active,
-				kind + " enemy x3 speed completes the selected death duration")
+			check(board._death_playback.records.has(victim.id)
+				and is_equal_approx(float(board._death_playback.records[victim.id].elapsed), float(board._death_playback.records[victim.id].duration))
+				and (board._presentation_visual(victim.id) as BattleDefenderIdleVisual)._death_active
+				and is_equal_approx((board._presentation_visual(victim.id) as BattleDefenderIdleVisual).death_progress, 1.0),
+				kind + " enemy x3 holds the authored death endpoint until corpse publication")
 			# Тело относится к последующей публикации receipt; общий пакет может содержать ещё кадры.
 			finish()
 			check(board._view_corpses.any(func(c: Dictionary) -> bool: return c.source_unit_id == victim.id)

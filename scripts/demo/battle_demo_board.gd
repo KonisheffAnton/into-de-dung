@@ -134,6 +134,10 @@ var environment_visual_scene: PackedScene = DEFAULT_ENVIRONMENT_SCENE
 var _environment_visuals: Dictionary = {}
 var _environment_scene: PackedScene
 var _field_presentation := BattleFieldPresentation.new()
+var _death_playback := BattleDeathPlayback.new()
+var _contact_vitals: Dictionary[String, Array] = {}
+var _contact_overrides: Dictionary[String, Array] = {}
+signal contact_vitals_applied(rows: Array)
 var _warning_phase: float = 0.0
 ## Сменяемая временная фигура; будущая сцена может использовать AnimationPlayer/AnimatedSprite2D.
 @export var unit_visual_scene: PackedScene = preload("res://scenes/demo/visuals/placeholder_unit.tscn")
@@ -218,6 +222,8 @@ func show_presentation_state(value: Dictionary) -> void:
 	_view_corpses.assign(value.get("corpses", []).duplicate(true))
 	_view_collapse.assign(value.get("collapse", {}).get("marked", []).duplicate(true))
 	_view_host_anchor = value.get("host_anchor", {}).duplicate(true)
+	for key: String in _contact_overrides:
+		_apply_contact_vitals(key, false)
 	host_unit_id = int(_view_host_anchor.get("unit_id", 0))
 	_reachable.clear()
 	inspection_cells.clear()
@@ -242,7 +248,7 @@ func set_presentation_animation_events(events: Array) -> void:
 func _sync_ambient_animation_pause() -> void:
 	for visual: BattleManagedUnitVisual in _unit_visuals.values():
 		if visual.unit != null:
-			visual.ambient_animation_paused = _presentation_animation_unit_ids.has(visual.unit.id)
+			visual.ambient_animation_paused = _presentation_animation_unit_ids.has(visual.unit.id) or _fresh_corpse_units.has(visual.unit.id) or _death_playback.records.has(visual.unit.id)
 
 static func presentation_status(row: Dictionary) -> String:
 	return BattleStatusPresentation.summary(BattleStatusPresentation.entries(row))
@@ -294,6 +300,9 @@ func _clear_slide_poses() -> void:
 		if visual.push_lean != Vector2.ZERO: visual.push_lean = Vector2.ZERO
 
 func clear_presentation_feedback() -> void:
+	_death_playback.clear()
+	_contact_vitals.clear()
+	_contact_overrides.clear()
 	clear_presentation_effects()
 	clear_strike_poses()
 	_field_presentation.clear()
@@ -425,10 +434,7 @@ func _hit_recovery(progress: float, strike: Dictionary, dying: bool, seconds: fl
 			recoil = direction * _impact_recoil(amount) * CRITICAL_RECOIL_DISTANCE
 			recoil += perpendicular * shake * CRITICAL_SHAKE_DISTANCE
 	_set_action_offset(int(strike.target_unit_id), recoil)
-	if dying:
-		# Возврат стрелка может быть длиннее падения: темп клипа жертвы остаётся собственным.
-		var death_seconds := _death_seconds(int(strike.target_unit_id))
-		_field_presentation.sample_death(clampf(progress * seconds / maxf(0.001, death_seconds), 0.0, 1.0), self, int(strike.target_unit_id))
+	# Смерть семплируется отдельными часами и не растягивает восстановление удара.
 
 func _is_ranged_strike(event: Dictionary) -> bool:
 	# Дальность приходит из отделённого кадра; соседство не превращает стрелка в бойца ближнего боя.
@@ -543,8 +549,56 @@ func _show_contact_result(events: Array, strike: Dictionary = {}) -> void:
 	var key := _result_frame_key(events)
 	if key.is_empty() or _early_result_frames.has(key): return
 	_early_result_frames[key] = true
-	# Это только числа из подтверждённого кадра: состояние/HUD и очередь не опережаем.
+	_begin_contact_deaths(events)
+	_apply_contact_vitals(key)
 	_show_event_feedback(events, strike, true, false)
+
+func configure_contact_vitals(frames: Array[Dictionary]) -> void:
+	_contact_vitals.clear()
+	_contact_overrides.clear()
+	for frame: Dictionary in frames:
+		var ids: Dictionary[int, bool] = {}
+		for entry: Dictionary in BattleDamageFeedback.entries(frame.events): ids[int(entry.target)] = true
+		for event: Dictionary in frame.events:
+			if event.get("kind") == &"died": ids[int(event.target_unit_id)] = true
+		if ids.is_empty(): continue
+		var rows: Array = []
+		for row: Dictionary in frame.after.get("units", {}).values():
+			if ids.has(int(row.id)): rows.append(row.duplicate(true))
+		_contact_vitals[_result_frame_key(frame.events)] = rows
+
+func release_contact_vitals(events: Array) -> void:
+	_contact_overrides.erase(_result_frame_key(events))
+
+func _apply_contact_vitals(key: String, notify_hud: bool = true) -> void:
+	# Берём только подтверждённые vital-значения, не поздние позиции/статусы из final.
+	if notify_hud: _contact_overrides[key] = _contact_vitals.get(key, [])
+	for values: Dictionary in _contact_vitals.get(key, []):
+		for row: Dictionary in _view_units:
+			var unit: BattleUnitView = row.unit
+			if unit.id != int(values.id): continue
+			unit.hp = values.hp
+			unit.hp_max = values.hp_max
+			unit.alive = values.alive
+			if not unit.alive and _death_playback.records.has(unit.id): _death_playback.records[unit.id].dead = true
+			row.armor = values.armor.duplicate(true)
+			row.shield = values.get("shield", {}).duplicate(true)
+			var visual := _presentation_visual(unit.id) as BattleManagedUnitVisual
+			if visual != null and notify_hud:
+				visual.apply_view(_unit_view_values(row), grid_config)
+				_death_playback.restore(self, unit.id)
+			break
+	if notify_hud: contact_vitals_applied.emit(_contact_vitals.get(key, []))
+
+func _begin_contact_deaths(events: Array) -> void:
+	for event: Dictionary in events:
+		if event.get("kind") != &"died": continue
+		var id := int(event.target_unit_id)
+		# Пропасть/кислота и обвал сохраняют собственное пространственное падение.
+		var source: Dictionary = event.get("source", {})
+		if source.get("kind") == &"fall": continue
+		if source.get("kind") == &"cell" and _view_terrain_at(source.get("origin_cell", _view_unit_cell(id))) in [TerrainType.Type.VOID, TerrainType.Type.HAZARD, TerrainType.Type.DEEP_ACID]: continue
+		_death_playback.start(self, id)
 
 func _show_event_feedback(events: Array, strike: Dictionary, show_results: bool, show_statuses: bool) -> void:
 	if show_statuses:
@@ -888,7 +942,7 @@ func animate_presentation_frame(events: Array, step: Dictionary = {}, contact_ev
 		tween.tween_callback(_hit_impact.bind(strike, impact_tint))
 		tween.tween_callback(_show_contact_result.bind(events, strike))
 		var dying := events.any(func(e: Dictionary) -> bool: return e.get("kind") == &"died" and e.get("target_unit_id") == strike.target_unit_id)
-		var recovery_seconds := _death_seconds(int(strike.target_unit_id)) if dying else STRIKE_RECOVERY_SECONDS
+		var recovery_seconds := STRIKE_RECOVERY_SECONDS
 		var skin_remaining := _resume_skin_shot(strike)
 		recovery_seconds = maxf(recovery_seconds, skin_remaining)
 		tween.tween_method(_hit_recovery.bind(strike, dying, recovery_seconds), 0.0, 1.0, recovery_seconds)
@@ -918,7 +972,7 @@ func animate_presentation_frame(events: Array, step: Dictionary = {}, contact_ev
 					if prior.get("kind") == &"moved" and int(prior.get("target_unit_id", 0)) == id: cell = prior.to_cell
 				tween.tween_method(_field_presentation.sample_fall.bind(self, id, cell, origin, true), 0.0, 1.0, BattleFieldPresentation.FALL_SECONDS)
 			else:
-				tween.tween_method(_field_presentation.sample_death.bind(self, id), 0.0, 1.0, _death_seconds(id))
+				tween.tween_callback(_show_contact_result.bind(events))
 			visible_event = true
 			continue
 		# Расход уже объяснён единственным клипом действия; это не ещё одно попадание.
@@ -938,7 +992,6 @@ func animate_presentation_frame(events: Array, step: Dictionary = {}, contact_ev
 			for participant: int in [id, int(event.get("blocker_unit_id", UnitId.NONE))]:
 				if obstacle_deaths.has(participant):
 					deaths[participant] = obstacle_deaths[participant]
-					hold_seconds = maxf(hold_seconds, float(deaths[participant]))
 			tween.tween_interval(hold_seconds)
 			if deaths.is_empty():
 				tween.tween_method(_obstacle_recovery.bind(obstacle_event), 0.0, 1.0, OBSTACLE_RECOVERY_SECONDS)
@@ -946,8 +999,6 @@ func animate_presentation_frame(events: Array, step: Dictionary = {}, contact_ev
 				# Одиночная пара начинает смерть от контакта, как общая цепочка;
 				# живые тела возвращаются в прежнем темпе параллельно клипу жертвы.
 				tween.parallel().tween_method(_obstacle_recovery.bind(obstacle_event), 0.0, 1.0, OBSTACLE_RECOVERY_SECONDS).set_delay(OBSTACLE_HOLD_SECONDS)
-				for victim: int in deaths:
-					tween.parallel().tween_method(_field_presentation.sample_death.bind(self, victim), 0.0, 1.0, float(deaths[victim]))
 			visible_event = true
 			continue
 		if kind in [&"balance_changed", &"balance_broken", &"chain_link"]:
@@ -1237,7 +1288,7 @@ func _animate_mage_frame(events: Array, cast: Dictionary) -> Tween:
 			tween.tween_method(_sample_support.bind(&"contact"), 0.0, 1.0, 0.20)
 		tween.tween_callback(_mage_contact.bind(cast, spell))
 		if spell == &"mage.fire": tween.tween_callback(_show_contact_result.bind(events))
-		var contact_seconds := _death_seconds(target_id) if _mage_dying else 0.20
+		var contact_seconds := 0.20
 		tween.tween_method(_sample_mage.bind(&"contact", contact_seconds), 0.0, 1.0, contact_seconds)
 	return tween
 
@@ -1246,8 +1297,6 @@ func _sample_mage(progress: float, phase: StringName, seconds: float = 0.20) -> 
 	if is_instance_valid(_mage_effect): _update_mage_geometry(phase, effect_progress)
 	if phase == &"contact" and _mage_spell_id == &"mage.fire":
 		_set_action_offset(_mage_target_id, _mage_recoil_direction * 7.0 * sin(effect_progress * PI) * (1.0 - effect_progress))
-		if _mage_dying:
-			_field_presentation.sample_death(progress, self, _mage_target_id)
 
 func _matching_support_action(events: Array, step: Dictionary) -> Dictionary:
 	var kind := StringName(step.get("kind", &""))
@@ -1860,6 +1909,7 @@ func _rebuild_visuals(allow_terrain_reuse: bool = false) -> void:
 	_clear_layer(_tiles)
 	var environment_count := _environment_visuals.size()
 	_index_fresh_corpse_units()
+	_death_playback.reconcile(self)
 	_prepare_terrain_rebuild()
 	if _view_width <= 0 or _view_height <= 0: return
 	var terrain_key := _terrain_view_key()
@@ -1952,7 +2002,7 @@ func _rebuild_units() -> void:
 			_attach_visual(visual)
 			var managed := visual as BattleManagedUnitVisual
 			# Участник действия замораживается до сброса позы, чтобы resize не показал idle поверх анимации.
-			managed.ambient_animation_paused = _presentation_animation_unit_ids.has(unit.id) or _fresh_corpse_units.has(unit.id)
+			managed.ambient_animation_paused = _presentation_animation_unit_ids.has(unit.id) or _fresh_corpse_units.has(unit.id) or _death_playback.records.has(unit.id)
 			managed.reset_view_pose()
 			managed.apply_view(_unit_view_values(row), grid_config)
 			if visual is BattleDefenderIdleVisual:
@@ -1962,7 +2012,8 @@ func _rebuild_units() -> void:
 					defender.set_cloth_palette(defender_cloth_palette)
 			var offset := (_action_offsets.get(unit.id, Vector2.ZERO) as Vector2) * grid_config.tile_size.x / 128.0
 			if visual.action_offset != offset: visual.action_offset = offset
-			if _fresh_corpse_units.has(unit.id): _apply_fresh_corpse_pose(visual)
+			if _death_playback.records.has(unit.id): _death_playback.restore(self, unit.id)
+			elif _fresh_corpse_units.has(unit.id): _apply_fresh_corpse_pose(visual)
 			continue
 		# Не принявшая lifecycle сцена сохраняет прежний путь полной пересборки.
 		visual.unit = unit
@@ -1987,7 +2038,8 @@ func _rebuild_units() -> void:
 		_attach_visual(visual)
 		visual.sync_scene_art()
 		visual.action_offset = (_action_offsets.get(unit.id, Vector2.ZERO) as Vector2) * grid_config.tile_size.x / 128.0
-		if _fresh_corpse_units.has(unit.id): _apply_fresh_corpse_pose(visual)
+		if _death_playback.records.has(unit.id): _death_playback.restore(self, unit.id)
+		elif _fresh_corpse_units.has(unit.id): _apply_fresh_corpse_pose(visual)
 
 func _index_fresh_corpse_units() -> void:
 	_fresh_corpse_units.clear()
@@ -2020,6 +2072,7 @@ func _apply_fresh_corpse_pose(visual: BattleDemoIsoVisual) -> void:
 
 func _unit_row_visible(row: Dictionary) -> bool:
 	var unit: BattleUnitView = row["unit"]
+	if _death_playback.records.has(unit.id): return true
 	if not unit.alive and _fresh_corpse_units.has(unit.id): return true
 	if environment_mode and not unit.alive: return false
 	return unit.alive or (not _fallen_ids.has(unit.id) and _view_terrain_at(row["cell"]) not in [TerrainType.Type.VOID, TerrainType.Type.HAZARD, TerrainType.Type.DEEP_ACID])
@@ -2043,7 +2096,7 @@ func _unit_view_values(row: Dictionary) -> Dictionary:
 		"summon_pending": bool(row.get("pending", false)),
 		"status_entries": row.get("statuses", []), "reaction_view": row.get("reaction_view", {}),
 		"action_resources_view": row.get("resources", {})}
-	if _fresh_corpse_units.has(unit.id):
+	if _fresh_corpse_units.has(unit.id) or _death_playback.records.has(unit.id):
 		var empty_statuses: Array[Dictionary] = []
 		values.status_entries = empty_statuses
 		values.shield_view = {}
@@ -2265,15 +2318,17 @@ func _ensure_environment_visual(cell: Vector2i) -> BattleEnvironmentVisual:
 func _sync_vitals_model_masks() -> void:
 	if not is_visible_in_tree(): return
 	# После idle/Tween собираем только рисунки фигур: земля не участвует в маске HUD.
-	var rectangles: Array[Rect2] = []
+	var rectangles_by_owner: Dictionary[int, Array] = {}
 	var units: Array[BattleDemoIsoVisual] = []
 	for visual: BattleDemoIsoVisual in _entity_visuals:
 		if not is_instance_valid(visual) or visual.role != BattleDemoIsoVisual.Role.UNIT: continue
 		units.append(visual)
-		rectangles.append_array(visual.vitals_body_screen_rects())
-	for visual: BattleDemoIsoVisual in units: visual.set_vitals_model_rects(rectangles)
+		rectangles_by_owner[visual.get_instance_id()] = visual.vitals_body_screen_rects()
+	for visual: BattleDemoIsoVisual in units:
+		visual.set_vitals_model_rects(BattleVitalsOcclusion.other_unit_body_rects(visual.get_instance_id(), rectangles_by_owner))
 
 func _process(delta: float) -> void:
+	_death_playback.advance(self, delta)
 	# Смена canvas/stretch не обязана прислать transform notification дочерним узлам.
 	var screen_transform := get_screen_transform()
 	if screen_transform != _terrain_screen_transform:

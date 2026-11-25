@@ -97,7 +97,7 @@ func _check_vitals_y_sort_selection() -> void:
 	var visual := visuals[0]
 	stage.scale = Vector2.ONE
 	stage.z_index = 200
-	var base_values := _view_values(_vital_cases()[0], visual.visual_class_id, Faction.Type.PLAYER,
+	var base_values := _view_values(_vital_cases()[0], &"shieldbearer", Faction.Type.PLAYER,
 		visual.unit.id, visual.grid_anchor)
 	var anchor := _bar_origin(visual)
 	var proxy := Polygon2D.new()
@@ -110,6 +110,14 @@ func _check_vitals_y_sort_selection() -> void:
 	proxy.transform = art_root.get_global_transform().affine_inverse() * visual.get_global_transform() 		* Transform2D(0.0, anchor + Vector2(-24.0, 14.0))
 	base_values.selected = false
 	visual.apply_view(base_values, config)
+	for child: Node in stage.get_children():
+		if child is Label and int(child.get_meta("vitals_gallery_id", -1)) == visual.unit.id:
+			(child as Label).text = "Союзники · Защитник\nПолный HP · без выбора\nshieldbearer"
+	var owner_id: int = visual.get_instance_id()
+	var rectangles_by_owner: Dictionary[int, Array] = {
+		owner_id: visual.vitals_body_screen_rects(),
+	}
+	visual.set_vitals_model_rects(BattleVitalsOcclusion.other_unit_body_rects(owner_id, rectangles_by_owner))
 	visual.queue_screen_hud_redraw()
 	await process_frame
 	await RenderingServer.frame_post_draw
@@ -118,8 +126,8 @@ func _check_vitals_y_sort_selection() -> void:
 	check(not hud.z_as_relative and hud.z_index == 501 and stage.z_index == 200,
 		"ordinary HUD stays above terrain independently of the entity layer")
 	var probe_point := _bar_screen_anchor(visual) + Vector2(-18.0, 19.5)
-	check(unselected_image.get_pixel(roundi(probe_point.x), roundi(probe_point.y)).is_equal_approx(proxy.color),
-		"actual body branch masks ordinary HP pixels above the world")
+	check(_has_color_near(unselected_image, probe_point, Color("a2bf7b"), 1.0, 0.01),
+		"an unselected full-health unit does not mask its own HP bar")
 	await _capture_sort_probe(unselected_image, probe_point, "unit-vitals-sort-own-unselected")
 	proxy.visible = false
 	var front_model := Polygon2D.new()
@@ -308,6 +316,7 @@ func _add_gallery_label(visual: BattleDemoIsoVisual, row: Dictionary, class_id: 
 		"immune": case_label = "Иммунитет"
 		"fractional-max": case_label = "Дробный максимум"
 	var label := Label.new()
+	label.set_meta("vitals_gallery_id", visual.unit.id)
 	label.position = visual.position + Vector2(-62.0, 66.0)
 	label.size = Vector2(124.0, 30.0)
 	label.text = "%s · %s\n%s\n%s" % [faction_label, class_label, case_label, String(class_id)]

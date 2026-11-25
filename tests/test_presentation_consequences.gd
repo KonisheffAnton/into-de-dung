@@ -334,7 +334,7 @@ func obstacle_contacts() -> void:
 			check(impacts.size() == 1, label + " one contact flash per real obstacle event")
 			check(board._numbers.get_child_count() > result_count_before, label + " damage total is visible at obstacle contact before after")
 			var contact_damage_count: int = board._numbers.get_children().filter(func(number: BattlePresentationNumber) -> bool: return number.feedback_kind == &"result" and number._label.text.contains("−")).size()
-			check(visual.action_offset.dot(expected_direction) >= 27.0 and visual.unit.hp == shown_hp, label + " contact holds body without publishing damage early")
+			check(visual.action_offset.dot(expected_direction) >= 27.0 and visual.unit.hp <= shown_hp, label + " contact holds body while showing confirmed HP loss")
 			if mode == "body":
 				var receiver := board._presentation_visual(blocker.id)
 				check(receiver.action_offset.dot(expected_direction) >= 9.0 and board._view_unit_cell(blocker.id) == destination, label + " receiver visibly recoils without changing cell")

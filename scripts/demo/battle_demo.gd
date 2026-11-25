@@ -476,7 +476,7 @@ func _presentation_frame_finished(state: Dictionary) -> void:
 	# Пустой marker цепи публикует тот же снимок: HUD уже содержит эти значения.
 	# Сигнал, журнал и осмотр сохраняются, без второго форматирования всего roster.
 	if _presentation_player == null or not _presentation_player.is_repeated_chain_publication():
-		_render_presentation_hud(state)
+		_render_presentation_hud(_presentation_player.with_contact_vitals(state) if _presentation_player != null else state)
 	_log.text = "\n".join(_journal)
 	_displayed_unit_hovered(_display_inspection_id)
 
@@ -644,6 +644,7 @@ func _ready() -> void:
 	add_child(_presentation_player)
 	_presentation_player.frame_started.connect(_presentation_frame_started)
 	_presentation_player.frame_finished.connect(_presentation_frame_finished)
+	_presentation_player.contact_vitals_updated.connect(_render_presentation_hud)
 	_presentation_player.finished.connect(_finish_presentation)
 	_note("Победите противников. Берегите своих персонажей у края." if tactical_mode else "Полигон готов. Все шесть персонажей управляются вручную.")
 	_refresh()

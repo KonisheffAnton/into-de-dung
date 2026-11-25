@@ -1,32 +1,35 @@
-# Передача — 2026-11-25: десять стилей стрелки перемещения
+# Передача — 2026-11-25: попадание и независимая смерть
 
 D:/Games/into-de-dung; main; base a24d0efc8b6286768c6e4f6d69b636b29731a8d4.
-По U готова [галерея](art/movement-arrow-styles-20261125/README.md):
-10 native UI-макетов +10 PixelLab на одном настоящем поле; отдельно
-игровой кадр и схематическая перерисовка маршрута Into the Breach.
-Анимация пока только в предложениях. Выбор U/внедрение открыты.
-PixelLab:10 первых проб +10 выбранных правок +1 промежуточная =21 генерация.
-Исходники/запросы/receipts сохранены; runtime/ассеты не менялись.
-Native SVG/PNG, два обзорных листа, HTML, source refs и validation — у пакета.
-[Направление](ART_DIRECTION.md); следующий шаг — отзыв/номера вариантов U.
+Параллельный docs/art commit999d6aff сохранён.
+По U исправлены HP/цифры на контакте, смерть без блокировки управления,
+непрерывный переход к трупу и собственная маска полного HP Защитника.
+[Отчёт/кадры](art/death-feedback-20261125/README.md); правила —
+[BATTLE_PRESENTATION_REWORK](BATTLE_PRESENTATION_REWORK.md),
+[CHARACTER_SKINS](CHARACTER_SKINS_V1.md), [UI](BATTLE_EXECUTION_UI.md).
+BattleDeathPlayback доигрывает прежний клип; исходные кадры/тайминги не менялись.
+Полные after/журнал упорядочены; ранние vitals берутся из after попадания,
+позднее лечение не опережается. Своя модель не закрывает свои полосы;
+peer-маска сохранена. Возврат/кости/поедание отменяют старую смерть.
 
-Проверки:10 различных alpha-слоёв, точная сборка PNG и неизменное поле вне
-слоёв, SVG XML,10 provider hashes/receipts, HTML links и Python syntax PASS.
-Независимое визуальное ревью native/ITB и PixelLab/галереи — APPROVE.
-Browser/Godot/full/core/F5/Editor/DPI/performance и арт-приёмка не выполнены.
-Статические макеты не доказывают игровое поведение. Push нет.
+Godot4.7.2 import/startup PASS;16 GPU-наборов10983/0, launcher Python37/37.
+H1: управление/Guard другой фигуры во время смерти и обычный _process PASS.
+GPU-пиксели тела/полного HP проверены, четыре PNG просмотрены.
+Ревью кода/тестов APPROVE; архитектуру проверил ведущий.
+Логи/manifest: test_reports/death-feedback-20261125, gpu3–gpu6/final-results.json.
+Full/core/F5/Editor/OS-DPI/performance и пользовательская приёмка не выполнены.
+Следующее — ручная оценка темпа/переходов U; новый срез автоматически не начинать.
 
-В checkout параллельные чужие правки demo/vitals/tests и арт-папки;
-проверить актуальный status, не reset/stage/commit их. Прежние вопросы/приёмки
-палитры и45 клипов остаются открытыми в архиве/контрактах. H2–H5 не начинать.
-Сохранить core/preview/queue/RNG/save/frozen,5 классов, PLAYER вправо/ENEMY влево,
-возврат атаки, броню,2:1↔4:3. Инициативы нет; лимит команды Q.
-Каталоги1–3 не мигрировать. Один isolated runner; без root import/служб/
-драйверов/фокуса ОС/sidebar/расписаний. main_menu.tscn и
-battlefield-reference-03-20261017 не трогать; trog-grounding-check-20261122 не удалять.
-Новые генерации/внедрение только по поручению, приёмку не подразумевать.
-[CODEX_HANDOFF.history-20261125-4.md — прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261125-4.md); [HISTORY](HISTORY.md).
-Завершение: проверки, Conventional Commit своего, короткий HANDOFF; прежний
-побайтно отдельно + HISTORY. В финале/при блокере предложить новый чат и полный
-промпт: HEAD, результат, docs/artifacts, остаток, ограничения, проверки и это же
-правило. Чат автоматически не создавать.
+Параллельные font-twenty-pixellab/hub-ui-ten-new-styles не включать в этот commit;
+актуальный status проверить. Выбор стрелок/палитры/45 клипов остаётся открытым:
+[ART_DIRECTION](ART_DIRECTION.md). Новое искусство без поручения не внедрять.
+Сохранить core/preview/queue/RNG/save/frozen,5 классов/стороны, броню и2:1↔4:3.
+Инициативы нет; лимит команды Q; H2–H5/миграцию каталогов1–3 не начинать.
+Один isolated runner; без root import/служб/драйверов/фокуса ОС/sidebar/расписаний.
+main_menu.tscn и battlefield-reference-03-20261017 не reset/stage/commit;
+trog-grounding-check-20261122 не удалять. Чужое сохранить; push нет.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261125-5.md); [HISTORY](HISTORY.md).
+Завершение: проверки, Conventional Commit своего; короткий HANDOFF,
+прежний побайтно отдельно + HISTORY. В финале/при блокере предложить новый чат
+и полный промпт: HEAD, результат, docs/artifacts, остаток, ограничения,
+проверки и это же правило. Чат автоматически не создавать.

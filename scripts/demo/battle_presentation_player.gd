@@ -4,6 +4,7 @@ class_name BattlePresentationPlayer
 ## Порядок готовых кадров; движение и эффекты исполняет штатный Tween доски.
 signal frame_started(frame: Dictionary)
 signal frame_finished(state: Dictionary)
+signal contact_vitals_updated(state: Dictionary)
 signal finished
 
 var active: bool = false
@@ -33,6 +34,9 @@ func play_owned_frames(board: BattleDemoBoard, before: Dictionary, frames: Array
 func _play_frames(board: BattleDemoBoard, before: Dictionary, frames: Array[Dictionary], final_state: Dictionary, defer_first_frame: bool) -> void:
 	cancel(false)
 	_board = board
+	_board.contact_vitals_applied.connect(_contact_vitals_applied)
+	_board.configure_contact_vitals(frames)
+	_board._death_playback.speed = speed
 	_frames = frames
 	_final = final_state.duplicate(true)
 	_published = before.duplicate(true)
@@ -46,6 +50,7 @@ func _play_frames(board: BattleDemoBoard, before: Dictionary, frames: Array[Dict
 
 func set_speed(value: float) -> void:
 	speed = clampf(value, 0.25, 8.0)
+	if is_instance_valid(_board): _board._death_playback.speed = speed
 	if _tween != null and _tween.is_valid(): _tween.set_speed_scale(speed)
 
 func _next() -> void:
@@ -85,6 +90,7 @@ func _next() -> void:
 			_tween.set_speed_scale(speed)
 			_tween.finished.connect(_complete_frame)
 			return
+		_board.release_contact_vitals(frame.events)
 		_board.show_presentation_state(frame.after)
 		_board.finish_presentation_frame(frame.events, frame.step, _published, frame.after)
 		_published = frame.after
@@ -121,6 +127,7 @@ func _start_chain_frame(index: int) -> void:
 
 func _publish_chain_frame(index: int) -> void:
 	var frame: Dictionary = _frames[index]
+	_board.release_contact_vitals(frame.events)
 	# Между звеньями есть технические push_chain markers с тем же after.
 	# Сигнал и граница остаются; повторная сборка той же доски не нужна.
 	var repeated: bool = frame.events.is_empty() and _published == frame.after
@@ -161,6 +168,7 @@ func _complete_frame() -> void:
 	if not active: return
 	var frame: Dictionary = _frames[_index]
 	var state: Dictionary = frame.after
+	_board.release_contact_vitals(frame.events)
 	_board.show_presentation_state(state)
 	_board.finish_presentation_frame(frame.events, frame.step, _published, state)
 	_published = state
@@ -179,6 +187,22 @@ func _complete_frame() -> void:
 	if trap.is_empty():
 		_continue_after_animation()
 
+func _contact_vitals_applied(rows: Array) -> void:
+	if not active or rows.is_empty(): return
+	# HUD получает ту же раннюю vital-проекцию, но журнал/after остаются однократными.
+	contact_vitals_updated.emit(with_contact_vitals(_published))
+
+func with_contact_vitals(state: Dictionary) -> Dictionary:
+	if not is_instance_valid(_board) or _board._contact_overrides.is_empty(): return state
+	var view := state.duplicate(true)
+	for rows: Array in _board._contact_overrides.values():
+		for row: Dictionary in rows:
+			var target: Dictionary = view.get("units", {}).get(int(row.id), {})
+			if target.is_empty(): continue
+			for field: String in ["hp", "hp_max", "alive", "armor", "shield"]:
+				if row.has(field): target[field] = row[field].duplicate(true) if row[field] is Dictionary else row[field]
+	return view
+
 func skip() -> void:
 	_finish(true)
 
@@ -190,6 +214,8 @@ func _finish(discard_feedback: bool) -> void:
 	_chain = null
 	if discard_feedback: _board.clear_presentation_feedback()
 	else: _board.clear_strike_poses()
+	_board._contact_overrides.clear()
+	_board._death_playback.finish_packet()
 	# Последний after обычно уже опубликован. Повторная сборка того же поля
 	# перед финальным refresh удваивала работу в одном кадре. Skip обязан
 	# восстановить финал даже при равном DTO: он обрывает промежуточную позу.
@@ -197,6 +223,7 @@ func _finish(discard_feedback: bool) -> void:
 	frame_finished.emit(_final.duplicate(true))
 	active = false
 	_frames.clear()
+	_board._contact_vitals.clear()
 	_board.set_presentation_animation_events([])
 	_final.clear()
 	_published = {}
@@ -213,6 +240,8 @@ func cancel(discard_feedback: bool = true) -> void:
 	_final.clear()
 	_published = {}
 	if is_instance_valid(_board):
+		if _board.contact_vitals_applied.is_connected(_contact_vitals_applied):
+			_board.contact_vitals_applied.disconnect(_contact_vitals_applied)
 		if discard_feedback: _board.clear_presentation_feedback()
 		else:
 			_board.clear_presentation_effects()

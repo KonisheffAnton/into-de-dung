@@ -26,6 +26,14 @@ static func body_rects(branches: Array[Node2D]) -> Array[Rect2]:
 	return result
 
 
+static func other_unit_body_rects(owner_id: int, rectangles_by_owner: Dictionary[int, Array]) -> Array[Rect2]:
+	var result: Array[Rect2] = []
+	for unit_id: int in rectangles_by_owner:
+		if unit_id == owner_id: continue
+		result.append_array(rectangles_by_owner[unit_id])
+	return result
+
+
 static func apply(material: ShaderMaterial, rectangles: Array[Rect2], selected: bool) -> void:
 	if material == null: return
 	var blockers := PackedVector4Array()

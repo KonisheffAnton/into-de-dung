@@ -146,7 +146,8 @@ func scenario(target: Vector2i, mode: String) -> void:
 	advance(0.001)
 	check(projectile() == null and board._impacts.get_child_count() == 1 and board._numbers.get_child_count() > 0,
 		"projectile contact immediately shows one confirmed total")
-	check(board._presentation_visual(victim).unit.hp == data.before.units[victim].hp, "ranged total does not advance atomic HP publication")
+	check(board._presentation_visual(victim).unit.hp == player._frames[player._index].after.units[victim].hp,
+		"ranged HP and total appear together on confirmed delivery")
 	advance(0.04)
 	check(board._presentation_visual(victim).action_offset.length() > 1.0, "ranged recoil begins without hit stop")
 	var early_results: Array[BattlePresentationNumber] = []

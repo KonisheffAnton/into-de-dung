@@ -146,12 +146,17 @@ func _test_live_board_lifecycle() -> void:
 		var shown := board._unit_visuals.get(victim.id) as BattleCharacterSkinVisual
 		if shown != null and shown._skin_dying and shown.death_progress > 0.0 and shown.death_progress < 1.0:
 			saw_clip = true
-			check(shown.unit.alive and not shown.corpse_pose, "death tween holds before view until after")
+			check(not shown.unit.alive and shown.corpse_pose, "contact publishes death while cosmetic clip continues")
 		if player._tween != null and player._tween.is_valid():
 			player._tween.pause()
 			player._tween.custom_step(0.1)
 		await process_frame
-	check(saw_clip and not player.active, "real death Tween reaches its natural end")
+	check(not player.active and board._death_playback.records.has(victim.id), "death does not hold the command player")
+	var during := board._unit_visuals.get(victim.id) as BattleCharacterSkinVisual
+	check(during == live and during._skin_dying and during.class_still_sprite().visible, "death retains the same visible renderer through corpse publication")
+	board._death_playback.advance(board, 0.5)
+	check(during.death_progress > 0.0 and during.death_progress < 1.0, "corpse keeps animating after controls are released")
+	board._death_playback.advance(board, 4.0)
 	var published := board._unit_visuals.get(victim.id) as BattleCharacterSkinVisual
 	check(published != null and published.corpse_pose and published.class_still_sprite().texture == terminal_texture,
 		"natural after publication holds terminal C2 before live refresh")

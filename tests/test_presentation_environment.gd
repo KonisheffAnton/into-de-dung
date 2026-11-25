@@ -58,6 +58,7 @@ func packet_move(s: BattleCoreReactionsSession, destination: Vector2i, label: St
 
 
 func advance(seconds: float) -> void:
+	board._death_playback.advance(board, seconds)
 	if not player.active or player._tween == null:
 		return
 	player._tween.pause()
@@ -68,7 +69,7 @@ func advance(seconds: float) -> void:
 
 func finish() -> void:
 	var guard: int = 0
-	while player.active and guard < 100:
+	while (player.active or not board._death_playback.records.is_empty()) and guard < 100:
 		advance(1.0)
 		guard += 1
 	check(not player.active, "presentation naturally completes")
@@ -243,9 +244,10 @@ func lethal_attack_corpse() -> void:
 	var view: BattleDemoIsoVisual = board._presentation_visual(victim.id)
 	check(view.unit.alive and board._view_corpses.is_empty(), "before death publication body is alive and no corpse is drawn")
 	var pose: Dictionary = seek_pose(victim.id, [&"death"])
+	advance(0.025)
 	view = board._presentation_visual(victim.id)
 	check(not pose.is_empty() and view.death_progress > 0.0 and view.death_progress < 1.0,
-		"death animation samples a live figure before publication")
+		"death animation continues independently after contact")
 	advance(0.07)
 	await capture("death")
 	finish()
@@ -416,6 +418,7 @@ func run() -> void:
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	root.add_child(viewport)
 	board = BattleDemoBoard.new()
+	board.set_process(false)
 	board.size = viewport.size
 	board.camera_controls_enabled = true
 	viewport.add_child(board)
