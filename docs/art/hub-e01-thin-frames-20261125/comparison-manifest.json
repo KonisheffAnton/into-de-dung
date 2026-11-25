@@ -1,0 +1,112 @@
+{
+  "source_sha256": {
+    "original": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262",
+    "previous": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43",
+    "thin": "d213a5cbd1c66d9ca1de2fcf9f4054affab1081bdcc1550ca63e50cd13145197"
+  },
+  "crops": [
+    {
+      "key": "ORIGINAL_CTA",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\hub-user-reference-ten-pairs-20261125\\reference\\user-original.png",
+      "source_sha256": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262",
+      "box": [
+        612,
+        398,
+        824,
+        452
+      ],
+      "file": "details\\original-cta.png",
+      "size": [
+        212,
+        54
+      ],
+      "exact_rgb": true
+    },
+    {
+      "key": "THIN_CTA",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\hub-e01-thin-frames-20261125\\E01-thin-v1.png",
+      "source_sha256": "d213a5cbd1c66d9ca1de2fcf9f4054affab1081bdcc1550ca63e50cd13145197",
+      "box": [
+        1236,
+        792,
+        1660,
+        900
+      ],
+      "file": "details\\thin-cta.png",
+      "size": [
+        424,
+        108
+      ],
+      "exact_rgb": true
+    },
+    {
+      "key": "ORIGINAL_TABS",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\hub-user-reference-ten-pairs-20261125\\reference\\user-original.png",
+      "source_sha256": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262",
+      "box": [
+        119,
+        0,
+        419,
+        52
+      ],
+      "file": "details\\original-tabs.png",
+      "size": [
+        300,
+        52
+      ],
+      "exact_rgb": true
+    },
+    {
+      "key": "THIN_TABS",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\hub-e01-thin-frames-20261125\\E01-thin-v1.png",
+      "source_sha256": "d213a5cbd1c66d9ca1de2fcf9f4054affab1081bdcc1550ca63e50cd13145197",
+      "box": [
+        207,
+        0,
+        982,
+        104
+      ],
+      "file": "details\\thin-tabs.png",
+      "size": [
+        775,
+        104
+      ],
+      "exact_rgb": true
+    },
+    {
+      "key": "ORIGINAL_CORNER",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\hub-user-reference-ten-pairs-20261125\\reference\\user-original.png",
+      "source_sha256": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262",
+      "box": [
+        10,
+        106,
+        150,
+        186
+      ],
+      "file": "details\\original-corner.png",
+      "size": [
+        140,
+        80
+      ],
+      "exact_rgb": true
+    },
+    {
+      "key": "THIN_CORNER",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\hub-e01-thin-frames-20261125\\E01-thin-v1.png",
+      "source_sha256": "d213a5cbd1c66d9ca1de2fcf9f4054affab1081bdcc1550ca63e50cd13145197",
+      "box": [
+        10,
+        150,
+        290,
+        310
+      ],
+      "file": "details\\thin-corner.png",
+      "size": [
+        280,
+        160
+      ],
+      "exact_rgb": true
+    }
+  ],
+  "scale": "Original quadrant 836px screen width versus E01 1672px: normalized 2:1 in detail displays. Exact source crops, no AI redraw of comparisons."
+}
