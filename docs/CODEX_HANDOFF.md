@@ -1,21 +1,21 @@
-# Передача — 2026-11-25: десять атакующих курсоров
+# Передача — 2026-11-25: меч слева от курсора
 
-D:/Games/into-de-dung; main; base685c2c10cabff3cabc277f7b9814889e4b657836.
-По U готовы [C01–C10](art/attack-cursor-ten-20261125/README.md): разные силуэты
-мышиного указателя обычной атаки. N08 до врага, утверждённые модели/масштаб
-и кольцо сохранены. Поле1:1, детали×3;43PNG/галерея/исходники/manifest.
-Прозрачные курсоры64×64, точка наведения(16,16): кончик/угол либо центр C10.
-Это P без внедрения. Следующий шаг — выбор U; новую серию не начинать.
+D:/Games/into-de-dung; main; base12aea9b094fff80f6fc363a18a7e671452cbf997.
+По U готовы [10 пар N/PL](art/sword-left-cursor-pairs-20261125/README.md):
+меч слева от одинаковой обычной стрелки. N — мои, PL — реальные PixelLab,
+10 generations; исходники/requests/receipts сохранены. N08 до врага,
+утверждённые модели; поле1:1/детали×3/выбор×4/104PNG/галерея/manifest.
+Это P без внедрения; следующий шаг — выбор U, не новая серия.
 
-Godot4.7.2 isolated GPU render PASS, без script/engine errors; PNG/alpha/
-границы/10 силуэтов/ссылки/diff PASS. Независимое visual review APPROVE.
-C03 слабее на фактуре; оружие/прицел могут иметь иной смысл, отдельные
-формы пересекаются с оружием врага. Это не художественная приёмка U.
-Full/core/F5/Editor/DPI/performance/реальные hover/click не проверялись.
-Игровой код/сцены/ассеты прежние; Imagegen/PixelLab/API0; push нет.
-Логи/попытки: test_reports/attack-cursor-ten-20261125/.
-Будущая интеграция только по U: реальный BattleClickAttack, прерывание подхода,
-мгновенный отклик. Линия до цели не разрешает движение на занятый тайл.
+Isolated Godot4.7.2 GPU render, PNG/alpha/SHA/одинаковая стрелка/ссылки/diff PASS.
+Повторное независимое visual review APPROVE: курсор перенесён с белой брони
+к левому верхнему краю врага. N03/N05 тонкие; PL04/05 отклонились от брифов.
+Full/core/F5/Editor/DPI/performance/hover/click не проверялись; приёмка U открыта.
+Runtime/сцены/игровые ассеты/OS курсор прежние; push нет.
+Логи/попытки: test_reports/sword-left-cursor-pairs-20261125/.
+Внедрение по U: BattleClickAttack, прерывание подхода, мгновенный отклик;
+линия до цели не разрешает движение на занятый тайл. Чужой untracked:
+docs/art/hub-all-screens-b01-20261126/ — не включать в этот commit.
 
 [Б01](art/hub-e01-alternate-20261125/README.md) и
 [H01–H13](art/hub-all-screens-e01-20261125/README.md) ждут U; thin отклонён;
@@ -30,7 +30,7 @@ HEAD/status сверить; чужое не reset/stage/commit; копии/ло�
 main_menu.tscn и battlefield-reference-03-20261017 не трогать;
 trog-grounding-check-20261122 не удалять.
 
-[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261125-24.md); [HISTORY](HISTORY.md).
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261125-25.md); [HISTORY](HISTORY.md).
 После этапа: проверки, Conventional Commit своего, короткий HANDOFF;
 прежний побайтно отдельно + HISTORY. В финале/при блокере предложить новый чат
 и полный промпт: HEAD, результат, docs/artifacts, остаток, ограничения, проверки

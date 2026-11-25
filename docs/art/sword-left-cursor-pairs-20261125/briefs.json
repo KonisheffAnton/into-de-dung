@@ -1,0 +1,56 @@
+{
+  "layout": "Same normal mouse arrow in every panel; one sword entirely to its left, small gap. N08 route reaches enemy. No runtime integration.",
+  "provider_prompt": "One tiny pixel-art sword icon ONLY for an ordinary attack mouse cursor in a tactical game. The sword will be placed LEFT of an unchanged normal mouse arrow by our UI compositor. DO NOT draw a mouse pointer. Draw exactly ONE complete sword, blade tip toward UPPER LEFT and grip/pommel toward LOWER RIGHT, diagonal about45degrees. Centered compact silhouette about24px long on transparent32x32 canvas, clear padding. Crisp flat pixel clusters, restrained ivory/silver steel, muted golden guard, dark outline. No glow, text, badge, shield, character, floor, scenery, axe, crossed weapons or second sword. Style variation: ",
+  "variants": [
+    {
+      "id": 1,
+      "name": "Классический",
+      "description": "Thin classic straight steel sword, simple small golden crossguard, brown grip."
+    },
+    {
+      "id": 2,
+      "name": "Короткий широкий",
+      "description": "A short broad gladius sword with a broad straight blade, simple short crossguard."
+    },
+    {
+      "id": 3,
+      "name": "Тонкая рапира",
+      "description": "A fine slender rapier sword, very thin straight blade, tiny simple crossguard, no basket."
+    },
+    {
+      "id": 4,
+      "name": "Гранёный",
+      "description": "A straight sword with two crisp faceted ivory and steel blade faces, restrained golden hilt."
+    },
+    {
+      "id": 5,
+      "name": "Контурный",
+      "description": "A minimalist outlined sword with a transparent open blade center, light ivory edge and small guard."
+    },
+    {
+      "id": 6,
+      "name": "Пиксельный",
+      "description": "A chunky old 8-bit pixel sword: stepped straight blade silhouette, square crossguard and handle."
+    },
+    {
+      "id": 7,
+      "name": "Изогнутый",
+      "description": "One gently curved saber sword, modest curvature, compact guard, readable simple silhouette."
+    },
+    {
+      "id": 8,
+      "name": "Тёмная сталь",
+      "description": "A dark charcoal steel sword with a crisp bright ivory cutting edge and a small bronze crossguard."
+    },
+    {
+      "id": 9,
+      "name": "Светлый силуэт",
+      "description": "A minimal one-color ivory sword silhouette with dark contour, no internal decoration."
+    },
+    {
+      "id": 10,
+      "name": "Маленький акцент",
+      "description": "A tiny compact straight sword with a muted dark red grip, small round pommel and simple crossguard."
+    }
+  ]
+}

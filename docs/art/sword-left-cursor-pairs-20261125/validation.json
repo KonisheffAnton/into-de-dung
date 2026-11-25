@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "scope": "static concepts only",
+  "png_count": 104,
+  "native_swords": 10,
+  "pixellab_swords": 10,
+  "pixellab_generations": 10,
+  "raw_provider_sha": "PASS",
+  "fixed_arrow_pixel_identity": "PASS",
+  "sword_left_gap_and_alpha_bounds": "PASS",
+  "isolated_godot_gpu_render": "PASS",
+  "runtime_integration": false,
+  "manual_f5_editor_dpi_performance_hover_click": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "review": "APPROVE",
+  "initial_visual_issue": "Torso anchor made ivory cursor blend with armor; rerender moved pair to upper-left edge of enemy. Prior attempts retained.",
+  "review_limits": [
+    "N03 thin blade and N05 outline are weaker at 1:1",
+    "PL04 orientation and PL05 filled blade differ from briefs",
+    "Runtime activation, hit-test, zoom/DPI and owner acceptance unverified"
+  ]
+}

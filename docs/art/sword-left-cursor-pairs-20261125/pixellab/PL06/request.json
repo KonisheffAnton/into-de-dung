@@ -1,0 +1,15 @@
+{
+  "endpoint": "/create-image-pixen",
+  "payload": {
+    "description": "One tiny pixel-art sword icon ONLY for an ordinary attack mouse cursor in a tactical game. The sword will be placed LEFT of an unchanged normal mouse arrow by our UI compositor. DO NOT draw a mouse pointer. Draw exactly ONE complete sword, blade tip toward UPPER LEFT and grip/pommel toward LOWER RIGHT, diagonal about45degrees. Centered compact silhouette about24px long on transparent32x32 canvas, clear padding. Crisp flat pixel clusters, restrained ivory/silver steel, muted golden guard, dark outline. No glow, text, badge, shield, character, floor, scenery, axe, crossed weapons or second sword. Style variation: A chunky old 8-bit pixel sword: stepped straight blade silhouette, square crossguard and handle.",
+    "image_size": {
+      "width": 32,
+      "height": 32
+    },
+    "no_background": true,
+    "outline": "selective outline",
+    "detail": "low detail",
+    "enhance_prompt": false,
+    "seed": 202611256
+  }
+}
