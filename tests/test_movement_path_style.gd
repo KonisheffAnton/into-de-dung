@@ -18,7 +18,8 @@ func _run() -> void:
 	_test_cumulative_bead_spacing()
 	_test_short_route()
 	_test_iso_directions()
-	_test_tip_geometry()
+	_test_blocked_suffixes()
+	_test_endpoint_ring()
 	print("MOVEMENT PATH STYLE: %d passed, %d failed" % [_passed, _failed])
 	quit(0 if _failed == 0 else 1)
 
@@ -61,15 +62,47 @@ func _test_iso_directions() -> void:
 			var expected := endpoint.normalized()
 			var points := PackedVector2Array([Vector2.ZERO, endpoint, endpoint])
 			_check(BattleMovementPathStyle.last_nonzero_direction(points).is_equal_approx(expected), "all four directions in both projections skip repeated endpoint")
-			var nose := BattleMovementPathStyle.tip_body_polygon(endpoint, expected)[0] - endpoint
-			_check(nose.dot(expected) > 4.0 and absf(nose.cross(expected)) < 1.0, "rounded tip nose follows final projected segment")
+			var bar := BattleMovementPathStyle.stop_bar_points(Vector2.ZERO, points, PackedVector2Array())
+			_check(bar.size() == 2 and absf((bar[1] - bar[0]).dot(expected)) < 2.0, "stop bar crosses each projected travel direction")
+			var fallback_bar := BattleMovementPathStyle.stop_bar_points(Vector2.ZERO, PackedVector2Array(), points)
+			_check(fallback_bar.size() == 2, "stop bar falls back to the last safe segment")
 
-func _test_tip_geometry() -> void:
-	var endpoint := Vector2(20, 30)
-	var body := BattleMovementPathStyle.tip_body_polygon(endpoint, Vector2.RIGHT)
-	var face := BattleMovementPathStyle.tip_face_polygon(endpoint, Vector2.RIGHT)
-	var bevel := BattleMovementPathStyle.tip_bevel(endpoint, Vector2.RIGHT)
-	_check(body.size() == 4 and face.size() == 4 and bevel.size() == 2, "T04 produces closed fill shapes and one bevel segment")
-	_check(body[0] == Vector2(26, 30) and body[1] == Vector2(15, 24), "T04 enlarged by one quarter keeps endpoint-local coordinates")
-	var last_beads := BattleMovementPathStyle.bead_centers(PackedVector2Array([Vector2.ZERO, Vector2(84, 0)]))
-	_check(last_beads == PackedVector2Array([Vector2(20, 0), Vector2(42, 0)]), "larger diamond reserves space before the final bead")
+func _test_blocked_suffixes() -> void:
+	var requested: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0)]
+	var traversed: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 0)]
+	var zero_progress: Array[Vector2i] = [Vector2i(0, 0)]
+	var non_prefix: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 1)]
+	_check(BattleMovementPathStyle.blocked_cells(requested, traversed) == [Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0)], "blocked remainder begins at the shared stop cell")
+	_check(BattleMovementPathStyle.blocked_cells(requested, zero_progress) == [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0)], "zero-progress interruption retains the requested suffix from its start")
+	_check(BattleMovementPathStyle.blocked_cells(requested, requested).is_empty(), "completed route has no blocked suffix")
+	var empty_cells: Array[Vector2i] = []
+	_check(BattleMovementPathStyle.blocked_cells(empty_cells, traversed).is_empty(), "empty requested route has no suffix")
+	_check(BattleMovementPathStyle.blocked_cells(requested, empty_cells).is_empty(), "empty traversed route is not guessed")
+	_check(BattleMovementPathStyle.blocked_cells(requested, non_prefix).is_empty(), "non-prefix route does not invent a diagonal or remainder")
+	var detached := BattleMovementPathStyle.blocked_cells(requested, traversed)
+	detached[0] = Vector2i(9, 9)
+	_check(requested[1] == Vector2i(1, 0) and traversed[1] == Vector2i(1, 0), "returned suffix is detached from input arrays")
+
+func _test_endpoint_ring() -> void:
+	var center := Vector2(20, 30)
+	var flat_ring := BattleMovementPathStyle.ellipse_polygon(center, 10.0, 0.5)
+	var tall_ring := BattleMovementPathStyle.ellipse_polygon(center, 10.0, 0.75)
+	_check(flat_ring.size() == 24 and tall_ring.size() == 24, "endpoint marker is a closed pixel-sampled ellipse")
+	_check(_bounds(flat_ring) == Rect2(10, 25, 20, 10), "128x64 tile projection uses horizontal tile-plane ring")
+	var tall_bounds := _bounds(tall_ring)
+	_check(tall_bounds.position.y == 23.0 and tall_bounds.size.y == 15.0, "ring vertical radius follows a 0.75 tile projection")
+	var forward := BattleMovementPathStyle.ellipse_polygon(center, 10.0, 0.5)
+	var diagonal := BattleMovementPathStyle.ellipse_polygon(center, 10.0, 0.5)
+	_check(forward == diagonal, "ground-plane ring does not rotate with route direction")
+
+func _bounds(points: PackedVector2Array) -> Rect2:
+	var min_x := INF
+	var min_y := INF
+	var max_x := -INF
+	var max_y := -INF
+	for point: Vector2 in points:
+		min_x = minf(min_x, point.x)
+		min_y = minf(min_y, point.y)
+		max_x = maxf(max_x, point.x)
+		max_y = maxf(max_y, point.y)
+	return Rect2(Vector2(min_x, min_y), Vector2(max_x - min_x, max_y - min_y))

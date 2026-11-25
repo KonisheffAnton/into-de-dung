@@ -79,6 +79,9 @@ var move_forecast_pending: bool = false
 var forecast_preparation_pending: bool = false
 var pending_move_path: Array[Vector2i] = []
 var _path: Array[Vector2i] = []
+var _blocked_path: Array[Vector2i] = []
+var _movement_stop_cell: Vector2i = Vector2i(-1, -1)
+var _movement_requested_cell: Vector2i = Vector2i(-1, -1)
 var _tiles: Node2D
 var _entities: Node2D
 var _overlay: Node2D
@@ -237,6 +240,7 @@ func show_presentation_state(value: Dictionary) -> void:
 	cover_target_ids.clear()
 	sneak_threat_ids.clear()
 	_path.clear()
+	_clear_movement_path_markers()
 	_rebuild_visuals(true)
 	_sync_host_anchor_visual()
 	queue_redraw()
@@ -289,9 +293,9 @@ func clear_presentation_effects() -> void:
 	_support_target_id = UnitId.NONE
 	_support_started = false
 
-func clear_strike_poses() -> void:
+func clear_strike_poses(preserve_results: bool = false) -> void:
 	_pending_strikes.clear()
-	_early_result_frames.clear()
+	if not preserve_results: _early_result_frames.clear()
 	_action_offsets.clear()
 	_clear_slide_poses()
 	for visual: BattleDemoIsoVisual in _entity_visuals:
@@ -427,7 +431,7 @@ static func _impact_recoil(progress: float) -> float:
 func _hit_recovery(progress: float, strike: Dictionary, dying: bool, seconds: float = STRIKE_RECOVERY_SECONDS) -> void:
 	# Длинный клип жертвы не растягивает возврат атакующего и отдачу попадания.
 	var amount := clampf(progress * seconds / STRIKE_RECOVERY_SECONDS, 0.0, 1.0)
-	_strike_pose((0.0 if strike.get("presentation_ranged", false) or strike.get("presentation_skin_ability", false) else STRIKE_LUNGE_DISTANCE) * pow(1.0 - amount, 3.0), strike)
+	_strike_return(amount, strike)
 	var recoil := _strike_direction(strike) * _impact_recoil(amount) * NORMAL_RECOIL_DISTANCE
 	if bool(strike.get("modifiers", {}).get("critical", false)):
 		if amount <= 0.0 or amount >= 1.0:
@@ -441,6 +445,17 @@ func _hit_recovery(progress: float, strike: Dictionary, dying: bool, seconds: fl
 			recoil += perpendicular * shake * CRITICAL_SHAKE_DISTANCE
 	_set_action_offset(int(strike.target_unit_id), recoil)
 	# Смерть семплируется отдельными часами и не растягивает восстановление удара.
+
+func _strike_return(progress: float, strike: Dictionary) -> void:
+	_strike_pose((0.0 if strike.get("presentation_ranged", false) or strike.get("presentation_skin_ability", false) else STRIKE_LUNGE_DISTANCE) * pow(1.0 - clampf(progress, 0.0, 1.0), 3.0), strike)
+
+func _begin_strike_contact(events: Array, strike: Dictionary) -> void:
+	for cue: Dictionary in strike.get("presentation_cues", []):
+		var effect := _make_reaction_cue(cue)
+		_sample_reaction_cue(1.0, effect)
+	var tint := Color("f29b9b") if events.any(func(e: Dictionary) -> bool: return e.get("kind") == &"damaged") else (Color("8dcaff") if events.any(func(e: Dictionary) -> bool: return e.get("kind") == &"armor_changed") else Color("d6dfeb"))
+	_hit_impact(strike, tint)
+	_show_contact_result(events, strike)
 
 func _is_ranged_strike(event: Dictionary) -> bool:
 	# Дальность приходит из отделённого кадра; соседство не превращает стрелка в бойца ближнего боя.
@@ -521,8 +536,8 @@ func _matching_strike(events: Array, step: Dictionary) -> Dictionary:
 				return strike
 	return {}
 
-## Полный after и статусы ждут конца клипа; число попадания уже может быть показано.
-func finish_presentation_frame(events: Array, step: Dictionary = {}, before: Dictionary = {}, after: Dictionary = {}) -> void:
+## Публикацией after владеет Player; связанный толчок сохраняет возврат атакующего.
+func finish_presentation_frame(events: Array, step: Dictionary = {}, before: Dictionary = {}, after: Dictionary = {}, preserve_strike: bool = false) -> void:
 	_begin_result_number_batch()
 	var strike := _matching_strike(events, step)
 	for feedback: Dictionary in BattleReactionPresentation.feedback(events, step, before, after):
@@ -534,7 +549,7 @@ func finish_presentation_frame(events: Array, step: Dictionary = {}, before: Dic
 	if step.get("kind") == &"battle_turn_refill" and step.get("status") == &"APPLIED":
 		_show_consequence_feedback(BattleConsequenceFeedback.recovery_entries(before, after), 0)
 	# FAULTED attack_hit без результата снимает замах без выдуманного попадания.
-	if step.get("kind") == &"attack_hit": clear_strike_poses()
+	if step.get("kind") == &"attack_hit" and not preserve_strike: clear_strike_poses()
 	_end_result_number_batch()
 
 func _begin_result_number_batch() -> void:
@@ -941,12 +956,7 @@ func animate_presentation_frame(events: Array, step: Dictionary = {}, contact_ev
 	for event: Dictionary in events:
 		if event.get("kind") == &"fell": falling_ids.append(int(event.target_unit_id))
 	if not strike.is_empty():
-		for cue: Dictionary in strike.get("presentation_cues", []):
-			var effect := _make_reaction_cue(cue)
-			_sample_reaction_cue(1.0, effect)
-		var impact_tint := Color("f29b9b") if events.any(func(e: Dictionary) -> bool: return e.get("kind") == &"damaged") else (Color("8dcaff") if events.any(func(e: Dictionary) -> bool: return e.get("kind") == &"armor_changed") else Color("d6dfeb"))
-		tween.tween_callback(_hit_impact.bind(strike, impact_tint))
-		tween.tween_callback(_show_contact_result.bind(events, strike))
+		tween.tween_callback(_begin_strike_contact.bind(events, strike))
 		var dying := events.any(func(e: Dictionary) -> bool: return e.get("kind") == &"died" and e.get("target_unit_id") == strike.target_unit_id)
 		var recovery_seconds := STRIKE_RECOVERY_SECONDS
 		var skin_remaining := _resume_skin_shot(strike)
@@ -1840,6 +1850,7 @@ func displayed_unit_details(unit_id: int) -> String:
 
 func _refresh_path() -> void:
 	if execution_pending: return
+	_clear_movement_path_markers()
 	if session is BattleCoreCombinationSession and (session as BattleCoreCombinationSession).is_deploying():
 		_path.clear()
 		return
@@ -1849,10 +1860,23 @@ func _refresh_path() -> void:
 		_path = pending_move_path.duplicate()
 		return
 	if move_forecast != null:
-		# После прерывания не рисуем непроходимый остаток как будущий ход.
-		if move_forecast.status in [ActionReceipt.APPLIED, ActionReceipt.INTERRUPTED]: _path = move_forecast.traversed_path.duplicate()
+		if move_forecast.status == ActionReceipt.APPLIED:
+			_path = move_forecast.traversed_path.duplicate()
+		elif move_forecast.status == ActionReceipt.INTERRUPTED:
+			_path = move_forecast.traversed_path.duplicate()
+			_movement_requested_cell = move_forecast.requested_path.back() if not move_forecast.requested_path.is_empty() else Vector2i(-1, -1)
+			var actor_result: Dictionary = move_forecast.units.get(move_forecast.actor_id, {})
+			var after: Dictionary = actor_result.get("after", {})
+			if after.has("cell"): _movement_stop_cell = after["cell"]
+			elif not move_forecast.traversed_path.is_empty(): _movement_stop_cell = move_forecast.traversed_path.back()
+			_blocked_path = BattleMovementPathStyle.blocked_cells(move_forecast.requested_path, move_forecast.traversed_path)
 		return
 	if session != null and not attack_mode and not summoning_mode and not raising_mode and not elemental_mode and inspected_id == UnitId.NONE and _reachable.has(hover_cell): _path = session.path_to(hover_cell)
+
+func _clear_movement_path_markers() -> void:
+	_blocked_path.clear()
+	_movement_stop_cell = Vector2i(-1, -1)
+	_movement_requested_cell = Vector2i(-1, -1)
 
 func _rescale_layout() -> void:
 	if _camera_layout_size != Vector2.ZERO: camera_view.recenter_after_resize(_camera_layout_size * 0.5, size * 0.5)
@@ -2510,37 +2534,25 @@ func _draw_overlay() -> void:
 		if (not area.ready and not preview) or not area.cells.has(hover_cell): continue
 		var link_color := Color("829985", 0.24) if area.faction == Faction.Type.PLAYER else Color("9b8181", 0.24)
 		_overlay.draw_dashed_line(_world_cell_center(area.origin), _world_cell_center(hover_cell), link_color, 1.0, 5.0)
+	var projection_ratio := grid_config.tile_size.y / grid_config.tile_size.x
+	var blocked_points := PackedVector2Array()
+	for cell: Vector2i in _blocked_path: blocked_points.append(_world_cell_center(cell))
+	if blocked_points.size() > 1: BattleMovementPathStyle.draw_blocked_path(_overlay, blocked_points)
+	var path_points := PackedVector2Array()
+	for cell: Vector2i in _path: path_points.append(_world_cell_center(cell))
 	if _path.size() > 1:
-		var points := PackedVector2Array()
-		for cell in _path: points.append(_world_cell_center(cell))
-		var path_shadow := Color("202C31", 0.94)
-		var path_gold := Color("D3AD6A", 0.96)
-		if move_forecast_pending:
-			for i: int in range(1, points.size()):
-				# Одинаковый шаг двух штрихов сохраняет ясный пунктир ожидания.
-				_overlay.draw_dashed_line(points[i - 1], points[i], path_shadow, 5.0, 6.0)
-				_overlay.draw_dashed_line(points[i - 1], points[i], path_gold, 3.0, 6.0)
-		elif dotted_movement_path:
-			BattleMovementPathStyle.draw_path(_overlay, points)
+		var interrupted := move_forecast != null and move_forecast.status == ActionReceipt.INTERRUPTED
+		if dotted_movement_path:
+			BattleMovementPathStyle.draw_path(_overlay, path_points, projection_ratio, not interrupted)
 		else:
-			_overlay.draw_polyline(points, path_shadow, 5.0, true)
-			_overlay.draw_polyline(points, path_gold, 3.0, true)
-			var final_direction := Vector2.ZERO
-			for i: int in range(points.size() - 1, 0, -1):
-				var segment := points[i] - points[i - 1]
-				if segment.length_squared() <= 0.001: continue
-				final_direction = segment.normalized()
-				break
-			if final_direction != Vector2.ZERO:
-				var endpoint := points[points.size() - 1]
-				var side := Vector2(-final_direction.y, final_direction.x) * 2.0
-				var left_tail := endpoint - final_direction * 7.0 + side
-				var right_tail := endpoint - final_direction * 7.0 - side
-				# Конечный шеврон отмечает только фактически опубликованную конечную точку.
-				_overlay.draw_line(left_tail, endpoint, path_shadow, 3.0, true)
-				_overlay.draw_line(endpoint, right_tail, path_shadow, 3.0, true)
-				_overlay.draw_line(left_tail, endpoint, Color("ECC577"), 1.5, true)
-				_overlay.draw_line(endpoint, right_tail, Color("ECC577"), 1.5, true)
+			_overlay.draw_polyline(path_points, Color("202C31", 0.94), 5.0, true)
+			_overlay.draw_polyline(path_points, Color("D3AD6A", 0.96), 3.0, true)
+			if not interrupted:
+				BattleMovementPathStyle.draw_endpoint_ring(_overlay, path_points[path_points.size() - 1], projection_ratio, Color("ffcb70"))
+	if move_forecast != null and move_forecast.status == ActionReceipt.INTERRUPTED and _movement_stop_cell != Vector2i(-1, -1):
+		var stop_point := _world_cell_center(_movement_stop_cell)
+		var requested_point := stop_point if _movement_requested_cell == Vector2i(-1, -1) else _world_cell_center(_movement_requested_cell)
+		BattleMovementPathStyle.draw_interrupted_markers(_overlay, stop_point, requested_point, blocked_points, path_points, projection_ratio)
 	if forecast != null and forecast.status == &"APPLIED":
 		var chain_preview := forecast.events.any(func(value: Dictionary) -> bool: return value.get("kind") == &"chain_link")
 		for event_variant in forecast.events:
@@ -2647,10 +2659,6 @@ func _ground_mark_map() -> Dictionary:
 		_append_ground_mark(result, area.origin, {"kind": "action_origin", "color": color})
 	var hover_color := Color("a99b79") if attack_mode or elemental_mode or inspected_id != UnitId.NONE else (Color("b58a8a") if raising_mode else Color("829fa5"))
 	_append_ground_mark(result, hover_cell, {"kind": "hover", "color": hover_color})
-	if move_forecast != null and move_forecast.status in [ActionReceipt.APPLIED, ActionReceipt.INTERRUPTED]:
-		var after: Dictionary = move_forecast.units.get(move_forecast.actor_id, {}).get("after", {})
-		if not after.is_empty():
-			_append_ground_mark(result, after.get("cell", Vector2i(-1, -1)), {"kind": "move_endpoint", "alive": bool(after.get("alive", true))})
 	return result
 
 static func _append_ground_mark(result: Dictionary, cell: Vector2i, mark: Dictionary) -> void:
@@ -2675,9 +2683,6 @@ func _ground_marks_for(cell: Vector2i) -> Array[Dictionary]:
 	if cell == hover_cell:
 		var hover_color := Color("a99b79") if attack_mode or elemental_mode or inspected_id != UnitId.NONE else (Color("b58a8a") if raising_mode else Color("829fa5"))
 		marks.append({"kind": "hover", "color": hover_color})
-	if move_forecast != null and move_forecast.status in [ActionReceipt.APPLIED, ActionReceipt.INTERRUPTED]:
-		var after: Dictionary = move_forecast.units.get(move_forecast.actor_id, {}).get("after", {})
-		if not after.is_empty() and after.get("cell", Vector2i(-1, -1)) == cell: marks.append({"kind": "move_endpoint", "alive": bool(after.get("alive", true))})
 	return marks
 
 func _forecast_entry(unit_id: int) -> Dictionary:

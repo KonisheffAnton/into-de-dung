@@ -275,11 +275,13 @@ static func move(
 	var text := "[font_size=16][color=#f7c97d]%s к %s[/color][/font_size]\n" % ["Безопасный отход" if retreat else "Движение", BattleEventText.cell_name(cell)]
 	if retreat: text += "Оппортунист не перехватывает этот маршрут. Опасности сохраняются.\n"
 	if pending:
-		return text + ("Пунктир — выбранный маршрут.\nРассчитываем последствия…" if has_pending_path else "Расчёт прогноза…")
+		return text + ("Выбранный маршрут.\nРассчитываем последствия…" if has_pending_path else "Расчёт прогноза…")
 	if forecast.status not in [ActionReceipt.APPLIED, ActionReceipt.INTERRUPTED]:
 		return text + "[color=#f29b9b]Прогноз недоступен[/color]\n" + reason_text(forecast.reason, tactical_mode)
 	if forecast.status == ActionReceipt.INTERRUPTED:
 		text += "[color=#f29b9b]Маршрут прервётся: %s[/color]\n" % reason_text(forecast.reason, tactical_mode)
+		var stop_positions := move_stop_positions(forecast)
+		if not stop_positions.is_empty(): text += stop_positions + ".\n"
 		if forecast.reason == &"perks/opportunist_stopped": text += "Оппортунист остановит движение до выхода на следующую клетку; будет потрачено 1 дополнительное действие.\n"
 	for id: int in forecast.units:
 		var row: Dictionary = forecast.units[id]
@@ -298,6 +300,16 @@ static func move(
 	for event_index in event_lines.size():
 		text += "• " + event_lines[event_index] + "\n"
 	return text
+
+static func move_stop_positions(forecast: MoveForecast) -> String:
+	if forecast == null or forecast.status != ActionReceipt.INTERRUPTED or forecast.requested_path.is_empty(): return ""
+	var after: Dictionary = forecast.units.get(forecast.actor_id, {}).get("after", {})
+	var stopped: Variant = after.get("cell")
+	if not stopped is Vector2i: return ""
+	var requested := forecast.requested_path[-1]
+	var result := "Остановка на " + BattleEventText.cell_name(stopped)
+	if stopped != requested: result += " вместо " + BattleEventText.cell_name(requested)
+	return result
 
 static func guard(forecast: GuardForecast, actor_name: String, action_kind: StringName, tactical_mode: bool) -> String:
 	var text := "[font_size=16][color=#f7c97d]%s · %s[/color][/font_size]\n" % ["Поднять щиты" if action_kind == &"raise_shields" else "Охранная стойка", actor_name]

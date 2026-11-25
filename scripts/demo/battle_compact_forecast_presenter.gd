@@ -88,6 +88,9 @@ static func publish(demo: BattleDemo) -> void:
 		for id: int in units:
 			var after: Variant = units[id].get("after")
 			if after is Dictionary and after.has("name"): names[id] = after.name
+	if value is MoveForecast and not pending:
+		var stop_positions := BattleForecastText.move_stop_positions(value as MoveForecast)
+		if not stop_positions.is_empty(): title += " · " + stop_positions
 	var model := BattleCompactForecast.build(title, status, demo._reason_text(reason), units, events, primary, names, pending)
 	if demo._action_forecast_kind == &"raise_shields" and value is GuardForecast and status == ActionReceipt.APPLIED:
 		model.text += "\nПервая атака: −90% урона · откат 1"

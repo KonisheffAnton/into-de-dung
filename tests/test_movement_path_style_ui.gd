@@ -51,7 +51,7 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	var board := _demo.board_view
-	_check(board.dotted_movement_path, "current expedition enables N08/T04 trial")
+	_check(board.dotted_movement_path, "current expedition enables dotted route")
 	_check(board.unit_visual_scene.resource_path == "res://scenes/demo/visuals/art_trial_unit.tscn", "approved unit scene retained")
 	var expected_skins: Dictionary = {&"fighter": &"red_bastion", &"shieldbearer": &"watch_shield",
 		&"archer": &"silver_ranger", &"mage": &"star_hood", &"rogue": &"short_cape"}
@@ -97,14 +97,14 @@ func _run() -> void:
 		if visual is BattleCharacterSkinVisual:
 			(visual as BattleCharacterSkinVisual).ambient_animation_paused = true
 	var published: Array[Vector2i] = board._path.duplicate()
-	await _capture("route-n08-t04-100")
+	await _capture("route-ground-ring-100")
 	board.dotted_movement_path = false
 	await _capture("route-legacy-100")
 	_check(board._path == published, "fallback switch preserves published route")
 	board.dotted_movement_path = true
 	for zoom: float in [0.75, 1.4]:
 		_frame_route(board, published[0], published[-1], zoom)
-		await _capture("route-n08-t04-%d" % roundi(zoom * 100.0))
+		await _capture("route-ground-ring-%d" % roundi(zoom * 100.0))
 		_check(board._path == published, "camera zoom preserves route")
 	board.reset_camera()
 	board._clear_hover()
@@ -119,10 +119,64 @@ func _run() -> void:
 			board._overlay.queue_redraw()
 			await _capture("route-short-%s-%s" % ["2x1" if shallow else "4x3", str(direction).replace(" ", "")])
 	_check(_snapshot(session) == before, "styles/camera/projection leave state RNG revision counters unchanged")
+	await _threat_stop_scenario(session)
 	_demo.queue_free()
 	await process_frame
 	print("MOVEMENT PATH STYLE UI RESULTS: %d passed, %d failed" % [_passed, _failed])
 	quit(0 if _failed == 0 else 1)
+
+func _threat_stop_scenario(session: BattleCoreReactionsSession) -> void:
+	var board := _demo.board_view
+	board._clear_hover()
+	_demo._clear_forecast()
+	board.set_shallow_projection(true)
+	var mover := session.selected_unit()
+	var tank: UnitState
+	for unit: UnitState in session.units:
+		var visual := board._presentation_visual(unit.id) as BattleCharacterSkinVisual
+		if visual != null and visual.visual_class_id == &"shieldbearer" and unit.faction == Faction.Type.ENEMY:
+			tank = unit
+	_check(tank != null, "current roster supplies opposing shieldbearer for threat fixture")
+	if tank == null: return
+	for index: int in session.units.size():
+		session.board.move_unit(session.units[index], Vector2i(index, 0))
+	for cell: Vector2i in [Vector2i(4, 1), Vector2i(3, 1), Vector2i(2, 1), Vector2i(1, 1), Vector2i(2, 2)]:
+		session.board.set_terrain(cell, TerrainType.Type.FLOOR)
+		session.board.set_height_steps(cell, 0)
+	session.board.move_unit(mover, Vector2i(4, 1))
+	session.board.move_unit(tank, Vector2i(2, 2))
+	mover.height = 0
+	tank.height = 0
+	_check(MeleeThreat.reaction_ready_state(session.state, tank, CombatPerksState.Mode.OPPORTUNIST), "current shieldbearer has its passive opportunity reaction ready")
+	_demo._refresh()
+	var target := Vector2i(1, 1)
+	_frame_route(board, mover.cell, target, 1.0)
+	await process_frame
+	var before := _snapshot(session)
+	var motion := InputEventMouseMotion.new()
+	motion.position = board.global_position + board.cell_center(target)
+	motion.global_position = motion.position
+	_viewport.push_input(motion, true)
+	_check(board.move_forecast_pending and board._blocked_path.is_empty(), "pending threat route does not invent a stop")
+	await _capture("route-threat-pending")
+	var deadline := Time.get_ticks_msec() + 5000
+	while _demo._move_forecast_pending and Time.get_ticks_msec() < deadline:
+		_demo._process_move_forecast()
+		await preload("res://tests/fixtures/forecast_preparation_wait.gd").settle(self, _demo)
+		await create_timer(0.005).timeout
+	var forecast := _demo._move_forecast
+	_check(forecast != null and forecast.status == ActionReceipt.INTERRUPTED and forecast.reason == &"perks/opportunist_stopped", "current scene forecasts nonlethal threat interruption")
+	if forecast == null: return
+	_check(forecast.traversed_path == [Vector2i(4, 1), Vector2i(3, 1), Vector2i(2, 1)] and board._path == forecast.traversed_path, "threat allows a prefix before stopping")
+	_check(board._blocked_path == [Vector2i(2, 1), target] and board._movement_stop_cell == Vector2i(2, 1), "blocked suffix starts at actual stop")
+	_check(bool(forecast.units[mover.id].after.alive), "interception does not imply death")
+	_check(board.compact_forecast.label.text.contains("Остановка на C2 вместо B2") and board.compact_forecast.label.text.contains("Оппортунист"), "compact card explains stop and requested target")
+	_check(_snapshot(session) == before, "split route does not mutate live combat or RNG")
+	await _capture("route-threat-stop-100")
+	_frame_route(board, mover.cell, target, 0.75)
+	await _capture("route-threat-stop-75")
+	_frame_route(board, mover.cell, target, 1.4)
+	await _capture("route-threat-stop-140")
 
 func _frame_route(board: BattleDemoBoard, start: Vector2i, finish: Vector2i, zoom: float) -> void:
 	board.zoom_camera(zoom, board.size * 0.5)

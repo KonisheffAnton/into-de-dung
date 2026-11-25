@@ -172,10 +172,14 @@ func _opportunity_movement() -> void:
 	check(demo._move_forecast_pending and demo.board_view.pending_move_path.size() > 1, "reaction path appears before exact worker forecast")
 	for iteration: int in 400:
 		demo._process_move_forecast()
+		await preload("res://tests/fixtures/forecast_preparation_wait.gd").settle(self, demo)
 		if not demo._move_forecast_pending: break
 		await create_timer(0.01).timeout
 	var forecast: MoveForecast = demo._move_forecast
 	check(forecast != null and forecast.status == ActionReceipt.INTERRUPTED and forecast.reason == &"perks/opportunist_stopped", "movement hover predicts actual opportunity interruption")
+	check(demo.board_view._path == [mover.cell] and demo.board_view._blocked_path == forecast.requested_path, "zero-progress interception marks the entire requested route blocked")
+	check(demo.board_view._movement_stop_cell == mover.cell and demo.board_view._movement_requested_cell == destination, "zero-progress stop and requested target remain distinct")
+	check(demo.board_view.compact_forecast.label.text.contains("Остановка на D3 вместо E3") and demo.board_view.compact_forecast.label.text.contains("Оппортунист"), "compact forecast explains unexpected stop before click")
 	check(demo._forecast_panel.text.contains("Оппортунист остановит") and ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict() == before, "stop panel explains result without live mutation")
 	check(not demo._forecast_panel.text.contains("не поддерживается") and not demo._forecast_panel.text.contains("perks/opportunist_stopped"), "expected reaction interruption is localized without unsupported warning")
 	await capture("reactions-movement-stop")

@@ -78,6 +78,7 @@ func run() -> void:
 	await motion(at(target))
 	demo._move_forecast_due = 0
 	demo._process_move_forecast()
+	await preload("res://tests/fixtures/forecast_preparation_wait.gd").settle(self, demo)
 	check(demo._move_forecast_worker.is_started(), "prepared retreat runs in worker")
 	await key(KEY_M)
 	await settle()

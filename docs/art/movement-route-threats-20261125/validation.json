@@ -1,0 +1,136 @@
+{
+  "base": "89fad1fee311b4ce21ed599c252fb188d5cc3f32",
+  "movement_checks": "PASS",
+  "checks": {
+    "import": {
+      "status": "PASS",
+      "assertions": []
+    },
+    "startup": {
+      "status": "PASS",
+      "assertions": []
+    },
+    "movement_path_style": {
+      "status": "PASS",
+      "assertions": [
+        "50 passed, 0 failed"
+      ]
+    },
+    "battle_forecast_text": {
+      "status": "FAIL",
+      "assertions": [
+        "361 passed, 6 failed"
+      ]
+    },
+    "move_forecast_ui": {
+      "status": "PASS",
+      "assertions": [
+        "85 passed, 0 failed"
+      ]
+    },
+    "core_reactions_ui": {
+      "status": "PASS",
+      "assertions": [
+        "57 passed, 0 failed"
+      ]
+    },
+    "safe_retreat_ui": {
+      "status": "PASS",
+      "assertions": [
+        "105 passed, 0 failed"
+      ]
+    },
+    "battle_camera_ui": {
+      "status": "PASS",
+      "assertions": [
+        "127 passed, 0 failed"
+      ]
+    },
+    "movement_path_style_ui": {
+      "status": "PASS",
+      "assertions": [
+        "54 passed, 0 failed"
+      ]
+    }
+  },
+  "text_baseline_failures": [
+    "baseline card card.raise REJECTED",
+    "baseline card card.raise APPLIED",
+    "baseline card damaged abilities card.raise",
+    "baseline card unknown REJECTED",
+    "baseline card unknown APPLIED",
+    "baseline card damaged abilities unknown"
+  ],
+  "movement_golden_cases": 10,
+  "independent_review": "APPROVE",
+  "isolation": {
+    "base": "89fad1fee311b4ce21ed599c252fb188d5cc3f32",
+    "excluded_parallel_changes": [
+      "scripts/demo/battle_chain_timeline.gd",
+      "scripts/demo/battle_presentation_player.gd",
+      "tests/test_presentation_attack_styles.gd",
+      "tests/test_presentation_push_slide.gd"
+    ],
+    "verified_source_files": 1597,
+    "shared_board_presentation_hunks_excluded": true
+  },
+  "tested_source_sha256": {
+    "scripts/demo/battle_demo_board.gd": "df91e4ed2298dd6ad6b19ab7aa07b91dfb59e83ba601dd849bbfb8328adacfda",
+    "scripts/demo/battle_movement_path_style.gd": "eb743cb6421a7b0fe43335396faf1da1c9cfc4af527b162bf791acf6749b0899",
+    "scripts/demo/battle_compact_forecast_presenter.gd": "ab774a24d24d25ca2044e453938450f59a416960a83bf797cfea3dea32839f7b",
+    "scripts/ui/battle/battle_forecast_text.gd": "2880d05a69a5b8e31cf8c61e5f2bf6b496efbd2ae033542ec7207928fd75e357",
+    "tests/test_movement_path_style.gd": "7bc9667ff439bd44840181fb6e614b86f013c2d208e8d450bbe100aaca604c68",
+    "tests/test_movement_path_style_ui.gd": "3ce07218b4e61d07fcd8668f0486461c3eff473f32945bca393070cb7c041880",
+    "tests/test_move_forecast_ui.gd": "4bc47e89cd5495c70b2d18a2d6b80c8d41673bd8ef5eb6927ac9b2aaa93b537b",
+    "tests/test_core_reactions_ui.gd": "7df5711127722dc8c01c2283f98bc168c57efb7c431b8c5f6afbf0ef8632a5e8",
+    "tests/test_safe_retreat_ui.gd": "1d5ff8a7c8a14da460603817f8244958a533ef65296ea9e975ef3ced6b6b8a4a",
+    "tests/fixtures/battle_forecast_text_expected.json": "41ca6c69f0ba9b82e0d49de41fc8f7cf3b9ff0c972d63cd6a7397441cf73f223"
+  },
+  "archive": "CODEX_HANDOFF.history-20261125-14.md",
+  "archive_exact_sha256": "bcb303e8c11d87a43500fd6de3fe19c508f7e73a73171aadfc33eec4bfb0132e",
+  "input_document_sizes": {
+    "AGENTS.md": {
+      "before_chars": 4565,
+      "after_chars": 4565
+    },
+    "docs/CODEX_HANDOFF.md": {
+      "before_chars": 2276,
+      "after_chars": 2435
+    },
+    "docs/PROJECT_CONTEXT.md": {
+      "before_chars": 3761,
+      "after_chars": 3761
+    },
+    "docs/CODEX_WORKFLOW.md": {
+      "before_chars": 4482,
+      "after_chars": 4482
+    }
+  },
+  "protected_main_menu_sha256": "a64c270256ebf2ea073081200be23028f792f42c3ca98f83a6499c1300a68668",
+  "screenshots_sha256": {
+    "route-ground-ring-100.png": "0929732ef551f314dd9c210fabd2b8a5aa4d9292dcb91fb25993e392848f58b1",
+    "route-ground-ring-140.png": "e8a47a65a991346fc06e859945d3ce94ae4166f89ae42ecbdeef99b418d62389",
+    "route-ground-ring-75.png": "645bdd01501b3d4b6009fc12e10c5315592451e9c10450359eec95adfdbc9adb",
+    "route-ring-4x3.png": "9c1d913c6c9c8a8227bf1e24f9e53f8f4e8755a1b93bcd6c0ad6bb2b8674ad49",
+    "route-threat-pending.png": "f2255025f224b2e24d41e3ea4c114524e35472f83dd8ef1b8864e003bec8e381",
+    "route-threat-stop-100.png": "d1a0c8df0dcf898de1a70eebed11bf772ccad6a7af86855ff1fc3d73d1fb91e0",
+    "route-threat-stop-140.png": "fbf5ad5136b7d66a5532b60193b8b1c99e7913cfdb159c97e527641400994f86",
+    "route-threat-stop-75.png": "df412e8f2f071c4f68254dc71cc40c5d3408464e31b39c9b57da93485302f269"
+  },
+  "interactive_launch": {
+    "pid": 10204,
+    "project": "D:\\Games\\into-de-dung\\test_reports\\demo-f0408de81bc54df9985087eb5ee1d8ca\\project",
+    "profile": "D:\\Games\\into-de-dung\\test_reports\\movement-route-threats-20261125\\interactive-profile",
+    "source": "verified baseline plus route patch"
+  },
+  "not_run": [
+    "full",
+    "core",
+    "manual F5",
+    "Editor",
+    "DPI",
+    "performance"
+  ],
+  "art_acceptance": "OPEN",
+  "local_links_checked": 17
+}
