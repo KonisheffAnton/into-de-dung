@@ -1,0 +1,309 @@
+{
+  "task": "hub-user-reference-ten-pairs-20261125",
+  "selected_screen_count": 10,
+  "raw_png_count": 11,
+  "reference_sha256": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262",
+  "paired_initial_prompts_match": true,
+  "selected_final_variants": [
+    {
+      "id": "R01",
+      "slug": "faithful-campaign",
+      "name": "Верная классика",
+      "initial_prompt": "Use case: ui-mockup. Input image is the user's favorite old 2x2 hub concept sheet, a STYLE/CONTENT reference, NOT a request for a collage. Create ONE complete 16:9 landscape EXPEDITION screen. Closely inherit its detailed crisp pixel-art fantasy RPG craft, dark charcoal navigation, warm parchment, small bronze/iron corner fittings, readable cream Cyrillic, crimson active tab and red primary action. Preserve the visual family, not the previous unrelated modern styles. UI is an opaque portable overlay; scene props stay behind it. Four top navigation labels EXACT: 'Поход','Наёмники','Кузнец','Школы'; Поход selected. Left area: 'Отряд' with FOUR distinct portraits (warrior, green ranger, blue mage, dark rogue), 'ур. 5','ур. 4','ур. 5','ур. 4'. Compact 'Припасы' and 'Инвентарь (кратко)' blocks with a few clear icons/counts. Right: 'Цель похода', small landscape thumbnail, 'Песчаные арки', 'Возможная добыча', four loot icons, 'Сложность', three lit and three dim skulls; broad button 'В путь'. Central richly illustrated camp with small heroes, a caravan, tent and entrance to ruins. Make labels large and legible; no outside caption, variant number, watermark, device mockup, multiple screens or large logo. Do not invent new menu sections. Rounded glossy mobile UI, neon and excessive filigree are forbidden. VARIATION: Closest to the original. Keep its charcoal top tabs, warm parchment squad and destination cards, restrained aged-brass corner clips, red selected tab and red embark button. Refine spacing, consistent 1-2 pixel edging, larger crisp text; preserve compact reference-like decoration. Warm desert camp like the original.",
+      "initial_prompt_characters": 1646,
+      "initial_receipt": "imagegen/receipts/R01.json",
+      "initial_png": "imagegen/R01-faithful-campaign.png",
+      "initial_png_sha256": "8aa56a7d1b4b63ece9b7ea391f9c428c4387931ae23b6a64981544cb034f857f",
+      "selected_receipt": "imagegen/receipts/R01.json",
+      "selected_png": "imagegen/R01-faithful-campaign.png",
+      "selected_png_sha256": "8aa56a7d1b4b63ece9b7ea391f9c428c4387931ae23b6a64981544cb034f857f",
+      "selected_source_copy_sha256": "8aa56a7d1b4b63ece9b7ea391f9c428c4387931ae23b6a64981544cb034f857f",
+      "selected_source_copy_matches": true,
+      "selected_revision_prompt": null,
+      "initial_reference_sha256": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262",
+      "selected_references": [
+        "reference/user-original.png"
+      ],
+      "selected_reference_sha256": [
+        "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      ],
+      "preview": {
+        "path": "previews/imagegen/R01.webp",
+        "width": 959,
+        "height": 540,
+        "sha256": "2efe1cfeeb209bc824292ed10c2a1d0bd29bf0b4ed5f0775d453b8e3bcc53079",
+        "lossless": false
+      }
+    },
+    {
+      "id": "R02",
+      "slug": "fine-iron",
+      "name": "Тонкое железо",
+      "initial_prompt": "Use case: ui-mockup. Input image is the user's favorite old 2x2 hub concept sheet, a STYLE/CONTENT reference, NOT a request for a collage. Create ONE complete 16:9 landscape EXPEDITION screen. Closely inherit its detailed crisp pixel-art fantasy RPG craft, dark charcoal navigation, warm parchment, small bronze/iron corner fittings, readable cream Cyrillic, crimson active tab and red primary action. Preserve the visual family, not the previous unrelated modern styles. UI is an opaque portable overlay; scene props stay behind it. Four top navigation labels EXACT: 'Поход','Наёмники','Кузнец','Школы'; Поход selected. Left area: 'Отряд' with FOUR distinct portraits (warrior, green ranger, blue mage, dark rogue), 'ур. 5','ур. 4','ур. 5','ур. 4'. Compact 'Припасы' and 'Инвентарь (кратко)' blocks with a few clear icons/counts. Right: 'Цель похода', small landscape thumbnail, 'Песчаные арки', 'Возможная добыча', four loot icons, 'Сложность', three lit and three dim skulls; broad button 'В путь'. Central richly illustrated camp with small heroes, a caravan, tent and entrance to ruins. Make labels large and legible; no outside caption, variant number, watermark, device mockup, multiple screens or large logo. Do not invent new menu sections. Rounded glossy mobile UI, neon and excessive filigree are forbidden. VARIATION: Slim blackened-iron outlines with only four tiny brass corner rivets per panel. Narrow flat tabs and minimal bevel; lighter cream paper, more empty space. Three tidy left blocks and right destination sheet; maximize central scene. Forest-edge camp instead of desert, while UI stays the same portable layer.",
+      "initial_prompt_characters": 1636,
+      "initial_receipt": "imagegen/receipts/R02.json",
+      "initial_png": "imagegen/R02-fine-iron.png",
+      "initial_png_sha256": "8279d0266b8b229b181dfa92d12ad5ab85f573e84b09b51a497bacf514543646",
+      "selected_receipt": "imagegen/receipts/R02.json",
+      "selected_png": "imagegen/R02-fine-iron.png",
+      "selected_png_sha256": "8279d0266b8b229b181dfa92d12ad5ab85f573e84b09b51a497bacf514543646",
+      "selected_source_copy_sha256": "8279d0266b8b229b181dfa92d12ad5ab85f573e84b09b51a497bacf514543646",
+      "selected_source_copy_matches": true,
+      "selected_revision_prompt": null,
+      "initial_reference_sha256": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262",
+      "selected_references": [
+        "reference/user-original.png"
+      ],
+      "selected_reference_sha256": [
+        "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      ],
+      "preview": {
+        "path": "previews/imagegen/R02.webp",
+        "width": 959,
+        "height": 540,
+        "sha256": "8cd6e75ed399046596da68a12b2ff7c54ee29b199627ca6c51e58f74aa71c37f",
+        "lossless": false
+      }
+    },
+    {
+      "id": "R03",
+      "slug": "charcoal-ledger",
+      "name": "Угольная палитра",
+      "initial_prompt": "Use case: ui-mockup. Input image is the user's favorite old 2x2 hub concept sheet, a STYLE/CONTENT reference, NOT a request for a collage. Create ONE complete 16:9 landscape EXPEDITION screen. Closely inherit its detailed crisp pixel-art fantasy RPG craft, dark charcoal navigation, warm parchment, small bronze/iron corner fittings, readable cream Cyrillic, crimson active tab and red primary action. Preserve the visual family, not the previous unrelated modern styles. UI is an opaque portable overlay; scene props stay behind it. Four top navigation labels EXACT: 'Поход','Наёмники','Кузнец','Школы'; Поход selected. Left area: 'Отряд' with FOUR distinct portraits (warrior, green ranger, blue mage, dark rogue), 'ур. 5','ур. 4','ур. 5','ур. 4'. Compact 'Припасы' and 'Инвентарь (кратко)' blocks with a few clear icons/counts. Right: 'Цель похода', small landscape thumbnail, 'Песчаные арки', 'Возможная добыча', four loot icons, 'Сложность', three lit and three dim skulls; broad button 'В путь'. Central richly illustrated camp with small heroes, a caravan, tent and entrance to ruins. Make labels large and legible; no outside caption, variant number, watermark, device mockup, multiple screens or large logo. Do not invent new menu sections. Rounded glossy mobile UI, neon and excessive filigree are forbidden. VARIATION: Mostly opaque charcoal panels with warm cream labels; parchment reserved ONLY for the destination description. Matte old-brass hairlines, small amber icons, restrained oxblood selected tab. Four portraits in dark square slots; preparation information clearly separated from buttons. Snowy mountain camp behind UI.",
+      "initial_prompt_characters": 1643,
+      "initial_receipt": "imagegen/receipts/R03.json",
+      "initial_png": "imagegen/R03-charcoal-ledger.png",
+      "initial_png_sha256": "d84e7d64a42aff8c48a85f02605db2dff2f64fdd7c90ca1e9e7bee1ce7ff2468",
+      "selected_receipt": "imagegen/receipts/R03.json",
+      "selected_png": "imagegen/R03-charcoal-ledger.png",
+      "selected_png_sha256": "d84e7d64a42aff8c48a85f02605db2dff2f64fdd7c90ca1e9e7bee1ce7ff2468",
+      "selected_source_copy_sha256": "d84e7d64a42aff8c48a85f02605db2dff2f64fdd7c90ca1e9e7bee1ce7ff2468",
+      "selected_source_copy_matches": true,
+      "selected_revision_prompt": null,
+      "initial_reference_sha256": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262",
+      "selected_references": [
+        "reference/user-original.png"
+      ],
+      "selected_reference_sha256": [
+        "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      ],
+      "preview": {
+        "path": "previews/imagegen/R03.webp",
+        "width": 959,
+        "height": 540,
+        "sha256": "45267a52d366198b80ef1e60200caa2e3021eb558925eb8fe7fccf47f3874957",
+        "lossless": false
+      }
+    },
+    {
+      "id": "R04",
+      "slug": "oxblood-leather",
+      "name": "Бордовая кожа",
+      "initial_prompt": "Use case: ui-mockup. Input image is the user's favorite old 2x2 hub concept sheet, a STYLE/CONTENT reference, NOT a request for a collage. Create ONE complete 16:9 landscape EXPEDITION screen. Closely inherit its detailed crisp pixel-art fantasy RPG craft, dark charcoal navigation, warm parchment, small bronze/iron corner fittings, readable cream Cyrillic, crimson active tab and red primary action. Preserve the visual family, not the previous unrelated modern styles. UI is an opaque portable overlay; scene props stay behind it. Four top navigation labels EXACT: 'Поход','Наёмники','Кузнец','Школы'; Поход selected. Left area: 'Отряд' with FOUR distinct portraits (warrior, green ranger, blue mage, dark rogue), 'ур. 5','ур. 4','ур. 5','ур. 4'. Compact 'Припасы' and 'Инвентарь (кратко)' blocks with a few clear icons/counts. Right: 'Цель похода', small landscape thumbnail, 'Песчаные арки', 'Возможная добыча', four loot icons, 'Сложность', three lit and three dim skulls; broad button 'В путь'. Central richly illustrated camp with small heroes, a caravan, tent and entrance to ruins. Make labels large and legible; no outside caption, variant number, watermark, device mockup, multiple screens or large logo. Do not invent new menu sections. Rounded glossy mobile UI, neon and excessive filigree are forbidden. VARIATION: Matte oxblood leather header tabs with subtle stitched perimeter, near-black leather side-panel backing, small bronze corner fasteners, inset parchment information. Broad square action buttons; no bright shine. Warm intimate old-RPG character, large readable Cyrillic. Rainy port refuge scene, independent UI.",
+      "initial_prompt_characters": 1639,
+      "initial_receipt": "imagegen/receipts/R04.json",
+      "initial_png": "imagegen/R04-oxblood-leather.png",
+      "initial_png_sha256": "4ae28cb70be4f7441c8eedd565cb228c7ce1972eb0908d547de38164dc13873f",
+      "selected_receipt": "imagegen/receipts/R04.json",
+      "selected_png": "imagegen/R04-oxblood-leather.png",
+      "selected_png_sha256": "4ae28cb70be4f7441c8eedd565cb228c7ce1972eb0908d547de38164dc13873f",
+      "selected_source_copy_sha256": "4ae28cb70be4f7441c8eedd565cb228c7ce1972eb0908d547de38164dc13873f",
+      "selected_source_copy_matches": true,
+      "selected_revision_prompt": null,
+      "initial_reference_sha256": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262",
+      "selected_references": [
+        "reference/user-original.png"
+      ],
+      "selected_reference_sha256": [
+        "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      ],
+      "preview": {
+        "path": "previews/imagegen/R04.webp",
+        "width": 959,
+        "height": 540,
+        "sha256": "efb531caa0cac5bb689effb07b4c0dee78a2eb56041629bc718ea6c7af42b607",
+        "lossless": false
+      }
+    },
+    {
+      "id": "R05",
+      "slug": "ivory-parchment",
+      "name": "Светлый пергамент",
+      "initial_prompt": "Use case: ui-mockup. Input image is the user's favorite old 2x2 hub concept sheet, a STYLE/CONTENT reference, NOT a request for a collage. Create ONE complete 16:9 landscape EXPEDITION screen. Closely inherit its detailed crisp pixel-art fantasy RPG craft, dark charcoal navigation, warm parchment, small bronze/iron corner fittings, readable cream Cyrillic, crimson active tab and red primary action. Preserve the visual family, not the previous unrelated modern styles. UI is an opaque portable overlay; scene props stay behind it. Four top navigation labels EXACT: 'Поход','Наёмники','Кузнец','Школы'; Поход selected. Left area: 'Отряд' with FOUR distinct portraits (warrior, green ranger, blue mage, dark rogue), 'ур. 5','ур. 4','ур. 5','ур. 4'. Compact 'Припасы' and 'Инвентарь (кратко)' blocks with a few clear icons/counts. Right: 'Цель похода', small landscape thumbnail, 'Песчаные арки', 'Возможная добыча', four loot icons, 'Сложность', three lit and three dim skulls; broad button 'В путь'. Central richly illustrated camp with small heroes, a caravan, tent and entrance to ruins. Make labels large and legible; no outside caption, variant number, watermark, device mockup, multiple screens or large logo. Do not invent new menu sections. Rounded glossy mobile UI, neon and excessive filigree are forbidden. VARIATION: Parchment-dominant UI: broad warm ivory sheets, dark ink typography, very thin dark-brown edging, few weathered brass corner details. Charcoal navigation and crimson selected state remain. Clear airy editorial hierarchy within the SAME detailed pixel-art medieval style, not flat modern design. Original desert camp.",
+      "initial_prompt_characters": 1646,
+      "initial_receipt": "imagegen/receipts/R05.json",
+      "initial_png": "imagegen/R05-ivory-parchment.png",
+      "initial_png_sha256": "c6f416816d4f39c0887f2d896865243dc86a6efa10ca2716beea49739103c70d",
+      "selected_receipt": "imagegen/receipts/R05.json",
+      "selected_png": "imagegen/R05-ivory-parchment.png",
+      "selected_png_sha256": "c6f416816d4f39c0887f2d896865243dc86a6efa10ca2716beea49739103c70d",
+      "selected_source_copy_sha256": "c6f416816d4f39c0887f2d896865243dc86a6efa10ca2716beea49739103c70d",
+      "selected_source_copy_matches": true,
+      "selected_revision_prompt": null,
+      "initial_reference_sha256": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262",
+      "selected_references": [
+        "reference/user-original.png"
+      ],
+      "selected_reference_sha256": [
+        "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      ],
+      "preview": {
+        "path": "previews/imagegen/R05.webp",
+        "width": 959,
+        "height": 540,
+        "sha256": "02acec40e96049d455cb5fe470bf12d124cd42b2e44db5b81d716f566d7643f1",
+        "lossless": false
+      }
+    },
+    {
+      "id": "R06",
+      "slug": "guild-heraldry",
+      "name": "Знаки гильдии",
+      "initial_prompt": "Use case: ui-mockup. Input image is the user's favorite old 2x2 hub concept sheet, a STYLE/CONTENT reference, NOT a request for a collage. Create ONE complete 16:9 landscape EXPEDITION screen. Closely inherit its detailed crisp pixel-art fantasy RPG craft, dark charcoal navigation, warm parchment, small bronze/iron corner fittings, readable cream Cyrillic, crimson active tab and red primary action. Preserve the visual family, not the previous unrelated modern styles. UI is an opaque portable overlay; scene props stay behind it. Four top navigation labels EXACT: 'Поход','Наёмники','Кузнец','Школы'; Поход selected. Left area: 'Отряд' with FOUR distinct portraits (warrior, green ranger, blue mage, dark rogue), 'ур. 5','ур. 4','ур. 5','ур. 4'. Compact 'Припасы' and 'Инвентарь (кратко)' blocks with a few clear icons/counts. Right: 'Цель похода', small landscape thumbnail, 'Песчаные арки', 'Возможная добыча', four loot icons, 'Сложность', three lit and three dim skulls; broad button 'В путь'. Central richly illustrated camp with small heroes, a caravan, tent and entrance to ruins. Make labels large and legible; no outside caption, variant number, watermark, device mockup, multiple screens or large logo. Do not invent new menu sections. Rounded glossy mobile UI, neon and excessive filigree are forbidden. VARIATION: Heraldic red cloth inset tabs with modest gold embroidery, deep navy-charcoal side panels, cream labels and parchment goal card. Small shield-shaped selection marker and tiny guild emblems in corners. No giant banners over content, no glossy gems. Retain grounded reference pixel craft. Green valley camp.",
+      "initial_prompt_characters": 1635,
+      "initial_receipt": "imagegen/receipts/R06.json",
+      "initial_png": "imagegen/R06-guild-heraldry.png",
+      "initial_png_sha256": "6a4e5a759a13f88bb2385b21410cc68ee4f3a590dd85c0a4e0f69f37afa297e6",
+      "selected_receipt": "imagegen/receipts/R06.json",
+      "selected_png": "imagegen/R06-guild-heraldry.png",
+      "selected_png_sha256": "6a4e5a759a13f88bb2385b21410cc68ee4f3a590dd85c0a4e0f69f37afa297e6",
+      "selected_source_copy_sha256": "6a4e5a759a13f88bb2385b21410cc68ee4f3a590dd85c0a4e0f69f37afa297e6",
+      "selected_source_copy_matches": true,
+      "selected_revision_prompt": null,
+      "initial_reference_sha256": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262",
+      "selected_references": [
+        "reference/user-original.png"
+      ],
+      "selected_reference_sha256": [
+        "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      ],
+      "preview": {
+        "path": "previews/imagegen/R06.webp",
+        "width": 959,
+        "height": 540,
+        "sha256": "4ab1130c27d4602bb2179c74e5791e6e7653cd6877a8c9ece8637df0c05b5776",
+        "lossless": false
+      }
+    },
+    {
+      "id": "R07",
+      "slug": "patinated-brass",
+      "name": "Старая латунь",
+      "initial_prompt": "Use case: ui-mockup. Input image is the user's favorite old 2x2 hub concept sheet, a STYLE/CONTENT reference, NOT a request for a collage. Create ONE complete 16:9 landscape EXPEDITION screen. Closely inherit its detailed crisp pixel-art fantasy RPG craft, dark charcoal navigation, warm parchment, small bronze/iron corner fittings, readable cream Cyrillic, crimson active tab and red primary action. Preserve the visual family, not the previous unrelated modern styles. UI is an opaque portable overlay; scene props stay behind it. Four top navigation labels EXACT: 'Поход','Наёмники','Кузнец','Школы'; Поход selected. Left area: 'Отряд' with FOUR distinct portraits (warrior, green ranger, blue mage, dark rogue), 'ур. 5','ур. 4','ур. 5','ур. 4'. Compact 'Припасы' and 'Инвентарь (кратко)' blocks with a few clear icons/counts. Right: 'Цель похода', small landscape thumbnail, 'Песчаные арки', 'Возможная добыча', four loot icons, 'Сложность', three lit and three dim skulls; broad button 'В путь'. Central richly illustrated camp with small heroes, a caravan, tent and entrance to ruins. Make labels large and legible; no outside caption, variant number, watermark, device mockup, multiple screens or large logo. Do not invent new menu sections. Rounded glossy mobile UI, neon and excessive filigree are forbidden. VARIATION: Weathered matte brass frames with muted green patina, deep bottle-green panel backings, warm parchment cards, compact red active tabs. Distinct clipped/octagonal corner geometry, crisp restrained edge highlights, flat readable interiors. Avoid ornate curls or steampunk gears. Stone refuge beside underground lake.",
+      "initial_prompt_characters": 1644,
+      "initial_receipt": "imagegen/receipts/R07.json",
+      "initial_png": "imagegen/R07-patinated-brass.png",
+      "initial_png_sha256": "14b13ad1a678529eaeda0b3d153baade4ca90524dd94466c6fa601fee81b81e1",
+      "selected_receipt": "imagegen/receipts/R07.json",
+      "selected_png": "imagegen/R07-patinated-brass.png",
+      "selected_png_sha256": "14b13ad1a678529eaeda0b3d153baade4ca90524dd94466c6fa601fee81b81e1",
+      "selected_source_copy_sha256": "14b13ad1a678529eaeda0b3d153baade4ca90524dd94466c6fa601fee81b81e1",
+      "selected_source_copy_matches": true,
+      "selected_revision_prompt": null,
+      "initial_reference_sha256": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262",
+      "selected_references": [
+        "reference/user-original.png"
+      ],
+      "selected_reference_sha256": [
+        "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      ],
+      "preview": {
+        "path": "previews/imagegen/R07.webp",
+        "width": 959,
+        "height": 540,
+        "sha256": "6359407b45b8656cb74a7f63aead9d07c1dafc12a61c4ac9811923c846f8aba5",
+        "lossless": false
+      }
+    },
+    {
+      "id": "R08",
+      "slug": "fortress-iron",
+      "name": "Крепостное железо",
+      "initial_prompt": "Use case: ui-mockup. Input image is the user's favorite old 2x2 hub concept sheet, a STYLE/CONTENT reference, NOT a request for a collage. Create ONE complete 16:9 landscape EXPEDITION screen. Closely inherit its detailed crisp pixel-art fantasy RPG craft, dark charcoal navigation, warm parchment, small bronze/iron corner fittings, readable cream Cyrillic, crimson active tab and red primary action. Preserve the visual family, not the previous unrelated modern styles. UI is an opaque portable overlay; scene props stay behind it. Four top navigation labels EXACT: 'Поход','Наёмники','Кузнец','Школы'; Поход selected. Left area: 'Отряд' with FOUR distinct portraits (warrior, green ranger, blue mage, dark rogue), 'ур. 5','ур. 4','ур. 5','ур. 4'. Compact 'Припасы' and 'Инвентарь (кратко)' blocks with a few clear icons/counts. Right: 'Цель похода', small landscape thumbnail, 'Песчаные арки', 'Возможная добыча', four loot icons, 'Сложность', three lit and three dim skulls; broad button 'В путь'. Central richly illustrated camp with small heroes, a caravan, tent and entrance to ruins. Make labels large and legible; no outside caption, variant number, watermark, device mockup, multiple screens or large logo. Do not invent new menu sections. Rounded glossy mobile UI, neon and excessive filigree are forbidden. VARIATION: Squared gunmetal plates and narrow forged corner straps, dark slate panel interiors, pale ash parchment. A small warm-brass accent only on icons, strong red active tabs. Slightly weightier angular corners but thin straight spans; sturdy low-gloss medieval interface. Four portraits in vertical left roster, right goal. Misty ruined mountain fortress.",
+      "initial_prompt_characters": 1680,
+      "initial_receipt": "imagegen/receipts/R08.json",
+      "initial_png": "imagegen/R08-fortress-iron.png",
+      "initial_png_sha256": "95d4192034146bcc7f6ff1a89b0642a36bc721f00e64422219ccb998fdb33f56",
+      "selected_receipt": "imagegen/receipts/R08.json",
+      "selected_png": "imagegen/R08-fortress-iron.png",
+      "selected_png_sha256": "95d4192034146bcc7f6ff1a89b0642a36bc721f00e64422219ccb998fdb33f56",
+      "selected_source_copy_sha256": "95d4192034146bcc7f6ff1a89b0642a36bc721f00e64422219ccb998fdb33f56",
+      "selected_source_copy_matches": true,
+      "selected_revision_prompt": null,
+      "initial_reference_sha256": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262",
+      "selected_references": [
+        "reference/user-original.png"
+      ],
+      "selected_reference_sha256": [
+        "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      ],
+      "preview": {
+        "path": "previews/imagegen/R08.webp",
+        "width": 959,
+        "height": 540,
+        "sha256": "a7e7ce4adbc243a8f2fc38857948a2913280c5cedda7c9fadf618977e1b973ab",
+        "lossless": false
+      }
+    },
+    {
+      "id": "R09",
+      "slug": "cartographer-folio",
+      "name": "Полевой атлас",
+      "initial_prompt": "Use case: ui-mockup. Input image is the user's favorite old 2x2 hub concept sheet, a STYLE/CONTENT reference, NOT a request for a collage. Create ONE complete 16:9 landscape EXPEDITION screen. Closely inherit its detailed crisp pixel-art fantasy RPG craft, dark charcoal navigation, warm parchment, small bronze/iron corner fittings, readable cream Cyrillic, crimson active tab and red primary action. Preserve the visual family, not the previous unrelated modern styles. UI is an opaque portable overlay; scene props stay behind it. Four top navigation labels EXACT: 'Поход','Наёмники','Кузнец','Школы'; Поход selected. Left area: 'Отряд' with FOUR distinct portraits (warrior, green ranger, blue mage, dark rogue), 'ур. 5','ур. 4','ур. 5','ур. 4'. Compact 'Припасы' and 'Инвентарь (кратко)' blocks with a few clear icons/counts. Right: 'Цель похода', small landscape thumbnail, 'Песчаные арки', 'Возможная добыча', four loot icons, 'Сложность', three lit and three dim skulls; broad button 'В путь'. Central richly illustrated camp with small heroes, a caravan, tent and entrance to ruins. Make labels large and legible; no outside caption, variant number, watermark, device mockup, multiple screens or large logo. Do not invent new menu sections. Rounded glossy mobile UI, neon and excessive filigree are forbidden. VARIATION: Old explorer's folio language: stacked tan paper cards, charcoal ink dividers, slim burgundy leather binding edges, tiny brass page clips, parchment index tabs with red selected insert. One quiet map motif near goal only, no illegible decorative scribbles. Portrait strip under scene; supplies lower left; goal right. Marsh expedition camp.",
+      "initial_prompt_characters": 1670,
+      "initial_receipt": "imagegen/receipts/R09.json",
+      "initial_png": "imagegen/R09-cartographer-folio.png",
+      "initial_png_sha256": "15fe58c306ce1a8cd62bbe5540437c0be43e81adf54f8f212d849dae2abe35da",
+      "selected_receipt": "imagegen/receipts/R09-v2.json",
+      "selected_png": "imagegen/R09-cartographer-folio-v2.png",
+      "selected_png_sha256": "f0b3a43dae891e10c2b7e46b4b5b90735d40b834ba38c81caf0ff8a7d9a10fc0",
+      "selected_source_copy_sha256": "f0b3a43dae891e10c2b7e46b4b5b90735d40b834ba38c81caf0ff8a7d9a10fc0",
+      "selected_source_copy_matches": true,
+      "selected_revision_prompt": "Use case: precise-object-edit. Edit this finished hub UI concept with ONE correction only: remove the redundant bottom-center strip containing four extra character portraits. Extend the existing marsh campsite illustration naturally into that exact bottom-center area down to the existing outer border. Keep the original four portraits in the upper-left Отряд panel; the screen must now have exactly ONE four-character UI roster. Preserve all other panels, typography, icons, numbers, leather/stacked-paper frames, red buttons, top tabs, palette and composition as closely as possible. Do not add a replacement widget, caption or new controls. One complete same-size screen, no collage.",
+      "initial_reference_sha256": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262",
+      "selected_references": [
+        "imagegen/R09-cartographer-folio.png"
+      ],
+      "selected_reference_sha256": [
+        "15fe58c306ce1a8cd62bbe5540437c0be43e81adf54f8f212d849dae2abe35da"
+      ],
+      "preview": {
+        "path": "previews/imagegen/R09.webp",
+        "width": 959,
+        "height": 540,
+        "sha256": "6aba21ec725a4cbf2c447a46958e1f3b25d402d22bbf92a5d4352bfd5554b3c2",
+        "lossless": false
+      }
+    },
+    {
+      "id": "R10",
+      "slug": "open-camp",
+      "name": "Больше пространства",
+      "initial_prompt": "Use case: ui-mockup. Input image is the user's favorite old 2x2 hub concept sheet, a STYLE/CONTENT reference, NOT a request for a collage. Create ONE complete 16:9 landscape EXPEDITION screen. Closely inherit its detailed crisp pixel-art fantasy RPG craft, dark charcoal navigation, warm parchment, small bronze/iron corner fittings, readable cream Cyrillic, crimson active tab and red primary action. Preserve the visual family, not the previous unrelated modern styles. UI is an opaque portable overlay; scene props stay behind it. Four top navigation labels EXACT: 'Поход','Наёмники','Кузнец','Школы'; Поход selected. Left area: 'Отряд' with FOUR distinct portraits (warrior, green ranger, blue mage, dark rogue), 'ур. 5','ур. 4','ур. 5','ур. 4'. Compact 'Припасы' and 'Инвентарь (кратко)' blocks with a few clear icons/counts. Right: 'Цель похода', small landscape thumbnail, 'Песчаные арки', 'Возможная добыча', four loot icons, 'Сложность', three lit and three dim skulls; broad button 'В путь'. Central richly illustrated camp with small heroes, a caravan, tent and entrance to ruins. Make labels large and legible; no outside caption, variant number, watermark, device mockup, multiple screens or large logo. Do not invent new menu sections. Rounded glossy mobile UI, neon and excessive filigree are forbidden. VARIATION: Recompose the ORIGINAL material language into a very spacious screen: thin charcoal/brass navigation at top; four compact portrait cards and resource blocks in a low bottom dock; narrow parchment destination column right; huge central diorama. Red active tab and red embark CTA, flat matte interiors, tiny rivets. Same detailed warm pixel-art finish, desert camp.",
+      "initial_prompt_characters": 1693,
+      "initial_receipt": "imagegen/receipts/R10.json",
+      "initial_png": "imagegen/R10-open-camp.png",
+      "initial_png_sha256": "4873b544e8180542868315b74afffa12ffc6727a6bc4197e130d21eba4e347a1",
+      "selected_receipt": "imagegen/receipts/R10.json",
+      "selected_png": "imagegen/R10-open-camp.png",
+      "selected_png_sha256": "4873b544e8180542868315b74afffa12ffc6727a6bc4197e130d21eba4e347a1",
+      "selected_source_copy_sha256": "4873b544e8180542868315b74afffa12ffc6727a6bc4197e130d21eba4e347a1",
+      "selected_source_copy_matches": true,
+      "selected_revision_prompt": null,
+      "initial_reference_sha256": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262",
+      "selected_references": [
+        "reference/user-original.png"
+      ],
+      "selected_reference_sha256": [
+        "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262"
+      ],
+      "preview": {
+        "path": "previews/imagegen/R10.webp",
+        "width": 959,
+        "height": 540,
+        "sha256": "3bc35299c4477dc20312194b3a4cc18ebf59d828816c21c6f5b110b593f965d1",
+        "lossless": false
+      }
+    }
+  ]
+}

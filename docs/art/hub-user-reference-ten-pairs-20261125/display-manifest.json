@@ -1,0 +1,1404 @@
+{
+  "task": "hub-user-reference-ten-pairs-20261125",
+  "base_commit": "b26a467c13f52dd0afe6800351c1d4ed6ded9d12",
+  "final_selected_screens": 24,
+  "raw_png_count": 26,
+  "reference": {
+    "path": "reference/user-original.png",
+    "sha256": "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262",
+    "width": 1672,
+    "height": 941
+  },
+  "pixel_lab": {
+    "unique_jobs": 10,
+    "actual_usage_generations": 250,
+    "paired_initial_prompts_match": true,
+    "reference_matches_original": true
+  },
+  "selected_revision_choices": {
+    "R09": {
+      "selected": "imagegen/R09-cartographer-folio-v2.png",
+      "initial_preserved": "imagegen/R09-cartographer-folio.png",
+      "receipt": "imagegen/receipts/R09-v2.json"
+    },
+    "E04": {
+      "selected": "development/E04-magic-schools-v2.png",
+      "initial_preserved": "development/E04-magic-schools.png",
+      "receipt": "development/receipts/E04-v2.json"
+    }
+  },
+  "screen_assets": [
+    {
+      "id": "R01",
+      "provider": "Imagegen",
+      "name": "Верная классика",
+      "png": "imagegen/R01-faithful-campaign.png",
+      "preview": "previews/imagegen/R01.webp"
+    },
+    {
+      "id": "R01",
+      "provider": "PixelLab",
+      "name": "Верная классика",
+      "png": "pixellab/R01-faithful-campaign.png",
+      "preview": "previews/pixellab/R01.webp"
+    },
+    {
+      "id": "R02",
+      "provider": "Imagegen",
+      "name": "Тонкое железо",
+      "png": "imagegen/R02-fine-iron.png",
+      "preview": "previews/imagegen/R02.webp"
+    },
+    {
+      "id": "R02",
+      "provider": "PixelLab",
+      "name": "Тонкое железо",
+      "png": "pixellab/R02-fine-iron.png",
+      "preview": "previews/pixellab/R02.webp"
+    },
+    {
+      "id": "R03",
+      "provider": "Imagegen",
+      "name": "Угольная палитра",
+      "png": "imagegen/R03-charcoal-ledger.png",
+      "preview": "previews/imagegen/R03.webp"
+    },
+    {
+      "id": "R03",
+      "provider": "PixelLab",
+      "name": "Угольная палитра",
+      "png": "pixellab/R03-charcoal-ledger.png",
+      "preview": "previews/pixellab/R03.webp"
+    },
+    {
+      "id": "R04",
+      "provider": "Imagegen",
+      "name": "Бордовая кожа",
+      "png": "imagegen/R04-oxblood-leather.png",
+      "preview": "previews/imagegen/R04.webp"
+    },
+    {
+      "id": "R04",
+      "provider": "PixelLab",
+      "name": "Бордовая кожа",
+      "png": "pixellab/R04-oxblood-leather.png",
+      "preview": "previews/pixellab/R04.webp"
+    },
+    {
+      "id": "R05",
+      "provider": "Imagegen",
+      "name": "Светлый пергамент",
+      "png": "imagegen/R05-ivory-parchment.png",
+      "preview": "previews/imagegen/R05.webp"
+    },
+    {
+      "id": "R05",
+      "provider": "PixelLab",
+      "name": "Светлый пергамент",
+      "png": "pixellab/R05-ivory-parchment.png",
+      "preview": "previews/pixellab/R05.webp"
+    },
+    {
+      "id": "R06",
+      "provider": "Imagegen",
+      "name": "Знаки гильдии",
+      "png": "imagegen/R06-guild-heraldry.png",
+      "preview": "previews/imagegen/R06.webp"
+    },
+    {
+      "id": "R06",
+      "provider": "PixelLab",
+      "name": "Знаки гильдии",
+      "png": "pixellab/R06-guild-heraldry.png",
+      "preview": "previews/pixellab/R06.webp"
+    },
+    {
+      "id": "R07",
+      "provider": "Imagegen",
+      "name": "Старая латунь",
+      "png": "imagegen/R07-patinated-brass.png",
+      "preview": "previews/imagegen/R07.webp"
+    },
+    {
+      "id": "R07",
+      "provider": "PixelLab",
+      "name": "Старая латунь",
+      "png": "pixellab/R07-patinated-brass.png",
+      "preview": "previews/pixellab/R07.webp"
+    },
+    {
+      "id": "R08",
+      "provider": "Imagegen",
+      "name": "Крепостное железо",
+      "png": "imagegen/R08-fortress-iron.png",
+      "preview": "previews/imagegen/R08.webp"
+    },
+    {
+      "id": "R08",
+      "provider": "PixelLab",
+      "name": "Крепостное железо",
+      "png": "pixellab/R08-fortress-iron.png",
+      "preview": "previews/pixellab/R08.webp"
+    },
+    {
+      "id": "R09",
+      "provider": "Imagegen",
+      "name": "Полевой атлас",
+      "png": "imagegen/R09-cartographer-folio-v2.png",
+      "preview": "previews/imagegen/R09.webp"
+    },
+    {
+      "id": "R09",
+      "provider": "PixelLab",
+      "name": "Полевой атлас",
+      "png": "pixellab/R09-cartographer-folio.png",
+      "preview": "previews/pixellab/R09.webp"
+    },
+    {
+      "id": "R10",
+      "provider": "Imagegen",
+      "name": "Больше пространства",
+      "png": "imagegen/R10-open-camp.png",
+      "preview": "previews/imagegen/R10.webp"
+    },
+    {
+      "id": "R10",
+      "provider": "PixelLab",
+      "name": "Больше пространства",
+      "png": "pixellab/R10-open-camp.png",
+      "preview": "previews/pixellab/R10.webp"
+    },
+    {
+      "id": "E01",
+      "provider": "Imagegen development",
+      "name": "Поход",
+      "png": "development/E01-expedition.png",
+      "preview": "previews/development/E01.webp"
+    },
+    {
+      "id": "E02",
+      "provider": "Imagegen development",
+      "name": "Наёмники",
+      "png": "development/E02-mercenaries.png",
+      "preview": "previews/development/E02.webp"
+    },
+    {
+      "id": "E03",
+      "provider": "Imagegen development",
+      "name": "Кузнец",
+      "png": "development/E03-blacksmith.png",
+      "preview": "previews/development/E03.webp"
+    },
+    {
+      "id": "E04",
+      "provider": "Imagegen development",
+      "name": "Школы",
+      "png": "development/E04-magic-schools-v2.png",
+      "preview": "previews/development/E04.webp"
+    }
+  ],
+  "button_details": [
+    {
+      "source_path": "imagegen/R01-faithful-campaign.png",
+      "source_sha256": "8aa56a7d1b4b63ece9b7ea391f9c428c4387931ae23b6a64981544cb034f857f",
+      "xyxy": [
+        1200,
+        788,
+        1653,
+        905
+      ],
+      "path": "details/buttons/R01-imagegen.png",
+      "width": 453,
+      "height": 117,
+      "mode": "RGB",
+      "sha256": "0972fd3897c7882a5881512b69e8c438b8e1ab16d4ea50e5a263dc7d50552a5d",
+      "id": "R01",
+      "provider": "Imagegen",
+      "label": "В путь"
+    },
+    {
+      "source_path": "pixellab/R01-faithful-campaign.png",
+      "source_sha256": "cab2f0421b356b615f08de6245455219962fdf3fcfb65f85f8a969ef9f082653",
+      "xyxy": [
+        504,
+        326,
+        687,
+        377
+      ],
+      "path": "details/buttons/R01-pixellab.png",
+      "width": 183,
+      "height": 51,
+      "mode": "RGB",
+      "sha256": "5406a658d378fca974ce5dc395fe4317bb0a317b9333a1a211ccde3ae11947dc",
+      "id": "R01",
+      "provider": "PixelLab",
+      "label": "В путь"
+    },
+    {
+      "source_path": "imagegen/R02-fine-iron.png",
+      "source_sha256": "8279d0266b8b229b181dfa92d12ad5ab85f573e84b09b51a497bacf514543646",
+      "xyxy": [
+        1255,
+        756,
+        1660,
+        878
+      ],
+      "path": "details/buttons/R02-imagegen.png",
+      "width": 405,
+      "height": 122,
+      "mode": "RGB",
+      "sha256": "b7f8f9170b7f81aff2604b38ebbd22e6293e0e53bf69c59b683b794e4c85fe12",
+      "id": "R02",
+      "provider": "Imagegen",
+      "label": "В путь"
+    },
+    {
+      "source_path": "pixellab/R02-fine-iron.png",
+      "source_sha256": "4df87aa4f8cb46b1086b574afdbb9a94dfc6c5f7d27c3d360bccb116b00a0152",
+      "xyxy": [
+        504,
+        326,
+        687,
+        377
+      ],
+      "path": "details/buttons/R02-pixellab.png",
+      "width": 183,
+      "height": 51,
+      "mode": "RGB",
+      "sha256": "08839f3e5d8f07b9f64f2809b2659f192e0b3b84e510c321dbcfd2124ca480d0",
+      "id": "R02",
+      "provider": "PixelLab",
+      "label": "В путь"
+    },
+    {
+      "source_path": "imagegen/R03-charcoal-ledger.png",
+      "source_sha256": "d84e7d64a42aff8c48a85f02605db2dff2f64fdd7c90ca1e9e7bee1ce7ff2468",
+      "xyxy": [
+        1219,
+        770,
+        1643,
+        882
+      ],
+      "path": "details/buttons/R03-imagegen.png",
+      "width": 424,
+      "height": 112,
+      "mode": "RGB",
+      "sha256": "02deea23d7c02c8fe498ed5871ead414f0a9759da4da28edda219e4b6729ea3b",
+      "id": "R03",
+      "provider": "Imagegen",
+      "label": "В путь"
+    },
+    {
+      "source_path": "pixellab/R03-charcoal-ledger.png",
+      "source_sha256": "78ecf3dfb147edf35dce2c33efc4490e2611af325390aefa4f439d6d5afae957",
+      "xyxy": [
+        504,
+        326,
+        687,
+        377
+      ],
+      "path": "details/buttons/R03-pixellab.png",
+      "width": 183,
+      "height": 51,
+      "mode": "RGB",
+      "sha256": "97c7a2f3cbf32e004084c3fb8eb5f4fc851cae9ba016b9a76c0f0f47a448ab67",
+      "id": "R03",
+      "provider": "PixelLab",
+      "label": "В путь"
+    },
+    {
+      "source_path": "imagegen/R04-oxblood-leather.png",
+      "source_sha256": "4ae28cb70be4f7441c8eedd565cb228c7ce1972eb0908d547de38164dc13873f",
+      "xyxy": [
+        1233,
+        779,
+        1646,
+        907
+      ],
+      "path": "details/buttons/R04-imagegen.png",
+      "width": 413,
+      "height": 128,
+      "mode": "RGB",
+      "sha256": "ff855671769802473ed2d1e4340b2df79fdf60d19c1e3761952b5d57e861460b",
+      "id": "R04",
+      "provider": "Imagegen",
+      "label": "В путь"
+    },
+    {
+      "source_path": "pixellab/R04-oxblood-leather.png",
+      "source_sha256": "c956ab8223fe3588b36f3dcc3f7980453e54436166bbbc29f0a0ca0da380e5fd",
+      "xyxy": [
+        504,
+        326,
+        687,
+        377
+      ],
+      "path": "details/buttons/R04-pixellab.png",
+      "width": 183,
+      "height": 51,
+      "mode": "RGB",
+      "sha256": "029e9d8b3b2ba6afc8ff3e1d353d1f006a6131273ee4d98fcab2e47d4f2a3dcc",
+      "id": "R04",
+      "provider": "PixelLab",
+      "label": "В путь"
+    },
+    {
+      "source_path": "imagegen/R05-ivory-parchment.png",
+      "source_sha256": "c6f416816d4f39c0887f2d896865243dc86a6efa10ca2716beea49739103c70d",
+      "xyxy": [
+        1225,
+        775,
+        1655,
+        902
+      ],
+      "path": "details/buttons/R05-imagegen.png",
+      "width": 430,
+      "height": 127,
+      "mode": "RGB",
+      "sha256": "c19b7d784e9a91b5e35e03b4fb9a454a515eeccaae0d8ff1a4c511368a327124",
+      "id": "R05",
+      "provider": "Imagegen",
+      "label": "В путь"
+    },
+    {
+      "source_path": "pixellab/R05-ivory-parchment.png",
+      "source_sha256": "64e2c197887e432bdd41e6b2d5b6aaf5734cce92ade1834d48e4ced31584cd32",
+      "xyxy": [
+        504,
+        326,
+        687,
+        377
+      ],
+      "path": "details/buttons/R05-pixellab.png",
+      "width": 183,
+      "height": 51,
+      "mode": "RGB",
+      "sha256": "00fbaddd27df6e66ad234d11e724d5b01517209b13ae18ceffef082e75ead75b",
+      "id": "R05",
+      "provider": "PixelLab",
+      "label": "В путь"
+    },
+    {
+      "source_path": "imagegen/R06-guild-heraldry.png",
+      "source_sha256": "6a4e5a759a13f88bb2385b21410cc68ee4f3a590dd85c0a4e0f69f37afa297e6",
+      "xyxy": [
+        1240,
+        786,
+        1645,
+        902
+      ],
+      "path": "details/buttons/R06-imagegen.png",
+      "width": 405,
+      "height": 116,
+      "mode": "RGB",
+      "sha256": "92e34646897ce3c031ca7df9e6a0e924f39935181d55ccde90525ba0f870e30e",
+      "id": "R06",
+      "provider": "Imagegen",
+      "label": "В путь"
+    },
+    {
+      "source_path": "pixellab/R06-guild-heraldry.png",
+      "source_sha256": "56c8f03a04cac179eb8103deaade9a8d80858c41d7cd47f71fb769ae3d8739a8",
+      "xyxy": [
+        504,
+        326,
+        687,
+        377
+      ],
+      "path": "details/buttons/R06-pixellab.png",
+      "width": 183,
+      "height": 51,
+      "mode": "RGB",
+      "sha256": "28f0e7bcb6cfbd2fd50f4162e752cf1cc852b40a734179af14ebc073c88c961b",
+      "id": "R06",
+      "provider": "PixelLab",
+      "label": "В путь"
+    },
+    {
+      "source_path": "imagegen/R07-patinated-brass.png",
+      "source_sha256": "14b13ad1a678529eaeda0b3d153baade4ca90524dd94466c6fa601fee81b81e1",
+      "xyxy": [
+        1250,
+        782,
+        1658,
+        904
+      ],
+      "path": "details/buttons/R07-imagegen.png",
+      "width": 408,
+      "height": 122,
+      "mode": "RGB",
+      "sha256": "906c483a5ed3cfd4b79b9c9e9dab002f4ecb9f210f9e67be8b7d59bb945b4334",
+      "id": "R07",
+      "provider": "Imagegen",
+      "label": "В путь"
+    },
+    {
+      "source_path": "pixellab/R07-patinated-brass.png",
+      "source_sha256": "0da3518e4d847d823bf79c2aa66df6a6781ae857a798033dbfe1e7f3dddda31f",
+      "xyxy": [
+        504,
+        326,
+        687,
+        377
+      ],
+      "path": "details/buttons/R07-pixellab.png",
+      "width": 183,
+      "height": 51,
+      "mode": "RGB",
+      "sha256": "4baf64a6d3183f08e18d326c95890157710434068f44d010f3eff8d0433c5058",
+      "id": "R07",
+      "provider": "PixelLab",
+      "label": "В путь"
+    },
+    {
+      "source_path": "imagegen/R08-fortress-iron.png",
+      "source_sha256": "95d4192034146bcc7f6ff1a89b0642a36bc721f00e64422219ccb998fdb33f56",
+      "xyxy": [
+        1220,
+        786,
+        1647,
+        901
+      ],
+      "path": "details/buttons/R08-imagegen.png",
+      "width": 427,
+      "height": 115,
+      "mode": "RGB",
+      "sha256": "3f413e3a3769d5279a123cf912112f0546fd8dd98c7dd1e295d90d287aa7de64",
+      "id": "R08",
+      "provider": "Imagegen",
+      "label": "В путь"
+    },
+    {
+      "source_path": "pixellab/R08-fortress-iron.png",
+      "source_sha256": "0070c120b8d4daeaddb9b7b16d58b17e2028e49635406ea37dd49065d201df69",
+      "xyxy": [
+        504,
+        326,
+        687,
+        377
+      ],
+      "path": "details/buttons/R08-pixellab.png",
+      "width": 183,
+      "height": 51,
+      "mode": "RGB",
+      "sha256": "44da1816908bf3f6aadb235666d971a60ce404676cbb06a8116c8565fc7c6501",
+      "id": "R08",
+      "provider": "PixelLab",
+      "label": "В путь"
+    },
+    {
+      "source_path": "imagegen/R09-cartographer-folio-v2.png",
+      "source_sha256": "f0b3a43dae891e10c2b7e46b4b5b90735d40b834ba38c81caf0ff8a7d9a10fc0",
+      "xyxy": [
+        1226,
+        756,
+        1644,
+        899
+      ],
+      "path": "details/buttons/R09-imagegen.png",
+      "width": 418,
+      "height": 143,
+      "mode": "RGB",
+      "sha256": "64bd6d09c12016b2135167a7015a393b775e5b21b45efcf208f42886c1707084",
+      "id": "R09",
+      "provider": "Imagegen",
+      "label": "В путь"
+    },
+    {
+      "source_path": "pixellab/R09-cartographer-folio.png",
+      "source_sha256": "d789043411d3c1dec0b9caf20674c10286588fef60580c286c2d9f5dbdea8297",
+      "xyxy": [
+        504,
+        326,
+        687,
+        377
+      ],
+      "path": "details/buttons/R09-pixellab.png",
+      "width": 183,
+      "height": 51,
+      "mode": "RGB",
+      "sha256": "9fa05a654ea9fbebd2dfefba09fac037eb757f97c5d572017905f238596f2069",
+      "id": "R09",
+      "provider": "PixelLab",
+      "label": "В путь"
+    },
+    {
+      "source_path": "imagegen/R10-open-camp.png",
+      "source_sha256": "4873b544e8180542868315b74afffa12ffc6727a6bc4197e130d21eba4e347a1",
+      "xyxy": [
+        1300,
+        604,
+        1648,
+        707
+      ],
+      "path": "details/buttons/R10-imagegen.png",
+      "width": 348,
+      "height": 103,
+      "mode": "RGB",
+      "sha256": "076404bf38c5e6b0c95975afbc2112ae995a287e3d41fc3d4ee0466c26988120",
+      "id": "R10",
+      "provider": "Imagegen",
+      "label": "В путь"
+    },
+    {
+      "source_path": "pixellab/R10-open-camp.png",
+      "source_sha256": "4bf93a0f03e5da35f43c36ea563a6c14aa061ee2cf3abdc2eeaec28c4aaeaf18",
+      "xyxy": [
+        504,
+        326,
+        687,
+        377
+      ],
+      "path": "details/buttons/R10-pixellab.png",
+      "width": 183,
+      "height": 51,
+      "mode": "RGB",
+      "sha256": "37d5d46ef76d86fe61c5cdee166a1169154002ee227d0dda40cee932508d3bf8",
+      "id": "R10",
+      "provider": "PixelLab",
+      "label": "В путь"
+    },
+    {
+      "source_path": "development/E01-expedition.png",
+      "source_sha256": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43",
+      "xyxy": [
+        1234,
+        792,
+        1658,
+        904
+      ],
+      "path": "details/buttons/E01-development.png",
+      "width": 424,
+      "height": 112,
+      "mode": "RGB",
+      "sha256": "f292fea3472a3721e1447894e56747a0fa006f438f843041aa946629f903f846",
+      "id": "E01",
+      "provider": "Imagegen development",
+      "label": "В путь"
+    },
+    {
+      "source_path": "development/E02-mercenaries.png",
+      "source_sha256": "340bb8235b37036c2461d2d020a94dd975840069917673922d3d913cbb6df41f",
+      "xyxy": [
+        1336,
+        794,
+        1638,
+        869
+      ],
+      "path": "details/buttons/E02-development.png",
+      "width": 302,
+      "height": 75,
+      "mode": "RGB",
+      "sha256": "c7156198686a4f6faabe2414396fcf791cafc2f34fa4ff8ae10f8ef3d74a3f2f",
+      "id": "E02",
+      "provider": "Imagegen development",
+      "label": "Нанять"
+    },
+    {
+      "source_path": "development/E03-blacksmith.png",
+      "source_sha256": "1103eda3f02f24330391e9df2d42e50db3fba79eac68d9992537031417bea30f",
+      "xyxy": [
+        1241,
+        542,
+        1595,
+        619
+      ],
+      "path": "details/buttons/E03-development.png",
+      "width": 354,
+      "height": 77,
+      "mode": "RGB",
+      "sha256": "90e956eb21b5703c0a7503645756909f7f3f7cdf77a265d4cde9e2cf22c25c0d",
+      "id": "E03",
+      "provider": "Imagegen development",
+      "label": "Улучшить"
+    },
+    {
+      "source_path": "development/E04-magic-schools-v2.png",
+      "source_sha256": "3e13870635e2989db2fc8dd8f2f6697bde2cbeed83115fab1f4dfa116b8d19e0",
+      "xyxy": [
+        1231,
+        589,
+        1594,
+        673
+      ],
+      "path": "details/buttons/E04-development.png",
+      "width": 363,
+      "height": 84,
+      "mode": "RGB",
+      "sha256": "03bd2eae2a12ce86798c100c5037381a8fdd60a2992e0301cc9d8f92ac20e713",
+      "id": "E04",
+      "provider": "Imagegen development",
+      "label": "Изучить"
+    }
+  ],
+  "rows": [
+    {
+      "id": "R01",
+      "provider": "imagegen",
+      "kind": "full",
+      "file": "previews/imagegen/R01.webp",
+      "source": "imagegen/R01-faithful-campaign.png",
+      "sha256": "2efe1cfeeb209bc824292ed10c2a1d0bd29bf0b4ed5f0775d453b8e3bcc53079",
+      "source_sha256": "8aa56a7d1b4b63ece9b7ea391f9c428c4387931ae23b6a64981544cb034f857f",
+      "size": [
+        959,
+        540
+      ]
+    },
+    {
+      "id": "R02",
+      "provider": "imagegen",
+      "kind": "full",
+      "file": "previews/imagegen/R02.webp",
+      "source": "imagegen/R02-fine-iron.png",
+      "sha256": "8cd6e75ed399046596da68a12b2ff7c54ee29b199627ca6c51e58f74aa71c37f",
+      "source_sha256": "8279d0266b8b229b181dfa92d12ad5ab85f573e84b09b51a497bacf514543646",
+      "size": [
+        959,
+        540
+      ]
+    },
+    {
+      "id": "R03",
+      "provider": "imagegen",
+      "kind": "full",
+      "file": "previews/imagegen/R03.webp",
+      "source": "imagegen/R03-charcoal-ledger.png",
+      "sha256": "45267a52d366198b80ef1e60200caa2e3021eb558925eb8fe7fccf47f3874957",
+      "source_sha256": "d84e7d64a42aff8c48a85f02605db2dff2f64fdd7c90ca1e9e7bee1ce7ff2468",
+      "size": [
+        959,
+        540
+      ]
+    },
+    {
+      "id": "R04",
+      "provider": "imagegen",
+      "kind": "full",
+      "file": "previews/imagegen/R04.webp",
+      "source": "imagegen/R04-oxblood-leather.png",
+      "sha256": "efb531caa0cac5bb689effb07b4c0dee78a2eb56041629bc718ea6c7af42b607",
+      "source_sha256": "4ae28cb70be4f7441c8eedd565cb228c7ce1972eb0908d547de38164dc13873f",
+      "size": [
+        959,
+        540
+      ]
+    },
+    {
+      "id": "R05",
+      "provider": "imagegen",
+      "kind": "full",
+      "file": "previews/imagegen/R05.webp",
+      "source": "imagegen/R05-ivory-parchment.png",
+      "sha256": "02acec40e96049d455cb5fe470bf12d124cd42b2e44db5b81d716f566d7643f1",
+      "source_sha256": "c6f416816d4f39c0887f2d896865243dc86a6efa10ca2716beea49739103c70d",
+      "size": [
+        959,
+        540
+      ]
+    },
+    {
+      "id": "R06",
+      "provider": "imagegen",
+      "kind": "full",
+      "file": "previews/imagegen/R06.webp",
+      "source": "imagegen/R06-guild-heraldry.png",
+      "sha256": "4ab1130c27d4602bb2179c74e5791e6e7653cd6877a8c9ece8637df0c05b5776",
+      "source_sha256": "6a4e5a759a13f88bb2385b21410cc68ee4f3a590dd85c0a4e0f69f37afa297e6",
+      "size": [
+        959,
+        540
+      ]
+    },
+    {
+      "id": "R07",
+      "provider": "imagegen",
+      "kind": "full",
+      "file": "previews/imagegen/R07.webp",
+      "source": "imagegen/R07-patinated-brass.png",
+      "sha256": "6359407b45b8656cb74a7f63aead9d07c1dafc12a61c4ac9811923c846f8aba5",
+      "source_sha256": "14b13ad1a678529eaeda0b3d153baade4ca90524dd94466c6fa601fee81b81e1",
+      "size": [
+        959,
+        540
+      ]
+    },
+    {
+      "id": "R08",
+      "provider": "imagegen",
+      "kind": "full",
+      "file": "previews/imagegen/R08.webp",
+      "source": "imagegen/R08-fortress-iron.png",
+      "sha256": "a7e7ce4adbc243a8f2fc38857948a2913280c5cedda7c9fadf618977e1b973ab",
+      "source_sha256": "95d4192034146bcc7f6ff1a89b0642a36bc721f00e64422219ccb998fdb33f56",
+      "size": [
+        959,
+        540
+      ]
+    },
+    {
+      "id": "R09",
+      "provider": "imagegen",
+      "kind": "full",
+      "file": "previews/imagegen/R09.webp",
+      "source": "imagegen/R09-cartographer-folio-v2.png",
+      "sha256": "6aba21ec725a4cbf2c447a46958e1f3b25d402d22bbf92a5d4352bfd5554b3c2",
+      "source_sha256": "f0b3a43dae891e10c2b7e46b4b5b90735d40b834ba38c81caf0ff8a7d9a10fc0",
+      "size": [
+        959,
+        540
+      ]
+    },
+    {
+      "id": "R10",
+      "provider": "imagegen",
+      "kind": "full",
+      "file": "previews/imagegen/R10.webp",
+      "source": "imagegen/R10-open-camp.png",
+      "sha256": "3bc35299c4477dc20312194b3a4cc18ebf59d828816c21c6f5b110b593f965d1",
+      "source_sha256": "4873b544e8180542868315b74afffa12ffc6727a6bc4197e130d21eba4e347a1",
+      "size": [
+        959,
+        540
+      ]
+    },
+    {
+      "id": "R01",
+      "provider": "pixellab",
+      "kind": "full",
+      "file": "previews/pixellab/R01.webp",
+      "source": "pixellab/R01-faithful-campaign.png",
+      "sha256": "8343d44b30a560caef5f4d0c120407d86a3e3a10be595b380ef06e99593e8631",
+      "source_sha256": "cab2f0421b356b615f08de6245455219962fdf3fcfb65f85f8a969ef9f082653",
+      "size": [
+        688,
+        384
+      ]
+    },
+    {
+      "id": "R02",
+      "provider": "pixellab",
+      "kind": "full",
+      "file": "previews/pixellab/R02.webp",
+      "source": "pixellab/R02-fine-iron.png",
+      "sha256": "598506b242137fe5ec68d73ae3998802f32601b2458c3709b24624792408f492",
+      "source_sha256": "4df87aa4f8cb46b1086b574afdbb9a94dfc6c5f7d27c3d360bccb116b00a0152",
+      "size": [
+        688,
+        384
+      ]
+    },
+    {
+      "id": "R03",
+      "provider": "pixellab",
+      "kind": "full",
+      "file": "previews/pixellab/R03.webp",
+      "source": "pixellab/R03-charcoal-ledger.png",
+      "sha256": "3ddbd255771bf635c01700c4ff79bd24fb199666536deaadbf4b90deea2a9186",
+      "source_sha256": "78ecf3dfb147edf35dce2c33efc4490e2611af325390aefa4f439d6d5afae957",
+      "size": [
+        688,
+        384
+      ]
+    },
+    {
+      "id": "R04",
+      "provider": "pixellab",
+      "kind": "full",
+      "file": "previews/pixellab/R04.webp",
+      "source": "pixellab/R04-oxblood-leather.png",
+      "sha256": "abe79d205bfaf8b921f5dc44add0f3ada01ec8c917d63a3de681daeff09f704b",
+      "source_sha256": "c956ab8223fe3588b36f3dcc3f7980453e54436166bbbc29f0a0ca0da380e5fd",
+      "size": [
+        688,
+        384
+      ]
+    },
+    {
+      "id": "R05",
+      "provider": "pixellab",
+      "kind": "full",
+      "file": "previews/pixellab/R05.webp",
+      "source": "pixellab/R05-ivory-parchment.png",
+      "sha256": "fb0e51431c5381957cada4cddb6a8f816f7d5cf5b7fa564fe927374cb3110365",
+      "source_sha256": "64e2c197887e432bdd41e6b2d5b6aaf5734cce92ade1834d48e4ced31584cd32",
+      "size": [
+        688,
+        384
+      ]
+    },
+    {
+      "id": "R06",
+      "provider": "pixellab",
+      "kind": "full",
+      "file": "previews/pixellab/R06.webp",
+      "source": "pixellab/R06-guild-heraldry.png",
+      "sha256": "c7da5aaec381979cad428c70355f9f2bfafd828c88820d1cfdf7c95332e32cec",
+      "source_sha256": "56c8f03a04cac179eb8103deaade9a8d80858c41d7cd47f71fb769ae3d8739a8",
+      "size": [
+        688,
+        384
+      ]
+    },
+    {
+      "id": "R07",
+      "provider": "pixellab",
+      "kind": "full",
+      "file": "previews/pixellab/R07.webp",
+      "source": "pixellab/R07-patinated-brass.png",
+      "sha256": "ab607aa005a0583a4300195b3e6d28e6b3d85520ed04ebc9c38f0e44d1bc52e5",
+      "source_sha256": "0da3518e4d847d823bf79c2aa66df6a6781ae857a798033dbfe1e7f3dddda31f",
+      "size": [
+        688,
+        384
+      ]
+    },
+    {
+      "id": "R08",
+      "provider": "pixellab",
+      "kind": "full",
+      "file": "previews/pixellab/R08.webp",
+      "source": "pixellab/R08-fortress-iron.png",
+      "sha256": "483d6aaca4b1d76dd8ad5de2afb33c8f5d12e3b68071c129084a5d71a2d2207d",
+      "source_sha256": "0070c120b8d4daeaddb9b7b16d58b17e2028e49635406ea37dd49065d201df69",
+      "size": [
+        688,
+        384
+      ]
+    },
+    {
+      "id": "R09",
+      "provider": "pixellab",
+      "kind": "full",
+      "file": "previews/pixellab/R09.webp",
+      "source": "pixellab/R09-cartographer-folio.png",
+      "sha256": "1106949ede611fe0bb55a928959416ddbc730131563aa03f8faa627d3c41d44f",
+      "source_sha256": "d789043411d3c1dec0b9caf20674c10286588fef60580c286c2d9f5dbdea8297",
+      "size": [
+        688,
+        384
+      ]
+    },
+    {
+      "id": "R10",
+      "provider": "pixellab",
+      "kind": "full",
+      "file": "previews/pixellab/R10.webp",
+      "source": "pixellab/R10-open-camp.png",
+      "sha256": "e0e0b2f304b030d620039c117ca21dd3c670aa2411fce37b3e7579035ab35ee1",
+      "source_sha256": "4bf93a0f03e5da35f43c36ea563a6c14aa061ee2cf3abdc2eeaec28c4aaeaf18",
+      "size": [
+        688,
+        384
+      ]
+    },
+    {
+      "id": "E01",
+      "provider": "development",
+      "kind": "full",
+      "file": "previews/development/E01.webp",
+      "source": "development/E01-expedition.png",
+      "sha256": "6dd64016d5a73cdbc4c137bf92c6fa7bcbf7d224d34f35bb2aa343b4968f4293",
+      "source_sha256": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43",
+      "size": [
+        959,
+        540
+      ]
+    },
+    {
+      "id": "E02",
+      "provider": "development",
+      "kind": "full",
+      "file": "previews/development/E02.webp",
+      "source": "development/E02-mercenaries.png",
+      "sha256": "1a4e84ea4bcf9d4046a8950657cee7d019578d048828567d51a7549b78aecaca",
+      "source_sha256": "340bb8235b37036c2461d2d020a94dd975840069917673922d3d913cbb6df41f",
+      "size": [
+        959,
+        540
+      ]
+    },
+    {
+      "id": "E03",
+      "provider": "development",
+      "kind": "full",
+      "file": "previews/development/E03.webp",
+      "source": "development/E03-blacksmith.png",
+      "sha256": "8353462b388ffa7e32643824caff969045bbb79d829e9f8a03b4ed686f9bae5e",
+      "source_sha256": "1103eda3f02f24330391e9df2d42e50db3fba79eac68d9992537031417bea30f",
+      "size": [
+        959,
+        540
+      ]
+    },
+    {
+      "id": "E04",
+      "provider": "development",
+      "kind": "full",
+      "file": "previews/development/E04.webp",
+      "source": "development/E04-magic-schools-v2.png",
+      "sha256": "b96604f26ae43558acc344fa8616f5c6f0d59470c93ea9a3c45bf2afb7af6c0e",
+      "source_sha256": "3e13870635e2989db2fc8dd8f2f6697bde2cbeed83115fab1f4dfa116b8d19e0",
+      "size": [
+        959,
+        540
+      ]
+    },
+    {
+      "id": "R01",
+      "provider": "imagegen",
+      "kind": "cta",
+      "file": "details/buttons/R01-imagegen.png",
+      "source": "imagegen/R01-faithful-campaign.png",
+      "sha256": "0972fd3897c7882a5881512b69e8c438b8e1ab16d4ea50e5a263dc7d50552a5d",
+      "source_sha256": "8aa56a7d1b4b63ece9b7ea391f9c428c4387931ae23b6a64981544cb034f857f",
+      "size": [
+        453,
+        117
+      ],
+      "box": [
+        1200,
+        788,
+        1653,
+        905
+      ]
+    },
+    {
+      "id": "R01",
+      "provider": "pixellab",
+      "kind": "cta",
+      "file": "details/buttons/R01-pixellab.png",
+      "source": "pixellab/R01-faithful-campaign.png",
+      "sha256": "5406a658d378fca974ce5dc395fe4317bb0a317b9333a1a211ccde3ae11947dc",
+      "source_sha256": "cab2f0421b356b615f08de6245455219962fdf3fcfb65f85f8a969ef9f082653",
+      "size": [
+        183,
+        51
+      ],
+      "box": [
+        504,
+        326,
+        687,
+        377
+      ]
+    },
+    {
+      "id": "R02",
+      "provider": "imagegen",
+      "kind": "cta",
+      "file": "details/buttons/R02-imagegen.png",
+      "source": "imagegen/R02-fine-iron.png",
+      "sha256": "b7f8f9170b7f81aff2604b38ebbd22e6293e0e53bf69c59b683b794e4c85fe12",
+      "source_sha256": "8279d0266b8b229b181dfa92d12ad5ab85f573e84b09b51a497bacf514543646",
+      "size": [
+        405,
+        122
+      ],
+      "box": [
+        1255,
+        756,
+        1660,
+        878
+      ]
+    },
+    {
+      "id": "R02",
+      "provider": "pixellab",
+      "kind": "cta",
+      "file": "details/buttons/R02-pixellab.png",
+      "source": "pixellab/R02-fine-iron.png",
+      "sha256": "08839f3e5d8f07b9f64f2809b2659f192e0b3b84e510c321dbcfd2124ca480d0",
+      "source_sha256": "4df87aa4f8cb46b1086b574afdbb9a94dfc6c5f7d27c3d360bccb116b00a0152",
+      "size": [
+        183,
+        51
+      ],
+      "box": [
+        504,
+        326,
+        687,
+        377
+      ]
+    },
+    {
+      "id": "R03",
+      "provider": "imagegen",
+      "kind": "cta",
+      "file": "details/buttons/R03-imagegen.png",
+      "source": "imagegen/R03-charcoal-ledger.png",
+      "sha256": "02deea23d7c02c8fe498ed5871ead414f0a9759da4da28edda219e4b6729ea3b",
+      "source_sha256": "d84e7d64a42aff8c48a85f02605db2dff2f64fdd7c90ca1e9e7bee1ce7ff2468",
+      "size": [
+        424,
+        112
+      ],
+      "box": [
+        1219,
+        770,
+        1643,
+        882
+      ]
+    },
+    {
+      "id": "R03",
+      "provider": "pixellab",
+      "kind": "cta",
+      "file": "details/buttons/R03-pixellab.png",
+      "source": "pixellab/R03-charcoal-ledger.png",
+      "sha256": "97c7a2f3cbf32e004084c3fb8eb5f4fc851cae9ba016b9a76c0f0f47a448ab67",
+      "source_sha256": "78ecf3dfb147edf35dce2c33efc4490e2611af325390aefa4f439d6d5afae957",
+      "size": [
+        183,
+        51
+      ],
+      "box": [
+        504,
+        326,
+        687,
+        377
+      ]
+    },
+    {
+      "id": "R04",
+      "provider": "imagegen",
+      "kind": "cta",
+      "file": "details/buttons/R04-imagegen.png",
+      "source": "imagegen/R04-oxblood-leather.png",
+      "sha256": "ff855671769802473ed2d1e4340b2df79fdf60d19c1e3761952b5d57e861460b",
+      "source_sha256": "4ae28cb70be4f7441c8eedd565cb228c7ce1972eb0908d547de38164dc13873f",
+      "size": [
+        413,
+        128
+      ],
+      "box": [
+        1233,
+        779,
+        1646,
+        907
+      ]
+    },
+    {
+      "id": "R04",
+      "provider": "pixellab",
+      "kind": "cta",
+      "file": "details/buttons/R04-pixellab.png",
+      "source": "pixellab/R04-oxblood-leather.png",
+      "sha256": "029e9d8b3b2ba6afc8ff3e1d353d1f006a6131273ee4d98fcab2e47d4f2a3dcc",
+      "source_sha256": "c956ab8223fe3588b36f3dcc3f7980453e54436166bbbc29f0a0ca0da380e5fd",
+      "size": [
+        183,
+        51
+      ],
+      "box": [
+        504,
+        326,
+        687,
+        377
+      ]
+    },
+    {
+      "id": "R05",
+      "provider": "imagegen",
+      "kind": "cta",
+      "file": "details/buttons/R05-imagegen.png",
+      "source": "imagegen/R05-ivory-parchment.png",
+      "sha256": "c19b7d784e9a91b5e35e03b4fb9a454a515eeccaae0d8ff1a4c511368a327124",
+      "source_sha256": "c6f416816d4f39c0887f2d896865243dc86a6efa10ca2716beea49739103c70d",
+      "size": [
+        430,
+        127
+      ],
+      "box": [
+        1225,
+        775,
+        1655,
+        902
+      ]
+    },
+    {
+      "id": "R05",
+      "provider": "pixellab",
+      "kind": "cta",
+      "file": "details/buttons/R05-pixellab.png",
+      "source": "pixellab/R05-ivory-parchment.png",
+      "sha256": "00fbaddd27df6e66ad234d11e724d5b01517209b13ae18ceffef082e75ead75b",
+      "source_sha256": "64e2c197887e432bdd41e6b2d5b6aaf5734cce92ade1834d48e4ced31584cd32",
+      "size": [
+        183,
+        51
+      ],
+      "box": [
+        504,
+        326,
+        687,
+        377
+      ]
+    },
+    {
+      "id": "R06",
+      "provider": "imagegen",
+      "kind": "cta",
+      "file": "details/buttons/R06-imagegen.png",
+      "source": "imagegen/R06-guild-heraldry.png",
+      "sha256": "92e34646897ce3c031ca7df9e6a0e924f39935181d55ccde90525ba0f870e30e",
+      "source_sha256": "6a4e5a759a13f88bb2385b21410cc68ee4f3a590dd85c0a4e0f69f37afa297e6",
+      "size": [
+        405,
+        116
+      ],
+      "box": [
+        1240,
+        786,
+        1645,
+        902
+      ]
+    },
+    {
+      "id": "R06",
+      "provider": "pixellab",
+      "kind": "cta",
+      "file": "details/buttons/R06-pixellab.png",
+      "source": "pixellab/R06-guild-heraldry.png",
+      "sha256": "28f0e7bcb6cfbd2fd50f4162e752cf1cc852b40a734179af14ebc073c88c961b",
+      "source_sha256": "56c8f03a04cac179eb8103deaade9a8d80858c41d7cd47f71fb769ae3d8739a8",
+      "size": [
+        183,
+        51
+      ],
+      "box": [
+        504,
+        326,
+        687,
+        377
+      ]
+    },
+    {
+      "id": "R07",
+      "provider": "imagegen",
+      "kind": "cta",
+      "file": "details/buttons/R07-imagegen.png",
+      "source": "imagegen/R07-patinated-brass.png",
+      "sha256": "906c483a5ed3cfd4b79b9c9e9dab002f4ecb9f210f9e67be8b7d59bb945b4334",
+      "source_sha256": "14b13ad1a678529eaeda0b3d153baade4ca90524dd94466c6fa601fee81b81e1",
+      "size": [
+        408,
+        122
+      ],
+      "box": [
+        1250,
+        782,
+        1658,
+        904
+      ]
+    },
+    {
+      "id": "R07",
+      "provider": "pixellab",
+      "kind": "cta",
+      "file": "details/buttons/R07-pixellab.png",
+      "source": "pixellab/R07-patinated-brass.png",
+      "sha256": "4baf64a6d3183f08e18d326c95890157710434068f44d010f3eff8d0433c5058",
+      "source_sha256": "0da3518e4d847d823bf79c2aa66df6a6781ae857a798033dbfe1e7f3dddda31f",
+      "size": [
+        183,
+        51
+      ],
+      "box": [
+        504,
+        326,
+        687,
+        377
+      ]
+    },
+    {
+      "id": "R08",
+      "provider": "imagegen",
+      "kind": "cta",
+      "file": "details/buttons/R08-imagegen.png",
+      "source": "imagegen/R08-fortress-iron.png",
+      "sha256": "3f413e3a3769d5279a123cf912112f0546fd8dd98c7dd1e295d90d287aa7de64",
+      "source_sha256": "95d4192034146bcc7f6ff1a89b0642a36bc721f00e64422219ccb998fdb33f56",
+      "size": [
+        427,
+        115
+      ],
+      "box": [
+        1220,
+        786,
+        1647,
+        901
+      ]
+    },
+    {
+      "id": "R08",
+      "provider": "pixellab",
+      "kind": "cta",
+      "file": "details/buttons/R08-pixellab.png",
+      "source": "pixellab/R08-fortress-iron.png",
+      "sha256": "44da1816908bf3f6aadb235666d971a60ce404676cbb06a8116c8565fc7c6501",
+      "source_sha256": "0070c120b8d4daeaddb9b7b16d58b17e2028e49635406ea37dd49065d201df69",
+      "size": [
+        183,
+        51
+      ],
+      "box": [
+        504,
+        326,
+        687,
+        377
+      ]
+    },
+    {
+      "id": "R09",
+      "provider": "imagegen",
+      "kind": "cta",
+      "file": "details/buttons/R09-imagegen.png",
+      "source": "imagegen/R09-cartographer-folio-v2.png",
+      "sha256": "64bd6d09c12016b2135167a7015a393b775e5b21b45efcf208f42886c1707084",
+      "source_sha256": "f0b3a43dae891e10c2b7e46b4b5b90735d40b834ba38c81caf0ff8a7d9a10fc0",
+      "size": [
+        418,
+        143
+      ],
+      "box": [
+        1226,
+        756,
+        1644,
+        899
+      ]
+    },
+    {
+      "id": "R09",
+      "provider": "pixellab",
+      "kind": "cta",
+      "file": "details/buttons/R09-pixellab.png",
+      "source": "pixellab/R09-cartographer-folio.png",
+      "sha256": "9fa05a654ea9fbebd2dfefba09fac037eb757f97c5d572017905f238596f2069",
+      "source_sha256": "d789043411d3c1dec0b9caf20674c10286588fef60580c286c2d9f5dbdea8297",
+      "size": [
+        183,
+        51
+      ],
+      "box": [
+        504,
+        326,
+        687,
+        377
+      ]
+    },
+    {
+      "id": "R10",
+      "provider": "imagegen",
+      "kind": "cta",
+      "file": "details/buttons/R10-imagegen.png",
+      "source": "imagegen/R10-open-camp.png",
+      "sha256": "076404bf38c5e6b0c95975afbc2112ae995a287e3d41fc3d4ee0466c26988120",
+      "source_sha256": "4873b544e8180542868315b74afffa12ffc6727a6bc4197e130d21eba4e347a1",
+      "size": [
+        348,
+        103
+      ],
+      "box": [
+        1300,
+        604,
+        1648,
+        707
+      ]
+    },
+    {
+      "id": "R10",
+      "provider": "pixellab",
+      "kind": "cta",
+      "file": "details/buttons/R10-pixellab.png",
+      "source": "pixellab/R10-open-camp.png",
+      "sha256": "37d5d46ef76d86fe61c5cdee166a1169154002ee227d0dda40cee932508d3bf8",
+      "source_sha256": "4bf93a0f03e5da35f43c36ea563a6c14aa061ee2cf3abdc2eeaec28c4aaeaf18",
+      "size": [
+        183,
+        51
+      ],
+      "box": [
+        504,
+        326,
+        687,
+        377
+      ]
+    },
+    {
+      "id": "E01",
+      "provider": "development",
+      "kind": "cta",
+      "file": "details/buttons/E01-development.png",
+      "source": "development/E01-expedition.png",
+      "sha256": "f292fea3472a3721e1447894e56747a0fa006f438f843041aa946629f903f846",
+      "source_sha256": "46e7a76c66fd441273db982032721b4f7ec904ebf275bdc4a5c155fa65316d43",
+      "size": [
+        424,
+        112
+      ],
+      "box": [
+        1234,
+        792,
+        1658,
+        904
+      ]
+    },
+    {
+      "id": "E02",
+      "provider": "development",
+      "kind": "cta",
+      "file": "details/buttons/E02-development.png",
+      "source": "development/E02-mercenaries.png",
+      "sha256": "c7156198686a4f6faabe2414396fcf791cafc2f34fa4ff8ae10f8ef3d74a3f2f",
+      "source_sha256": "340bb8235b37036c2461d2d020a94dd975840069917673922d3d913cbb6df41f",
+      "size": [
+        302,
+        75
+      ],
+      "box": [
+        1336,
+        794,
+        1638,
+        869
+      ]
+    },
+    {
+      "id": "E03",
+      "provider": "development",
+      "kind": "cta",
+      "file": "details/buttons/E03-development.png",
+      "source": "development/E03-blacksmith.png",
+      "sha256": "90e956eb21b5703c0a7503645756909f7f3f7cdf77a265d4cde9e2cf22c25c0d",
+      "source_sha256": "1103eda3f02f24330391e9df2d42e50db3fba79eac68d9992537031417bea30f",
+      "size": [
+        354,
+        77
+      ],
+      "box": [
+        1241,
+        542,
+        1595,
+        619
+      ]
+    },
+    {
+      "id": "E04",
+      "provider": "development",
+      "kind": "cta",
+      "file": "details/buttons/E04-development.png",
+      "source": "development/E04-magic-schools-v2.png",
+      "sha256": "03bd2eae2a12ce86798c100c5037381a8fdd60a2992e0301cc9d8f92ac20e713",
+      "source_sha256": "3e13870635e2989db2fc8dd8f2f6697bde2cbeed83115fab1f4dfa116b8d19e0",
+      "size": [
+        363,
+        84
+      ],
+      "box": [
+        1231,
+        589,
+        1594,
+        673
+      ]
+    }
+  ]
+}

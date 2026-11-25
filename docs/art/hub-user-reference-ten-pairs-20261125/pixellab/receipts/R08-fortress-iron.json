@@ -1,0 +1,85 @@
+{
+    "task":  "hub-user-reference-ten-pairs-20261125",
+    "base_commit":  "b26a467c13f52dd0afe6800351c1d4ed6ded9d12",
+    "variant_id":  "R08",
+    "slug":  "fortress-iron",
+    "name":  "Крепостное железо",
+    "style":  "Squared gunmetal plates and narrow forged corner straps, dark slate panel interiors, pale ash parchment. A small warm-brass accent only on icons, strong red active tabs. Slightly weightier angular corners but thin straight spans; sturdy low-gloss medieval interface. Four portraits in vertical left roster, right goal. Misty ruined mountain fortress.",
+    "endpoint":  "https://api.pixellab.ai/v2/generate-image-v2",
+    "job_id":  "1def9810-2283-498d-92f6-dd16ad1f5a54",
+    "status":  "completed",
+    "prompt":  "Use case: ui-mockup. Input image is the user\u0027s favorite old 2x2 hub concept sheet, a STYLE/CONTENT reference, NOT a request for a collage. Create ONE complete 16:9 landscape EXPEDITION screen. Closely inherit its detailed crisp pixel-art fantasy RPG craft, dark charcoal navigation, warm parchment, small bronze/iron corner fittings, readable cream Cyrillic, crimson active tab and red primary action. Preserve the visual family, not the previous unrelated modern styles. UI is an opaque portable overlay; scene props stay behind it. Four top navigation labels EXACT: \u0027Поход\u0027,\u0027Наёмники\u0027,\u0027Кузнец\u0027,\u0027Школы\u0027; Поход selected. Left area: \u0027Отряд\u0027 with FOUR distinct portraits (warrior, green ranger, blue mage, dark rogue), \u0027ур. 5\u0027,\u0027ур. 4\u0027,\u0027ур. 5\u0027,\u0027ур. 4\u0027. Compact \u0027Припасы\u0027 and \u0027Инвентарь (кратко)\u0027 blocks with a few clear icons/counts. Right: \u0027Цель похода\u0027, small landscape thumbnail, \u0027Песчаные арки\u0027, \u0027Возможная добыча\u0027, four loot icons, \u0027Сложность\u0027, three lit and three dim skulls; broad button \u0027В путь\u0027. Central richly illustrated camp with small heroes, a caravan, tent and entrance to ruins. Make labels large and legible; no outside caption, variant number, watermark, device mockup, multiple screens or large logo. Do not invent new menu sections. Rounded glossy mobile UI, neon and excessive filigree are forbidden. VARIATION: Squared gunmetal plates and narrow forged corner straps, dark slate panel interiors, pale ash parchment. A small warm-brass accent only on icons, strong red active tabs. Slightly weightier angular corners but thin straight spans; sturdy low-gloss medieval interface. Four portraits in vertical left roster, right goal. Misty ruined mountain fortress.",
+    "prompt_characters":  1680,
+    "image_size":  {
+                       "height":  384,
+                       "width":  688
+                   },
+    "no_background":  false,
+    "reference":  {
+                      "path":  "docs/art/hub-user-reference-ten-pairs-20261125/reference/user-original.png",
+                      "sha256":  "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262",
+                      "width":  1672,
+                      "height":  941,
+                      "usage_description":  "User-provided favorite 2x2 old hub concept: inherit pixel-art UI materials, palette, icons, typography, panel hierarchy; render ONE expedition screen, not four."
+                  },
+    "sanitized_request":  {
+                              "no_background":  false,
+                              "image_size":  {
+                                                 "height":  384,
+                                                 "width":  688
+                                             },
+                              "description":  "Use case: ui-mockup. Input image is the user\u0027s favorite old 2x2 hub concept sheet, a STYLE/CONTENT reference, NOT a request for a collage. Create ONE complete 16:9 landscape EXPEDITION screen. Closely inherit its detailed crisp pixel-art fantasy RPG craft, dark charcoal navigation, warm parchment, small bronze/iron corner fittings, readable cream Cyrillic, crimson active tab and red primary action. Preserve the visual family, not the previous unrelated modern styles. UI is an opaque portable overlay; scene props stay behind it. Four top navigation labels EXACT: \u0027Поход\u0027,\u0027Наёмники\u0027,\u0027Кузнец\u0027,\u0027Школы\u0027; Поход selected. Left area: \u0027Отряд\u0027 with FOUR distinct portraits (warrior, green ranger, blue mage, dark rogue), \u0027ур. 5\u0027,\u0027ур. 4\u0027,\u0027ур. 5\u0027,\u0027ур. 4\u0027. Compact \u0027Припасы\u0027 and \u0027Инвентарь (кратко)\u0027 blocks with a few clear icons/counts. Right: \u0027Цель похода\u0027, small landscape thumbnail, \u0027Песчаные арки\u0027, \u0027Возможная добыча\u0027, four loot icons, \u0027Сложность\u0027, three lit and three dim skulls; broad button \u0027В путь\u0027. Central richly illustrated camp with small heroes, a caravan, tent and entrance to ruins. Make labels large and legible; no outside caption, variant number, watermark, device mockup, multiple screens or large logo. Do not invent new menu sections. Rounded glossy mobile UI, neon and excessive filigree are forbidden. VARIATION: Squared gunmetal plates and narrow forged corner straps, dark slate panel interiors, pale ash parchment. A small warm-brass accent only on icons, strong red active tabs. Slightly weightier angular corners but thin straight spans; sturdy low-gloss medieval interface. Four portraits in vertical left roster, right goal. Misty ruined mountain fortress.",
+                              "reference_images":  [
+                                                       {
+                                                           "usage_description":  "User-provided favorite 2x2 old hub concept: inherit pixel-art UI materials, palette, icons, typography, panel hierarchy; render ONE expedition screen, not four.",
+                                                           "size":  {
+                                                                        "height":  941,
+                                                                        "width":  1672
+                                                                    },
+                                                           "image":  {
+                                                                         "format":  "png",
+                                                                         "type":  "base64",
+                                                                         "base64":  "\u003credacted; decoded image sha256=bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262\u003e"
+                                                                     }
+                                                       }
+                                                   ]
+                          },
+    "request_sha256":  "c7a0414ca4fb858ce32945bbb60f7b5b51b562072efd049c16007eacd5ef9375",
+    "raw_request":  "test_reports/hub-user-reference-ten-pairs-20261125/pixel-raw/pixel-R08-fortress-iron-request.json",
+    "raw_post_response":  "test_reports/hub-user-reference-ten-pairs-20261125/pixel-raw/pixel-R08-fortress-iron-post-attempt-01.json",
+    "raw_final_job":  "test_reports/hub-user-reference-ten-pairs-20261125/pixel-raw/pixel-R08-fortress-iron-final-job.json",
+    "raw_accepted":  "test_reports/hub-user-reference-ten-pairs-20261125/pixel-raw/pixel-R08-fortress-iron-accepted.json",
+    "post_usage":  null,
+    "final_usage":  {
+                        "type":  "generations",
+                        "generations":  25.0
+                    },
+    "actual_usage_generations":  25.0,
+    "rejected_attempts":  [
+
+                          ],
+    "output":  {
+                   "path":  "R08-fortress-iron.png",
+                   "sha256":  "0070c120b8d4daeaddb9b7b16d58b17e2028e49635406ea37dd49065d201df69",
+                   "width":  688,
+                   "bytes":  118726,
+                   "height":  384
+               },
+    "result_keys":  [
+                        "seed",
+                        "type",
+                        "action",
+                        "images",
+                        "progress",
+                        "billing_usage",
+                        "generation_id",
+                        "usage_cost_usd",
+                        "billing_charged",
+                        "style_reference",
+                        "style_selection",
+                        "style_reference_path",
+                        "generation_started_at",
+                        "original_image_n_colors",
+                        "quantized_image_n_colors"
+                    ]
+}

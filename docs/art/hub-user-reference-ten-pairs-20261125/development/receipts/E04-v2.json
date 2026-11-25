@@ -1,0 +1,13 @@
+{
+  "id": "E04",
+  "folder": "development",
+  "slug": "magic-schools-v2",
+  "sourceFile": "development/E04-magic-schools.png",
+  "prompt": "Use case: precise-object-edit. Make ONE small correction to this finished magic-schools UI: in the middle parchment skill tree, delete the short horizontal arrow that branches rightward from below the bright central third-row fire node and points into empty parchment. Restore matching plain parchment in that small area. Keep the vertical connector from that fire node down to its locked node. Preserve ALL other nodes, connectors, panels, navigation, icon positions, Cyrillic text, numbers, warm pixel-art palette and scene as closely as possible. Do not redesign or add anything. Return one complete same-size screen.",
+  "provider": "OpenAI imagegen",
+  "references": [
+    "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/development/E04-magic-schools.png"
+  ],
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-3ac7716b-6efa-4c5d-b769-585beca97d57.png",
+  "file": "development/E04-magic-schools-v2.png"
+}

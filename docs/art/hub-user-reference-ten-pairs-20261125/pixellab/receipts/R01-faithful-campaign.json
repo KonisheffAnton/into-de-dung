@@ -1,0 +1,85 @@
+{
+    "task":  "hub-user-reference-ten-pairs-20261125",
+    "base_commit":  "b26a467c13f52dd0afe6800351c1d4ed6ded9d12",
+    "variant_id":  "R01",
+    "slug":  "faithful-campaign",
+    "name":  "Верная классика",
+    "style":  "Closest to the original. Keep its charcoal top tabs, warm parchment squad and destination cards, restrained aged-brass corner clips, red selected tab and red embark button. Refine spacing, consistent 1-2 pixel edging, larger crisp text; preserve compact reference-like decoration. Warm desert camp like the original.",
+    "endpoint":  "https://api.pixellab.ai/v2/generate-image-v2",
+    "job_id":  "0bb8a22d-00f4-4dd8-b058-8f482af2b792",
+    "status":  "completed",
+    "prompt":  "Use case: ui-mockup. Input image is the user\u0027s favorite old 2x2 hub concept sheet, a STYLE/CONTENT reference, NOT a request for a collage. Create ONE complete 16:9 landscape EXPEDITION screen. Closely inherit its detailed crisp pixel-art fantasy RPG craft, dark charcoal navigation, warm parchment, small bronze/iron corner fittings, readable cream Cyrillic, crimson active tab and red primary action. Preserve the visual family, not the previous unrelated modern styles. UI is an opaque portable overlay; scene props stay behind it. Four top navigation labels EXACT: \u0027Поход\u0027,\u0027Наёмники\u0027,\u0027Кузнец\u0027,\u0027Школы\u0027; Поход selected. Left area: \u0027Отряд\u0027 with FOUR distinct portraits (warrior, green ranger, blue mage, dark rogue), \u0027ур. 5\u0027,\u0027ур. 4\u0027,\u0027ур. 5\u0027,\u0027ур. 4\u0027. Compact \u0027Припасы\u0027 and \u0027Инвентарь (кратко)\u0027 blocks with a few clear icons/counts. Right: \u0027Цель похода\u0027, small landscape thumbnail, \u0027Песчаные арки\u0027, \u0027Возможная добыча\u0027, four loot icons, \u0027Сложность\u0027, three lit and three dim skulls; broad button \u0027В путь\u0027. Central richly illustrated camp with small heroes, a caravan, tent and entrance to ruins. Make labels large and legible; no outside caption, variant number, watermark, device mockup, multiple screens or large logo. Do not invent new menu sections. Rounded glossy mobile UI, neon and excessive filigree are forbidden. VARIATION: Closest to the original. Keep its charcoal top tabs, warm parchment squad and destination cards, restrained aged-brass corner clips, red selected tab and red embark button. Refine spacing, consistent 1-2 pixel edging, larger crisp text; preserve compact reference-like decoration. Warm desert camp like the original.",
+    "prompt_characters":  1646,
+    "image_size":  {
+                       "height":  384,
+                       "width":  688
+                   },
+    "no_background":  false,
+    "reference":  {
+                      "path":  "docs/art/hub-user-reference-ten-pairs-20261125/reference/user-original.png",
+                      "sha256":  "bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262",
+                      "width":  1672,
+                      "height":  941,
+                      "usage_description":  "User-provided favorite 2x2 old hub concept: inherit pixel-art UI materials, palette, icons, typography, panel hierarchy; render ONE expedition screen, not four."
+                  },
+    "sanitized_request":  {
+                              "no_background":  false,
+                              "image_size":  {
+                                                 "height":  384,
+                                                 "width":  688
+                                             },
+                              "description":  "Use case: ui-mockup. Input image is the user\u0027s favorite old 2x2 hub concept sheet, a STYLE/CONTENT reference, NOT a request for a collage. Create ONE complete 16:9 landscape EXPEDITION screen. Closely inherit its detailed crisp pixel-art fantasy RPG craft, dark charcoal navigation, warm parchment, small bronze/iron corner fittings, readable cream Cyrillic, crimson active tab and red primary action. Preserve the visual family, not the previous unrelated modern styles. UI is an opaque portable overlay; scene props stay behind it. Four top navigation labels EXACT: \u0027Поход\u0027,\u0027Наёмники\u0027,\u0027Кузнец\u0027,\u0027Школы\u0027; Поход selected. Left area: \u0027Отряд\u0027 with FOUR distinct portraits (warrior, green ranger, blue mage, dark rogue), \u0027ур. 5\u0027,\u0027ур. 4\u0027,\u0027ур. 5\u0027,\u0027ур. 4\u0027. Compact \u0027Припасы\u0027 and \u0027Инвентарь (кратко)\u0027 blocks with a few clear icons/counts. Right: \u0027Цель похода\u0027, small landscape thumbnail, \u0027Песчаные арки\u0027, \u0027Возможная добыча\u0027, four loot icons, \u0027Сложность\u0027, three lit and three dim skulls; broad button \u0027В путь\u0027. Central richly illustrated camp with small heroes, a caravan, tent and entrance to ruins. Make labels large and legible; no outside caption, variant number, watermark, device mockup, multiple screens or large logo. Do not invent new menu sections. Rounded glossy mobile UI, neon and excessive filigree are forbidden. VARIATION: Closest to the original. Keep its charcoal top tabs, warm parchment squad and destination cards, restrained aged-brass corner clips, red selected tab and red embark button. Refine spacing, consistent 1-2 pixel edging, larger crisp text; preserve compact reference-like decoration. Warm desert camp like the original.",
+                              "reference_images":  [
+                                                       {
+                                                           "usage_description":  "User-provided favorite 2x2 old hub concept: inherit pixel-art UI materials, palette, icons, typography, panel hierarchy; render ONE expedition screen, not four.",
+                                                           "size":  {
+                                                                        "height":  941,
+                                                                        "width":  1672
+                                                                    },
+                                                           "image":  {
+                                                                         "format":  "png",
+                                                                         "type":  "base64",
+                                                                         "base64":  "\u003credacted; decoded image sha256=bd29a730fddf4dbbcbdeb8eede45fa3c6159e07a38caa282a1fdefb26ab61262\u003e"
+                                                                     }
+                                                       }
+                                                   ]
+                          },
+    "request_sha256":  "598fe40e41c1d76f6af1dfb44b746772213d4bc5ba67747c862bce2968e30ab3",
+    "raw_request":  "test_reports/hub-user-reference-ten-pairs-20261125/pixel-raw/pixel-R01-faithful-campaign-request.json",
+    "raw_post_response":  "test_reports/hub-user-reference-ten-pairs-20261125/pixel-raw/pixel-R01-faithful-campaign-post-attempt-01.json",
+    "raw_final_job":  "test_reports/hub-user-reference-ten-pairs-20261125/pixel-raw/pixel-R01-faithful-campaign-final-job.json",
+    "raw_accepted":  "test_reports/hub-user-reference-ten-pairs-20261125/pixel-raw/pixel-R01-faithful-campaign-accepted.json",
+    "post_usage":  null,
+    "final_usage":  {
+                        "type":  "generations",
+                        "generations":  25.0
+                    },
+    "actual_usage_generations":  25.0,
+    "rejected_attempts":  [
+
+                          ],
+    "output":  {
+                   "path":  "R01-faithful-campaign.png",
+                   "sha256":  "cab2f0421b356b615f08de6245455219962fdf3fcfb65f85f8a969ef9f082653",
+                   "width":  688,
+                   "bytes":  190153,
+                   "height":  384
+               },
+    "result_keys":  [
+                        "seed",
+                        "type",
+                        "action",
+                        "images",
+                        "progress",
+                        "billing_usage",
+                        "generation_id",
+                        "usage_cost_usd",
+                        "billing_charged",
+                        "style_reference",
+                        "style_selection",
+                        "style_reference_path",
+                        "generation_started_at",
+                        "original_image_n_colors",
+                        "quantized_image_n_colors"
+                    ]
+}

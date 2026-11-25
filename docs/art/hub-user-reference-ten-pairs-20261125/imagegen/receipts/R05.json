@@ -1,0 +1,13 @@
+{
+  "id": "R05",
+  "slug": "ivory-parchment",
+  "name": "Светлый пергамент",
+  "style": "Parchment-dominant UI: broad warm ivory sheets, dark ink typography, very thin dark-brown edging, few weathered brass corner details. Charcoal navigation and crimson selected state remain. Clear airy editorial hierarchy within the SAME detailed pixel-art medieval style, not flat modern design. Original desert camp.",
+  "prompt": "Use case: ui-mockup. Input image is the user's favorite old 2x2 hub concept sheet, a STYLE/CONTENT reference, NOT a request for a collage. Create ONE complete 16:9 landscape EXPEDITION screen. Closely inherit its detailed crisp pixel-art fantasy RPG craft, dark charcoal navigation, warm parchment, small bronze/iron corner fittings, readable cream Cyrillic, crimson active tab and red primary action. Preserve the visual family, not the previous unrelated modern styles. UI is an opaque portable overlay; scene props stay behind it. Four top navigation labels EXACT: 'Поход','Наёмники','Кузнец','Школы'; Поход selected. Left area: 'Отряд' with FOUR distinct portraits (warrior, green ranger, blue mage, dark rogue), 'ур. 5','ур. 4','ур. 5','ур. 4'. Compact 'Припасы' and 'Инвентарь (кратко)' blocks with a few clear icons/counts. Right: 'Цель похода', small landscape thumbnail, 'Песчаные арки', 'Возможная добыча', four loot icons, 'Сложность', three lit and three dim skulls; broad button 'В путь'. Central richly illustrated camp with small heroes, a caravan, tent and entrance to ruins. Make labels large and legible; no outside caption, variant number, watermark, device mockup, multiple screens or large logo. Do not invent new menu sections. Rounded glossy mobile UI, neon and excessive filigree are forbidden. VARIATION: Parchment-dominant UI: broad warm ivory sheets, dark ink typography, very thin dark-brown edging, few weathered brass corner details. Charcoal navigation and crimson selected state remain. Clear airy editorial hierarchy within the SAME detailed pixel-art medieval style, not flat modern design. Original desert camp.",
+  "provider": "OpenAI imagegen",
+  "references": [
+    "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/reference/user-original.png"
+  ],
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-2a26b76e-2a87-4666-9f7b-ae76a1a906aa.png",
+  "file": "imagegen/R05-ivory-parchment.png"
+}

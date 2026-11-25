@@ -1,0 +1,13 @@
+{
+  "id": "R09",
+  "folder": "imagegen",
+  "slug": "cartographer-folio-v2",
+  "sourceFile": "imagegen/R09-cartographer-folio.png",
+  "prompt": "Use case: precise-object-edit. Edit this finished hub UI concept with ONE correction only: remove the redundant bottom-center strip containing four extra character portraits. Extend the existing marsh campsite illustration naturally into that exact bottom-center area down to the existing outer border. Keep the original four portraits in the upper-left Отряд panel; the screen must now have exactly ONE four-character UI roster. Preserve all other panels, typography, icons, numbers, leather/stacked-paper frames, red buttons, top tabs, palette and composition as closely as possible. Do not add a replacement widget, caption or new controls. One complete same-size screen, no collage.",
+  "provider": "OpenAI imagegen",
+  "references": [
+    "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/imagegen/R09-cartographer-folio.png"
+  ],
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-ee985738-1396-4354-861f-a1578c087d6c.png",
+  "file": "imagegen/R09-cartographer-folio-v2.png"
+}

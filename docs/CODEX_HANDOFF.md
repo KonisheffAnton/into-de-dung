@@ -1,35 +1,33 @@
-# Передача — 2026-11-25: N08 + T04 в игре
+# Передача — 2026-11-25: любимый референс хаба
 
-D:/Games/into-de-dung; main; base b63242de24ef649013a9b8048e85a3caa7dc8b71.
-По U пробно включена native дорожка N08 с гранёным ромбом T04.
-Последнее уточнение U — чуть крупнее: ромб125%, точки прежние, зазор21.
-[Кадры/проверки](art/movement-route-trial-20261125/README.md);
-владелец поведения — [HUD](BATTLE_HUD_SCENES_V1.md).
-BattleMovementPathStyle только рисует; dotted_movement_path=false возвращает
-прежнюю линию. Pending пунктир, published prefix/clear, прогноз и бой прежние.
-Каталог4 и пять утверждённых skin ID проверены; модели/масштаб не менялись.
-Анимации не добавлялись. Проба разрешена; финальная арт-приёмка открыта.
+D:/Games/into-de-dung; main; base 8ea7c4144c95e2ec36355e983cd17b15d7bb2030.
+U назвал свой старый4-экранный референс предпочтительным. По нему готовы
+[10 Imagegen +10 PixelLab и4 прямые доработки](art/hub-user-reference-ten-pairs-20261125/README.md).
+R01–R10 — вариации материалов/рамок/компоновки; E01–E04 — Поход/Наёмники/
+Кузнец/Школы в общем стиле. Референс сохранён побайтно и передан провайдерам.
+Финальные R09/E04 — V2: убраны дубль отряда и стрелка в пустоту; первые PNG
+сохранены.24 выбранных экрана,26 raw outputs,24 обзора/24 точных кропа кнопок.
+PixelLab10jobs/250generations; исходники/задания/receipts/галерея у пакета.
+Старые4 героя, Школы/цены/дерево — арт-fixtures, не решения о механиках.
+[ART_DIRECTION](ART_DIRECTION.md). Следующее — отзыв/выбор U, без автоинтеграции.
 
-Isolated import/startup PASS, camera127/0, move forecast80/0;
-финальные geometry34/0 и GPU UI36/0, независимое ревью APPROVE.
-Кадры75/100/140% и короткие пути2:1/4:3; новые fixtures исправлены,
-первые ошибки/кадры сохранены в test_reports/movement-route-trial-20261125.
-1373 runtime-файла совпали с isolated-копией. Full/core/F5/Editor/DPI/
-performance не запускались; ручная оценка движения/ромба остаётся U.
-Следующий шаг — отзыв U; другие срезы без поручения не начинать.
-Выбор шрифтов и хаба открыт у параллельных владельцев, см. архив.
-Чужие hub-user-reference-ten-pairs, combat_feedback.tres и
-test_presentation_contact.gd не stage/reset/commit; status сверить.
-Игра открыта isolated launcher; ручная оценка остаётся U.
+PNG/размеры/SHA/reference payload/промпты/jobs/usage/crops/ссылки PASS.
+Все24 экрана просмотрены ведущим; оговорки перечислены в README.
+HTML проверен статически; browser/Godot/full/core/F5/Editor/DPI/performance
+не запускались. Поведение/переносимость UI в игре и арт-приёмка открыты.
+Игровые код/сцены/ассеты этой задачей не менялись; push нет.
 
-Утверждённые модели сохранять. Original-reference модели, насыщенная палитра
-и45 клипов ОТЛОЖЕНЫ. H2–H5 не начинать. Сохранить core/preview/queue/RNG/save/
-frozen, 5 классов, PLAYER вправо/ENEMY влево, возврат атаки, броню, 2:1↔4:3.
-Инициативы нет; лимит команды Q, каталоги1–3 не мигрировать.
-Один isolated runner; без root import/служб/драйверов/фокуса ОС/sidebar/
-расписаний/push. main_menu.tscn и battlefield-reference-03-20261017 не трогать;
-D:/Games/trog-grounding-check-20261122 не удалять.
-[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261125-11.md); [HISTORY](HISTORY.md).
+Параллельная [проба N08+T04](art/movement-route-trial-20261125/README.md)
+включена по U; её приёмка и выбор шрифтов открыты. Попадание/смерть — у владельца.
+Status/HEAD сверить, чужое не reset/stage/commit. Утверждённые игровые модели
+и масштаб сохранять. Original-reference персонажи, насыщенная палитра и45
+клипов ОТЛОЖЕНЫ; не брать их без нового U. Референс хаба их не утверждает.
+H2–H5 не начинать. Сохранить core/preview/queue/RNG/save/frozen,5 классов,
+PLAYER вправо/ENEMY влево, возврат атаки, броню,2:1↔4:3. Инициативы нет;
+лимит команды Q, каталоги1–3 не мигрировать. Один isolated runner; без root
+import/служб/драйверов/фокуса ОС/sidebar/расписаний. main_menu.tscn и
+battlefield-reference-03-20261017 не трогать; trog-grounding-check-20261122 не удалять.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261125-12.md); [HISTORY](HISTORY.md).
 Завершение: проверки, Conventional Commit своего, короткий HANDOFF; прежний
 побайтно отдельно + HISTORY. В финале/при блокере предложить новый чат и полный
 промпт: HEAD, результат, docs/artifacts, остаток, ограничения, проверки и это же
