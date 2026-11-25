@@ -26,6 +26,12 @@ var execution_pending: bool = false:
 var _presentation_animation_unit_ids: Dictionary[int, bool] = {}
 @export var camera_controls_enabled: bool = false
 @export var character_card_input_enabled: bool = false
+@export var dotted_movement_path: bool = true:
+	set(value):
+		if dotted_movement_path == value: return
+		dotted_movement_path = value
+		# Переключение нужно для визуального сравнения без пересборки маршрута.
+		if _overlay != null: _overlay.queue_redraw()
 var forecast_wheel_handler: Callable
 var camera_view := BattleBoardCamera.new()
 var _camera_dragging: bool = false
@@ -2514,6 +2520,8 @@ func _draw_overlay() -> void:
 				# Одинаковый шаг двух штрихов сохраняет ясный пунктир ожидания.
 				_overlay.draw_dashed_line(points[i - 1], points[i], path_shadow, 5.0, 6.0)
 				_overlay.draw_dashed_line(points[i - 1], points[i], path_gold, 3.0, 6.0)
+		elif dotted_movement_path:
+			BattleMovementPathStyle.draw_path(_overlay, points)
 		else:
 			_overlay.draw_polyline(points, path_shadow, 5.0, true)
 			_overlay.draw_polyline(points, path_gold, 3.0, true)

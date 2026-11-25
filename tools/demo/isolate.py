@@ -332,9 +332,11 @@ def main():
             invalid = invalid or marker not in output or ", 0 failed" not in output
         if legacy:
             invalid = invalid or re.search(r"\b0 failed\b", output) is None
-        if label in ("fractional_armor_hit", "status_contributions", "character_attributes_v1"):
+        if label in ("fractional_armor_hit", "status_contributions", "character_attributes_v1", "movement_path_style_ui"):
             marker = label.replace("_", " ").upper() + " RESULTS:"
             invalid = invalid or marker not in output or ", 0 failed" not in output
+        if label == "movement_path_style":
+            invalid = invalid or "MOVEMENT PATH STYLE:" not in output or ", 0 failed" not in output
         if label in ("hub_scene_authoring", "hub_dashboard", "hub_sections", "hub_mercenaries", "hub_smith", "hub_development", "hub_deck", "hub_party_order", "hub_approved_ui"):
             marker = label.replace("_", " ").upper() + " RESULTS:"
             invalid = invalid or marker not in output or ", 0 failed" not in output
@@ -1083,6 +1085,11 @@ def main():
         if args.render_check:
             move_forecast_args += ["--", "--captures=" + str(captures)]
         run("move_forecast_ui", move_forecast_args, headless=not args.render_check)
+        run("movement_path_style", ["--script", "tests/test_movement_path_style.gd"])
+        movement_style_args = ["--script", "tests/test_movement_path_style_ui.gd"]
+        if args.render_check:
+            movement_style_args += ["--", "--captures=" + str(captures)]
+        run("movement_path_style_ui", movement_style_args, headless=not args.render_check)
         finish()
     else:
         # This is the user-requested interactive window, so it is intentionally visible.

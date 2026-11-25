@@ -1,0 +1,74 @@
+{
+  "base": "b63242de24ef649013a9b8048e85a3caa7dc8b71",
+  "status": "PASS",
+  "user_selection": "N08 + T04, then slightly larger diamond (125 percent)",
+  "checks": {
+    "import": "PASS",
+    "startup": "PASS",
+    "battle_camera_ui": "127 passed, 0 failed",
+    "move_forecast_ui": "80 passed, 0 failed",
+    "movement_path_style_final": "34 passed, 0 failed",
+    "movement_path_style_ui_final": "36 passed, 0 failed"
+  },
+  "original_run": "test_reports/demo-5a0f676bd59549a3a3022dd692d8c91c",
+  "final_retries": "test_reports/movement-route-trial-20261125",
+  "retry_notes": [
+    "Required mage deck/host initialized before start",
+    "Replaced abilities-clearing legacy fixture with deployment and mulligan flow",
+    "Real pointer motion preserves hover forecast",
+    "Explicit catalog4 and five skin assertions",
+    "Absolute camera zoom and framing replace auto overview",
+    "Short route fixtures clear previous forecast"
+  ],
+  "runtime_files_identical": 1373,
+  "review": "APPROVE (game_reviewer), final scale/gap delta included",
+  "manual_art_acceptance": "OPEN",
+  "not_run": [
+    "full",
+    "core",
+    "manual F5",
+    "Editor",
+    "DPI",
+    "performance"
+  ],
+  "protected_main_menu_sha256": "a64c270256ebf2ea073081200be23028f792f42c3ca98f83a6499c1300a68668",
+  "archive": "CODEX_HANDOFF.history-20261125-11.md",
+  "archive_exact_sha256": "c71795cef2a3ca73ce205739a3fde7971f54f907aff087a0a3e1e993c65e4076",
+  "input_document_sizes": {
+    "AGENTS.md": {
+      "before_chars": 4565,
+      "after_chars": 4565
+    },
+    "docs/CODEX_HANDOFF.md": {
+      "before_chars": 2252,
+      "after_chars": 2302
+    },
+    "docs/PROJECT_CONTEXT.md": {
+      "before_chars": 3761,
+      "after_chars": 3761
+    },
+    "docs/CODEX_WORKFLOW.md": {
+      "before_chars": 4482,
+      "after_chars": 4482
+    }
+  },
+  "local_links_checked": 12,
+  "source_sha256": {
+    "scripts/demo/battle_demo_board.gd": "31928ced015cb9a9ad4dbe2faa415a31def8d5f0e2cffb54bb220ffde10854a3",
+    "scripts/demo/battle_movement_path_style.gd": "0348d781886a84d7a790440df285f0cc1adf7d61fed9a040ac48addf1f64f2f5",
+    "tests/test_movement_path_style.gd": "cd46882cb3a38246025d6d43f6b282c243faffee2f1f1a2904a27c32b57a2f62",
+    "tests/test_movement_path_style_ui.gd": "068874f1e37a3ef232dc452531d7e6585c5c79a8734d1afb81131d9fb3250a15"
+  },
+  "screenshots_sha256": {
+    "route-legacy-100.png": "ea9a905809720909a7cfaf5dd2cc0d9897fd7b1868c271006102ee079c7775cd",
+    "route-n08-t04-100.png": "d8bbcef46bd672a0d094106a920c069ee6a8b01acc8b182cb73cda38ef745658",
+    "route-n08-t04-140.png": "7400706e3df57b0dc87a462c94bd06e8baa9d8fa745e6ecf5a971b43ca93cc1d",
+    "route-n08-t04-75.png": "9eaf42b701c798851590b2c10f1d94570ffbd00694a3e949b1902b1cc51d7b35"
+  },
+  "interactive_launch": {
+    "report": "test_reports/demo-a9d11031347747bdb7af10e74197ec4e",
+    "import": "PASS",
+    "observed_window": "intoDeDung (DEBUG)",
+    "pid": 17184
+  }
+}

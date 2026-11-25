@@ -1,5 +1,16 @@
 # История и свидетельства проверок
 
+## Проба N08 + увеличенный ромб T04 — 2026-11-25
+
+По U [включены точки N08 и T04](art/movement-route-trial-20261125/README.md),
+по следующему уточнению ромб увеличен до125%. Presentation-only helper и
+переключатель возврата; pending/forecast/prefix/clear и утверждённые модели прежние.
+Isolated import/startup PASS, camera127/0, move80/0, final geometry34/0, GPU UI36/0;
+ревью APPROVE. Новый UI-fixture исправлен; ошибки/кадры сохранены в отчётах.
+1373 runtime-файла идентичны isolated-копии; проверены пять approved skin ID.
+Full/core/F5/Editor/DPI/performance и художественная приёмка открыты.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261125-11.md).
+
 ## Семь шрифтов на утверждённом поле — 2026-11-25
 
 По U [примерены 04,05,06,19,13,11,12](art/font-selected-field-20261125/README.md)
