@@ -63,7 +63,8 @@ func _next() -> void:
 	# проход, чтобы длинная граница хода не задерживала весь кадр рендера.
 	while active and _index < _frames.size():
 		var frame: Dictionary = _frames[_index]
-		var group := BattleChainTimeline.collect(_frames, _index)
+		var group := BattleChainTimeline.collect_from_hit(_frames, _index, _board._matching_strike(frame.events, frame.step))
+		if group.is_empty(): group = BattleChainTimeline.collect(_frames, _index)
 		if not group.is_empty():
 			var chain_events: Array = []
 			for item: Dictionary in group:
@@ -133,7 +134,7 @@ func _publish_chain_frame(index: int) -> void:
 	var repeated: bool = frame.events.is_empty() and _published == frame.after
 	if not repeated:
 		_board.show_presentation_state(frame.after)
-	_board.finish_presentation_frame(frame.events, frame.step, _published, frame.after)
+	_board.finish_presentation_frame(frame.events, frame.step, _published, frame.after, _chain != null and _chain.has_attack())
 	_published = frame.after
 	_index = index + 1
 	_repeated_chain_publication = repeated
@@ -144,6 +145,10 @@ func _publish_chain_frame(index: int) -> void:
 	_release_consumed_frames()
 
 func _complete_chain() -> void:
+	if _chain != null and _chain.has_attack():
+		# Упор мог показать число соседнего damage-кадра: отметка живёт до его after.
+		_board.clear_strike_poses(true)
+		_board.clear_presentation_effects()
 	_chain = null
 	_release_consumed_frames()
 	_continue_after_animation()

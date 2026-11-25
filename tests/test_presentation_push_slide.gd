@@ -73,6 +73,161 @@ func _check_damping_curve() -> void:
 	check(BattleDemoBoard.push_slide_distance(0.9) < 1.0, "damping approaches but does not reach destination early")
 	check(1.0 - BattleDemoBoard.push_slide_distance(0.99) < 0.0001, "damping covers less than 0.01 percent in final percent")
 
+func _check_contact_to_slide(actor_class: StringName) -> void:
+	player.cancel()
+	var case := _slide_data(Vector2i.RIGHT)
+	var s := case.session as BattleCoreReactionsSession
+	var data: Dictionary = case.data
+	var actor_id := int(s.units[0].id)
+	var target_id := int(case.target_id)
+	var start: Vector2i = case.start
+	var destination: Vector2i = case.end
+	var before_hp := float(data.before.units[target_id].hp)
+	# Класс подачи берётся из отделённого view-входа, как при настоящем playback.
+	board._view_actor_classes[actor_id] = actor_class
+	board._view_visual_classes.assign(s.unit_visual_classes)
+	var started: Array[Dictionary] = []
+	var published: Array[Dictionary] = []
+	var on_start := func(frame: Dictionary) -> void: started.append(frame)
+	var on_finish := func(state: Dictionary) -> void: published.append(state)
+	player.frame_started.connect(on_start)
+	player.frame_finished.connect(on_finish)
+	player.set_speed(1.0)
+	player.play(board, data.before, data.frames, data.after)
+	if player.active: player._tween.pause()
+	var approach_seconds := BattleDemoBoard.STRIKE_WINDUP_SECONDS + BattleDemoBoard.STRIKE_LUNGE_SECONDS
+	if actor_class == &"rogue": approach_seconds = BattleDemoBoard.POUNCE_PREPARE_SECONDS + BattleDemoBoard.POUNCE_JUMP_SECONDS
+	# Проверяем выбранный клип до контакта, включая длинный прыжок разбойника.
+	advance(approach_seconds - 0.001)
+	check(board._numbers.get_child_count() == 0 and not board._slide_poses.has(target_id), String(actor_class) + " no result or push before hit contact")
+	var actor := board._presentation_visual(actor_id)
+	var target := board._presentation_visual(target_id)
+	var direction := expected_screen_direction(Vector2i.RIGHT)
+	check(actor.action_offset.dot(direction) > 0.0, String(actor_class) + " attacker is at the end of approach before contact")
+	var no_result_hp := target.unit.hp
+	advance(0.002)
+	check(board._numbers.get_child_count() > 0 and target.unit.hp < no_result_hp, String(actor_class) + " confirmed damage and HP appear at hit contact")
+	check(board._slide_poses.has(target_id), String(actor_class) + " pushed target starts moving within 0.01 seconds of contact")
+	check(actor.action_offset.dot(direction) > 0.0, String(actor_class) + " attacker recovery overlaps the target push")
+	check(target.action_offset == Vector2.ZERO, String(actor_class) + " ordinary hit recoil does not oppose the grounded push")
+	if board._slide_poses.has(target_id):
+		check(is_zero_approx(float(board._slide_poses[target_id].progress)), String(actor_class) + " grounded segment starts at contact without carrying old tween time")
+		var support_at_contact := target.position + target.get_visual_offset()
+		advance(0.01)
+		_check_slide_pose(target_id, start, destination, Vector2i.RIGHT, String(actor_class) + " contact push")
+		var support_after := target.position + target.get_visual_offset()
+		check(support_after != support_at_contact and board._view_unit_cell(target_id) == start, String(actor_class) + " target support travels while its logical cell stays put")
+		await capture("push-contact-" + String(actor_class))
+	finish()
+	check(started == data.frames, String(actor_class) + " every presentation frame starts once in receipt order")
+	var expected_publications: Array[Dictionary] = []
+	for frame: Dictionary in data.frames: expected_publications.append(frame.after)
+	expected_publications.append(data.after)
+	check(published == expected_publications, String(actor_class) + " each frame and final state publish once in order")
+	check(board._view_unit_cell(target_id) == destination, String(actor_class) + " logical target cell changes at segment completion")
+	player.frame_started.disconnect(on_start)
+	player.frame_finished.disconnect(on_finish)
+	check(float(data.before.units[target_id].hp) == before_hp, String(actor_class) + " receipt keeps original HP snapshot")
+	player.cancel()
+	s.close()
+	await process_frame
+
+func _check_hit_chain_boundaries() -> void:
+	var case := _slide_data(Vector2i.RIGHT)
+	var s := case.session as BattleCoreReactionsSession
+	var frames: Array[Dictionary] = case.data.frames
+	var hit_index := -1
+	var strike: Dictionary = {}
+	for index: int in range(frames.size()):
+		if frames[index].step.get("kind") == &"attack_hit": hit_index = index
+		for event: Dictionary in frames[index].events:
+			if event.get("kind") == &"attacked": strike = event.duplicate(true)
+	check(hit_index >= 0 and not strike.is_empty(), "real receipt supplies mandatory hit and its attacked event")
+	if hit_index < 0 or strike.is_empty():
+		s.close()
+		return
+	check(not BattleChainTimeline.collect_from_hit(frames, hit_index, strike).is_empty(), "real hit, balance break and spatial push form one accepted prefix")
+	var boundaries: Array[String] = ["root", "actor", "target", "seq", "status", "parent", "direction", "balance-break", "unrelated-status", "spatial"]
+	for boundary: String in boundaries:
+		var altered: Array[Dictionary] = frames.duplicate(true)
+		var spatial_index := -1
+		for index: int in range(hit_index + 1, altered.size()):
+			if altered[index].events.any(func(e: Dictionary) -> bool: return e.get("kind") in [&"moved", &"fell", &"collision", &"push_blocked"]):
+				spatial_index = index
+				break
+		match boundary:
+			"root": altered[hit_index].events[0].root_id += 1
+			"actor": altered[hit_index].events[0].actor_unit_id += 1
+			"target": altered[hit_index].events[0].target_unit_id += 1
+			"seq": altered[hit_index].step.command_seq += 1
+			"status": altered[hit_index].step.status = "FAULTED"
+			"parent": altered[hit_index + 1].step.parent_event_seq = 1
+			"direction":
+				if spatial_index >= 0:
+					for event: Dictionary in altered[spatial_index].events:
+						if event.get("kind") == &"moved": event.to_cell += Vector2i.UP
+			"balance-break":
+				for event: Dictionary in altered[hit_index + 1].events:
+					if event.get("kind") == &"balance_broken": event.kind = &"balance_changed"
+			"unrelated-status": altered[hit_index + 1].events.append({"kind": &"status_changed", "root_id": strike.root_id, "command_seq": altered[hit_index + 1].step.command_seq, "actor_unit_id": strike.actor_unit_id, "target_unit_id": strike.target_unit_id})
+			"spatial":
+				if spatial_index >= 0: altered[spatial_index].events.clear()
+		check(BattleChainTimeline.collect_from_hit(altered, hit_index, strike).is_empty(), boundary + " cannot bridge an unrelated or unsupported hit prefix")
+	s.close()
+
+func _check_cover_cue_survives_push_prefix() -> void:
+	player.cancel()
+	var s := open_lane()
+	var protector := s.units[0]
+	var attacker := s.units[1]
+	attacker.stats.set_base_value(StatTypes.StatType.IMPACT_POWER, 16.0)
+	var target := s.units[2]
+	check(s.board.move_unit(protector, Vector2i(3, 4)), "cover-push fixture places protector")
+	check(s.board.move_unit(attacker, Vector2i(4, 3)), "cover-push fixture places attacker")
+	check(s.board.move_unit(target, Vector2i(4, 4)), "cover-push fixture places covered ally")
+	attacker.stats.set_base_value(StatTypes.StatType.STRENGTH, 10.0)
+	attacker.stats.set_base_value(StatTypes.StatType.WEAPON_DAMAGE, 8.0)
+	target.stats.set_base_value(StatTypes.StatType.BALANCE_MAX, 12.0)
+	target.vitals.set_balance(8.0)
+	var armed := s._queue.submit(GuardCommand.new(protector.id, s.context.get_revision(), 2, target.id), s.context)
+	check(armed.status == ActionReceipt.APPLIED, "cover-push protector arms real cover stance")
+	var before := ActionPresentationState.capture(s.state)
+	s._queue.capture_presentation = true
+	var command := AttackCommand.new(attacker.id, target.id, attacker.cell, target.cell, &"demo_strike", s.context.get_revision())
+	var receipt := s._queue.submit(command, s.context)
+	var data := {"before": before, "frames": receipt.get_presentation_frames(), "after": ActionPresentationState.capture(s.state), "events": receipt.get_events()}
+	var cover_push: bool = (
+		data.events.any(func(event: Dictionary) -> bool: return event.get("kind") == &"reaction_used" and int(event.get("mode", -1)) == 2)
+		and data.events.any(func(event: Dictionary) -> bool: return event.get("kind") == &"moved" and int(event.get("target_unit_id", 0)) == target.id))
+	check(receipt.status == ActionReceipt.APPLIED and cover_push, "one real receipt combines cover use with covered ally push")
+	if not cover_push:
+		s.close()
+		return
+	var state := snapshot(s)
+	var rng := s.context.get_rng().to_dict().duplicate(true)
+	var counters := s.context.simulation_counters()
+	var immutable := data.duplicate(true)
+	board._view_visual_classes.assign(s.unit_visual_classes)
+	player.set_speed(1.0)
+	player.play(board, data.before, data.frames, data.after)
+	if player.active: player._tween.pause()
+	var approach_seconds := BattleDemoBoard.REACTION_CUE_SECONDS + BattleDemoBoard.STRIKE_WINDUP_SECONDS + BattleDemoBoard.STRIKE_LUNGE_SECONDS
+	advance(approach_seconds - 0.001)
+	advance(0.002)
+	var has_cover := board._reaction_cues.any(func(cue: BattlePresentationReaction) -> bool: return cue.kind == &"cover")
+	check(board._numbers.get_child_count() > 0 and board._presentation_visual(target.id).unit.hp < float(data.before.units[target.id].hp), "cover push receipt shows confirmed HP at hit contact")
+	check(player._chain != null and has_cover, "cover cue and grouped push are active at confirmed contact")
+	check(board._slide_poses.has(target.id) and board._presentation_visual(target.id).action_offset == Vector2.ZERO, "cover does not replace grounded pushed-target ownership with hit recoil")
+	# Публикация hit-prefix проходит, пока общий push ещё движется; cue должен пережить её.
+	advance(0.01)
+	check(player._chain != null and board._reaction_cues.any(func(cue: BattlePresentationReaction) -> bool: return cue.kind == &"cover"), "cover cue remains visible while pushed target travels after prefix publication")
+	finish()
+	check(board._reaction_cues.is_empty() and board._ghosts.get_child_count() == 0, "cover push completion clears cue and ghost feedback")
+	check(snapshot(s) == state and s.context.get_rng().to_dict() == rng and s.context.simulation_counters() == counters and data == immutable, "cover push playback preserves runtime snapshot RNG counters and receipt")
+	player.cancel()
+	s.close()
+	await process_frame
+
 func _run_direction(direction: Vector2i, native_scene: bool, save_captures: bool) -> void:
 	player.cancel()
 	var case := _slide_data(direction)
@@ -182,6 +337,10 @@ func run() -> void:
 	player = BattlePresentationPlayer.new()
 	root.add_child(player)
 	await process_frame
+	await _check_contact_to_slide(&"warrior")
+	await _check_contact_to_slide(&"rogue")
+	await _check_hit_chain_boundaries()
+	await _check_cover_cue_survives_push_prefix()
 	for direction: Vector2i in [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.DOWN, Vector2i.UP]:
 		await _run_direction(direction, true, direction == Vector2i.RIGHT)
 	await _run_direction(Vector2i.RIGHT, false, false)

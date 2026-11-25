@@ -449,10 +449,14 @@ func _hit_recovery(progress: float, strike: Dictionary, dying: bool, seconds: fl
 func _strike_return(progress: float, strike: Dictionary) -> void:
 	_strike_pose((0.0 if strike.get("presentation_ranged", false) or strike.get("presentation_skin_ability", false) else STRIKE_LUNGE_DISTANCE) * pow(1.0 - clampf(progress, 0.0, 1.0), 3.0), strike)
 
-func _begin_strike_contact(events: Array, strike: Dictionary) -> void:
+func _restore_strike_cues(strike: Dictionary) -> void:
+	if not _reaction_cues.is_empty(): return
 	for cue: Dictionary in strike.get("presentation_cues", []):
 		var effect := _make_reaction_cue(cue)
 		_sample_reaction_cue(1.0, effect)
+
+func _begin_strike_contact(events: Array, strike: Dictionary) -> void:
+	_restore_strike_cues(strike)
 	var tint := Color("f29b9b") if events.any(func(e: Dictionary) -> bool: return e.get("kind") == &"damaged") else (Color("8dcaff") if events.any(func(e: Dictionary) -> bool: return e.get("kind") == &"armor_changed") else Color("d6dfeb"))
 	_hit_impact(strike, tint)
 	_show_contact_result(events, strike)

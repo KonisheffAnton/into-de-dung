@@ -1,5 +1,12 @@
 # Проверка проекта
 
+Толчок на контакте (2026-11-25): `--render-check --only presentation_push_slide
+presentation_contact presentation_consequences presentation_environment
+presentation_ranged presentation_attack_styles battle_presentation_owned death_feedback
+--screen 0` через launcher ниже одной строкой. Проверяются одновременное начало
+push и возврата атакующего, последовательность after/сигналов, границы группировки,
+четыре направления, цепи/падения, скорость/очистка и неизменность боевого состояния.
+
 Актуальный порядок 2026-10-11, сверенный с `tools/demo/isolate.py`.
 Это инструкции проверки; прежние прогоны не считаются результатом нового изменения.
 

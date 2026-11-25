@@ -226,8 +226,13 @@ func rogue_case(direction: Vector2i, fallback: bool = false) -> void:
 	check(is_zero_approx(airborne_offset(actor.id, aim)), "contact lands exactly on the attack direction")
 	advance(0.001)
 	check(board._impacts.get_child_count() == 1, "rogue produces one confirmed contact")
-	check(not number_texts().is_empty() and board._presentation_visual(target.id).unit.hp == data.before.units[target.id].hp,
-		"rogue total appears at contact while HP waits for publication")
+	var contact_hp := float(data.before.units[target.id].hp)
+	for frame: Dictionary in data.frames:
+		if frame.step.kind == &"attack_hit":
+			contact_hp = float(frame.after.units[target.id].hp)
+			break
+	check(not number_texts().is_empty() and contact_hp < float(data.before.units[target.id].hp) and board._presentation_visual(target.id).unit.hp == contact_hp,
+		"rogue total and exact hit HP appear together at contact")
 	var early_results: Array[BattlePresentationNumber] = []
 	for number: BattlePresentationNumber in board._numbers.get_children(): early_results.append(number)
 	if direction == Vector2i.RIGHT and not fallback: await capture("rogue-contact")
