@@ -1,33 +1,33 @@
-# Передача — 2026-11-25: стрелки08 на утверждённых моделях
+# Передача — 2026-11-25: десять маленьких наконечников N08
 
-D:/Games/into-de-dung; main; base b26a467c13f52dd0afe6800351c1d4ed6ded9d12.
-U понравились обе стрелки с точками N08/PL08; окончательный вариант,
-анимация и внедрение не выбраны. [Пара08](art/movement-arrow-styles-20261125/dots-08-approved.png).
-Ошибочная примерка с новыми персонажами исправлена во всей20-вариантной
-[галерее](art/movement-arrow-styles-20261125/README.md): штатные игровые облики,
-масштабы/направления/чёрные глаза из текущего CharacterSkinCatalog/сцены.
-По уточнению U original-reference модели, насыщенная палитра и45 клипов
-ОТЛОЖЕНЫ; без нового поручения не брать их за основу UI/полевых сравнений.
-Решение — [ART_DIRECTION](ART_DIRECTION.md); текущий набор — [скины](CHARACTER_SKINS_V1.md).
-Следующее — обсудить N08/PL08. Новых API-запросов0.
+D:/Games/into-de-dung; main; base57f7fc3f4eaf0e0ca1649845c0db0cce44ecb670.
+U предпочёл native N08 варианту PixelLab. Большой наконечник плоский,
+неинтересный и слишком заметный; U предложил уменьшить его.
+Готовы [10 вариантов T01–T10](art/movement-arrow-tips-20261125/README.md):
+overview.png — поле100%/вставки×3, closeups.png — детали×5, index.html — галерея.
+Наконечники10–16×9–12px вместо30×26; приглушённое золото, грани/открытые формы.
+Точки/маршрут и утверждённые игровые модели сохранены. Изменён только конец.
+Выбор наконечника, анимация и внедрение открыты. Следующее — отзыв о номерах.
+T02/T07 почти теряются на полу; это сохранённые тихие альтернативы, не финал.
 
-GPU capture в существующей изолированной копии PASS;1367 runtime-файлов exact.
-Фон exact, вне холстов фигур неизменно; штатные5 IDs/scales/facing PASS.
-41 исходный PNG стрелок/PixelLab SHA сохранён; SVG/links/compositions/Python PASS.
-Независимое ревью исправленной галереи — APPROVE; выбор/приёмка U открыты.
-Свидетельства: capture-approved.json, validation.json, correction-checks.json
-у пакета; capture.log/checked-runtime.json в test_reports/movement-arrow-approved-20261125/.
-HUD/тени скрыты только в витрине. Runtime/сцены/ассеты задачи не менялись.
-Browser/full/core/F5/Editor/DPI/performance и финальная арт-приёмка не выполнены.
-Другие результаты/приёмки шрифтов, хаба и боевого feedback — у владельцев/в архиве.
+Проверки:10 уникальных форм, SVG XML/34 HTML links/Python PASS;
+SHA3 исходников совпали; вне участка конца все RGBA точны. Ревью APPROVE.
+validation.json/checks.json и воспроизводимый build.py — у пакета.
+Новых API-запросов0. Прежний пакет стрелок/источники не изменены.
+Godot/full/core/F5/Browser/DPI/performance/анимация не запускались:
+это статичные native UI-примитивы. Runtime/сцены/ассеты не менялись.
+Утверждённые модели и их масштаб — из предыдущей GPU-примерки N08;
+original-reference модели, насыщенная палитра и45 клипов ОТЛОЖЕНЫ.
+Не брать их за основу UI/поля без нового U. [Направление](ART_DIRECTION.md).
 
-Status проверить, чужое не reset/stage/commit, push нет. H2–H5 не начинать.
+Status проверить; чужое не reset/stage/commit, push нет. H2–H5 не начинать.
 Сохранить core/preview/queue/RNG/save/frozen,5 классов, PLAYER вправо/ENEMY влево,
 возврат атаки, броню,2:1↔4:3. Инициативы нет; лимит команды Q.
 Каталоги1–3 не мигрировать. Один isolated runner; без root import/служб/
 драйверов/фокуса ОС/sidebar/расписаний. main_menu.tscn и battlefield-reference-03-20261017
 не трогать; D:/Games/trog-grounding-check-20261122 не удалять.
-[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261125-8.md); [HISTORY](HISTORY.md).
+Прежние приёмки других направлений — у владельцев/в архиве.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261125-9.md); [HISTORY](HISTORY.md).
 Завершение: проверки, Conventional Commit своего, короткий HANDOFF; прежний
 побайтно отдельно + HISTORY. В финале/при блокере предложить новый чат и полный
 промпт: HEAD, результат, docs/artifacts, остаток, ограничения, проверки и это же

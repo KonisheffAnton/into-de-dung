@@ -1,0 +1,166 @@
+{
+  "base_commit": "57f7fc3f4eaf0e0ca1649845c0db0cce44ecb670",
+  "source_package": "../movement-arrow-styles-20261125",
+  "source_hashes": {
+    "approved-board.png": "5cd9d31770d8b99c4b16dfec08333c40fc1cd290ebece5c641123f51681073ec",
+    "native\\N08-overlay.png": "bcf82caf3a114a1feacb8c39bd1361aac8db2b1fcbf67aca269debcd7ab0f7e0",
+    "native\\N08-field.png": "87c1f45ed5f2a3102dd54c096eed44973cac4a2e9d37ff15a3fc8f2c99e0da51"
+  },
+  "only_changed_area": [
+    606,
+    410,
+    661,
+    455
+  ],
+  "route_and_approved_models": "pixel exact outside endpoint",
+  "original_tip_bbox": [
+    616,
+    427,
+    646,
+    453
+  ],
+  "unique_tips": 10,
+  "new_api_calls": 0,
+  "variants": [
+    {
+      "id": "T01",
+      "name": "Маленькое остриё",
+      "description": "Прежняя идея, меньше масса и мягче край",
+      "tip_bbox": [
+        629,
+        430,
+        645,
+        442
+      ],
+      "tip_opaque_pixels": 72,
+      "original_tip_opaque_pixels": 395,
+      "outside_endpoint_exact": true
+    },
+    {
+      "id": "T02",
+      "name": "Открытый уголок",
+      "description": "Пустой центр, один тонкий указатель",
+      "tip_bbox": [
+        634,
+        430,
+        644,
+        440
+      ],
+      "tip_opaque_pixels": 54,
+      "original_tip_opaque_pixels": 395,
+      "outside_endpoint_exact": true
+    },
+    {
+      "id": "T03",
+      "name": "Капля",
+      "description": "Округлый хвост продолжает ритм точек",
+      "tip_bbox": [
+        633,
+        429,
+        645,
+        438
+      ],
+      "tip_opaque_pixels": 65,
+      "original_tip_opaque_pixels": 395,
+      "outside_endpoint_exact": true
+    },
+    {
+      "id": "T04",
+      "name": "Гранёный ромб",
+      "description": "Две грани вместо плоской заливки",
+      "tip_bbox": [
+        630,
+        429,
+        645,
+        439
+      ],
+      "tip_opaque_pixels": 102,
+      "original_tip_opaque_pixels": 395,
+      "outside_endpoint_exact": true
+    },
+    {
+      "id": "T05",
+      "name": "Два уголка",
+      "description": "Небольшое повторение направления",
+      "tip_bbox": [
+        631,
+        430,
+        644,
+        441
+      ],
+      "tip_opaque_pixels": 71,
+      "original_tip_opaque_pixels": 395,
+      "outside_endpoint_exact": true
+    },
+    {
+      "id": "T06",
+      "name": "Три бусины",
+      "description": "Наконечник собран из самих точек",
+      "tip_bbox": [
+        633,
+        428,
+        645,
+        440
+      ],
+      "tip_opaque_pixels": 63,
+      "original_tip_opaque_pixels": 395,
+      "outside_endpoint_exact": true
+    },
+    {
+      "id": "T07",
+      "name": "Тонкое перо",
+      "description": "Узкий силуэт с одним светлым ребром",
+      "tip_bbox": [
+        631,
+        430,
+        645,
+        439
+      ],
+      "tip_opaque_pixels": 40,
+      "original_tip_opaque_pixels": 395,
+      "outside_endpoint_exact": true
+    },
+    {
+      "id": "T08",
+      "name": "Два лепестка",
+      "description": "Раздельные тёплая и тёмная грани",
+      "tip_bbox": [
+        632,
+        431,
+        644,
+        441
+      ],
+      "tip_opaque_pixels": 46,
+      "original_tip_opaque_pixels": 395,
+      "outside_endpoint_exact": true
+    },
+    {
+      "id": "T09",
+      "name": "Кольцо с носиком",
+      "description": "Круглая цель и крошечное остриё",
+      "tip_bbox": [
+        632,
+        428,
+        645,
+        439
+      ],
+      "tip_opaque_pixels": 70,
+      "original_tip_opaque_pixels": 395,
+      "outside_endpoint_exact": true
+    },
+    {
+      "id": "T10",
+      "name": "Ромб с бусиной",
+      "description": "Тонкий контур вокруг последнего огонька",
+      "tip_bbox": [
+        632,
+        428,
+        645,
+        440
+      ],
+      "tip_opaque_pixels": 82,
+      "original_tip_opaque_pixels": 395,
+      "outside_endpoint_exact": true
+    }
+  ]
+}
