@@ -87,8 +87,20 @@ static func cover_for(context: ActionContext, target: UnitState) -> UnitState:
 	return result
 
 static func departure(context: ActionContext, mover: UnitState, endpoint: Vector2i) -> UnitState:
+	return departure_from(context, mover, mover.cell, endpoint)
+
+## Те же условия перехвата для планируемой позиции; occupancy и RNG не меняются.
+static func departure_from(context: ActionContext, mover: UnitState, origin: Vector2i, endpoint: Vector2i) -> UnitState:
 	var result: UnitState = null
-	for unit: UnitState in context.get_state().get_board().get_all_units():
-		if reaction_ready(context, unit, CombatPerksState.Mode.OPPORTUNIST) and threatens(context, unit, mover) and not reaches(context.get_state().get_board(), unit, endpoint):
-			if result == null or unit.id < result.id: result = unit
+	var board := context.get_state().get_board()
+	if mover == null or not mover.is_alive() or board.occupant_at(mover.cell) != mover: return null
+	for unit: UnitState in board.get_all_units():
+		if not reaction_ready(context, unit, CombatPerksState.Mode.OPPORTUNIST): continue
+		if not unit.is_hostile_to(mover) or board.occupant_at(unit.cell) != unit: continue
+		var rules := context.get_attack_rules()
+		if rules == null or not rules.allows(unit.id, mover.id): continue
+		var reach := ActionHpExecutor._stat_value(unit, StatTypes.StatType.ATTACK_RANGE)
+		if AttackReachCheck.inspect_spatial_cells(board, unit.cell, unit.faction, origin, reach, mover, origin) != &"": continue
+		if AttackReachCheck.inspect_spatial_cells(board, unit.cell, unit.faction, endpoint, reach, mover, origin) == &"": continue
+		if result == null or unit.id < result.id: result = unit
 	return result

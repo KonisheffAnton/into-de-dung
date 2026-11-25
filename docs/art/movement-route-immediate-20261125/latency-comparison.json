@@ -1,0 +1,125 @@
+{
+  "base": "ca5b8ce6e363fcb5979ad9df804bdaa2c3430fee",
+  "scene": "approved catalog4; 24x16; 7 units",
+  "baseline": {
+    "baseline": true,
+    "board": [
+      24,
+      16
+    ],
+    "busy_hover_max_us": 8703,
+    "busy_hover_p95_us": 6550,
+    "busy_hover_samples": 60,
+    "failed": 0,
+    "passed": 19,
+    "refresh_us": 38675,
+    "samples": [
+      {
+        "full_forecast_us": 562256,
+        "handler_us": 11321,
+        "immediate": false,
+        "visible_frames": 25,
+        "visible_us": 439962
+      },
+      {
+        "full_forecast_us": 223232,
+        "handler_us": 6941,
+        "immediate": false,
+        "visible_frames": 16,
+        "visible_us": 223230
+      },
+      {
+        "full_forecast_us": 260590,
+        "handler_us": 7020,
+        "immediate": false,
+        "visible_frames": 14,
+        "visible_us": 260588
+      },
+      {
+        "full_forecast_us": 198464,
+        "handler_us": 6274,
+        "immediate": false,
+        "visible_frames": 13,
+        "visible_us": 198462
+      },
+      {
+        "full_forecast_us": 308676,
+        "handler_us": 6983,
+        "immediate": false,
+        "visible_frames": 18,
+        "visible_us": 308673
+      },
+      {
+        "full_forecast_us": 228991,
+        "handler_us": 10030,
+        "immediate": false,
+        "visible_frames": 14,
+        "visible_us": 228989
+      }
+    ],
+    "unit_count": 7
+  },
+  "current": {
+    "baseline": false,
+    "board": [
+      24,
+      16
+    ],
+    "busy_hover_max_us": 7030,
+    "busy_hover_p95_us": 6221,
+    "busy_hover_samples": 60,
+    "failed": 0,
+    "passed": 93,
+    "refresh_us": 72199,
+    "samples": [
+      {
+        "full_forecast_us": 568695,
+        "handler_us": 5589,
+        "immediate": true,
+        "visible_frames": 0,
+        "visible_us": 61310
+      },
+      {
+        "full_forecast_us": 262379,
+        "handler_us": 6504,
+        "immediate": true,
+        "visible_frames": 0,
+        "visible_us": 21173
+      },
+      {
+        "full_forecast_us": 304808,
+        "handler_us": 6552,
+        "immediate": true,
+        "visible_frames": 0,
+        "visible_us": 13368
+      },
+      {
+        "full_forecast_us": 229380,
+        "handler_us": 6312,
+        "immediate": true,
+        "visible_frames": 0,
+        "visible_us": 57254
+      },
+      {
+        "full_forecast_us": 249941,
+        "handler_us": 7300,
+        "immediate": true,
+        "visible_frames": 0,
+        "visible_us": 27282
+      },
+      {
+        "full_forecast_us": 279260,
+        "handler_us": 7470,
+        "immediate": true,
+        "visible_frames": 0,
+        "visible_us": 13760
+      }
+    ],
+    "unit_count": 7
+  },
+  "baseline_visible_median_ms": 244.7885,
+  "current_visible_median_ms": 24.2275,
+  "baseline_cold_visible_ms": 439.962,
+  "current_cold_visible_ms": 61.31,
+  "comparison_note": "Baseline and final patched run use the same GPU fixture; wall time includes device/frame scheduling. Earlier patched attempt retained in test_reports."
+}

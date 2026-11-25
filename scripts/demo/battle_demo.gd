@@ -182,6 +182,7 @@ func _defer_forecast_intent(method: StringName, args: Array = []) -> bool:
 		# Ограниченный UI-буфер не становится очередью боевых команд.
 		_forecast_input_intents[-1] = intent
 	_forecast_preparation_discard = true
+	board_view.invalidate_movement_routes()
 	return true
 
 func _start_forecast_preparation(kind: StringName, method: StringName, args: Array, generation: int) -> bool:
@@ -254,6 +255,9 @@ func _poll_forecast_preparation() -> void:
 	else:
 		_discard_forecast_preparation(prepared)
 		_clear_forecast()
+		# Новая цель уже показана из detached-карты: отмена старого расчёта не гасит её на кадр.
+		if kind == &"move" and _forecast_hover_pending and _forecast_input_intents.is_empty():
+			board_view.show_immediate_movement_route(_forecast_latest_hover)
 	_forecast_preparation_discard = false
 	if _forecast_hover_pending or _forecast_pointer_pending or not _forecast_input_intents.is_empty():
 		_forecast_preparation_recovering = true
@@ -315,6 +319,7 @@ func _execute_live(method: StringName, args: Array = [], target_attempt: bool = 
 	if is_execution_pending(): return
 	if _mage_row is BattleMageBar: (_mage_row as BattleMageBar).set_paging_enabled(false)
 	_clear_forecast()
+	board_view.invalidate_movement_routes()
 	if _allows_execution_worker() and session != null and session.get_script() == BattleCoreReactionsSession:
 		var owned := session as BattleCoreReactionsSession
 		# Отрисовка уже держит значения последнего refresh. Убираем доступ UI к runtime.
@@ -1304,6 +1309,7 @@ func _refresh_magic_mode() -> void:
 	# Полный свежий refresh сохраняется, но его части больше не задерживают кадр выбора.
 	_interactive_refresh_pending = true
 	_forecast_preparation_recovering = false
+	board_view.invalidate_movement_routes()
 	board_view.execution_pending = true
 	board_view.forecast_preparation_pending = true
 	_refresh_followup = {"begin": true}
@@ -1662,6 +1668,8 @@ func _hover(cell: Vector2i) -> void:
 	if not _forecast_replaying_intent and (_forecast_preparation_worker.is_started() or _forecast_preparation_recovering or _interactive_refresh_pending):
 		_forecast_latest_hover = cell
 		_forecast_hover_pending = true
+		if _move_forecast_pending and not _interactive_refresh_pending and _forecast_input_intents.is_empty():
+			board_view.show_immediate_movement_route(cell)
 		return
 	if is_execution_pending(): return
 	if session == null or session.board == null: return
@@ -1749,8 +1757,9 @@ func _hover(cell: Vector2i) -> void:
 			_move_forecast_retreat = retreat_mode
 			_forecast_panel.get_v_scroll_bar().value = 0.0
 			board_view.move_forecast_pending = true
-			# Геометрия нужна для состояния расчёта; видимый путь публикуется только с итогом угроз.
-			if board_view.reachable_cells().has(cell): board_view.pending_move_path = session.path_to(cell)
+			# Геометрия и перехват уже сняты при refresh; hover не ждёт ни поиска, ни worker.
+			var route: Dictionary = board_view._movement_routes.routes.get(cell, {})
+			board_view.pending_move_path.assign(route.get("requested", []))
 			board_view.refresh_forecast()
 	elif not attack_mode or (_battle != null and not _battle.can_player_act()) or not session.board.is_in_bounds(cell):
 		_clear_forecast()

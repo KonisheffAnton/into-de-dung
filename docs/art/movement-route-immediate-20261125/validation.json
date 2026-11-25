@@ -1,0 +1,153 @@
+{
+  "task": "immediate threat-limited movement route",
+  "baseline": "ca5b8ce6e363fcb5979ad9df804bdaa2c3430fee",
+  "integration_parent": "aada22896c5f2569b3c7dd628d0f21fdd8fc9c81",
+  "checks": {
+    "import": {
+      "status": "PASS",
+      "seconds": 24.86,
+      "assertions": []
+    },
+    "startup": {
+      "status": "PASS",
+      "seconds": 6.03,
+      "assertions": []
+    },
+    "reachable_paths": {
+      "status": "PASS",
+      "seconds": 2.11,
+      "assertions": [
+        "21 passed, 0 failed"
+      ]
+    },
+    "movement_route_latency_ui": {
+      "status": "PASS",
+      "seconds": 8.96,
+      "assertions": [
+        "93 passed, 0 failed"
+      ]
+    },
+    "move_forecast_ui": {
+      "status": "PASS",
+      "seconds": 6.68,
+      "assertions": [
+        "91 passed, 0 failed"
+      ]
+    },
+    "core_reactions_ui": {
+      "status": "PASS",
+      "seconds": 11.36,
+      "assertions": [
+        "57 passed, 0 failed"
+      ]
+    },
+    "safe_retreat_ui": {
+      "status": "PASS",
+      "seconds": 10.86,
+      "assertions": [
+        "105 passed, 0 failed"
+      ]
+    },
+    "battle_forecast_preparation_ui": {
+      "status": "PASS",
+      "seconds": 7.67,
+      "assertions": [
+        "61 passed, 0 failed"
+      ]
+    },
+    "movement_path_style_ui": {
+      "status": "PASS",
+      "seconds": 9.38,
+      "assertions": [
+        "59 passed, 0 failed"
+      ]
+    },
+    "core": {
+      "status": "PASS",
+      "seconds": 109.1,
+      "assertions": [
+        "9428 passed, 0 failed"
+      ],
+      "diagnostic": "one expected occupied-cell negative-test ERROR accepted by tools/demo/isolate.py"
+    },
+    "movement_route_map": {
+      "status": "PASS",
+      "seconds": 5.84,
+      "assertions": [
+        "30 passed, 0 failed"
+      ]
+    },
+    "isolation_launcher": {
+      "status": "PASS",
+      "assertions": [
+        "Python compilation and check discovery; latency remains explicit-only"
+      ]
+    }
+  },
+  "review": {
+    "agent": "instant_route_review",
+    "status": "APPROVE",
+    "scope": "Fixed runtime/tests/contracts/artifacts; reviewer did not rerun Godot."
+  },
+  "source_files_verified_unchanged_after_checks": 2212,
+  "added_uids_from_tested_import": [
+    "scripts/demo/battle_movement_route_map.gd.uid",
+    "tests/test_reachable_paths.gd.uid",
+    "tests/test_movement_route_map.gd.uid",
+    "tests/test_movement_route_latency_ui.gd.uid"
+  ],
+  "source_manifest_sha256": "b8b0ce29bb42d917e83f3f8067980460f25ae2cb7b11e483ff6c2e716280be64",
+  "test_reports": "test_reports/movement-route-immediate-20261125/",
+  "first_gpu_frame": {
+    "file": "first-visible-split.png",
+    "sha256": "fbf7655055d643d7a825eef218b1010c7836119ecb2833403860425520708400",
+    "inspected": true
+  },
+  "latency": {
+    "file": "latency-comparison.json",
+    "baseline_median_ms": 244.7885,
+    "final_median_ms": 24.2275,
+    "all_six_routes_published_in_input": true,
+    "busy_hover_samples": 60,
+    "busy_handler_p95_ms": 6.221,
+    "busy_handler_max_ms": 7.03
+  },
+  "scope": "Instant geometry/Opportunist restriction, detached from live state; full exact execution forecast later refines damage/death/items. Actual core execution rules unchanged.",
+  "not_run": [
+    "all other game suites",
+    "text golden (six prior card-name mismatches at baseline; not revalidated here)",
+    "manual F5/Editor/DPI"
+  ],
+  "acceptance": "Technical checks passed; user control feel remains open. No general stable-60-FPS claim.",
+  "handoff_archive": {
+    "path": "docs/CODEX_HANDOFF.history-20261125-19.md",
+    "byte_exact": true,
+    "sha256": "58865b2a9df8d9b3cb656fd0bcd289535c971278dffcca36afaceec4822f9d12"
+  },
+  "input_document_sizes": {
+    "AGENTS.md": {
+      "before_chars_lf": 4565,
+      "after_chars_lf": 4565
+    },
+    "docs/CODEX_HANDOFF.md": {
+      "before_chars_lf": 2287,
+      "after_chars_lf": 2295
+    },
+    "docs/PROJECT_CONTEXT.md": {
+      "before_chars_lf": 3761,
+      "after_chars_lf": 3761
+    },
+    "docs/CODEX_WORKFLOW.md": {
+      "before_chars_lf": 4482,
+      "after_chars_lf": 4482
+    }
+  },
+  "preserved_rules": "Approved models/scale; deferred character studies; initiative removed; party cap open; no H2-H5; no catalog1-3 migration; preview/queue/RNG/save/frozen; protected assets; no push/root import/services/drivers/focus/sidebar/schedules; manual/art acceptance open; prior E01 concept linked.",
+  "protected": {
+    "main_menu_sha256": "a64c270256ebf2ea073081200be23028f792f42c3ca98f83a6499c1300a68668",
+    "reference_files_unchanged": 32
+  },
+  "handoff_and_artifact_file_links_checked": 13,
+  "leader_integration_review": "PASS: shared core helpers preserve departure/LOS/transit semantics; detached map contains values only; refresh/intent/execution invalidation and no-request clearing checked; source hashes match tested result.",
+  "diff_check": "PASS"
+}

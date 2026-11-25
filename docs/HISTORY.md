@@ -1,5 +1,20 @@
 # История и свидетельства проверок
 
+## Немедленный маршрут с ограничением угрозой — 2026-11-25
+
+По U устранено ожидание полного preview: [маршрут](art/movement-route-immediate-20261125/README.md)
+делится в input из detached-карты текущего refresh, включая preparation lease.
+Общие чистые core helpers сохраняют исполнение/перехват/транзит; полный прогноз
+позже уточняет HP/смерть/предметы. Invalidation/discard не оставляют старый путь.
+Import/startup, пути21/0, карта30/0, GPU latency93/0, move91/0, reactions57/0,
+retreat105/0, preparation61/0, style59/0 и core9428/0 PASS; review APPROVE.
+Медиана первого рисунка244,79→24,23мс; cold439,96→61,31мс; busy input p95=6,22мс.
+Все6 разделений готовы в input,60 быстрых hover и кадры recovery проверены.
+Аппаратный замер не заменяет стабильные60FPS, остальные suites/F5/Editor/DPI/приёмку U.
+Text golden не повторялся; известные6 ошибок имён карт остаются историей base.
+Base ca5b8ce6; поверх параллельного art-only aada2289. Чужой hub-all-screens не включён.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261125-19.md).
+
 ## E01: тонкие рамки и крупный текст — 2026-11-25
 
 По U [E01-thin-v1](art/hub-e01-thin-frames-20261125/README.md) переносит лёгкую

@@ -332,7 +332,7 @@ def main():
             invalid = invalid or marker not in output or ", 0 failed" not in output
         if legacy:
             invalid = invalid or re.search(r"\b0 failed\b", output) is None
-        if label in ("fractional_armor_hit", "status_contributions", "character_attributes_v1", "movement_path_style_ui"):
+        if label in ("fractional_armor_hit", "status_contributions", "character_attributes_v1", "movement_path_style_ui", "reachable_paths", "movement_route_map", "movement_route_latency_ui"):
             marker = label.replace("_", " ").upper() + " RESULTS:"
             invalid = invalid or marker not in output or ", 0 failed" not in output
         if label == "movement_path_style":
@@ -1090,6 +1090,10 @@ def main():
         if args.render_check:
             movement_style_args += ["--", "--captures=" + str(captures)]
         run("movement_path_style_ui", movement_style_args, headless=not args.render_check)
+        run("reachable_paths", ["--script", "tests/test_reachable_paths.gd"])
+        run("movement_route_map", ["--script", "tests/test_movement_route_map.gd"])
+        if "movement_route_latency_ui" in selected:
+            run("movement_route_latency_ui", ["--script", "tests/test_movement_route_latency_ui.gd", "--", "--captures=" + str(captures)], headless=False)
         finish()
     else:
         # This is the user-requested interactive window, so it is intentionally visible.

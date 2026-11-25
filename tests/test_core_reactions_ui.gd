@@ -169,7 +169,7 @@ func _opportunity_movement() -> void:
 	var destination := Vector2i(4, 2)
 	var before := ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict()
 	await motion(at(destination))
-	check(demo._move_forecast_pending and demo.board_view.pending_move_path.size() > 1 and demo.board_view._path.is_empty() and demo.board_view._blocked_path.is_empty(), "reaction route stays unpublished until exact worker forecast")
+	check(demo._move_forecast_pending and demo.board_view.pending_move_path.size() > 1 and demo.board_view._path == [mover.cell] and demo.board_view._blocked_path == demo.board_view.pending_move_path, "zero-step threat split appears before exact worker forecast")
 	for iteration: int in 400:
 		demo._process_move_forecast()
 		await preload("res://tests/fixtures/forecast_preparation_wait.gd").settle(self, demo)

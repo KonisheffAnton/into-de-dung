@@ -95,15 +95,51 @@ func find_path(from: Vector2i, to: Vector2i) -> Array[Vector2i]:
 ## AStarGrid2D не предоставляет multi-target range queries.
 func get_reachable_cells(from: Vector2i, max_cost: float) -> Dictionary:
 	var result: Dictionary = {}
-	if _profile == &"spatial_move_v1" and (not is_finite(max_cost) or max_cost < 0.0): return result
+	var query := _reachable_query(from, max_cost)
+	var cost_so_far: Dictionary = query["costs"]
+	for cell_variant in cost_so_far.keys():
+		var cell: Vector2i = cell_variant
+		if _data.cell_can_stop(cell):
+			result[cell] = cost_so_far[cell]
+	return result
+
+
+## Находит один кратчайший маршрут до каждой клетки, где можно остановиться.
+## Массивы собираются отдельно для каждого результата, чтобы вызывающий код
+## мог менять их без влияния на соседние маршруты или состояние pathfinder.
+func get_reachable_paths(from: Vector2i, max_cost: float) -> Dictionary:
+	var result: Dictionary = {}
+	var query := _reachable_query(from, max_cost)
+	var cost_so_far: Dictionary = query["costs"]
+	var came_from: Dictionary = query["came_from"]
+	for cell_variant in cost_so_far.keys():
+		var cell: Vector2i = cell_variant
+		if not _data.cell_can_stop(cell):
+			continue
+		var path: Array[Vector2i] = [cell]
+		var walk_cell := cell
+		while walk_cell != from:
+			walk_cell = came_from[walk_cell]
+			path.append(walk_cell)
+		path.reverse()
+		result[cell] = path
+	return result
+
+
+## Общий обход сохраняет единый порядок разрешения равных стоимостей для зон
+## стоимости и маршрутов; transit-клетки остаются в очереди, но не целями.
+func _reachable_query(from: Vector2i, max_cost: float) -> Dictionary:
+	var empty: Dictionary = {"costs": {}, "came_from": {}}
+	if _profile == &"spatial_move_v1" and (not is_finite(max_cost) or max_cost < 0.0): return empty
 	if _data == null or not _bounds.has_point(from):
-		return result
-	if _profile != &"legacy_move_v1" and _profile != &"spatial_move_v1": return result
-	if _profile == &"spatial_move_v1" and (not _data.has_spatial_heights() or _max_height_step != 1): return result
+		return empty
+	if _profile != &"legacy_move_v1" and _profile != &"spatial_move_v1": return empty
+	if _profile == &"spatial_move_v1" and (not _data.has_spatial_heights() or _max_height_step != 1): return empty
 	if not _data.cell_is_walkable(from):
-		return result
+		return empty
 
 	var cost_so_far: Dictionary = {from: 0.0}
+	var came_from: Dictionary = {}
 
 	# Простая приоритетная очередь: массив пар (cost, cell), сортируемый
 	# при вставке. Для сеток тактического боя (десятки-сотни клеток)
@@ -134,15 +170,10 @@ func get_reachable_cells(from: Vector2i, max_cost: float) -> Dictionary:
 
 			if not cost_so_far.has(neighbor) or new_cost < cost_so_far[neighbor]:
 				cost_so_far[neighbor] = new_cost
+				came_from[neighbor] = current_cell
 				frontier.append([new_cost, neighbor])
 
-	# Транзитные клетки нужны для расширения flood-fill, но не являются целями.
-	for cell_variant in cost_so_far.keys():
-		var cell: Vector2i = cell_variant
-		if _data.cell_can_stop(cell):
-			result[cell] = cost_so_far[cell]
-
-	return result
+	return {"costs": cost_so_far, "came_from": came_from}
 
 
 func is_cell_reachable(from: Vector2i, to: Vector2i, max_cost: float) -> bool:

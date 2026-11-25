@@ -256,15 +256,20 @@ func _armor_path_reason(context: ActionContext, actor: UnitState) -> StringName:
 					simulation["hp"][actor.id] = minf(maximum, simulation["hp"][actor.id] + healed)
 	return &""
 
+## Одна точка остановки после транзита; общий обход нужен исполнению и геометрии маршрута.
+static func spatial_segment_end(path: Array[Vector2i], first_step: int, provider: GridDataProvider) -> int:
+	var end_index := first_step
+	while end_index < path.size() - 1 and not provider.cell_can_stop(path[end_index]):
+		end_index += 1
+	return end_index
+
 func _execute_spatial_edge(context: ActionContext, board: BattleBoard, actor: UnitState, rules: MoveRules) -> CommandStepResult:
 	if _movement_kind not in [&"voluntary", &"safe_retreat"] or (_movement_kind == &"safe_retreat" and rules.get_profile() != &"spatial_move_v1"):
 		return CommandStepResult.faulted(&"move/invalid_runtime")
-	var end_index := _continuation_index
 	var provider := board.make_spatial_data_provider(actor)
 	# Проход через союзников не создаёт совместной occupancy даже между сигналами.
 	# Один сегмент заканчивается на первой свободной клетке, каждая грань оплачивается.
-	while end_index < _path.size() - 1 and not provider.cell_can_stop(_path[end_index]):
-		end_index += 1
+	var end_index := spatial_segment_end(_path, _continuation_index, provider)
 	var edge: Array[Vector2i] = _path.slice(_continuation_index - 1, end_index + 1)
 	var check := MovePathCheck.inspect(board, actor, edge, rules.get_max_height_step(), actor.move_points_left, rules.get_profile())
 	if check.get_reason() != &"":

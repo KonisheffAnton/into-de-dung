@@ -23,7 +23,7 @@ static func inspect_spatial(board: BattleBoard, actor: UnitState, target: UnitSt
 	return inspect_spatial_cells(board, actor.cell, actor.faction, target.cell, attack_range)
 
 ## Проекция клетки не меняет UnitState/occupancy при чтении зоны угрозы.
-static func inspect_spatial_cells(board: BattleBoard, origin: Vector2i, faction: Faction.Type, destination: Vector2i, attack_range: float) -> StringName:
+static func inspect_spatial_cells(board: BattleBoard, origin: Vector2i, faction: Faction.Type, destination: Vector2i, attack_range: float, projected_unit: UnitState = null, projected_cell: Vector2i = Vector2i(-1, -1)) -> StringName:
 	if board == null: return &"attack/invalid_runtime"
 	if not is_finite(attack_range) or attack_range != floorf(attack_range) or attack_range < 1.0 or attack_range > 4096.0: return &"attack/invalid_range"
 	if not board.is_in_bounds(origin) or not board.is_in_bounds(destination): return &"attack/out_of_bounds"
@@ -38,6 +38,10 @@ static func inspect_spatial_cells(board: BattleBoard, origin: Vector2i, faction:
 	for i in range(1, distance):
 		var cell := origin + step * i
 		var occupant := board.occupant_at(cell)
+		# Чтение гипотетической позиции не двигает live unit и не вызывает сигналы доски.
+		if projected_unit != null:
+			if cell == projected_cell: occupant = projected_unit
+			elif occupant == projected_unit: occupant = null
 		if board.get_terrain(cell) == TerrainType.Type.WALL or (occupant != null and occupant.faction != faction): return &"attack/line_blocked"
 	var actor_steps := board.get_height_steps(origin)
 	var target_steps := board.get_height_steps(destination)

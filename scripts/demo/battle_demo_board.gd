@@ -78,6 +78,7 @@ var move_forecast: MoveForecast
 var move_forecast_pending: bool = false
 var forecast_preparation_pending: bool = false
 var pending_move_path: Array[Vector2i] = []
+var _movement_routes := BattleMovementRouteMap.new()
 var _path: Array[Vector2i] = []
 var _blocked_path: Array[Vector2i] = []
 var _movement_stop_cell: Vector2i = Vector2i(-1, -1)
@@ -241,6 +242,7 @@ func show_presentation_state(value: Dictionary) -> void:
 	sneak_threat_ids.clear()
 	_path.clear()
 	_clear_movement_path_markers()
+	_movement_routes = BattleMovementRouteMap.new()
 	_rebuild_visuals(true)
 	_sync_host_anchor_visual()
 	queue_redraw()
@@ -1627,6 +1629,11 @@ func prepare_refresh() -> void:
 		for cell in (session as BattleEnvironmentSession).raise_hint_cells(): _reachable[cell] = 0.0
 	if session is BattleCoreCombinationSession and (session as BattleCoreCombinationSession).is_deploying():
 		_reachable = (session as BattleCoreCombinationSession).deployment_cells()
+	_movement_routes = BattleMovementRouteMap.new()
+	var movement_enabled := session != null and not attack_mode and not summoning_mode and not raising_mode and not elemental_mode and inspected_id == UnitId.NONE
+	if session is BattleTacticalSession: movement_enabled = movement_enabled and (session as BattleTacticalSession).can_player_act()
+	if session is BattleCoreCombinationSession and (session as BattleCoreCombinationSession).is_deploying(): movement_enabled = false
+	if movement_enabled: _movement_routes = BattleMovementRouteMap.capture(session, _reachable, retreat_mode)
 	_refresh_path()
 
 func publish_refresh() -> void:
@@ -1860,7 +1867,7 @@ func _refresh_path() -> void:
 		return
 	_path.clear()
 	if move_forecast_pending:
-		# Первый видимый маршрут уже содержит точную остановку: золотая заготовка вводит в заблуждение.
+		_apply_movement_route(hover_cell)
 		return
 	if move_forecast != null:
 		if move_forecast.status == ActionReceipt.APPLIED:
@@ -1874,6 +1881,28 @@ func _refresh_path() -> void:
 			elif not move_forecast.traversed_path.is_empty(): _movement_stop_cell = move_forecast.traversed_path.back()
 			_blocked_path = BattleMovementPathStyle.blocked_cells(move_forecast.requested_path, move_forecast.traversed_path)
 		return
+
+## Можно вызывать при переданной worker сессии: карта содержит только значения.
+func show_immediate_movement_route(cell: Vector2i) -> void:
+	move_forecast = null
+	_path.clear()
+	_clear_movement_path_markers()
+	_apply_movement_route(cell)
+	if _overlay != null: _overlay.queue_redraw()
+
+func _apply_movement_route(cell: Vector2i) -> void:
+	var route: Dictionary = _movement_routes.routes.get(cell, {})
+	if route.is_empty(): return
+	_path.assign(route.path)
+	_blocked_path.assign(route.blocked)
+	_movement_stop_cell = route.stop
+	if _movement_stop_cell != Vector2i(-1, -1): _movement_requested_cell = cell
+
+func invalidate_movement_routes() -> void:
+	_movement_routes = BattleMovementRouteMap.new()
+	_path.clear()
+	_clear_movement_path_markers()
+	if _overlay != null: _overlay.queue_redraw()
 
 func _clear_movement_path_markers() -> void:
 	_blocked_path.clear()
@@ -2543,7 +2572,7 @@ func _draw_overlay() -> void:
 	var path_points := PackedVector2Array()
 	for cell: Vector2i in _path: path_points.append(_world_cell_center(cell))
 	if _path.size() > 1:
-		var interrupted := move_forecast != null and move_forecast.status == ActionReceipt.INTERRUPTED
+		var interrupted := _movement_stop_cell != Vector2i(-1, -1)
 		if dotted_movement_path:
 			BattleMovementPathStyle.draw_path(_overlay, path_points, projection_ratio, not interrupted)
 		else:
@@ -2551,7 +2580,7 @@ func _draw_overlay() -> void:
 			_overlay.draw_polyline(path_points, Color("D3AD6A", 0.96), 3.0, true)
 			if not interrupted:
 				BattleMovementPathStyle.draw_endpoint_ring(_overlay, path_points[path_points.size() - 1], projection_ratio, Color("ffcb70"))
-	if move_forecast != null and move_forecast.status == ActionReceipt.INTERRUPTED and _movement_stop_cell != Vector2i(-1, -1):
+	if _movement_stop_cell != Vector2i(-1, -1):
 		var stop_point := _world_cell_center(_movement_stop_cell)
 		var requested_point := stop_point if _movement_requested_cell == Vector2i(-1, -1) else _world_cell_center(_movement_requested_cell)
 		BattleMovementPathStyle.draw_interrupted_markers(_overlay, stop_point, requested_point, blocked_points, path_points, projection_ratio)
