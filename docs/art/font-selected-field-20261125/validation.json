@@ -1,0 +1,108 @@
+{
+  "order": [
+    "04",
+    "05",
+    "06",
+    "19",
+    "13",
+    "11",
+    "12"
+  ],
+  "outputs": [
+    {
+      "id": "04",
+      "height": 14,
+      "outside_text_pixels_exact": true,
+      "model_overlap": 0
+    },
+    {
+      "id": "04",
+      "height": 20,
+      "outside_text_pixels_exact": true,
+      "model_overlap": 0
+    },
+    {
+      "id": "05",
+      "height": 14,
+      "outside_text_pixels_exact": true,
+      "model_overlap": 0
+    },
+    {
+      "id": "05",
+      "height": 20,
+      "outside_text_pixels_exact": true,
+      "model_overlap": 0
+    },
+    {
+      "id": "06",
+      "height": 14,
+      "outside_text_pixels_exact": true,
+      "model_overlap": 0
+    },
+    {
+      "id": "06",
+      "height": 20,
+      "outside_text_pixels_exact": true,
+      "model_overlap": 0
+    },
+    {
+      "id": "19",
+      "height": 14,
+      "outside_text_pixels_exact": true,
+      "model_overlap": 0
+    },
+    {
+      "id": "19",
+      "height": 20,
+      "outside_text_pixels_exact": true,
+      "model_overlap": 0
+    },
+    {
+      "id": "13",
+      "height": 14,
+      "outside_text_pixels_exact": true,
+      "model_overlap": 0
+    },
+    {
+      "id": "13",
+      "height": 20,
+      "outside_text_pixels_exact": true,
+      "model_overlap": 0
+    },
+    {
+      "id": "11",
+      "height": 14,
+      "outside_text_pixels_exact": true,
+      "model_overlap": 0
+    },
+    {
+      "id": "11",
+      "height": 20,
+      "outside_text_pixels_exact": true,
+      "model_overlap": 0
+    },
+    {
+      "id": "12",
+      "height": 14,
+      "outside_text_pixels_exact": true,
+      "model_overlap": 0
+    },
+    {
+      "id": "12",
+      "height": 20,
+      "outside_text_pixels_exact": true,
+      "model_overlap": 0
+    }
+  ],
+  "source_hashes": "7 PASS",
+  "source_board_sha256": "5cd9d31770d8b99c4b16dfec08333c40fc1cd290ebece5c641123f51681073ec",
+  "model_pixels": 9710,
+  "source_shapes": "Digit outlines from top source row; text crops from same sheet",
+  "python_syntax": "PASS",
+  "javascript_syntax": "PASS",
+  "links": "PASS",
+  "independent_review": "APPROVE",
+  "browser_gpu_runtime_full_core_f5_dpi": "NOT RUN",
+  "new_api_calls": 0,
+  "user_acceptance": "OPEN"
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шрифты на игровом поле · выбранные варианты</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.45 system-ui, sans-serif; background: #10151c; color: #edf2f7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(1100px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+    p { max-width: 82ch; color: #c1ccd8; }
+    .notice { padding: 12px 15px; border-left: 3px solid #f1bd58; background: #202630; border-radius: 4px; }
+    .overview { display: flex; flex-wrap: wrap; gap: 12px 22px; margin: 16px 0; }
+    a { color: #8fc9ff; }
+    button, select { min-height: 42px; padding: 8px 12px; border: 1px solid #596879; border-radius: 6px; color: inherit; background: #222c37; font: inherit; cursor: pointer; }
+    button:hover, select:hover { background: #334151; }
+    button[aria-pressed="true"] { border-color: #ffd166; box-shadow: inset 0 0 0 1px #ffd166; }
+    :focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 12px; }
+    .toolbar .spacer { flex: 1 1 12px; }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
+    .stage { max-width: 100%; max-height: 68vh; overflow: auto; background: #090d12; border: 1px solid #394552; border-radius: 8px; }
+    .canvas { position: relative; width: 1280px; height: 720px; transform-origin: top left; }
+    .canvas img { position: absolute; inset: 0; display: block; width: 1280px; height: 720px; }
+    .canvas .overlay { pointer-events: none; }
+    .overlay.playing { animation: damage-rise 1.2s linear both; }
+    @keyframes damage-rise {
+      0% { transform: translateY(0); opacity: 1; }
+      75% { transform: translateY(-18px); opacity: 1; }
+      100% { transform: translateY(-24px); opacity: 0; }
+    }
+    .caption { margin: 8px 0; color: #c1ccd8; }
+    @media (max-width: 540px) { main { width: calc(100% - 20px); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Выбранные шрифты на игровом поле</h1>
+  <p class="notice">Фон — снимок реального игрового поля, полученный при GPU-рендере игры. Надписи PixelLab поверх него — статические макеты. Это не установленные игровые шрифты и не новый игровой функционал. Качество глифов показано как есть; масштаб 100% отображает PNG в исходных 1280×720 пикселях.</p>
+  <nav class="overview" aria-label="Общие обзоры вариантов">
+    <a href="overview-14.png">Обзор выбранных вариантов · 14 px</a>
+    <a href="overview-20.png">Обзор выбранных вариантов · 20 px</a>
+  </nav>
+  <div class="toolbar">
+    <label for="size">Размер надписи:</label>
+    <select id="size">
+      <option value="14">14 px · текущий приблизительный</option>
+      <option value="20">20 px · крупнее</option>
+    </select>
+    <span class="spacer"></span>
+    <button id="fit" type="button" aria-pressed="true">Вписать</button>
+    <button id="native" type="button" aria-pressed="false">100%</button>
+    <button id="motion" type="button" aria-pressed="false">Всплытие</button>
+  </div>
+  <div class="choices" id="choices" aria-label="Выбор варианта шрифта"></div>
+  <div class="stage" id="stage" aria-label="Предпросмотр на игровом поле">
+    <div class="canvas" id="canvas">
+      <img id="base" src="source-board.png" alt="Снимок игрового поля с пятью героями">
+      <img id="overlay" class="overlay" alt="">
+    </div>
+  </div>
+  <p class="caption" id="caption" aria-live="polite"></p>
+  <p class="hint">Нажмите на изображение, чтобы открыть соответствующий полный PNG.</p>
+</main>
+<script>
+"use strict";
+const variants = [
+  { id: "04", name: "Широкий тяжёлый" },
+  { id: "05", name: "Мягкий квадрат" },
+  { id: "06", name: "Рубленые углы" },
+  { id: "19", name: "Сверхчитаемый" },
+  { id: "13", name: "Комикс" },
+  { id: "11", name: "Каменная резьба" },
+  { id: "12", name: "Рунный читаемый" }
+];
+const choices = document.querySelector("#choices");
+const size = document.querySelector("#size");
+const stage = document.querySelector("#stage");
+const canvas = document.querySelector("#canvas");
+const base = document.querySelector("#base");
+const overlay = document.querySelector("#overlay");
+const caption = document.querySelector("#caption");
+let activeIndex = 0;
+let fitToStage = true;
+
+function selectedVariant() { return variants[activeIndex]; }
+function paths() {
+  const variant = selectedVariant();
+  const suffix = size.value;
+  return { field: `fields/${variant.id}-${suffix}.png`, overlay: `overlays/${variant.id}-${suffix}.png` };
+}
+function render() {
+  const variant = selectedVariant();
+  const files = paths();
+  base.src = "source-board.png";
+  overlay.src = files.overlay;
+  const fullPng = document.querySelector("#full-png");
+  if (fullPng) fullPng.remove();
+  const link = document.createElement("a");
+  link.id = "full-png";
+  link.href = files.field;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.setAttribute("aria-label", `Открыть полный PNG: ${variant.id} ${variant.name}, ${size.value} px`);
+  link.style.cssText = "position:absolute;inset:0;z-index:1;display:block";
+  canvas.append(link);
+  caption.textContent = `Вариант ${variant.id} · ${variant.name} · ${size.value} px`;
+  document.querySelectorAll("#choices button").forEach((button, index) => button.setAttribute("aria-pressed", String(index === activeIndex)));
+  // После смены варианта или размера возвращаем надпись к статичной исходной позиции.
+  overlay.classList.remove("playing");
+}
+function updateScale() {
+  const scale = fitToStage ? Math.min(1, stage.clientWidth / 1280) : 1;
+  canvas.style.transform = `scale(${scale})`;
+  canvas.style.marginBottom = `${720 * scale - 720}px`;
+  canvas.style.marginRight = `${1280 * scale - 1280}px`;
+}
+
+variants.forEach((variant, index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = `${variant.id} · ${variant.name}`;
+  button.setAttribute("aria-pressed", "false");
+  button.addEventListener("click", () => { activeIndex = index; render(); });
+  choices.append(button);
+});
+size.addEventListener("change", render);
+document.querySelector("#fit").addEventListener("click", (event) => { fitToStage = true; document.querySelector("#native").setAttribute("aria-pressed", "false"); event.currentTarget.setAttribute("aria-pressed", "true"); updateScale(); });
+document.querySelector("#native").addEventListener("click", (event) => { fitToStage = false; document.querySelector("#fit").setAttribute("aria-pressed", "false"); event.currentTarget.setAttribute("aria-pressed", "true"); updateScale(); });
+document.querySelector("#motion").addEventListener("click", () => {
+  // Анимация воспроизводится заново по каждому нажатию, не меняя статичный базовый макет.
+  overlay.classList.remove("playing");
+  void overlay.offsetWidth;
+  overlay.classList.add("playing");
+});
+window.addEventListener("resize", updateScale);
+render();
+updateScale();
+</script>
+</body>
+</html>
