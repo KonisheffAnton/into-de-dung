@@ -1447,6 +1447,9 @@ func _begin_refresh(staged: bool = false) -> void:
 	board_view.attack_mode = attack_mode
 	board_view.elemental_mode = elemental_mode
 	board_view.inspected_id = inspected_id
+	board_view.click_attack_preview_enabled = _battle != null and not locked and not attack_mode and not retreat_mode \
+		and not summoning_mode and not raising_mode and not elemental_mode and not _cover_guard_mode \
+		and _card_selected_id == 0 and inspected_id == UnitId.NONE
 	board_view.reaction_zone_cells.clear()
 	_update_area_preview()
 	board_view.cover_target_ids.clear()

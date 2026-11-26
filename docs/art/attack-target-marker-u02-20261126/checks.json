@@ -1,0 +1,55 @@
+{
+  "attack_target_marker_ui": {
+    "status": "PASS",
+    "seconds": 9.253085200034548,
+    "log": "test_reports/demo-fc9d7cfbeed24fed987e9547de4456a7/u02-verified/attack_target_marker_ui.log"
+  },
+  "attack_target_marker_scale": {
+    "status": "PASS",
+    "seconds": 8.62727170001017,
+    "log": "test_reports/demo-fc9d7cfbeed24fed987e9547de4456a7/u02-verified/attack_target_marker_scale.log"
+  },
+  "click_attack": {
+    "status": "PASS",
+    "seconds": 5.791262999991886,
+    "log": "test_reports/demo-fc9d7cfbeed24fed987e9547de4456a7/u02-verified/click_attack.log"
+  },
+  "movement_route_latency_ui": {
+    "status": "PASS",
+    "seconds": 8.097316899977159,
+    "log": "test_reports/demo-fc9d7cfbeed24fed987e9547de4456a7/u02-final4/movement_route_latency_ui.log"
+  },
+  "battle_camera_ui": {
+    "status": "PASS",
+    "seconds": 5.259485699993093,
+    "log": "test_reports/demo-fc9d7cfbeed24fed987e9547de4456a7/u02-final-candidate/battle_camera_ui.log"
+  },
+  "move_forecast_ui": {
+    "status": "PASS",
+    "seconds": 6.220583499991335,
+    "log": "test_reports/demo-fc9d7cfbeed24fed987e9547de4456a7/u02-final-candidate/move_forecast_ui.log"
+  },
+  "battle_forecast_preparation_ui": {
+    "status": "PASS",
+    "seconds": 7.918959599977825,
+    "log": "test_reports/demo-fc9d7cfbeed24fed987e9547de4456a7/u02-final-candidate/battle_forecast_preparation_ui.log"
+  },
+  "unit_vital_bars": {
+    "elapsed_seconds": 8.57650540000759,
+    "status": "PASS",
+    "log": "test_reports/demo-fc9d7cfbeed24fed987e9547de4456a7/unit_vital_bars.log"
+  },
+  "movement_path_style_ui": {
+    "elapsed_seconds": 11.576247800025158,
+    "status": "PASS",
+    "log": "test_reports/demo-fc9d7cfbeed24fed987e9547de4456a7/movement_path_style_ui.log"
+  },
+  "import": {
+    "status": "PASS",
+    "log": "test_reports/demo-fc9d7cfbeed24fed987e9547de4456a7/u02-verified/final-import.log"
+  },
+  "startup": {
+    "status": "PASS",
+    "log": "test_reports/demo-fc9d7cfbeed24fed987e9547de4456a7/u02-verified/final-startup.log"
+  }
+}

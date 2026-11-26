@@ -1,0 +1,16 @@
+{
+	"baseline_refresh_usec": 21815,
+	"board": {
+		"height": 16,
+		"width": 24
+	},
+	"capture_usec": 20335,
+	"failed": 0,
+	"map_refresh_overhead_usec": 20518,
+	"passed": 12,
+	"refresh_with_route_map_usec": 42333,
+	"routes_cached": 5,
+	"routes_compared": 5,
+	"scenario": "32-unit attack target marker route-map scale",
+	"units": 32
+}

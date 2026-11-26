@@ -109,6 +109,18 @@ Hover выбирает detached-значения в том же вызове, в
 геометрии Board; обрезка выключена также при пересчёте большой карты —
 [BATTLE_HUD_SCENES_V1](BATTLE_HUD_SCENES_V1.md).
 
+`BattleClickAttackRouteMap` отдельно публикует **намерение** обычной атаки:
+общие с `BattleClickAttack.candidate_cells_for` кандидаты, ресурсы/контроль,
+дальность и `MeleeThreat.departure_from`; только detached-значения для hover.
+Последняя связь до занятой клетки принадлежит рисунку, не `MoveCommand`.
+Карта пересобирается при каждом refresh, включая изменения без revision;
+исполнение/смена режима её инвалидируют. Это не полный прогноз последствий:
+`BattleClickAttack.path_for` по-прежнему исполняет кандидатов на изолированном
+состоянии с вещами/RNG/очередью и может выбрать другой путь или отказать.
+`BattleAttackTargetMarker` рисует обод на FLOOR/PLATFORM, мечи — в слое пути ниже
+VitalsHud. `vitals_screen_bounds` даёт прежние границы полос; мечи сохраняют
+экранный размер и зазор4px справа при zoom/ракурсе, HUD не перемещается.
+
 [K17](STATUS_EFFECTS_NEXT.md) включает конечные состояния bleeding/burning/wet/freeze/poison
 в основном бою и у помощников. Nullable ElementalState и явный режим bleeding.stacked разделяют правила
 статусов; environment.status_effects задаёт эффекты постоянных шипов и горящих клеток.

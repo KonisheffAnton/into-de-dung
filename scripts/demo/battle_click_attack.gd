@@ -35,7 +35,6 @@ static func destination_for(session: BattleTacticalSession, attack: AttackComman
 
 static func path_for(session: BattleTacticalSession, attack: AttackCommand) -> Array[Vector2i]:
 	var actor := session.selected_unit()
-	var target := session.board.get_unit_by_id(attack.get_target_unit_id())
 	var provider := session.board.make_spatial_data_provider(actor)
 	var original_walkable := provider.is_walkable
 	# Нельзя выбирать короткую дорогу через провал, если есть доступный обход.
@@ -43,6 +42,15 @@ static func path_for(session: BattleTacticalSession, attack: AttackCommand) -> A
 	var finder := GridPathfinder.new()
 	finder.configure(session.board.get_bounds(), provider, 1, &"spatial_move_v1")
 	var reachable := finder.get_reachable_cells(actor.cell, actor.move_points_left)
+	for cell: Vector2i in candidate_cells_for(session, attack, reachable):
+		var path := finder.find_path(actor.cell, cell)
+		if _can_finish_approach(session, attack, path): return path
+	return []
+
+## Общий порядок геометрических кандидатов; настоящие пути по-прежнему проверяются лениво.
+static func candidate_cells_for(session: BattleTacticalSession, attack: AttackCommand, reachable: Dictionary) -> Array[Vector2i]:
+	var actor := session.selected_unit()
+	var target := session.board.get_unit_by_id(attack.get_target_unit_id())
 	var cells: Array[Vector2i] = []
 	for cell: Vector2i in reachable:
 		if cell == actor.cell or session.board.is_lethal(cell) or session.board.occupant_at(cell) != null: continue
@@ -51,10 +59,7 @@ static func path_for(session: BattleTacticalSession, attack: AttackCommand) -> A
 	cells.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
 		if reachable[a] != reachable[b]: return reachable[a] < reachable[b]
 		return a.y < b.y if a.y != b.y else a.x < b.x)
-	for cell: Vector2i in cells:
-		var path := finder.find_path(actor.cell, cell)
-		if _can_finish_approach(session, attack, path): return path
-	return []
+	return cells
 
 static func _can_finish_approach(session: BattleTacticalSession, attack: AttackCommand, path: Array[Vector2i]) -> bool:
 	# Настоящее движение на изолированной копии учитывает шипы, реакции и остановку.

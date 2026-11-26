@@ -240,6 +240,14 @@ func _draw_vitals_hud() -> void:
 	var anchor := get_visual_offset() + get_unit_bars_offset() * grid_config.tile_size.x / 128.0
 	BattleUnitVitalsPainter.draw_vitals(_vitals_hud, unit, armor_values, forecast_entry, anchor)
 
+func vitals_screen_bounds() -> Rect2:
+	if not is_instance_valid(_vitals_hud) or not _vitals_hud.visible or grid_config == null: return Rect2()
+	var local_bounds := BattleUnitVitalsPainter.bars_bounds(unit, armor_values)
+	if not local_bounds.has_area(): return Rect2()
+	var anchor := get_visual_offset() + get_unit_bars_offset() * grid_config.tile_size.x / 128.0
+	var screen := _vitals_hud.get_viewport_transform() * _vitals_hud.get_global_transform()
+	return Rect2((screen * anchor).round() + local_bounds.position, local_bounds.size)
+
 func _sync_status_hud() -> void:
 	if _status_hud == null: return
 	_status_hud.position = get_visual_offset()

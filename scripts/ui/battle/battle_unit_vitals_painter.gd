@@ -10,6 +10,13 @@ static var _number_font: FontFile
 static var _baseline_offsets: Dictionary = {}
 static var _glyph_heights: Dictionary = {}
 
+## Экранные границы прежних полос, чтобы соседние значки обходили HUD без его сдвига.
+static func bars_bounds(unit: BattleUnitView, armor: Dictionary) -> Rect2:
+	if unit == null or not unit.alive: return Rect2()
+	var show_armor := float(armor.get("maximum", 0.0)) > 0.0 or float(armor.get("current", 0.0)) > 0.0
+	var width := _track_width(BattleEventText.amount_text(unit.hp), armor_amount_text(armor.get("current", 0.0)) if show_armor else "")
+	return Rect2(-width * 0.5, 1.0, width, 30.0)
+
 
 static func draw_vitals(canvas: Node2D, unit: BattleUnitView, armor: Dictionary, forecast: Dictionary, local_anchor: Vector2) -> void:
 	if unit == null or not unit.alive: return

@@ -79,6 +79,11 @@ var move_forecast_pending: bool = false
 var forecast_preparation_pending: bool = false
 var pending_move_path: Array[Vector2i] = []
 var _movement_routes := BattleMovementRouteMap.new()
+var click_attack_preview_enabled: bool = false
+var _click_attack_routes := BattleClickAttackRouteMap.new()
+var _attack_target_id: int = UnitId.NONE
+var _attack_target_cell := Vector2i(-1, -1)
+var _attack_target_marker: BattleAttackTargetMarker
 var _path: Array[Vector2i] = []
 var _blocked_path: Array[Vector2i] = []
 var _movement_stop_cell: Vector2i = Vector2i(-1, -1)
@@ -243,6 +248,8 @@ func show_presentation_state(value: Dictionary) -> void:
 	_path.clear()
 	_clear_movement_path_markers()
 	_movement_routes = BattleMovementRouteMap.new()
+	_click_attack_routes = BattleClickAttackRouteMap.new()
+	_clear_attack_target()
 	_rebuild_visuals(true)
 	_sync_host_anchor_visual()
 	queue_redraw()
@@ -1521,6 +1528,7 @@ func _apply_camera() -> void:
 	_update_mage_geometry(_mage_effect.phase if is_instance_valid(_mage_effect) else &"prepare", _mage_effect.progress if is_instance_valid(_mage_effect) else 0.0)
 	_sample_support(_support_effect.progress if is_instance_valid(_support_effect) else 0.0, _support_effect.phase if is_instance_valid(_support_effect) else &"prepare")
 	_sync_host_anchor_visual()
+	_sync_attack_target_marker()
 	_refresh_remains_hover()
 	if _overlay != null: _overlay.queue_redraw()
 	queue_redraw()
@@ -1634,6 +1642,7 @@ func prepare_refresh() -> void:
 	if session is BattleTacticalSession: movement_enabled = movement_enabled and (session as BattleTacticalSession).can_player_act()
 	if session is BattleCoreCombinationSession and (session as BattleCoreCombinationSession).is_deploying(): movement_enabled = false
 	if movement_enabled: _movement_routes = BattleMovementRouteMap.capture(session, _reachable, retreat_mode)
+	_click_attack_routes = BattleClickAttackRouteMap.capture(session) if movement_enabled and click_attack_preview_enabled and not retreat_mode else BattleClickAttackRouteMap.new()
 	_refresh_path()
 
 func publish_refresh() -> void:
@@ -1721,6 +1730,7 @@ func _gui_input(event: InputEvent) -> void:
 			if forecast_preparation_pending:
 				if pick.cell != hover_cell:
 					hover_cell = pick.cell
+					show_immediate_movement_route(pick.cell)
 					cell_hovered.emit(pick.cell)
 		elif event is InputEventMouseButton and event.pressed:
 			if event.button_index == MOUSE_BUTTON_LEFT:
@@ -1737,6 +1747,7 @@ func _gui_input(event: InputEvent) -> void:
 		var cell := pick.cell
 		if cell != hover_cell:
 			hover_cell = cell
+			show_immediate_movement_route(cell)
 			cell_hovered.emit(cell)
 			if _overlay != null: _overlay.queue_redraw()
 	elif event is InputEventMouseButton:
@@ -1754,6 +1765,7 @@ func _clear_hover() -> void:
 	_set_remains_hover_cell(Vector2i(-1, -1))
 	displayed_unit_hovered.emit(UnitId.NONE)
 	hover_cell = Vector2i(-1, -1)
+	show_immediate_movement_route(hover_cell)
 	cell_hovered.emit(hover_cell)
 	refresh_forecast()
 	if _overlay != null: _overlay.queue_redraw()
@@ -1862,10 +1874,12 @@ func displayed_unit_details(unit_id: int) -> String:
 func _refresh_path() -> void:
 	if execution_pending: return
 	_clear_movement_path_markers()
+	_clear_attack_target()
 	if session is BattleCoreCombinationSession and (session as BattleCoreCombinationSession).is_deploying():
 		_path.clear()
 		return
 	_path.clear()
+	if _apply_click_attack_route(hover_cell): return
 	if move_forecast_pending:
 		_apply_movement_route(hover_cell)
 		return
@@ -1887,7 +1901,8 @@ func show_immediate_movement_route(cell: Vector2i) -> void:
 	move_forecast = null
 	_path.clear()
 	_clear_movement_path_markers()
-	_apply_movement_route(cell)
+	_clear_attack_target()
+	if not _apply_click_attack_route(cell): _apply_movement_route(cell)
 	if _overlay != null: _overlay.queue_redraw()
 
 func _apply_movement_route(cell: Vector2i) -> void:
@@ -1900,6 +1915,8 @@ func _apply_movement_route(cell: Vector2i) -> void:
 
 func invalidate_movement_routes() -> void:
 	_movement_routes = BattleMovementRouteMap.new()
+	_click_attack_routes = BattleClickAttackRouteMap.new()
+	_clear_attack_target()
 	_path.clear()
 	_clear_movement_path_markers()
 	if _overlay != null: _overlay.queue_redraw()
@@ -1908,6 +1925,45 @@ func _clear_movement_path_markers() -> void:
 	_blocked_path.clear()
 	_movement_stop_cell = Vector2i(-1, -1)
 	_movement_requested_cell = Vector2i(-1, -1)
+
+func _apply_click_attack_route(cell: Vector2i) -> bool:
+	if not click_attack_preview_enabled: return false
+	var plan: Dictionary = _click_attack_routes.routes.get(cell, {})
+	if plan.is_empty(): return false
+	_attack_target_id = int(plan.target_id)
+	_attack_target_cell = cell
+	_path.assign(plan.path)
+	# Последняя связь обозначает цель атаки, а не разрешение войти в занятую клетку.
+	if not _path.is_empty(): _path.append(cell)
+	_sync_attack_target_marker()
+	return true
+
+func _clear_attack_target() -> void:
+	_attack_target_id = UnitId.NONE
+	_attack_target_cell = Vector2i(-1, -1)
+	if is_instance_valid(_attack_target_marker): _attack_target_marker.hide()
+
+func _sync_attack_target_marker() -> void:
+	if _attack_target_id == UnitId.NONE:
+		if is_instance_valid(_attack_target_marker): _attack_target_marker.hide()
+		return
+	var target := _presentation_visual(_attack_target_id)
+	var floor_visual: BattleDemoIsoVisual
+	for visual: BattleDemoIsoVisual in _entity_visuals:
+		if visual.grid_anchor == _attack_target_cell and visual.role in [BattleDemoIsoVisual.Role.FLOOR, BattleDemoIsoVisual.Role.PLATFORM]:
+			floor_visual = visual
+			break
+	if target == null or floor_visual == null:
+		if is_instance_valid(_attack_target_marker): _attack_target_marker.hide()
+		return
+	if not is_instance_valid(_attack_target_marker):
+		_attack_target_marker = BattleAttackTargetMarker.new()
+		floor_visual.add_child(_attack_target_marker)
+	elif _attack_target_marker.get_parent() != floor_visual:
+		_attack_target_marker.reparent(floor_visual, false)
+	_attack_target_marker.position = floor_visual.get_visual_offset() + Vector2(0, 0.5)
+	_attack_target_marker.configure(grid_config.tile_size.y / grid_config.tile_size.x, target.vitals_screen_bounds())
+	_attack_target_marker.show()
 
 func _rescale_layout() -> void:
 	if _camera_layout_size != Vector2.ZERO: camera_view.recenter_after_resize(_camera_layout_size * 0.5, size * 0.5)
@@ -2014,6 +2070,7 @@ func _rebuild_visuals(allow_terrain_reuse: bool = false) -> void:
 	_sample_defender_buff(_defender_buff_elapsed)
 	_restore_attack_facings()
 	_sync_host_anchor_visual()
+	_sync_attack_target_marker()
 	_refresh_remains_hover()
 
 func _rebuild_terrain() -> void:
@@ -2574,11 +2631,11 @@ func _draw_overlay() -> void:
 	if _path.size() > 1:
 		var interrupted := _movement_stop_cell != Vector2i(-1, -1)
 		if dotted_movement_path:
-			BattleMovementPathStyle.draw_path(_overlay, path_points, projection_ratio, not interrupted)
+			BattleMovementPathStyle.draw_path(_overlay, path_points, projection_ratio, not interrupted and _attack_target_id == UnitId.NONE)
 		else:
 			_overlay.draw_polyline(path_points, Color("202C31", 0.94), 5.0, true)
 			_overlay.draw_polyline(path_points, Color("D3AD6A", 0.96), 3.0, true)
-			if not interrupted:
+			if not interrupted and _attack_target_id == UnitId.NONE:
 				BattleMovementPathStyle.draw_endpoint_ring(_overlay, path_points[path_points.size() - 1], projection_ratio, Color("ffcb70"))
 	if _movement_stop_cell != Vector2i(-1, -1):
 		var stop_point := _world_cell_center(_movement_stop_cell)
