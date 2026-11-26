@@ -44,9 +44,10 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="Heading" type="Label" parent="Dialog/Content"]
+theme_type_variation = &"HubHeading"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.18, 0.13, 0.09, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 28
 text = "Выберите носителя"
 
 [node name="Warning" type="Label" parent="Dialog/Content"]

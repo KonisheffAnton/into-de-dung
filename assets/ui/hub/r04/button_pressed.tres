@@ -1,18 +1,14 @@
-[gd_resource type="StyleBoxTexture" load_steps=2 format=3]
+[gd_resource type="StyleBox" script_class="HubMetalStyleBox" load_steps=2 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/ui/hub/r04/button-burgundy.png" id="1"]
+[ext_resource type="Script" path="res://scripts/demo/hub_metal_style_box.gd" id="1"]
 
 [resource]
-texture = ExtResource("1")
-texture_margin_left = 17.0
-texture_margin_top = 17.0
-texture_margin_right = 17.0
-texture_margin_bottom = 17.0
+script = ExtResource("1")
 content_margin_left = 13.0
 content_margin_top = 10.0
 content_margin_right = 13.0
 content_margin_bottom = 6.0
-modulate_color = Color(0.74, 0.72, 0.7, 1)
-draw_center = true
-expand_margin_top = -2.0
-expand_margin_bottom = 2.0
+face_color = Color(0.16863, 0.19608, 0.20784, 1)
+rim_color = Color(0.63529, 0.55294, 0.38431, 1)
+edge_color = Color(0.46667, 0.48627, 0.47059, 1)
+pressed = true

@@ -101,7 +101,7 @@ theme_override_styles/pressed = ExtResource("r04_TabPressed")
 text = "⚔  Поход"
 anchor_left = 0
 anchor_right = 0.25
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 24
 
 [node name="TabMercenaries" type="Button" parent="Layout/Tabs"]
 mouse_default_cursor_shape = 2
@@ -122,7 +122,7 @@ theme_override_styles/pressed = ExtResource("r04_TabPressed")
 text = "Наёмники"
 anchor_left = 0.25
 anchor_right = 0.5
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 24
 
 [node name="TabSmith" type="Button" parent="Layout/Tabs"]
 mouse_default_cursor_shape = 2
@@ -143,7 +143,7 @@ theme_override_styles/pressed = ExtResource("r04_TabPressed")
 text = "Кузнец"
 anchor_left = 0.5
 anchor_right = 0.75
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 24
 
 [node name="TabSchools" type="Button" parent="Layout/Tabs"]
 mouse_default_cursor_shape = 2
@@ -158,7 +158,7 @@ custom_minimum_size = Vector2(0, 58)
 size_flags_horizontal = 3
 toggle_mode = true
 button_group = SubResource("HubTabGroup")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 26
 theme_override_colors/font_color = Color(0.86, 0.82, 0.77, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.94, 0.81, 1)
 theme_override_styles/normal = ExtResource("r04_TabNormal")
@@ -186,7 +186,7 @@ theme_override_styles/pressed = ExtResource("r04_TabPressed")
 text = "Колода"
 anchor_left = 0.75
 anchor_right = 1
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 24
 
 [node name="Resources" type="HBoxContainer" parent="Layout"]
 layout_mode = 1
@@ -263,7 +263,8 @@ theme_override_constants/separation = 10
 layout_mode = 2
 
 [node name="PartyTitle" type="Label" parent="Layout/Content/LeftColumn/PartyPanel/PartyContent/PartyHeader"]
-theme_override_font_sizes/font_size = 24
+theme_type_variation = &"HubHeading"
+theme_override_font_sizes/font_size = 28
 theme_override_colors/font_color = Color(0.2, 0.15, 0.11, 1)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -284,11 +285,11 @@ mouse_default_cursor_shape = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.9, 0.78, 1)
 theme_override_styles/normal = ExtResource("r04_ButtonDark")
-theme_override_styles/hover = ExtResource("r04_ButtonDark")
+theme_override_styles/hover = ExtResource("r04_tab_hover")
 text = "Дополнительно"
 tooltip_text = "Прежнее управление: достижения, сброс развития и выброс вещей"
 custom_minimum_size = Vector2(0, 40)
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 20
 
 [node name="CenterSpace" type="Control" parent="Layout/Content"]
 layout_mode = 2
@@ -320,11 +321,12 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
 [node name="PreparationTitle" type="Label" parent="Layout/Content/PreparationPanel/PreparationContent/PreparationScroll/PreparationDetails"]
+theme_type_variation = &"HubHeading"
 autowrap_mode = 3
 theme_override_colors/font_color = Color(0.2, 0.15, 0.11, 1)
 layout_mode = 2
 text = "Подготовка к походу"
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 24
 
 [node name="Route" type="Label" parent="Layout/Content/PreparationPanel/PreparationContent/PreparationScroll/PreparationDetails"]
 theme_override_colors/font_color = Color(0.2, 0.15, 0.11, 1)
@@ -371,13 +373,13 @@ layout_mode = 2
 mouse_default_cursor_shape = 2
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 18
 text = "Выбрать носителя"
 
 [node name="Glow" type="Button" parent="Layout/Content/PreparationPanel/PreparationContent/PreparationScroll/PreparationDetails/HostBlock/Actions"]
 mouse_default_cursor_shape = 2
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 18
 text = "Огонёк"
 
 [node name="Warning" type="Label" parent="Layout/Content/PreparationPanel/PreparationContent/PreparationScroll/PreparationDetails/HostBlock"]
@@ -423,9 +425,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("r04_ButtonDark")
-theme_override_styles/hover = ExtResource("r04_ButtonDark")
+theme_override_styles/hover = ExtResource("r04_tab_hover")
 text = "К колоде"
 
 [node name="StartJourney" type="Button" parent="Layout/Content/PreparationPanel/PreparationContent/PreparationFooter"]
@@ -437,7 +439,7 @@ theme_override_styles/normal = ExtResource("r04_ButtonBurgundy")
 theme_override_styles/hover = ExtResource("r04_ButtonBurgundyHover")
 theme_override_styles/disabled = ExtResource("r04_ButtonDisabled")
 text = "В путь"
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 24
 custom_minimum_size = Vector2(0, 52)
 
 [node name="SectionPages" type="Control" parent="."]

@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=12 format=3]
+[gd_resource type="Theme" load_steps=14 format=3]
 
 [ext_resource type="StyleBox" path="res://assets/ui/hub/r04/panel_parchment.tres" id="panel_parchment"]
 [ext_resource type="StyleBox" path="res://assets/ui/hub/r04/panel_dark.tres" id="panel_dark"]
@@ -12,7 +12,15 @@
 [ext_resource type="StyleBox" path="res://assets/ui/hub/r04/secondary_disabled.tres" id="secondary_disabled"]
 [ext_resource type="StyleBox" path="res://assets/ui/hub/r04/card_focus.tres" id="card_focus"]
 
+[ext_resource type="FontFile" path="res://assets/ui/combat_fonts/combat_letters.ttf" id="body_font"]
+[ext_resource type="Font" path="res://assets/ui/hub/heading_font.tres" id="heading_font"]
+
 [resource]
+default_font = ExtResource("body_font")
+Button/fonts/font = ExtResource("heading_font")
+Button/font_sizes/font_size = 20
+HubHeading/base_type = &"Label"
+HubHeading/fonts/font = ExtResource("heading_font")
 default_font_size = 16
 Label/colors/font_color = Color(0.94, 0.87, 0.74, 1)
 Button/colors/font_color = Color(1, 0.93, 0.79, 1)

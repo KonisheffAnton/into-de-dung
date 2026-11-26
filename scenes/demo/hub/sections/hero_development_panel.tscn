@@ -18,6 +18,7 @@ mouse_filter = 0
 metadata/hub_slot = "development_panel"
 
 [node name="DevelopmentTitle" type="Label" parent="."]
+theme_type_variation = &"HubHeading"
 layout_mode = 1
 anchor_left = 0.04
 anchor_top = 0.035
@@ -25,7 +26,7 @@ anchor_right = 0.96
 anchor_bottom = 0.105
 autowrap_mode = 2
 text = "Герой"
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 24
 metadata/hub_slot = "development_title"
 [node name="DevelopmentProgress" type="Label" parent="."]
 layout_mode = 1

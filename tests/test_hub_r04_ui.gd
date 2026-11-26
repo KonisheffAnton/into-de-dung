@@ -43,6 +43,16 @@ func _run() -> void:
 	disabled_button.position = Vector2(30, 190)
 	disabled_button.size = Vector2(270, 50)
 	surface.add_child(disabled_button)
+	var option := OptionButton.new()
+	option.add_item("Выбор облика")
+	option.position = Vector2(30, 260)
+	option.size = Vector2(270, 40)
+	surface.add_child(option)
+	var toggle := CheckButton.new()
+	toggle.text = "Движение"
+	toggle.position = Vector2(30, 320)
+	toggle.size = Vector2(270, 40)
+	surface.add_child(toggle)
 	var card := (load("res://scenes/demo/hub/sections/deck_type_card.tscn") as PackedScene).instantiate() as HubDeckTypeCard
 	card.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	card.position = Vector2(350, 35)
@@ -100,10 +110,48 @@ func _run() -> void:
 		check((card.get_node("Illustration") as TextureRect).texture != null, "art field available for " + definition.id)
 	var original_theme := load("res://assets/ui/hub/skeleton_theme.tres") as Theme
 	check(original_theme.get_stylebox("normal", "Button") is StyleBoxFlat, "legacy parent theme is unchanged")
+	check(button.get_theme_stylebox("normal") is HubMetalStyleBox, "hub action has texture-free metal surface")
+	check(option.get_theme_stylebox("normal") is HubMetalStyleBox, "option button inherits metal")
+	check(toggle.get_theme_stylebox("normal") is HubMetalStyleBox, "check button inherits metal")
+	check(button.get_theme_font("font").get_font_name().contains("Runic"), "button uses selected runic font")
+	var body_font := surface.get_theme_font("font", "Label")
+	check(body_font.get_font_name().contains("Combat Lettering"), "small body text uses Play-derived lettering")
+	var heading_font := surface.get_theme_font("font", "HubHeading")
+	check(heading_font.get_font_name().contains("Runic"), "headings use selected runic font")
+	for character: String in "Поход Наёмники Кузнец Колода Ёё 0123456789":
+		check(heading_font.has_char(character.unicode_at(0)), "runic covers hub glyph " + character)
+	await _scaled_button_captures(surface, button)
 	viewport.queue_free()
 	await process_frame
 	print("HUB R04 UI RESULTS: %d passed, %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)
+
+func _scaled_button_captures(surface: Control, button: Button) -> void:
+	# Прежние кадры меняли лишь размер layout. Здесь повторяем дробный canvas-scale
+	# полноэкранного режима: база850px по высоте и expand по горизонтали.
+	var logical_size := Vector2i(1511, 850)
+	surface.size = Vector2(logical_size)
+	viewport.size_2d_override = logical_size
+	viewport.size_2d_override_stretch = true
+	for physical_size: Vector2i in [Vector2i(1920, 1080), Vector2i(2560, 1440), Vector2i(3840, 2160)]:
+		viewport.size = physical_size
+		_motion(Vector2(820, 380))
+		button.release_focus()
+		await _settle()
+		var bounds := button.get_global_rect()
+		var normal := await _capture("scaled-%dx%d-normal" % [physical_size.x, physical_size.y])
+		_motion(bounds.get_center())
+		await _settle()
+		check(button.get_draw_mode() == BaseButton.DRAW_HOVER, "scaled native hover %s" % physical_size)
+		await _capture("scaled-%dx%d-hover" % [physical_size.x, physical_size.y])
+		_mouse(bounds.get_center(), true)
+		await _settle()
+		check(button.get_draw_mode() in [BaseButton.DRAW_PRESSED, BaseButton.DRAW_HOVER_PRESSED], "scaled native press %s" % physical_size)
+		await _capture("scaled-%dx%d-pressed" % [physical_size.x, physical_size.y])
+		check(button.get_global_rect() == bounds, "pressed hit area stable %s" % physical_size)
+		if normal != null:
+			check(normal.get_size() == physical_size, "capture has native physical pixels %s" % physical_size)
+		_mouse(bounds.get_center(), false)
 
 func _motion(point: Vector2) -> void:
 	var event := InputEventMouseMotion.new()

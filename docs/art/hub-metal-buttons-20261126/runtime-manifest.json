@@ -1,0 +1,110 @@
+[
+  {
+    "path": "assets/ui/hub/r04/button_disabled.tres",
+    "sha256": "6f761b4f0628c842eb96a9cf089974eec91d0b834e2aacc58a653a1f48673961"
+  },
+  {
+    "path": "assets/ui/hub/r04/button_hover.tres",
+    "sha256": "59aeed27b51f62ee0290edea8bc1611f64b9bcc7332d6b04f753954e51fe8e2b"
+  },
+  {
+    "path": "assets/ui/hub/r04/button_normal.tres",
+    "sha256": "5d63d117bba1889ebcff5ee5ad4e014e8f60a7a9e1c62e1764f8ec7ca1b3a24e"
+  },
+  {
+    "path": "assets/ui/hub/r04/button_pressed.tres",
+    "sha256": "96b021707c1c84b710367aecda412db9eba67c32135b9147a55ab2310f46bcf9"
+  },
+  {
+    "path": "assets/ui/hub/r04/secondary_disabled.tres",
+    "sha256": "41990325630e54d46678eaaee9d827905f474148dab91f488b4a5792d695b86e"
+  },
+  {
+    "path": "assets/ui/hub/r04/secondary_hover.tres",
+    "sha256": "d7f83676eca9ccf851e86a683a267a6501462955100470300802d676e9349673"
+  },
+  {
+    "path": "assets/ui/hub/r04/secondary_normal.tres",
+    "sha256": "c7f3b93fc4440d0946826e08da413edfddcb636865428dda52a99566e50a37f3"
+  },
+  {
+    "path": "assets/ui/hub/r04/secondary_pressed.tres",
+    "sha256": "0305076e7cf2543c9e8f4508dc8b3c932bd6915cfd7e717fcfecfbfcb16aaf06"
+  },
+  {
+    "path": "assets/ui/hub/r04_legacy_theme.tres",
+    "sha256": "8629c386abb110e457717385852f40f5390e69884980452c2bda3bb9cd65da44"
+  },
+  {
+    "path": "assets/ui/hub/r04_theme.tres",
+    "sha256": "0fcd7572ae78eb581608cb8b6418f0b0c7fd7ed373b02dc82a7360a09b6c38c1"
+  },
+  {
+    "path": "scenes/demo/hub/base_page.tscn",
+    "sha256": "9e789acbd9215fe0b8ae72d896bdbe449bf9caba15a4895cdec00f1aaa6824ef"
+  },
+  {
+    "path": "scenes/demo/hub/expedition_dashboard.tscn",
+    "sha256": "207530c6002521412cfd3eb151a010ec27e57830fb2d205aed624982bdb8334a"
+  },
+  {
+    "path": "scenes/demo/hub/host_possession_dialog.tscn",
+    "sha256": "c9b79fba309f1a724cc2bf6d62682fe3d860904e3e26133800c07b9cdad69a30"
+  },
+  {
+    "path": "scenes/demo/hub/party_picker.tscn",
+    "sha256": "591990e973dfb6114493424680a986b299f502076c4bea00ba6b9e0c18d0c9a2"
+  },
+  {
+    "path": "scenes/demo/hub/sections/deck_page.tscn",
+    "sha256": "be2d109a77cd2e96cf53bf6e96306beb0524ba9787cb5a3c42034cf902599d9f"
+  },
+  {
+    "path": "scenes/demo/hub/sections/hero_detail_panel.tscn",
+    "sha256": "268e8036b6291fda51344c97702a5930e3ab752ca615bbb127c92bcdbac44776"
+  },
+  {
+    "path": "scenes/demo/hub/sections/hero_development_panel.tscn",
+    "sha256": "78410accd04c1783d87436dc86a5408c537a00298ceba7605b771f39671fdcac"
+  },
+  {
+    "path": "scenes/demo/hub/sections/item_detail_panel.tscn",
+    "sha256": "2d50f041b20eb56ed20c0775d78e450c900f4376a53b54fea656508dd0b8dc31"
+  },
+  {
+    "path": "scenes/demo/hub/sections/mercenary_hero_stage.tscn",
+    "sha256": "e64f623ec888f15065e1e9a9d24c4219b2f1e200db0e7c4b7aa6c26af82a6bdc"
+  },
+  {
+    "path": "scenes/demo/hub/sections/school_detail_panel.tscn",
+    "sha256": "d45266db10efeae8af98a0958eca5959a5ab56722ab25e873f61223340ee1d48"
+  },
+  {
+    "path": "scenes/demo/hub/sections/school_tree_panel.tscn",
+    "sha256": "51862628be97ba573b1e2c2906c7a924c4a51f17a2a598b7aca87965e93438ea"
+  },
+  {
+    "path": "scenes/demo/hub/sections/schools_list_panel.tscn",
+    "sha256": "3caa072bb720003eaf1d9b06468c83c4788cdc4050b066a88f846369f7a5b0be"
+  },
+  {
+    "path": "scenes/demo/hub/sections/squad_panel.tscn",
+    "sha256": "3d54d0b0b6153d597693a9391ca1c1acd7440d5c1d1366820ceb3ac59923114b"
+  },
+  {
+    "path": "tests/test_hub_dashboard.gd",
+    "sha256": "8c17472c2fd0ad13cbcf56282f3343f9e870d5543b00ab63449daea9bd510570"
+  },
+  {
+    "path": "tests/test_hub_r04_ui.gd",
+    "sha256": "f2931ffe89d49fdaa692b8c354e227fb15ccb9e5d2b3fd56361345720e8f7391"
+  },
+  {
+    "path": "scripts/demo/hub_metal_style_box.gd",
+    "sha256": "736556f63909499742b68cbeac10973989a8025f6c67d6b0dfbc27a3b6322766"
+  },
+  {
+    "path": "assets/ui/hub/heading_font.tres",
+    "sha256": "a860165f741092e2d1e1b1b020fbbbf9ad50bbdc02b3579165906031f28ccbef"
+  }
+]

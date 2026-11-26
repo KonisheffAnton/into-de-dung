@@ -60,10 +60,11 @@ theme_override_constants/separation = 12
 mouse_filter = 0
 
 [node name="Heading" type="Label" parent="Dialog/Content/Content/HeadingRow"]
+theme_type_variation = &"HubHeading"
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Выберите героя"
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 26
 mouse_filter = 2
 
 [node name="CloseButton" type="Button" parent="Dialog/Content/Content/HeadingRow"]

@@ -72,6 +72,16 @@ func _run() -> void:
 		var right := (dashboard.find_child("PreparationPanel", true, false) as Control).get_global_rect()
 		check(left.end.x < right.position.x, "side panels leave diorama visible at %s" % resolution)
 		await _capture("dashboard-%dx%d" % [resolution.x, resolution.y])
+	# Проверяем canvas-scale полноэкранного режима вместе с layout.
+	viewport.size_2d_override = Vector2i(1511, 850)
+	viewport.size_2d_override_stretch = true
+	for physical_size: Vector2i in [Vector2i(1920, 1080), Vector2i(2560, 1440), Vector2i(3840, 2160)]:
+		viewport.size = physical_size
+		await _settle()
+		check(start.get_global_rect().end.y <= 851.0, "scaled launch fits logical canvas %s" % physical_size)
+		await _capture("fullscreen-scale-%dx%d" % [physical_size.x, physical_size.y])
+	viewport.size_2d_override_stretch = false
+	viewport.size_2d_override = Vector2i.ZERO
 	viewport.size = Vector2i(1280, 850)
 	await _settle()
 	for key: String in ["TabMercenaries", "TabSmith", "TabDeck"]:
@@ -83,7 +93,8 @@ func _run() -> void:
 	await _press("TabExpedition")
 	await _press("ManageParty")
 	var base_page := hub._page("BasePage")
-	check(base_page.get_theme_stylebox("normal", "Button") is StyleBoxTexture, "additional hub actions use R04")
+	check(base_page.get_theme_stylebox("normal", "Button") is HubMetalStyleBox, "additional hub actions use matte metal")
+	check((base_page.get_node("PartyHeading") as Label).get_theme_font("font").get_font_name().contains("Runic"), "additional page heading uses runic")
 	check(hub._page("ExpeditionPage").get_theme_stylebox("normal", "Button") is StyleBoxFlat, "dungeon route keeps its original theme")
 	for additional_size: Vector2i in [Vector2i(1024, 720), Vector2i(1280, 850)]:
 		viewport.size = additional_size

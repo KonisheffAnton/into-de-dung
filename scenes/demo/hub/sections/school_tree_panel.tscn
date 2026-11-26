@@ -61,6 +61,7 @@ from_action = &"skill_4"
 to_action = &"skill_5"
 
 [node name="TreeHeading" type="Label" parent="."]
+theme_type_variation = &"HubHeading"
 layout_mode = 1
 anchor_left = 0.03
 anchor_top = 0.02
@@ -69,7 +70,7 @@ anchor_bottom = 0.1
 autowrap_mode = 2
 text = "Развитие"
 mouse_filter = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 24
 [node name="Skill0" type="Button" parent="."]
 toggle_mode = true
 button_group = SubResource("SkillChoiceGroup")

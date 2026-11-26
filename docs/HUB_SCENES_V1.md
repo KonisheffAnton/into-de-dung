@@ -73,6 +73,11 @@ Grid/Flow/VBox и ScrollContainer: состав данных переменны�
 хаба — `assets/ui/hub/r04_theme.tres` и отдельные StyleBox в `r04/`;
 для одного элемента нужен локальный override. Прежняя `skeleton_theme.tres`
 сохранена для остальных оболочек. Presenter тему не меняет.
+Кнопочные `button_*`/`secondary_*` используют `HubMetalStyleBox`: геометрическая
+матовая пластина без растрового масштабирования. Параметры цветов — в StyleBox,
+шрифты — в двух R04 Theme: №12 для Button/HubHeading, Play для обычного текста.
+`heading_font.tres` переиспользует прежний TTF; отдельные размеры остаются в сценах.
+`HubHeading` назначается authored-заголовкам, presenter его не добавляет.
 
 HubSectionPage ищет известные слоты по metadata `hub_slot`, действия — по
 `hub_action`; HubSkeletonCard ищет свои поля по `hub_field`. Сохраняйте значения
@@ -162,7 +167,8 @@ disabled; pressed темнее и на2px ниже, без изменения hi
 Тема назначена поддереву dashboard и его модулям. «Дополнительно» получает
 `r04_legacy_theme.tres` только на BasePage: светлый текст/тёмные панели; кнопка
 DashboardBack получает R04 локально. Общий parent hero_hub, route и battle не
-получают тему. [Ассеты/кадры](art/hub-r04-implementation-20261126/README.md).
+получают тему. [Карточки/рамки](art/hub-r04-implementation-20261126/README.md),
+[металл/шрифты/полноэкранный масштаб](art/hub-metal-buttons-20261126/README.md).
 
 Нативный drag показывает место вставки над карточками и прокручивает список
 у верхнего/нижнего края. Alt+↑/↓ меняет порядок с сохранением фокуса на герое.

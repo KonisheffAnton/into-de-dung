@@ -28,13 +28,14 @@ anchor_bottom = 0.98
 theme_override_styles/panel = ExtResource("r04_Book")
 
 [node name="CatalogTitle" type="Label" parent="CatalogPanel"]
+theme_type_variation = &"HubHeading"
 layout_mode = 1
 anchor_left = 0.03
 anchor_top = 0.025
 anchor_right = 0.69
 anchor_bottom = 0.075
 text = "КНИГА ЗАКЛИНАНИЙ"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 22
 mouse_filter = 2
 vertical_alignment = 1
 metadata/hub_slot = "deck_catalog_title"
@@ -184,7 +185,7 @@ anchor_right = 0.905
 anchor_bottom = 0.89
 text = "−"
 metadata/hub_action = "minus"
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 16
 
 [node name="Plus" type="Button" parent="CatalogPanel"]
 mouse_default_cursor_shape = 2
@@ -195,7 +196,7 @@ anchor_right = 0.965
 anchor_bottom = 0.89
 text = "+"
 metadata/hub_action = "plus"
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 16
 
 [node name="Previous" type="Button" parent="CatalogPanel"]
 mouse_default_cursor_shape = 2
@@ -206,7 +207,7 @@ anchor_right = 0.12
 anchor_bottom = 0.985
 text = "◀"
 metadata/hub_action = "deck_page_prev"
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 16
 
 [node name="PageNumber" type="Label" parent="CatalogPanel"]
 layout_mode = 1
@@ -230,7 +231,7 @@ anchor_right = 0.965
 anchor_bottom = 0.985
 text = "▶"
 metadata/hub_action = "deck_page_next"
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 16
 
 [node name="DetailsPanel" type="Panel" parent="."]
 layout_mode = 1
@@ -242,13 +243,14 @@ theme_override_styles/panel = ExtResource("r04_Deck")
 metadata/hub_slot = "deck_drop_target"
 
 [node name="DeckTitle" type="Label" parent="DetailsPanel"]
+theme_type_variation = &"HubHeading"
 layout_mode = 1
 anchor_left = 0.06
 anchor_top = 0.012
 anchor_right = 0.94
 anchor_bottom = 0.07
 text = "МОЯ КОЛОДА"
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 22
 mouse_filter = 2
 vertical_alignment = 1
 theme_override_colors/font_color = Color(0.96, 0.87, 0.68, 1)
@@ -332,7 +334,7 @@ anchor_right = 0.48
 anchor_bottom = 0.91
 text = "Изменить"
 metadata/hub_action = "edit"
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 16
 
 [node name="Save" type="Button" parent="DetailsPanel"]
 mouse_default_cursor_shape = 2
@@ -343,7 +345,7 @@ anchor_right = 0.96
 anchor_bottom = 0.91
 text = "Сохранить"
 metadata/hub_action = "save"
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 16
 
 [node name="Cancel" type="Button" parent="DetailsPanel"]
 mouse_default_cursor_shape = 2
@@ -354,7 +356,7 @@ anchor_right = 0.48
 anchor_bottom = 0.99
 text = "Отменить"
 metadata/hub_action = "cancel"
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 16
 
 [node name="Close" type="Button" parent="DetailsPanel"]
 mouse_default_cursor_shape = 2
@@ -365,4 +367,4 @@ anchor_right = 0.96
 anchor_bottom = 0.99
 text = "В хаб"
 metadata/hub_action = "close"
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 16

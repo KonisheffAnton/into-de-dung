@@ -1,0 +1,152 @@
+{
+  "base": "e6589ed7f17b3629e7a16d32763a6122a13cd98d",
+  "branch": "main",
+  "reports": {
+    "baseline": {
+      "path": "test_reports\\demo-55c2a52bebdb4e25959346102e05c85d",
+      "checks": {
+        "import": {
+          "elapsed_seconds": 38.08164949994534,
+          "status": "PASS"
+        },
+        "startup": {
+          "elapsed_seconds": 3.9758151000132784,
+          "status": "PASS"
+        },
+        "hub_r04_ui": {
+          "elapsed_seconds": 10.185438200016506,
+          "status": "PASS"
+        }
+      },
+      "assertions": {
+        "hub_r04_ui": {
+          "passed": 52,
+          "failed": 0
+        }
+      }
+    },
+    "main": {
+      "path": "test_reports\\demo-fd27724fef9849d5a976ac77803365f5",
+      "checks": {
+        "import": {
+          "elapsed_seconds": 34.01599059998989,
+          "status": "PASS"
+        },
+        "startup": {
+          "elapsed_seconds": 3.7953554000123404,
+          "status": "PASS"
+        },
+        "hub_r04_ui": {
+          "elapsed_seconds": 9.270128200005274,
+          "status": "PASS"
+        },
+        "hub_approved_ui": {
+          "elapsed_seconds": 22.587163800024427,
+          "status": "PASS"
+        },
+        "hub_scene_authoring": {
+          "elapsed_seconds": 7.031177000026219,
+          "status": "PASS"
+        },
+        "hub_dashboard": {
+          "elapsed_seconds": 15.098914800037164,
+          "status": "PASS"
+        },
+        "hub_sections": {
+          "elapsed_seconds": 12.841386699990835,
+          "status": "PASS"
+        },
+        "hub_deck": {
+          "elapsed_seconds": 56.82728499994846,
+          "status": "PASS"
+        }
+      },
+      "assertions": {
+        "hub_approved_ui": {
+          "passed": 303,
+          "failed": 0
+        },
+        "hub_dashboard": {
+          "passed": 95,
+          "failed": 0
+        },
+        "hub_deck": {
+          "passed": 7117,
+          "failed": 0
+        },
+        "hub_r04_ui": {
+          "passed": 100,
+          "failed": 0
+        },
+        "hub_scene_authoring": {
+          "passed": 307,
+          "failed": 0
+        },
+        "hub_sections": {
+          "passed": 848,
+          "failed": 0
+        }
+      }
+    },
+    "final_typography": {
+      "path": "test_reports\\demo-6edbfc06ef544ac7bf672e37b3c88a60",
+      "checks": {
+        "import": {
+          "elapsed_seconds": 33.45525739999721,
+          "status": "PASS"
+        },
+        "startup": {
+          "elapsed_seconds": 3.882604899990838,
+          "status": "PASS"
+        },
+        "hub_scene_authoring": {
+          "elapsed_seconds": 8.243178499978967,
+          "status": "PASS"
+        },
+        "hub_dashboard": {
+          "elapsed_seconds": 15.053051399998367,
+          "status": "PASS"
+        },
+        "hub_deck": {
+          "elapsed_seconds": 56.96248200000264,
+          "status": "PASS"
+        }
+      },
+      "assertions": {
+        "hub_dashboard": {
+          "passed": 96,
+          "failed": 0
+        },
+        "hub_deck": {
+          "passed": 7117,
+          "failed": 0
+        },
+        "hub_scene_authoring": {
+          "passed": 307,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "review": "APPROVE; see review.md",
+  "runtime_manifest_files": 27,
+  "gpu": "Godot4.7.2 D3D12 Forward Mobile / NVIDIA GeForce RTX3050Laptop",
+  "layout_sizes": [
+    "1024x720",
+    "1280x850",
+    "1920x1080"
+  ],
+  "scaled_physical_sizes": [
+    "1920x1080",
+    "2560x1440",
+    "3840x2160"
+  ],
+  "logical_canvas": "1511x850",
+  "not_run": [
+    "full/core",
+    "manual F5/Editor/DPI"
+  ],
+  "user_art_acceptance": "open",
+  "handoff_archive_sha256": "583acbb92678dc5aee7bda99e393c048af6a6a2a6fa79329317ce912112fd920",
+  "protected_main_menu_sha256": "a64c270256ebf2ea073081200be23028f792f42c3ca98f83a6499c1300a68668"
+}
