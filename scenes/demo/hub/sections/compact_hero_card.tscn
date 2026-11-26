@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="Theme" path="res://assets/ui/hub/skeleton_theme.tres" id="module_theme"]
+[ext_resource type="Theme" path="res://assets/ui/hub/r04_theme.tres" id="module_theme"]
 [ext_resource type="PackedScene" path="res://scenes/demo/hub/sections/skeleton_card.tscn" id="card"]
 [node name="CompactHeroCard" instance=ExtResource("card")]
 theme = ExtResource("module_theme")

@@ -21,7 +21,38 @@ func render_card(key: String, title: String, subtitle: String = "", detail: Stri
 			"detail":
 				if child is Label: (child as Label).text = detail
 			"portrait":
-				if child is TextureRect: (child as TextureRect).texture = portrait
+				if child is HubCardPortrait:
+					if portrait == null: (child as HubCardPortrait).clear_hero()
+				elif child is TextureRect: (child as TextureRect).texture = portrait
+			"attack", "health":
+				if child is Label:
+					(child as Label).text = ""
+					(child as Label).tooltip_text = ""
+
+func render_hero_presentation(profile: HeroHubState, hero: HeroProgression, skin_id: StringName, starting_gear: bool = false) -> void:
+	if profile == null or hero == null:
+		for child: Node in find_children("*", "", true, false):
+			if child is HubCardPortrait:
+				(child as HubCardPortrait).clear_hero()
+			elif child is Label and String(child.get_meta(&"hub_field", "")) in ["attack", "health"]:
+				(child as Label).text = ""
+				(child as Label).tooltip_text = ""
+		return
+	var attack := HubCardStats.attack_base(profile, hero, starting_gear)
+	var skin := CharacterSkinCatalog.resolve_id(hero.class_id, skin_id)
+	for child: Node in find_children("*", "", true, false):
+		match String(child.get_meta(&"hub_field", "")):
+			"attack":
+				if child is Label:
+					(child as Label).text = HubCardStats.number_text(attack)
+					(child as Label).tooltip_text = "Базовый урон до защиты цели"
+			"health":
+				if child is Label:
+					(child as Label).text = HubCardStats.number_text(hero.hp_current)
+					(child as Label).tooltip_text = "Здоровье: %s / %s" % [HubCardStats.number_text(hero.hp_current), HubCardStats.number_text(hero.max_hp())]
+			"portrait":
+				if child is HubCardPortrait:
+					(child as HubCardPortrait).configure_hero(hero.class_id, skin)
 
 static func hero_texture(class_id: StringName, skin_id: StringName = &"") -> Texture2D:
 	if CharacterSkinCatalog.ids(class_id).size() > 0:

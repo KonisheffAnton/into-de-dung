@@ -39,29 +39,38 @@ func render_profile(profile: HeroHubState, skins: Dictionary) -> void:
 		var title := card.get_node("Name") as Label
 		var identity := card.get_node("Identity") as Label
 		var state := card.get_node("State") as Label
-		var portrait := card.get_node("Portrait") as TextureRect
+		var portrait := card.get_node("Portrait") as HubCardPortrait
+		var attack_label := card.get_node("Attack") as Label
+		var health_label := card.get_node("Health") as Label
 		card.drag_context = {"kind": "hub_party", "list_id": get_instance_id(), "hero_id": card.hero_id, "expected": _expected_party.duplicate()}
+		card.sync_cursor()
 		title.text = hero.name if hero != null else "Добавить героя"
 		identity.text = ""
 		state.text = ""
+		attack_label.text = ""
+		health_label.text = ""
 		var flame := card.get_node("HostBadge") as TextureRect
 		flame.visible = false
-		state.offset_left = 10.0
-		portrait.texture = null
 		if hero == null:
+			portrait.clear_hero()
 			card.tooltip_text = "Выбрать героя из своего отряда и резерва"
 			continue
 		var definition := HeroCatalog.class_definition(hero.class_id)
 		identity.text = "%s · ур. %d" % [definition.display_name, hero.level()]
-		portrait.texture = HubSkeletonCard.hero_texture(hero.class_id, StringName(skins.get(hero.class_id, &"")))
+		var skin_id := CharacterSkinCatalog.resolve_id(hero.class_id, StringName(skins.get(hero.class_id, &"")))
+		portrait.configure_hero(hero.class_id, skin_id)
+		var attack := HubCardStats.attack_base(profile, hero)
+		attack_label.text = HubCardStats.number_text(attack)
+		attack_label.tooltip_text = "Базовый урон до защиты цели"
+		health_label.text = HubCardStats.number_text(hero.hp_current)
+		health_label.tooltip_text = "Здоровье: %s / %s" % [HubCardStats.number_text(hero.hp_current), HubCardStats.number_text(hero.max_hp())]
 		var notices: Array[String] = []
 		if int(profile.mage_deck.get("host_hero_id",0)) == hero.id:
 			notices.append("Носитель")
 			flame.visible = true
-			state.offset_left = 29.0
 		if hero.available_points() > 0: notices.append("+%d очк." % hero.available_points())
 		state.text = " · ".join(notices)
-		card.tooltip_text = "%s\n%s\n%s\nКлик: выбрать героя. Перетаскивание или Alt+↑/↓: порядок." % [hero.name, identity.text, state.text]
+		card.tooltip_text = "%s\n%s\n%s\n%s\nКлик: выбрать героя. Перетаскивание или Alt+↑/↓: порядок." % [hero.name, identity.text, state.text, HubCardStats.tooltip_summary(profile, hero)]
 
 func focus_slot(index: int) -> void:
 	if index < 0 or index >= _cards.get_child_count() or not is_visible_in_tree(): return

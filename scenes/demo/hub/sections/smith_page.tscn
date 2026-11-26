@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/demo/hub_section_page.gd" id="1_page_script"]
-[ext_resource type="Theme" path="res://assets/ui/hub/skeleton_theme.tres" id="2_theme"]
+[ext_resource type="Theme" path="res://assets/ui/hub/r04_theme.tres" id="2_theme"]
 [ext_resource type="PackedScene" path="res://scenes/demo/hub/sections/inventory_panel.tscn" id="3_panel"]
 [ext_resource type="PackedScene" path="res://scenes/demo/hub/sections/smith_hero_panel.tscn" id="4_panel"]
 [ext_resource type="PackedScene" path="res://scenes/demo/hub/sections/item_detail_panel.tscn" id="5_panel"]

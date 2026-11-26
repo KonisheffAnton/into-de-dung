@@ -270,7 +270,7 @@ func _test_limits_and_guards() -> void:
 		while hub.deck_draft.count(card.id) < 2: await _press("plus")
 		_button("plus").pressed.emit()
 		check(hub.deck_draft.count(card.id) == 2, "copy limit at two: " + card.id)
-	check(hub.deck_draft.size() == 30 and _button("save").disabled, "15 card types at two copies do not bypass exact ten")
+	check(hub.deck_draft.size() == MageCardCatalog.all().size() * 2 and _button("save").disabled, "all card types at two copies do not bypass exact ten")
 	for resolution: Vector2i in [Vector2i(1024, 720), Vector2i(1280, 850), Vector2i(1920, 1080)]:
 		viewport.size = resolution
 		await _settle()
@@ -517,6 +517,8 @@ func _check_layout(parent: Control, resolution: Vector2i) -> void:
 	for node: Node in parent.get_children():
 		if node is Control and (node as Control).is_visible_in_tree(): controls.append(node as Control)
 	for child: Control in controls:
+		if child.get_meta(&"hub_decoration", false):
+			check(child.mouse_filter == Control.MOUSE_FILTER_IGNORE, "decorative artwork passes input through")
 		# Содержимое списка намеренно выше ScrollContainer и обрезается им при прокрутке.
 		if not parent is ScrollContainer:
 			check(parent.get_global_rect().grow(1).encloses(child.get_global_rect()), "%s fits %s" % [child.name, resolution])
@@ -524,6 +526,8 @@ func _check_layout(parent: Control, resolution: Vector2i) -> void:
 	for index: int in controls.size():
 		for other: int in range(index + 1, controls.size()):
 			if controls[index] is ScrollBar or controls[other] is ScrollBar: continue
+			# Подложка намеренно находится под текстом, но поля данных по-прежнему не пересекаются.
+			if controls[index].get_meta(&"hub_decoration", false) or controls[other].get_meta(&"hub_decoration", false): continue
 			check(not controls[index].get_global_rect().intersects(controls[other].get_global_rect()), "%s/%s separate %s" % [controls[index].name, controls[other].name, resolution])
 
 func _load_hub() -> void:

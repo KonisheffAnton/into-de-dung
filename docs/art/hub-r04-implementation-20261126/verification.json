@@ -1,0 +1,107 @@
+{
+  "base": "d89d0e4eebda253344777333940e833e450e4d60",
+  "final_report": "demo-431c183660284206b28263cd3eaacb43",
+  "import": "PASS",
+  "startup": "PASS",
+  "checks": {
+    "hub_card_presentation": {
+      "passed": 46,
+      "failed": 0,
+      "report": "demo-d2762b1c1cd94579b0bc6d3ada951da0"
+    },
+    "hub_r04_ui": {
+      "passed": 31,
+      "failed": 0,
+      "report": "demo-d2762b1c1cd94579b0bc6d3ada951da0"
+    },
+    "hub_approved_ui": {
+      "passed": 303,
+      "failed": 0,
+      "report": "demo-d2762b1c1cd94579b0bc6d3ada951da0"
+    },
+    "hub_scene_authoring": {
+      "passed": 307,
+      "failed": 0,
+      "report": "demo-431c183660284206b28263cd3eaacb43"
+    },
+    "hub_dashboard": {
+      "passed": 89,
+      "failed": 0,
+      "report": "demo-431c183660284206b28263cd3eaacb43"
+    },
+    "hub_sections": {
+      "passed": 850,
+      "failed": 0,
+      "report": "demo-d2762b1c1cd94579b0bc6d3ada951da0"
+    },
+    "hub_mercenaries": {
+      "passed": 232,
+      "failed": 0,
+      "report": "demo-d2762b1c1cd94579b0bc6d3ada951da0"
+    },
+    "hub_deck": {
+      "passed": 7117,
+      "failed": 0,
+      "report": "demo-431c183660284206b28263cd3eaacb43"
+    },
+    "hub_smith": {
+      "passed": 2140,
+      "failed": 0,
+      "report": "demo-3bddadff25b247b1ac639ab726e37d13"
+    },
+    "hub_development": {
+      "passed": 2609,
+      "failed": 0,
+      "report": "demo-3bddadff25b247b1ac639ab726e37d13"
+    },
+    "hub_party_order": {
+      "passed": 80,
+      "failed": 0,
+      "report": "demo-3bddadff25b247b1ac639ab726e37d13"
+    }
+  },
+  "python_runner_tests": {
+    "passed": 37,
+    "failed": 0
+  },
+  "runtime_files_matching_final_snapshot": 74,
+  "resolutions": [
+    "1024x720",
+    "1280x850",
+    "1920x1080"
+  ],
+  "renderer": "Godot 4.7.2 D3D12 Forward Mobile, NVIDIA GeForce RTX 3050 Laptop GPU",
+  "review": "APPROVE (independent game_reviewer; code review, tests run by lead)",
+  "manual_acceptance": [
+    "F5",
+    "Editor",
+    "DPI",
+    "final user art acceptance"
+  ],
+  "not_run": [
+    "full",
+    "core"
+  ],
+  "prior_handoff_sha256": "662bece0df743716c79e1f5e6e6409a6f24e34c5c3a058976c6a196e8683bb95",
+  "main_menu_sha256": "a64c270256ebf2ea073081200be23028f792f42c3ca98f83a6499c1300a68668",
+  "full_hub_ui_report": "demo-431c183660284206b28263cd3eaacb43",
+  "legacy_scope": "R04 only on BasePage and DashboardBack; shared parent/route/report theme unchanged; legacy layout and scrolling retained",
+  "document_sizes": {
+    "AGENTS.md": {
+      "before_chars_lf": 4565,
+      "after_chars_lf": 4565
+    },
+    "docs/CODEX_HANDOFF.md": {
+      "before_chars_lf": 2443,
+      "after_chars_lf": 2332
+    },
+    "docs/PROJECT_CONTEXT.md": {
+      "before_chars_lf": 3761,
+      "after_chars_lf": 3761
+    },
+    "docs/CODEX_WORKFLOW.md": {
+      "before_chars_lf": 4482,
+      "after_chars_lf": 4482
+    }
+  }
+}

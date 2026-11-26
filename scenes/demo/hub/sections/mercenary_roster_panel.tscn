@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Theme" path="res://assets/ui/hub/skeleton_theme.tres" id="1_theme"]
+[ext_resource type="Theme" path="res://assets/ui/hub/r04_theme.tres" id="1_theme"]
 
 [node name="MercenaryRosterPanel" type="Panel"]
 theme = ExtResource("1_theme")

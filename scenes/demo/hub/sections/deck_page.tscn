@@ -1,44 +1,13 @@
 [gd_scene load_steps=7 format=3]
 
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/panel_parchment.tres" id="r04_Book"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/paper.tres" id="r04_Paper"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/panel_dark.tres" id="r04_Deck"]
 [ext_resource type="Script" path="res://scripts/demo/hub_deck_page.gd" id="1_page"]
-[ext_resource type="Theme" path="res://assets/ui/hub/skeleton_theme.tres" id="2_theme"]
+[ext_resource type="Theme" path="res://assets/ui/hub/r04_theme.tres" id="2_theme"]
 [ext_resource type="PackedScene" path="res://scenes/demo/hub/sections/deck_type_card.tscn" id="3_card"]
 
-[sub_resource type="StyleBoxFlat" id="Book"]
-bg_color = Color(0.87, 0.77, 0.57, 1)
-border_color = Color(0.39, 0.25, 0.17, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="Deck"]
-bg_color = Color(0.10, 0.12, 0.20, 1)
-border_color = Color(0.56, 0.43, 0.24, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="Paper"]
-bg_color = Color(0.94, 0.87, 0.71, 1)
-border_color = Color(0.65, 0.49, 0.29, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
 
 [node name="DeckPage" type="Control"]
 theme = ExtResource("2_theme")
@@ -56,16 +25,16 @@ anchor_left = 0.012
 anchor_top = 0.02
 anchor_right = 0.713
 anchor_bottom = 0.98
-theme_override_styles/panel = SubResource("Book")
+theme_override_styles/panel = ExtResource("r04_Book")
 
 [node name="CatalogTitle" type="Label" parent="CatalogPanel"]
 layout_mode = 1
 anchor_left = 0.03
-anchor_top = 0.008
+anchor_top = 0.025
 anchor_right = 0.69
-anchor_bottom = 0.07
+anchor_bottom = 0.075
 text = "КНИГА ЗАКЛИНАНИЙ"
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 mouse_filter = 2
 vertical_alignment = 1
 metadata/hub_slot = "deck_catalog_title"
@@ -73,9 +42,9 @@ metadata/hub_slot = "deck_catalog_title"
 [node name="CommonTab" type="Label" parent="CatalogPanel"]
 layout_mode = 1
 anchor_left = 0.74
-anchor_top = 0.008
+anchor_top = 0.025
 anchor_right = 0.97
-anchor_bottom = 0.07
+anchor_bottom = 0.075
 text = "Общие"
 theme_override_font_sizes/font_size = 16
 mouse_filter = 2
@@ -89,7 +58,7 @@ anchor_left = 0.02
 anchor_top = 0.08
 anchor_right = 0.98
 anchor_bottom = 0.76
-theme_override_styles/panel = SubResource("Paper")
+theme_override_styles/panel = ExtResource("r04_Paper")
 mouse_filter = 2
 
 [node name="Spine" type="ColorRect" parent="CatalogPanel/Pages"]
@@ -207,6 +176,7 @@ max_lines_visible = 3
 text_overrun_behavior = 3
 
 [node name="Minus" type="Button" parent="CatalogPanel"]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.86
 anchor_top = 0.83
@@ -217,6 +187,7 @@ metadata/hub_action = "minus"
 theme_override_font_sizes/font_size = 13
 
 [node name="Plus" type="Button" parent="CatalogPanel"]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.92
 anchor_top = 0.83
@@ -227,6 +198,7 @@ metadata/hub_action = "plus"
 theme_override_font_sizes/font_size = 13
 
 [node name="Previous" type="Button" parent="CatalogPanel"]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.035
 anchor_top = 0.925
@@ -250,6 +222,7 @@ metadata/hub_slot = "deck_page_number"
 horizontal_alignment = 1
 
 [node name="Next" type="Button" parent="CatalogPanel"]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.88
 anchor_top = 0.925
@@ -265,7 +238,7 @@ anchor_left = 0.73
 anchor_top = 0.02
 anchor_right = 0.988
 anchor_bottom = 0.98
-theme_override_styles/panel = SubResource("Deck")
+theme_override_styles/panel = ExtResource("r04_Deck")
 metadata/hub_slot = "deck_drop_target"
 
 [node name="DeckTitle" type="Label" parent="DetailsPanel"]
@@ -351,6 +324,7 @@ theme_override_colors/font_color = Color(0.96, 0.87, 0.68, 1)
 autowrap_mode = 2
 
 [node name="Edit" type="Button" parent="DetailsPanel"]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.04
 anchor_top = 0.85
@@ -361,6 +335,7 @@ metadata/hub_action = "edit"
 theme_override_font_sizes/font_size = 13
 
 [node name="Save" type="Button" parent="DetailsPanel"]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.52
 anchor_top = 0.85
@@ -371,6 +346,7 @@ metadata/hub_action = "save"
 theme_override_font_sizes/font_size = 13
 
 [node name="Cancel" type="Button" parent="DetailsPanel"]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.04
 anchor_top = 0.93
@@ -381,6 +357,7 @@ metadata/hub_action = "cancel"
 theme_override_font_sizes/font_size = 13
 
 [node name="Close" type="Button" parent="DetailsPanel"]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.52
 anchor_top = 0.93

@@ -1,0 +1,10 @@
+{
+  "request": {
+    "prompt": "Use case: stylized-concept. Asset type: one reusable illustration backdrop for fantasy game trading card artwork windows. Draw a front-facing quiet vaulted dungeon chamber, large worn stone arch framing a dim wall and a few uneven stone slabs at bottom. No characters or creatures, no objects obscuring the center, no skulls, no text, no UI borders. Hand-drawn refined pixel art that matches the attached R04 hub reference. Matte low-saturation charcoal slate, deep blue grey and muted warm brown; very restrained small warm torchlight at far edges. No glossy highlights, lens flare, bloom, 3D render, gradients or neon. Main center quiet dark and unobstructed so separate existing hero sprites and spell symbols can be displayed on top. Landscape roughly 2:1 composition; artwork edge-to-edge, no transparent margins. Do not redraw reference interface. INPUT1 is style reference only.",
+    "referenced_image_paths": [
+      "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/imagegen/R04-oxblood-leather.png"
+    ],
+    "transparent_background": false
+  },
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-1bbdbe3f-7aa9-4cec-8d68-2f63d8d0b86e.png"
+}

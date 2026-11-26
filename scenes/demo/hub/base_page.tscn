@@ -1,8 +1,10 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/demo/hub/deck_base_panel.tscn" id="1"]
+[ext_resource type="Theme" path="res://assets/ui/hub/r04_legacy_theme.tres" id="2_theme"]
 
 [node name="BasePage" type="VBoxContainer"]
+theme = ExtResource("2_theme")
 theme_override_constants/separation = 12
 size_flags_horizontal = 3
 

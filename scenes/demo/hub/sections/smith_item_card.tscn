@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demo/hub/sections/skeleton_card.tscn" id="card"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/item_normal.tres" id="normal"]
+
+[node name="SmithItemCard" instance=ExtResource("card")]
+theme_override_styles/hover = ExtResource("normal")
+
+[node name="Title" parent="." index="1"]
+anchor_top = 0.36
+anchor_bottom = 0.70
+theme_override_font_sizes/font_size = 13
+max_lines_visible = 2
+text_overrun_behavior = 3
+
+[node name="Subtitle" parent="." index="2"]
+anchor_top = 0.73
+anchor_bottom = 0.89
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 0
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Detail" parent="." index="3"]
+anchor_top = 0.075
+anchor_bottom = 0.34
+theme_override_font_sizes/font_size = 24

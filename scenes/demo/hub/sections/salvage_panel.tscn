@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Theme" path="res://assets/ui/hub/skeleton_theme.tres" id="module_theme"]
+[ext_resource type="Theme" path="res://assets/ui/hub/r04_theme.tres" id="module_theme"]
 
 [node name="SalvagePanel" type="Panel"]
 theme = ExtResource("module_theme")

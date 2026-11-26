@@ -95,6 +95,8 @@ class IsolateSelectionTests(unittest.TestCase):
                     "hub_deck": "HUB DECK RESULTS:",
                     "hub_party_order": "HUB PARTY ORDER RESULTS:",
                     "hub_approved_ui": "HUB APPROVED UI RESULTS:",
+                    "hub_card_presentation": "HUB CARD PRESENTATION RESULTS:",
+                    "hub_r04_ui": "HUB R04 UI RESULTS:",
                     "battle_action_descriptors": "BATTLE ACTION DESCRIPTORS RESULTS:",
                     "battle_mage_presenter": "BATTLE MAGE PRESENTER RESULTS:",
                     "battle_hud_authoring": "BATTLE HUD AUTHORING RESULTS:",

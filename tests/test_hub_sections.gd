@@ -53,12 +53,28 @@ func _run() -> void:
 			for node: Node in page.find_children("*", "Control", true, false):
 				var control := node as Control
 				if control.is_visible_in_tree():
-					check(bounds.encloses(control.get_global_rect()), "%s/%s fits %s" % [page.name, control.name, resolution])
+					var visible_rect := control.get_global_rect()
+					var ancestor := control.get_parent()
+					while ancestor != page and ancestor != null:
+						if ancestor is ScrollContainer:
+							var scroll_bounds := (ancestor as Control).get_global_rect()
+							check(visible_rect.position.x >= scroll_bounds.position.x - 1.0 and visible_rect.end.x <= scroll_bounds.end.x + 1.0, "roster field fits scroll width")
+							visible_rect = visible_rect.intersection(scroll_bounds)
+						ancestor = ancestor.get_parent()
+					# Высокая сетка намеренно выходит вниз; проверяем реально видимую часть.
+					check(not visible_rect.has_area() or bounds.encloses(visible_rect), "%s/%s fits %s" % [page.name, control.name, resolution])
 			for child: Node in page.get_children():
 				if child is Control: check(not child is Container and child.get_parent() == page, "authored module remains freely positioned")
 			if page == merc:
 				var grid := merc._slot("mercenary_grid") as GridContainer
 				check(grid != null and grid.get_parent() is ScrollContainer, "roster grid uses its authored scroll container")
+				var scroll := grid.get_parent() as ScrollContainer
+				var last_card := grid.get_child(grid.get_child_count() - 1) as Control
+				scroll.ensure_control_visible(last_card)
+				await _settle()
+				check(scroll.get_global_rect().grow(1).encloses(last_card.get_global_rect()), "last roster card is reachable and fully readable after scrolling")
+				scroll.scroll_vertical = 0
+				await _settle()
 			await _capture("%s-%dx%d" % [page.section_id, resolution.x, resolution.y])
 	viewport.size = Vector2i(1280, 850)
 	await _settle()

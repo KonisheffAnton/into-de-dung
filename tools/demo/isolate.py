@@ -337,7 +337,7 @@ def main():
             invalid = invalid or marker not in output or ", 0 failed" not in output
         if label == "movement_path_style":
             invalid = invalid or "MOVEMENT PATH STYLE:" not in output or ", 0 failed" not in output
-        if label in ("hub_scene_authoring", "hub_dashboard", "hub_sections", "hub_mercenaries", "hub_smith", "hub_development", "hub_deck", "hub_party_order", "hub_approved_ui"):
+        if label in ("hub_scene_authoring", "hub_dashboard", "hub_sections", "hub_mercenaries", "hub_smith", "hub_development", "hub_deck", "hub_party_order", "hub_approved_ui", "hub_card_presentation", "hub_r04_ui"):
             marker = label.replace("_", " ").upper() + " RESULTS:"
             invalid = invalid or marker not in output or ", 0 failed" not in output
         if label == "battle_hud_authoring":
@@ -786,6 +786,11 @@ def main():
         run("character_attributes_v1", ["--script", "tests/test_character_attributes_v1.gd"])
         run("hero_hub", ["--script", "tests/test_hero_hub.gd"])
         run("hub_party_order", ["--script", "tests/test_hub_party_order.gd"])
+        run("hub_card_presentation", ["--script", "tests/test_hub_card_presentation.gd"])
+        r04_args = ["--script", "tests/test_hub_r04_ui.gd"]
+        if args.render_check:
+            r04_args += ["--", "--captures=" + str(out / "hub-r04-screenshots")]
+        run("hub_r04_ui", r04_args, headless=not args.render_check)
         approved_ui_args = ["--script", "tests/test_hub_approved_ui.gd"]
         if args.render_check:
             approved_ui_args += ["--", "--captures=" + str(out / "hub-approved-screenshots")]

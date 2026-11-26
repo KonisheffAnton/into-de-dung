@@ -1,0 +1,92 @@
+{
+  "button-burgundy": {
+    "source_size": [
+      2172,
+      724
+    ],
+    "crop": [
+      69,
+      120,
+      2103,
+      596
+    ],
+    "export_size": [
+      344,
+      80
+    ],
+    "source_sha256": "f553780d0a7458d9e36386be191708bf2b459637d392b68d03aab7d7ba04eb42",
+    "export_sha256": "720951f64cab2b3918159eef727e50b09f5c3cc8723011f873dbf4d5b0f33d5a"
+  },
+  "button-charcoal": {
+    "source_size": [
+      2172,
+      724
+    ],
+    "crop": [
+      50,
+      121,
+      2122,
+      597
+    ],
+    "export_size": [
+      348,
+      80
+    ],
+    "source_sha256": "6fb8495f519513c97fd52c1919a38ee142cecc2f5a2168fa739be3274f66ad5a",
+    "export_sha256": "7f9205d9eef3c317f58e82d9968e29a0be159a122a1cd78daff9ac47d87c43d8"
+  },
+  "panel-parchment": {
+    "source_size": [
+      1254,
+      1254
+    ],
+    "crop": [
+      51,
+      56,
+      1203,
+      1198
+    ],
+    "export_size": [
+      192,
+      190
+    ],
+    "source_sha256": "f03a981ea2b041c4d3e10cafab7d31f5ea15bc3a07c31c50a5da431b0e2f1901",
+    "export_sha256": "a056fc10439eee99bb6c3ff3c8791a9610473a57838a67f24136382d6b2ccce9"
+  },
+  "card-frame": {
+    "source_size": [
+      1060,
+      1484
+    ],
+    "crop": [
+      19,
+      19,
+      1041,
+      1464
+    ],
+    "export_size": [
+      90,
+      127
+    ],
+    "source_sha256": "61503d4cec592a95944725fcfed0a6f97733fd094da7ad81d637a8261b6f43bf",
+    "export_sha256": "6d9d4ae29405f6305690caa638f04aa4718b8a198a604f66de61b902527a3e38"
+  },
+  "art-backdrop": {
+    "source_size": [
+      1774,
+      887
+    ],
+    "crop": [
+      0,
+      0,
+      1774,
+      887
+    ],
+    "export_size": [
+      400,
+      200
+    ],
+    "source_sha256": "0199d0b157ca162d603b64ec90a9dc77fee894f333b03abe41ac3729a707f8bb",
+    "export_sha256": "18215798c1a541f8a0dfcfa1e0e55e8006bd76263d637cf5d0084e74d7d66883"
+  }
+}

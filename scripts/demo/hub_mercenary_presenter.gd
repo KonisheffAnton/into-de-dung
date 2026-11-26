@@ -82,9 +82,11 @@ static func _render_grid(page: HubSectionPage, profile: HeroHubState, roster: Ar
 		grid.move_child(card, index)
 		var definition := HeroCatalog.class_definition(hero.class_id)
 		var membership := "Кандидат" if page._selected_candidate else "В отряде" if profile.party.has(hero.id) else "В резерве"
-		card.render_card(key, hero.name, "%s · %d" % [definition.display_name, hero.level()], membership, HubSkeletonCard.hero_texture(hero.class_id, StringName(page.character_skins.get(hero.class_id, &""))))
+		var skin_id := StringName(page.character_skins.get(hero.class_id, &""))
+		card.render_card(key, hero.name, "%s · ур. %d" % [definition.display_name, hero.level()], membership, HubSkeletonCard.hero_texture(hero.class_id, skin_id))
+		card.render_hero_presentation(profile, hero, skin_id, page._selected_candidate)
 		card.set_pressed_no_signal(hero.id == page._selected_hero_id)
-		card.tooltip_text = "%s · %s · уровень %d\n%s" % [hero.name, definition.display_name, hero.level(), membership]
+		card.tooltip_text = "%s · %s · уровень %d\n%s\n%s" % [hero.name, definition.display_name, hero.level(), membership, HubCardStats.tooltip_summary(profile, hero, page._selected_candidate)]
 	for card: HubSkeletonCard in existing.values():
 		grid.remove_child(card)
 		card.queue_free()

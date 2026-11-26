@@ -93,17 +93,15 @@ func _rebuild_cards() -> void:
 	for hero_id: int in hero_ids:
 		var hero: HeroProgression = _profile.heroes[hero_id] as HeroProgression
 		var card: HubSkeletonCard = HERO_CARD_SCENE.instantiate() as HubSkeletonCard
-		card.custom_minimum_size = Vector2(160.0, 148.0)
+		card.custom_minimum_size = Vector2(160.0, 220.0)
 		var class_definition: HeroClassDefinition = HeroCatalog.class_definition(hero.class_id)
 		var class_display_name: String = class_definition.display_name if class_definition != null else String(hero.class_id)
 		var membership: String = "Текущий герой" if hero_id == current_id else _membership_label(hero_id)
-		card.render_card(str(hero_id), hero.name, "%s · ур. %d" % [class_display_name, hero.level()], membership, HubSkeletonCard.hero_texture(hero.class_id, StringName(_skins.get(hero.class_id, &""))))
+		var skin_id := StringName(_skins.get(hero.class_id, &""))
+		card.render_card(str(hero_id), hero.name, "%s · ур. %d" % [class_display_name, hero.level()], membership, HubSkeletonCard.hero_texture(hero.class_id, skin_id))
+		card.render_hero_presentation(_profile, hero, skin_id)
 		card.set_pressed_no_signal(hero_id == current_id)
-		card.tooltip_text = "%s · %s · ур. %d\n%s" % [hero.name, class_display_name, hero.level(), membership]
-		var title_label: Label = card.get_node("Title") as Label
-		title_label.autowrap_mode = TextServer.AUTOWRAP_OFF
-		title_label.clip_text = true
-		title_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		card.tooltip_text = "%s · %s · ур. %d\n%s\n%s" % [hero.name, class_display_name, hero.level(), membership, HubCardStats.tooltip_summary(_profile, hero)]
 		card.accessibility_name = "%s, %s" % [hero.name, membership]
 		card.selected.connect(_on_card_selected.bind(hero_id))
 		_hero_grid.add_child(card)

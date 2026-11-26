@@ -83,6 +83,12 @@ func _run() -> void:
 	await _press("TabExpedition")
 	await _press("ManageParty")
 	var base_page := hub._page("BasePage")
+	check(base_page.get_theme_stylebox("normal", "Button") is StyleBoxTexture, "additional hub actions use R04")
+	check(hub._page("ExpeditionPage").get_theme_stylebox("normal", "Button") is StyleBoxFlat, "dungeon route keeps its original theme")
+	for additional_size: Vector2i in [Vector2i(1024, 720), Vector2i(1280, 850)]:
+		viewport.size = additional_size
+		await _settle()
+		await _capture("additional-%dx%d" % [additional_size.x, additional_size.y])
 	check(base_page.is_visible_in_tree() and not dashboard.is_visible_in_tree(), "management opens existing page")
 	var base_id := base_page.get_instance_id()
 	await _press("deck_edit")

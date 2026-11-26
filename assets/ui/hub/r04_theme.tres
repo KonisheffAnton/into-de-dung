@@ -1,0 +1,38 @@
+[gd_resource type="Theme" load_steps=12 format=3]
+
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/panel_parchment.tres" id="panel_parchment"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/panel_dark.tres" id="panel_dark"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/button_normal.tres" id="button_normal"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/button_hover.tres" id="button_hover"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/button_pressed.tres" id="button_pressed"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/button_disabled.tres" id="button_disabled"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/secondary_normal.tres" id="secondary_normal"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/secondary_hover.tres" id="secondary_hover"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/secondary_pressed.tres" id="secondary_pressed"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/secondary_disabled.tres" id="secondary_disabled"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/card_focus.tres" id="card_focus"]
+
+[resource]
+default_font_size = 16
+Label/colors/font_color = Color(0.17, 0.12, 0.09, 1)
+Button/colors/font_color = Color(1, 0.93, 0.79, 1)
+Button/colors/font_hover_color = Color(1, 0.97, 0.88, 1)
+Button/colors/font_pressed_color = Color(0.95, 0.87, 0.72, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.93, 0.79, 1)
+Button/colors/font_disabled_color = Color(0.64, 0.60, 0.54, 1)
+Button/constants/outline_size = 1
+Button/colors/font_outline_color = Color(0.12, 0.08, 0.07, 0.8)
+Button/styles/focus = ExtResource("card_focus")
+Panel/styles/panel = ExtResource("panel_parchment")
+PanelContainer/styles/panel = ExtResource("panel_parchment")
+Button/styles/normal = ExtResource("button_normal")
+Button/styles/hover = ExtResource("button_hover")
+Button/styles/pressed = ExtResource("button_pressed")
+Button/styles/disabled = ExtResource("button_disabled")
+Button/styles/hover_pressed = ExtResource("button_pressed")
+HubSecondary/base_type = &"Button"
+HubSecondary/styles/normal = ExtResource("secondary_normal")
+HubSecondary/styles/hover = ExtResource("secondary_hover")
+HubSecondary/styles/pressed = ExtResource("secondary_pressed")
+HubSecondary/styles/disabled = ExtResource("secondary_disabled")
+HubSecondary/styles/hover_pressed = ExtResource("secondary_pressed")

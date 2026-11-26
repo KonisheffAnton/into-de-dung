@@ -1,0 +1,13 @@
+{
+  "id": "button-charcoal",
+  "request": {
+    "prompt": "Use case: ui-mockup. Draw ONE standalone production UI texture for a Godot fantasy pixel-art hub. INPUT1 is only the R04 oxblood-leather STYLE reference. This is an isolated UI ASSET, not a screen/mockup/contact sheet. Orthographic flat front view, crisp pixel-art edges, subtle visible matte leather grain, restrained weathered brass fittings, NO glossy highlights, NO white shine, NO bloom, NO bevel gradients, NO drop shadow outside the asset. Completely transparent outside the silhouette. Absolutely no text, letters, icons, logo or watermark. Keep straight repetitive border strips suitable for nine-slice stretching, equal simple corner sizes, large quiet center, modest ornament. Center the item with small even transparent padding. One wide HORIZONTAL SECONDARY BUTTON, about4:1 aspect (suggested content512x128). Charcoal leather face with subdued oxblood stitching, dark iron outer rim, four small dull brass corner studs. Match reference button construction and same proportions as primary; nearly uniform charcoal center for cream runtime text. Square-ish clipped corners. Matte native button normal/up state, bottom lip subtly deeper, no external shadow. Entire center opaque charcoal. NO labels. Only one button.",
+    "referenced_image_paths": [
+      "D:/Games/into-de-dung/docs/art/hub-user-reference-ten-pairs-20261125/imagegen/R04-oxblood-leather.png"
+    ],
+    "transparent_background": true
+  },
+  "source": "D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-404a62af-68cc-4ba3-aed1-6c7e06990543.png",
+  "file": "source/button-charcoal.png",
+  "output_hint": "Generated images are saved to D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458 as D:\\Codex\\home\\generated_images\\01a20706-1f80-7ce2-90d7-0fe6642ee458\\exec-404a62af-68cc-4ba3-aed1-6c7e06990543.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

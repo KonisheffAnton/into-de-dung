@@ -1,5 +1,15 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=23 format=3]
 
+[ext_resource type="Theme" path="res://assets/ui/hub/r04_theme.tres" id="r04_theme"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/secondary_hover.tres" id="r04_tab_hover"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/panel_parchment.tres" id="r04_PanelParchment"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/panel_dark.tres" id="r04_PanelDark"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/secondary_normal.tres" id="r04_TabNormal"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/button_pressed.tres" id="r04_TabPressed"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/secondary_normal.tres" id="r04_ButtonDark"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/button_normal.tres" id="r04_ButtonBurgundy"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/button_hover.tres" id="r04_ButtonBurgundyHover"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/button_disabled.tres" id="r04_ButtonDisabled"]
 [ext_resource type="Texture2D" path="res://assets/ui/hub/fortress_plain.png" id="2_background"]
 
 [ext_resource type="Script" path="res://scripts/demo/expedition_dashboard.gd" id="1_script"]
@@ -18,133 +28,13 @@
 resource_local_to_scene = true
 allow_unpress = false
 
-[sub_resource type="StyleBoxFlat" id="PanelParchment"]
-bg_color = Color(0.91, 0.82, 0.66, 0.97)
-border_color = Color(0.56, 0.39, 0.23, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-content_margin_left = 14.0
-content_margin_top = 12.0
-content_margin_right = 14.0
-content_margin_bottom = 12.0
 
-[sub_resource type="StyleBoxFlat" id="PanelDark"]
-bg_color = Color(0.15, 0.16, 0.2, 0.98)
-border_color = Color(0.66, 0.47, 0.25, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-content_margin_left = 14.0
-content_margin_top = 12.0
-content_margin_right = 14.0
-content_margin_bottom = 12.0
 
-[sub_resource type="StyleBoxFlat" id="TabNormal"]
-bg_color = Color(0.15, 0.16, 0.2, 0.98)
-border_color = Color(0.45, 0.33, 0.23, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-content_margin_left = 10.0
-content_margin_top = 8.0
-content_margin_right = 10.0
-content_margin_bottom = 8.0
 
-[sub_resource type="StyleBoxFlat" id="TabPressed"]
-bg_color = Color(0.44, 0.11, 0.15, 1)
-border_color = Color(0.82, 0.64, 0.3, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-content_margin_left = 10.0
-content_margin_top = 8.0
-content_margin_right = 10.0
-content_margin_bottom = 8.0
 
-[sub_resource type="StyleBoxFlat" id="ButtonDark"]
-bg_color = Color(0.22, 0.19, 0.19, 1)
-border_color = Color(0.6, 0.44, 0.26, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-content_margin_left = 10.0
-content_margin_top = 8.0
-content_margin_right = 10.0
-content_margin_bottom = 8.0
 
-[sub_resource type="StyleBoxFlat" id="ButtonBurgundy"]
-bg_color = Color(0.56, 0.12, 0.15, 1)
-border_color = Color(0.82, 0.64, 0.3, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-content_margin_left = 12.0
-content_margin_top = 11.0
-content_margin_right = 12.0
-content_margin_bottom = 11.0
 
-[sub_resource type="StyleBoxFlat" id="ButtonBurgundyHover"]
-bg_color = Color(0.66, 0.16, 0.19, 1)
-border_color = Color(0.92, 0.76, 0.4, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-content_margin_left = 12.0
-content_margin_top = 11.0
-content_margin_right = 12.0
-content_margin_bottom = 11.0
 
-[sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
-bg_color = Color(0.31, 0.27, 0.29, 1)
-border_color = Color(0.46, 0.39, 0.32, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-content_margin_left = 12.0
-content_margin_top = 11.0
-content_margin_right = 12.0
-content_margin_bottom = 11.0
 
 [sub_resource type="AtlasTexture" id="LandscapePreview"]
 atlas = ExtResource("2_background")
@@ -152,6 +42,7 @@ region = Rect2(0, 0, 720, 400)
 filter_clip = true
 
 [node name="ExpeditionDashboard" type="Control"]
+theme = ExtResource("r04_theme")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -192,6 +83,7 @@ offset_bottom = 58.0
 mouse_filter = 2
 
 [node name="TabExpedition" type="Button" parent="Layout/Tabs"]
+mouse_default_cursor_shape = 2
 metadata/hub_tab = &"expedition"
 layout_mode = 1
 anchor_bottom = 1.0
@@ -203,15 +95,16 @@ toggle_mode = true
 button_group = SubResource("HubTabGroup")
 theme_override_colors/font_color = Color(0.86, 0.82, 0.77, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.94, 0.81, 1)
-theme_override_styles/normal = SubResource("TabNormal")
-theme_override_styles/hover = SubResource("TabNormal")
-theme_override_styles/pressed = SubResource("TabPressed")
+theme_override_styles/normal = ExtResource("r04_TabNormal")
+theme_override_styles/hover = ExtResource("r04_tab_hover")
+theme_override_styles/pressed = ExtResource("r04_TabPressed")
 text = "⚔  Поход"
 anchor_left = 0
 anchor_right = 0.25
 theme_override_font_sizes/font_size = 20
 
 [node name="TabMercenaries" type="Button" parent="Layout/Tabs"]
+mouse_default_cursor_shape = 2
 metadata/hub_tab = &"mercenaries"
 layout_mode = 1
 anchor_bottom = 1.0
@@ -223,15 +116,16 @@ toggle_mode = true
 button_group = SubResource("HubTabGroup")
 theme_override_colors/font_color = Color(0.86, 0.82, 0.77, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.94, 0.81, 1)
-theme_override_styles/normal = SubResource("TabNormal")
-theme_override_styles/hover = SubResource("TabNormal")
-theme_override_styles/pressed = SubResource("TabPressed")
+theme_override_styles/normal = ExtResource("r04_TabNormal")
+theme_override_styles/hover = ExtResource("r04_tab_hover")
+theme_override_styles/pressed = ExtResource("r04_TabPressed")
 text = "Наёмники"
 anchor_left = 0.25
 anchor_right = 0.5
 theme_override_font_sizes/font_size = 20
 
 [node name="TabSmith" type="Button" parent="Layout/Tabs"]
+mouse_default_cursor_shape = 2
 metadata/hub_tab = &"smith"
 layout_mode = 1
 anchor_bottom = 1.0
@@ -243,15 +137,16 @@ toggle_mode = true
 button_group = SubResource("HubTabGroup")
 theme_override_colors/font_color = Color(0.86, 0.82, 0.77, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.94, 0.81, 1)
-theme_override_styles/normal = SubResource("TabNormal")
-theme_override_styles/hover = SubResource("TabNormal")
-theme_override_styles/pressed = SubResource("TabPressed")
+theme_override_styles/normal = ExtResource("r04_TabNormal")
+theme_override_styles/hover = ExtResource("r04_tab_hover")
+theme_override_styles/pressed = ExtResource("r04_TabPressed")
 text = "Кузнец"
 anchor_left = 0.5
 anchor_right = 0.75
 theme_override_font_sizes/font_size = 20
 
 [node name="TabSchools" type="Button" parent="Layout/Tabs"]
+mouse_default_cursor_shape = 2
 metadata/hub_tab = &"schools"
 layout_mode = 1
 anchor_left = 0.6
@@ -266,13 +161,14 @@ button_group = SubResource("HubTabGroup")
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(0.86, 0.82, 0.77, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.94, 0.81, 1)
-theme_override_styles/normal = SubResource("TabNormal")
-theme_override_styles/hover = SubResource("TabNormal")
-theme_override_styles/pressed = SubResource("TabPressed")
+theme_override_styles/normal = ExtResource("r04_TabNormal")
+theme_override_styles/hover = ExtResource("r04_tab_hover")
+theme_override_styles/pressed = ExtResource("r04_TabPressed")
 text = "Школы"
 visible = false
 
 [node name="TabDeck" type="Button" parent="Layout/Tabs"]
+mouse_default_cursor_shape = 2
 metadata/hub_tab = &"deck"
 layout_mode = 1
 anchor_bottom = 1.0
@@ -284,9 +180,9 @@ toggle_mode = true
 button_group = SubResource("HubTabGroup")
 theme_override_colors/font_color = Color(0.86, 0.82, 0.77, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.94, 0.81, 1)
-theme_override_styles/normal = SubResource("TabNormal")
-theme_override_styles/hover = SubResource("TabNormal")
-theme_override_styles/pressed = SubResource("TabPressed")
+theme_override_styles/normal = ExtResource("r04_TabNormal")
+theme_override_styles/hover = ExtResource("r04_tab_hover")
+theme_override_styles/pressed = ExtResource("r04_TabPressed")
 text = "Колода"
 anchor_left = 0.75
 anchor_right = 1
@@ -357,7 +253,7 @@ size_flags_horizontal = 0
 [node name="PartyPanel" type="PanelContainer" parent="Layout/Content/LeftColumn"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/panel = SubResource("PanelParchment")
+theme_override_styles/panel = ExtResource("r04_PanelParchment")
 
 [node name="PartyContent" type="VBoxContainer" parent="Layout/Content/LeftColumn/PartyPanel"]
 layout_mode = 2
@@ -384,10 +280,11 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="ManageParty" type="Button" parent="Layout/Content/LeftColumn/PartyPanel/PartyContent"]
+mouse_default_cursor_shape = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.9, 0.78, 1)
-theme_override_styles/normal = SubResource("ButtonDark")
-theme_override_styles/hover = SubResource("ButtonDark")
+theme_override_styles/normal = ExtResource("r04_ButtonDark")
+theme_override_styles/hover = ExtResource("r04_ButtonDark")
 text = "Дополнительно"
 tooltip_text = "Прежнее управление: достижения, сброс развития и выброс вещей"
 custom_minimum_size = Vector2(0, 40)
@@ -404,7 +301,7 @@ layout_mode = 1
 
 [node name="PreparationPanel" type="PanelContainer" parent="Layout/Content"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("PanelParchment")
+theme_override_styles/panel = ExtResource("r04_PanelParchment")
 custom_minimum_size = Vector2(276, 0)
 size_flags_horizontal = 0
 
@@ -471,12 +368,14 @@ theme_override_font_sizes/font_size = 14
 layout_mode = 2
 
 [node name="Choose" type="Button" parent="Layout/Content/PreparationPanel/PreparationContent/PreparationScroll/PreparationDetails/HostBlock/Actions"]
+mouse_default_cursor_shape = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 14
 text = "Выбрать носителя"
 
 [node name="Glow" type="Button" parent="Layout/Content/PreparationPanel/PreparationContent/PreparationScroll/PreparationDetails/HostBlock/Actions"]
+mouse_default_cursor_shape = 2
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "Огонёк"
@@ -519,22 +418,24 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 40)
 
 [node name="FixIssue" type="Button" parent="Layout/Content/PreparationPanel/PreparationContent/PreparationFooter/FixSpace"]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("ButtonDark")
-theme_override_styles/hover = SubResource("ButtonDark")
+theme_override_styles/normal = ExtResource("r04_ButtonDark")
+theme_override_styles/hover = ExtResource("r04_ButtonDark")
 text = "К колоде"
 
 [node name="StartJourney" type="Button" parent="Layout/Content/PreparationPanel/PreparationContent/PreparationFooter"]
+mouse_default_cursor_shape = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.94, 0.81, 1)
 theme_override_colors/font_disabled_color = Color(0.75, 0.7, 0.64, 1)
-theme_override_styles/normal = SubResource("ButtonBurgundy")
-theme_override_styles/hover = SubResource("ButtonBurgundyHover")
-theme_override_styles/disabled = SubResource("ButtonDisabled")
+theme_override_styles/normal = ExtResource("r04_ButtonBurgundy")
+theme_override_styles/hover = ExtResource("r04_ButtonBurgundyHover")
+theme_override_styles/disabled = ExtResource("r04_ButtonDisabled")
 text = "В путь"
 theme_override_font_sizes/font_size = 20
 custom_minimum_size = Vector2(0, 52)

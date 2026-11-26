@@ -1,12 +1,13 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
-[ext_resource type="Theme" path="res://assets/ui/hub/skeleton_theme.tres" id="module_theme"]
+[ext_resource type="Theme" path="res://assets/ui/hub/r04_theme.tres" id="module_theme"]
 
-[ext_resource type="PackedScene" path="res://scenes/demo/hub/sections/skeleton_card.tscn" id="card"]
+[ext_resource type="PackedScene" path="res://scenes/demo/hub/sections/smith_item_card.tscn" id="card"]
 [ext_resource type="Script" path="res://scripts/demo/hub_smith_inventory_drop.gd" id="drop"]
 [ext_resource type="Script" path="res://scripts/demo/hub_smith_item_card.gd" id="item"]
 [ext_resource type="Script" path="res://scripts/demo/hub_smith_type_filter.gd" id="type_filter"]
 [ext_resource type="Script" path="res://scripts/demo/hub_smith_fit_filter.gd" id="fit_filter"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/item_normal.tres" id="r04_item_normal"]
 [node name="InventoryPanel" type="Panel"]
 theme = ExtResource("module_theme")
 layout_mode = 3
@@ -49,6 +50,7 @@ text = "Подходит"
 metadata/hub_slot = "smith_fit_filter"
 [node name="Item0" parent="." instance=ExtResource("card")]
 script = ExtResource("item")
+theme_override_styles/hover = ExtResource("r04_item_normal")
 layout_mode = 1
 anchor_left = 0.02
 anchor_top = 0.23
@@ -62,6 +64,7 @@ custom_minimum_size = Vector2(0, 0)
 metadata/hub_slot = "item_0"
 [node name="Item1" parent="." instance=ExtResource("card")]
 script = ExtResource("item")
+theme_override_styles/hover = ExtResource("r04_item_normal")
 layout_mode = 1
 anchor_left = 0.52
 anchor_top = 0.23
@@ -75,6 +78,7 @@ custom_minimum_size = Vector2(0, 0)
 metadata/hub_slot = "item_1"
 [node name="Item2" parent="." instance=ExtResource("card")]
 script = ExtResource("item")
+theme_override_styles/hover = ExtResource("r04_item_normal")
 layout_mode = 1
 anchor_left = 0.02
 anchor_top = 0.45
@@ -88,6 +92,7 @@ custom_minimum_size = Vector2(0, 0)
 metadata/hub_slot = "item_2"
 [node name="Item3" parent="." instance=ExtResource("card")]
 script = ExtResource("item")
+theme_override_styles/hover = ExtResource("r04_item_normal")
 layout_mode = 1
 anchor_left = 0.52
 anchor_top = 0.45
@@ -101,6 +106,7 @@ custom_minimum_size = Vector2(0, 0)
 metadata/hub_slot = "item_3"
 [node name="Item4" parent="." instance=ExtResource("card")]
 script = ExtResource("item")
+theme_override_styles/hover = ExtResource("r04_item_normal")
 layout_mode = 1
 anchor_left = 0.02
 anchor_top = 0.67
@@ -114,6 +120,7 @@ custom_minimum_size = Vector2(0, 0)
 metadata/hub_slot = "item_4"
 [node name="Item5" parent="." instance=ExtResource("card")]
 script = ExtResource("item")
+theme_override_styles/hover = ExtResource("r04_item_normal")
 layout_mode = 1
 anchor_left = 0.52
 anchor_top = 0.67

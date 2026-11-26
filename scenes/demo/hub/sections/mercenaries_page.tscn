@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/demo/hub_section_page.gd" id="1_page_script"]
-[ext_resource type="Theme" path="res://assets/ui/hub/skeleton_theme.tres" id="2_theme"]
+[ext_resource type="Theme" path="res://assets/ui/hub/r04_theme.tres" id="2_theme"]
 [ext_resource type="PackedScene" path="res://scenes/demo/hub/sections/hero_development_panel.tscn" id="4_development"]
 [ext_resource type="PackedScene" path="res://scenes/demo/hub/sections/mercenary_roster_panel.tscn" id="5_roster"]
 [ext_resource type="PackedScene" path="res://scenes/demo/hub/sections/mercenary_hero_stage.tscn" id="6_hero_stage"]

@@ -1,58 +1,17 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="Theme" path="res://assets/ui/hub/skeleton_theme.tres" id="module_theme"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/item_normal.tres" id="r04_CardNormal"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/item_hover.tres" id="r04_CardHover"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/item_pressed.tres" id="r04_CardPressed"]
+[ext_resource type="Theme" path="res://assets/ui/hub/r04_theme.tres" id="module_theme"]
 
 [ext_resource type="Script" path="res://scripts/demo/hub_skeleton_card.gd" id="1_card_script"]
 
-[sub_resource type="StyleBoxFlat" id="CardNormal"]
-bg_color = Color(0.91, 0.82, 0.66, 0.98)
-border_color = Color(0.56, 0.39, 0.23, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
 
-[sub_resource type="StyleBoxFlat" id="CardHover"]
-bg_color = Color(0.96, 0.87, 0.7, 1)
-border_color = Color(0.72, 0.49, 0.25, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
 
-[sub_resource type="StyleBoxFlat" id="CardPressed"]
-bg_color = Color(0.83, 0.71, 0.55, 1)
-border_color = Color(0.56, 0.39, 0.23, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
 
 [node name="HubSkeletonCard" type="Button"]
+mouse_default_cursor_shape = 2
 theme = ExtResource("module_theme")
 custom_minimum_size = Vector2(120, 148)
 layout_mode = 3
@@ -65,10 +24,10 @@ script = ExtResource("1_card_script")
 theme_override_colors/font_color = Color(0.2, 0.15, 0.11, 1)
 theme_override_colors/font_hover_color = Color(0.2, 0.15, 0.11, 1)
 theme_override_colors/font_pressed_color = Color(0.2, 0.15, 0.11, 1)
-theme_override_styles/normal = SubResource("CardNormal")
-theme_override_styles/hover = SubResource("CardHover")
-theme_override_styles/pressed = SubResource("CardPressed")
-theme_override_styles/disabled = SubResource("CardNormal")
+theme_override_styles/normal = ExtResource("r04_CardNormal")
+theme_override_styles/hover = ExtResource("r04_CardHover")
+theme_override_styles/pressed = ExtResource("r04_CardPressed")
+theme_override_styles/disabled = ExtResource("r04_CardNormal")
 metadata/hub_slot = ""
 
 [node name="Portrait" type="TextureRect" parent="."]

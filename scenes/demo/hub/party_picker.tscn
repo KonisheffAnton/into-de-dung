@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/demo/hub_party_picker.gd" id="1"]
-[ext_resource type="Theme" path="res://assets/ui/hub/skeleton_theme.tres" id="2"]
+[ext_resource type="Theme" path="res://assets/ui/hub/r04_theme.tres" id="2"]
 
 [node name="HubPartyPicker" type="Control"]
 visible = false

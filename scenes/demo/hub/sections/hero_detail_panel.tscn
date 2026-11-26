@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Theme" path="res://assets/ui/hub/skeleton_theme.tres" id="1_theme"]
+[ext_resource type="Theme" path="res://assets/ui/hub/r04_theme.tres" id="1_theme"]
 
 [node name="HeroDetailPanel" type="Panel"]
 theme = ExtResource("1_theme")
@@ -15,7 +15,7 @@ mouse_filter = 2
 [node name="Information" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchor_left = 0.05
-anchor_top = 0.015
+anchor_top = 0.03
 anchor_right = 0.95
 anchor_bottom = 1.0
 offset_bottom = -148.0

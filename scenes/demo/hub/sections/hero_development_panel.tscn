@@ -1,22 +1,12 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="Theme" path="res://assets/ui/hub/skeleton_theme.tres" id="module_theme"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/panel_parchment.tres" id="r04_OpaquePanel"]
+[ext_resource type="Theme" path="res://assets/ui/hub/r04_theme.tres" id="module_theme"]
 
-[sub_resource type="StyleBoxFlat" id="OpaquePanel"]
-bg_color = Color(0.91, 0.82, 0.66, 1)
-border_color = Color(0.56, 0.39, 0.23, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
 
 [node name="HeroDevelopmentPanel" type="Panel"]
 theme = ExtResource("module_theme")
-theme_override_styles/panel = SubResource("OpaquePanel")
+theme_override_styles/panel = ExtResource("r04_OpaquePanel")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -69,6 +59,7 @@ text = "Мощь  10 → 10  (+0)"
 theme_override_font_sizes/font_size = 14
 metadata/hub_slot = "development_value_0"
 [node name="Minus0" type="Button" parent="."]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.335
 anchor_top = 0.265
@@ -77,6 +68,7 @@ anchor_bottom = 0.355
 text = "−"
 metadata/hub_action = "development_minus_0"
 [node name="Plus0" type="Button" parent="."]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.43
 anchor_top = 0.265
@@ -96,6 +88,7 @@ text = "Ловкость  10 → 10  (+0)"
 theme_override_font_sizes/font_size = 14
 metadata/hub_slot = "development_value_1"
 [node name="Minus1" type="Button" parent="."]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.335
 anchor_top = 0.375
@@ -104,6 +97,7 @@ anchor_bottom = 0.465
 text = "−"
 metadata/hub_action = "development_minus_1"
 [node name="Plus1" type="Button" parent="."]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.43
 anchor_top = 0.375
@@ -123,6 +117,7 @@ text = "Выносливость  10 → 10  (+0)"
 theme_override_font_sizes/font_size = 14
 metadata/hub_slot = "development_value_2"
 [node name="Minus2" type="Button" parent="."]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.335
 anchor_top = 0.485
@@ -131,6 +126,7 @@ anchor_bottom = 0.575
 text = "−"
 metadata/hub_action = "development_minus_2"
 [node name="Plus2" type="Button" parent="."]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.43
 anchor_top = 0.485
@@ -150,6 +146,7 @@ text = "Интеллект  10 → 10  (+0)"
 theme_override_font_sizes/font_size = 14
 metadata/hub_slot = "development_value_3"
 [node name="Minus3" type="Button" parent="."]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.335
 anchor_top = 0.595
@@ -158,6 +155,7 @@ anchor_bottom = 0.685
 text = "−"
 metadata/hub_action = "development_minus_3"
 [node name="Plus3" type="Button" parent="."]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.43
 anchor_top = 0.595
@@ -177,6 +175,7 @@ text = "Мастерство  10 → 10  (+0)"
 theme_override_font_sizes/font_size = 14
 metadata/hub_slot = "development_value_4"
 [node name="Minus4" type="Button" parent="."]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.335
 anchor_top = 0.705
@@ -185,6 +184,7 @@ anchor_bottom = 0.795
 text = "−"
 metadata/hub_action = "development_minus_4"
 [node name="Plus4" type="Button" parent="."]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.43
 anchor_top = 0.705
@@ -205,6 +205,7 @@ theme_override_font_sizes/font_size = 14
 metadata/hub_slot = "development_preview"
 
 [node name="DevelopmentApply" type="Button" parent="."]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.04
 anchor_top = 0.9
@@ -213,6 +214,7 @@ anchor_bottom = 0.98
 text = "Подтвердить"
 metadata/hub_action = "development_apply"
 [node name="DevelopmentCancel" type="Button" parent="."]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.36
 anchor_top = 0.9
@@ -221,6 +223,7 @@ anchor_bottom = 0.98
 text = "Сбросить черновик"
 metadata/hub_action = "development_cancel"
 [node name="DevelopmentClose" type="Button" parent="."]
+mouse_default_cursor_shape = 2
 layout_mode = 1
 anchor_left = 0.68
 anchor_top = 0.9

@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/demo/hero_hub_screen.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/demo/hub/base_page.tscn" id="2"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/demo/hub/post_battle_page.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/demo/hub/storage_error_page.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/demo/hub/expedition_dashboard.tscn" id="6"]
+[ext_resource type="Theme" path="res://assets/ui/hub/r04_theme.tres" id="7_back_theme"]
 
 [sub_resource type="StyleBoxFlat" id="Panel"]
 content_margin_left = 20.0
@@ -44,6 +45,8 @@ theme_override_constants/separation = 8
 layout_mode = 2
 
 [node name="DashboardBack" type="Button" parent="Panel/Column/Header"]
+theme = ExtResource("7_back_theme")
+mouse_default_cursor_shape = 2
 visible = false
 layout_mode = 2
 text = "К походу"

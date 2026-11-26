@@ -1,0 +1,372 @@
+[
+  {
+    "path": "assets/ui/hub/r04/art-backdrop.png",
+    "sha256": "18215798c1a541f8a0dfcfa1e0e55e8006bd76263d637cf5d0084e74d7d66883",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/art_well.tres",
+    "sha256": "591d6a312c1f10197da4872d122d750430f2894adfde0b74638c3d2cd27df469",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/button-burgundy.png",
+    "sha256": "720951f64cab2b3918159eef727e50b09f5c3cc8723011f873dbf4d5b0f33d5a",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/button-charcoal.png",
+    "sha256": "7f9205d9eef3c317f58e82d9968e29a0be159a122a1cd78daff9ac47d87c43d8",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/button_disabled.tres",
+    "sha256": "b4e4c283c05009a66299d098afbaf7c862df7f07f0648698ce04f4909d16eab1",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/button_hover.tres",
+    "sha256": "98a815f2fb8c946fa2699b91bb80e82781d8bcd253534f312758745ba977a140",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/button_normal.tres",
+    "sha256": "96fb87b8ea331a653be99cb17fd64a2682b0acaa378ae6dcc82e3f8533e7f6d0",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/button_pressed.tres",
+    "sha256": "fde77de6f2e248d62e3e1ea38342d230f82822eb00240b6276ef8ee9818e790c",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/card-frame.png",
+    "sha256": "6d9d4ae29405f6305690caa638f04aa4718b8a198a604f66de61b902527a3e38",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/card_focus.tres",
+    "sha256": "b91b4315538d4dc4472df704a2e3e0bac143f8c59a3465b918f14c01d5f3de1a",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/card_normal.tres",
+    "sha256": "21a4724b95d6ba9426e53ee7ce12281e469c45cc94d6e01e9ac8295c8bee61d1",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/card_selected.tres",
+    "sha256": "6995d66afd6982b2ee055e6a85e819089c988e430ba2040972a1c4cd84d99cdd",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/drag_hover.tres",
+    "sha256": "ba1567faf74e6665a3e6509c4b994d04894d7198619d4dc489cd4d288534c602",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/item_hover.tres",
+    "sha256": "53e505887af98778a6c37489f7bf98e60235459f0eb1a06b3bf3d4b8498100fa",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/item_normal.tres",
+    "sha256": "874b111f32e3622447df5e6099870ab362f59a3c428e8a364c10f36733c1ebaf",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/item_pressed.tres",
+    "sha256": "bde2fcde8b3fbdc23691149e1c82542778ba2d211687738764d6e949ad02d08c",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/mana.tres",
+    "sha256": "839b87ea7edcf8db95a71e311de08586227e86b1c8d3844b68047d15fd2a8f41",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/panel-parchment.png",
+    "sha256": "a056fc10439eee99bb6c3ff3c8791a9610473a57838a67f24136382d6b2ccce9",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/panel_dark.tres",
+    "sha256": "80ee04659be82284b25be5a67d7a5b97aad526f4442aca13c02843a4802a139b",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/panel_parchment.tres",
+    "sha256": "e4e7431bfe7bce8eca12b6decdc03bc7970a39fb5c202df002e90087a11e7e40",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/paper.tres",
+    "sha256": "e17f807e64752f5f1dd85e7528866d53e1f3a33f8d7e18fd7d8528dab332d98e",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/secondary_disabled.tres",
+    "sha256": "6b16528f7c3eaa3f371375d603b71534eaee6bcc7004ea6238b7cfb2c4667eeb",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/secondary_hover.tres",
+    "sha256": "dc7233c664bb80e2916f54b2468f3d1c6f179e2dfe722a08af0839a6b49f947c",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/secondary_normal.tres",
+    "sha256": "72d98e7fd437881f8331a78c1be83c55016ea10044cd2d9210510268793fa979",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/secondary_pressed.tres",
+    "sha256": "f7827392de72b1826831b302c866720aed01341f4090d77ea8dfea5f00ddd8fa",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/stat_attack.tres",
+    "sha256": "06b0dd7a77b065c5c20a3264fed03e9208433a646877fd3a24c2ec08a253ba6d",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04/stat_health.tres",
+    "sha256": "e1e313a938538ee37ce4227f89afe971522e7ca0990e6d3b273efccd8f883b88",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04_legacy_theme.tres",
+    "sha256": "9ff83ed0757a3fddec9878adf56e396c2aca313fe1f9182ec15b3dc2354a9eb6",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "assets/ui/hub/r04_theme.tres",
+    "sha256": "d931741dcf7d1c61d23e29ea08f40952a3fda9e30f594a420ab54207e2dab642",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hero_hub.tscn",
+    "sha256": "a114396f96393e4b6e32b85fe0be019a0d21e936f40b3674f2f689eb6070cfa6",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/base_page.tscn",
+    "sha256": "a42aaa1ff1931fec1ef5ce3e2d3c8b304d0646149ce25a2d02a07c61b746560c",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/expedition_dashboard.tscn",
+    "sha256": "491fbbb8bb217c968cb8d30d61507fb40b1597b3126c527d64585f34c09cb2f0",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/host_possession_dialog.tscn",
+    "sha256": "33640d1ddf1e70a800e63a7dee1dbde0385aa89c32f61ac1856d34004b2827b6",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/party_picker.tscn",
+    "sha256": "02ce1f4f8c53408f4c76af5dfb17ce5b4ed6af6e1f4a96351852f3807c0fd2e1",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/candidates_panel.tscn",
+    "sha256": "1e17e4855672f01b2561a30592e8756807a90f37ee66c86ae5b69db2ce63fd5a",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/compact_hero_card.tscn",
+    "sha256": "99faee2b2bc7b7fedc4bce9653a1b332d490968721b2b51151abc032afe1e84d",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/deck_list_entry.tscn",
+    "sha256": "b7c57ee96fd63048e512d38b6ec351c06b0948f5d85e0f9fd93f8f283906d003",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/deck_page.tscn",
+    "sha256": "72672c8bdbe56c1a1ae5d7ed81c1d95fbcbcb3dd667ce8ab33cc142b604e06c9",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/deck_type_card.tscn",
+    "sha256": "238f6c38dea2918e776b1992486926c45760a7117a45035bfe44c0f10ced0556",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/hero_detail_panel.tscn",
+    "sha256": "2d8cbfb2f231040d172b59498fe95481933ba319f6438d4ea449134c49393aa4",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/hero_development_panel.tscn",
+    "sha256": "48893d6a9aac3998630645fabbba354518a171b165f413283ab28a8506244097",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/inventory_panel.tscn",
+    "sha256": "e8eb91b7b729c009cc2ba1cca45e339eb90e9ed02565ff9beb21a1d5f6da9f07",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/item_detail_panel.tscn",
+    "sha256": "892d9897eb7b7c63966f07f6d9038a089dd07d8c777461f64569ace4bf0afc86",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/materials_panel.tscn",
+    "sha256": "faae87eea59c481730b90285c0b7b1c1183a8d92ce8705414e2983336f9e8376",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/mercenaries_page.tscn",
+    "sha256": "c68782d701963cf9a7d50a8c15f2500fcf3e0191fec2e58623e47c6edff48e3c",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/mercenary_hero_stage.tscn",
+    "sha256": "0489e25031f9a317c7a49f05259f09d3ebfd0c24d0b005728ce6390ed684e4af",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/mercenary_roster_panel.tscn",
+    "sha256": "865f38807fe05f8906d4175a27537aef4ea97e70ae9771310ee6e79a66867b38",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/roster_hero_card.tscn",
+    "sha256": "8b83a4a5ed0ca71927f79526ffe77b3511b8f11b80dac98d90206c05481f8766",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/salvage_panel.tscn",
+    "sha256": "d68dfc39de0f3130f6b4a9a1fd52239110115ba2142ace6c074e8b74ce1f4d7a",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/skeleton_card.tscn",
+    "sha256": "753182ceaba7f4556a4959de1cc4d886af3d2481e7d3a8ca5b102f6ef484c44a",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/smith_hero_panel.tscn",
+    "sha256": "c390bf7a625962400d7ea23c76eb9836cdae1952be076378207e2b1b84ca0a49",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/smith_item_card.tscn",
+    "sha256": "641c00bd156f1ad793670ad1b0570ddfbc20dd949cf4cddd05727862dfec50cf",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/smith_page.tscn",
+    "sha256": "3199133bfc82d91821860909410619ae044a24300cd10187179de62c6d5841dc",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/sections/squad_panel.tscn",
+    "sha256": "823b31e23e2852e8ea4196abe26a63cb5de8907561a92cf0939e6e4c8d5843bf",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scenes/demo/hub/squad_card.tscn",
+    "sha256": "ce635f79bfbbd7d240c1028e5d515ecd5c87d051d79d4d4ecb7efcaadfab7286",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scripts/demo/hub_card_portrait.gd",
+    "sha256": "d1e0f297f2f33940f23f70ea018f9fc6b420c589c093642709c320a11fd521f7",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scripts/demo/hub_card_stats.gd",
+    "sha256": "5a29281fb315173416f8a9d429490e26408764eb82b9838c1939cb863096b6e5",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scripts/demo/hub_deck_type_card.gd",
+    "sha256": "c3988a938dc82bd6db4bda8a275c277ceaeca93bdc183bf77f968914255086e4",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scripts/demo/hub_hero_development.gd",
+    "sha256": "fba831ee76079a8fc6fd96ecaba47a26a8c904522323690161dceed2a3de85aa",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scripts/demo/hub_mercenary_presenter.gd",
+    "sha256": "345501baf3e3f771a33a6e52a4198828659a0e20e56bda74f43bdff4668563bb",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scripts/demo/hub_party_picker.gd",
+    "sha256": "a4f3581dd3f381cf2ea20c15e18a5d7ef9ee78c127324f56f7944706e55da2a1",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scripts/demo/hub_skeleton_card.gd",
+    "sha256": "1135a7d387b9850245a8f6b6e5104f1a4a3af50af6b55568fa259d156b1be1e0",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scripts/demo/hub_smith_item_card.gd",
+    "sha256": "7431b280fd98095c96ae4a40a88503cf386be3fb8d9fc3fd0bcf138e25720825",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scripts/demo/hub_smith_slot.gd",
+    "sha256": "67947a85a4d8fb60e3e85d239e1e6ba9b197677fe138d1aee40cea8e4a5513cd",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scripts/demo/hub_squad_card.gd",
+    "sha256": "6e9c136649bb3d352d1aac9c00846234e7fb2d3f55e5581d156e9a999ddd5a2b",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "scripts/demo/hub_squad_list.gd",
+    "sha256": "e6da1855796b22d4f724af3f2477b8dc18917c33fc538dd55c74e17eae5d30ec",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "tests/test_hub_card_presentation.gd",
+    "sha256": "4c2c87dad4f0085061c46ccdfaae68aa0e0bb1d263e346596fd9d92354f0d242",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "tests/test_hub_dashboard.gd",
+    "sha256": "5692df39f8192f7f2e3f39e179cf4c7d326735d7d34d266f0f7be8c90a8706b6",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "tests/test_hub_deck.gd",
+    "sha256": "824a81a90ed23ec627f7bed7643eae12f459468167c0b3a47b0a4f009eb2b23a",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "tests/test_hub_r04_ui.gd",
+    "sha256": "0cee192ee10bc41acd7efc7051ca6396bcf8d3c3216ed6f6aabe3c0d56aa7321",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "tests/test_hub_scene_authoring.gd",
+    "sha256": "c04ca30bf2b1d0d2deda4f76b6122d8ac156c1859d0e354977053f253d29cac0",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "tests/test_hub_sections.gd",
+    "sha256": "aa94852e7dd91501266fb9a49e4e95544e0d4e0cf61c5abba8d2b78b41b74f48",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "tools/demo/isolate.py",
+    "sha256": "a151182848be1793a403c965d21ba8913a4138845476812574b96ebded5a0d76",
+    "matches_final_test_snapshot": true
+  },
+  {
+    "path": "tools/demo/test_isolate.py",
+    "sha256": "b58abeba69475d3eeccd250fb0503e451a1bfc299be65587af417b620780c836",
+    "matches_final_test_snapshot": true
+  }
+]

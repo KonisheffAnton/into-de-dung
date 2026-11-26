@@ -155,19 +155,7 @@ func _attack_base_label(hero: HeroProgression) -> String:
 	return "Огненная база" if hero.class_id == &"mage" else "База осн. атаки"
 
 func _attack_base(profile: HeroHubState, hero: HeroProgression) -> float:
-	var class_definition := HeroCatalog.class_definition(hero.class_id)
-	var weapon: Dictionary = profile.equipped(hero.id, "weapon")
-	var weapon_value := 0.0 if weapon.is_empty() else _weapon_damage(String(weapon.get("definition", "")), class_definition.weapon_damage)
-	return (3.0 + weapon_value) * CharacterAttributeRules.power_multiplier(float(hero.attributes()[0]))
-
-func _weapon_damage(key: String, fallback: int) -> float:
-	var definition := HeroGearCatalog.definition(key)
-	if definition == null: return float(fallback)
-	if String(definition.id) == "weapon:mage": return float(fallback)
-	for effect: ItemEffect in definition.effects:
-		if effect is StatModifierEffect and (effect as StatModifierEffect).stat_type == StatTypes.StatType.WEAPON_DAMAGE:
-			return (effect as StatModifierEffect).value
-	return 0.0
+	return HubCardStats.attack_base(profile, hero)
 
 func _internal_action_ready(page: HubSectionPage, action: String) -> bool:
 	if not page.is_visible_in_tree(): return false
