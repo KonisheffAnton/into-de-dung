@@ -1,11 +1,12 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Theme" path="res://assets/ui/hub/r04_theme.tres" id="r04_theme"]
 [ext_resource type="StyleBox" path="res://assets/ui/hub/r04/secondary_hover.tres" id="r04_tab_hover"]
 [ext_resource type="StyleBox" path="res://assets/ui/hub/r04/panel_parchment.tres" id="r04_PanelParchment"]
 [ext_resource type="StyleBox" path="res://assets/ui/hub/r04/panel_dark.tres" id="r04_PanelDark"]
 [ext_resource type="StyleBox" path="res://assets/ui/hub/r04/secondary_normal.tres" id="r04_TabNormal"]
-[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/button_pressed.tres" id="r04_TabPressed"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/tab_selected.tres" id="r04_TabSelected"]
+[ext_resource type="StyleBox" path="res://assets/ui/hub/r04/tab_selected_hover.tres" id="r04_TabSelectedHover"]
 [ext_resource type="StyleBox" path="res://assets/ui/hub/r04/secondary_normal.tres" id="r04_ButtonDark"]
 [ext_resource type="StyleBox" path="res://assets/ui/hub/r04/button_normal.tres" id="r04_ButtonBurgundy"]
 [ext_resource type="StyleBox" path="res://assets/ui/hub/r04/button_hover.tres" id="r04_ButtonBurgundyHover"]
@@ -97,8 +98,9 @@ theme_override_colors/font_color = Color(0.86, 0.82, 0.77, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.94, 0.81, 1)
 theme_override_styles/normal = ExtResource("r04_TabNormal")
 theme_override_styles/hover = ExtResource("r04_tab_hover")
-theme_override_styles/pressed = ExtResource("r04_TabPressed")
-text = "⚔  Поход"
+theme_override_styles/pressed = ExtResource("r04_TabSelected")
+theme_override_styles/hover_pressed = ExtResource("r04_TabSelectedHover")
+text = "Поход"
 anchor_left = 0
 anchor_right = 0.25
 theme_override_font_sizes/font_size = 24
@@ -118,7 +120,8 @@ theme_override_colors/font_color = Color(0.86, 0.82, 0.77, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.94, 0.81, 1)
 theme_override_styles/normal = ExtResource("r04_TabNormal")
 theme_override_styles/hover = ExtResource("r04_tab_hover")
-theme_override_styles/pressed = ExtResource("r04_TabPressed")
+theme_override_styles/pressed = ExtResource("r04_TabSelected")
+theme_override_styles/hover_pressed = ExtResource("r04_TabSelectedHover")
 text = "Наёмники"
 anchor_left = 0.25
 anchor_right = 0.5
@@ -139,7 +142,8 @@ theme_override_colors/font_color = Color(0.86, 0.82, 0.77, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.94, 0.81, 1)
 theme_override_styles/normal = ExtResource("r04_TabNormal")
 theme_override_styles/hover = ExtResource("r04_tab_hover")
-theme_override_styles/pressed = ExtResource("r04_TabPressed")
+theme_override_styles/pressed = ExtResource("r04_TabSelected")
+theme_override_styles/hover_pressed = ExtResource("r04_TabSelectedHover")
 text = "Кузнец"
 anchor_left = 0.5
 anchor_right = 0.75
@@ -163,7 +167,8 @@ theme_override_colors/font_color = Color(0.86, 0.82, 0.77, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.94, 0.81, 1)
 theme_override_styles/normal = ExtResource("r04_TabNormal")
 theme_override_styles/hover = ExtResource("r04_tab_hover")
-theme_override_styles/pressed = ExtResource("r04_TabPressed")
+theme_override_styles/pressed = ExtResource("r04_TabSelected")
+theme_override_styles/hover_pressed = ExtResource("r04_TabSelectedHover")
 text = "Школы"
 visible = false
 
@@ -182,7 +187,8 @@ theme_override_colors/font_color = Color(0.86, 0.82, 0.77, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.94, 0.81, 1)
 theme_override_styles/normal = ExtResource("r04_TabNormal")
 theme_override_styles/hover = ExtResource("r04_tab_hover")
-theme_override_styles/pressed = ExtResource("r04_TabPressed")
+theme_override_styles/pressed = ExtResource("r04_TabSelected")
+theme_override_styles/hover_pressed = ExtResource("r04_TabSelectedHover")
 text = "Колода"
 anchor_left = 0.75
 anchor_right = 1

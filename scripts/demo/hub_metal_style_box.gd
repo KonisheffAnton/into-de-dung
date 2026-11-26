@@ -42,6 +42,11 @@ extends StyleBox
 		rivets = value
 		emit_changed()
 
+@export_range(0.0, 1.0, 0.05) var heat_amount: float = 0.0:
+	set(value):
+		heat_amount = clampf(value, 0.0, 1.0)
+		emit_changed()
+
 const CUT: float = 6.0
 const MAX_HAMMER_MARKS: int = 96
 
@@ -73,6 +78,8 @@ func _draw(to_canvas_item: RID, rect: Rect2) -> void:
 	_add_polygon(to_canvas_item, face_polygon, face_color)
 	if not _draw_surface_texture(to_canvas_item, face_polygon, face):
 		_draw_forging(to_canvas_item, face)
+	if heat_amount > 0.0:
+		_draw_heat(to_canvas_item, face)
 	_draw_bevels(to_canvas_item, face)
 	if rivets and bounds.size.x >= 90.0 and bounds.size.y >= 36.0:
 		_draw_rivets(to_canvas_item, plate, face)
@@ -112,6 +119,48 @@ func _draw_surface_texture(target: RID, face_polygon: PackedVector2Array, face: 
 				var tint := Color(face_color.r * 2.0, face_color.g * 2.0, face_color.b * 2.0, face_color.a)
 				RenderingServer.canvas_item_add_polygon(target, clipped, PackedColorArray([tint]), uvs, surface_texture.get_rid())
 	return true
+
+func _draw_heat(target: RID, face: Rect2) -> void:
+	# Жар остаётся внутри пластины: тёмная окалина под текстом и горячая кромка,
+	# без внешнего ореола. Все точки привязаны к face, поэтому нажатие сдвигает и жар.
+	var depth: float = minf(13.0, minf(face.size.x * 0.2, face.size.y * 0.42))
+	if depth < 1.0:
+		return
+	var distances: Array[float] = [0.0, depth * 0.14, depth * 0.48, depth]
+	var colors: Array[Color] = [
+		Color(1.0, 0.48, 0.12, 0.78), Color(0.87, 0.22, 0.035, 0.38),
+		Color(0.6, 0.105, 0.02, 0.14), Color(0.6, 0.105, 0.02, 0.0),
+	]
+	for band: int in range(distances.size() - 1):
+		var outer: PackedVector2Array = _heat_contour(_inset(face, distances[band], 0.0))
+		var inner: PackedVector2Array = _heat_contour(_inset(face, distances[band + 1], 0.0))
+		for index: int in range(outer.size()):
+			var next: int = (index + 1) % outer.size()
+			var points := PackedVector2Array([outer[index], outer[next], inner[next], inner[index]])
+			var shades := PackedColorArray([
+				_heat_color(colors[band], outer[index], face),
+				_heat_color(colors[band], outer[next], face),
+				_heat_color(colors[band + 1], inner[next], face),
+				_heat_color(colors[band + 1], inner[index], face),
+			])
+			RenderingServer.canvas_item_add_polygon(target, points, shades)
+
+func _heat_contour(rect: Rect2) -> PackedVector2Array:
+	var corners: PackedVector2Array = _chamfered(rect, _cut_for(rect))
+	var points := PackedVector2Array()
+	for index: int in range(corners.size()):
+		# Четыре участка на длинной стороне дают неровный жар, без мелкого шума.
+		var steps: int = 4 if index == 0 or index == 4 else 1
+		for step: int in range(steps):
+			points.append(corners[index].lerp(corners[(index + 1) % corners.size()], float(step) / float(steps)))
+	return points
+
+func _heat_color(color: Color, point: Vector2, face: Rect2) -> Color:
+	var x: float = clampf((point.x - face.position.x) / face.size.x, 0.0, 1.0)
+	var y: float = clampf((point.y - face.position.y) / face.size.y, 0.0, 1.0)
+	var variation: float = 0.74 + 0.16 * sin(x * TAU + 0.65) + 0.1 * cos(x * PI * 3.0 - 0.4)
+	color.a *= heat_amount * variation * (0.9 + y * 0.1)
+	return color
 
 func _draw_bevels(target: RID, face: Rect2) -> void:
 	var cut: float = _cut_for(face)

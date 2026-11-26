@@ -1,0 +1,49 @@
+{
+  "base": "34009b7f02e0a221475356413166fc9102d83ace",
+  "report": "test_reports/demo-a241b02cf4924ba4b1330c243bf722e2",
+  "checks": {
+    "import": {
+      "elapsed_seconds": 34.37452440004563,
+      "status": "PASS"
+    },
+    "startup": {
+      "elapsed_seconds": 3.9739707999979146,
+      "status": "PASS"
+    },
+    "hub_r04_ui": {
+      "elapsed_seconds": 9.664346700010356,
+      "status": "PASS"
+    },
+    "hub_dashboard": {
+      "elapsed_seconds": 15.777449699991848,
+      "status": "PASS"
+    }
+  },
+  "counts": {
+    "hub_r04_ui": {
+      "passed": 100,
+      "failed": 0
+    },
+    "hub_dashboard": {
+      "passed": 103,
+      "failed": 0
+    }
+  },
+  "earlier_report": "test_reports/demo-20807c06863044f8a325595ec1523f1c",
+  "earlier_failure": "One new hover assertion ran after a hide/show refresh without new pointer motion; fixed test sends native outside/inside motion and checks DRAW_HOVER_PRESSED. Runtime unchanged.",
+  "visual_review": [
+    "1080p hub and selected/unselected tabs",
+    "1440p and 4K canvas scale",
+    "4K native crop",
+    "1024px narrow hub",
+    "mercenaries/smith/deck selection",
+    "selected hover"
+  ],
+  "protected_diff": "PASS",
+  "prior_handoff_raw_sha256": "04cd3c7a6179e4826bfb5768f69a8fd63505e123c1f66f20d82ea4f56a857299",
+  "limits": [
+    "full/core not rerun",
+    "manual F5/Editor/DPI not run",
+    "user art acceptance open"
+  ]
+}

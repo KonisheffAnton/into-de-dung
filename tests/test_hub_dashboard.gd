@@ -91,6 +91,28 @@ func _run() -> void:
 		await _capture(key)
 	await _press("TabMercenaries")
 	await _press("TabExpedition")
+	var expedition_tab := dashboard.find_child("TabExpedition", true, false) as Button
+	var mercenaries_tab := dashboard.find_child("TabMercenaries", true, false) as Button
+	var selected_style := load("res://assets/ui/hub/r04/tab_selected.tres") as HubMetalStyleBox
+	var selected_hover_style := load("res://assets/ui/hub/r04/tab_selected_hover.tres") as HubMetalStyleBox
+	var normal_style := expedition_tab.get_theme_stylebox("normal") as HubMetalStyleBox
+	check(expedition_tab.text == "Поход", "expedition label has no sword after switch")
+	check(expedition_tab.button_pressed and not mercenaries_tab.button_pressed, "switch leaves exactly expedition selected")
+	check(expedition_tab.get_theme_stylebox("pressed") == selected_style, "selected expedition uses hot metal style")
+	check(normal_style != null and normal_style.heat_amount == 0.0 and not normal_style.pressed, "unselected style remains cold")
+	hub._render()
+	check(expedition_tab.text == "Поход" and expedition_tab.button_pressed, "render preserves expedition label and selection")
+	# Render скрывает и снова показывает dashboard: hover проверяем новым движением после refresh.
+	var hover_motion := InputEventMouseMotion.new()
+	hover_motion.position = Vector2(5.0, 5.0)
+	viewport.push_input(hover_motion, true)
+	await _settle()
+	hover_motion = InputEventMouseMotion.new()
+	hover_motion.position = expedition_tab.get_global_rect().get_center()
+	viewport.push_input(hover_motion, true)
+	await _settle()
+	check(expedition_tab.is_hovered() and expedition_tab.get_draw_mode() == BaseButton.DRAW_HOVER_PRESSED and expedition_tab.get_theme_stylebox("hover_pressed") == selected_hover_style, "hover keeps selected hot style")
+	await _capture("selected-hover")
 	await _press("ManageParty")
 	var base_page := hub._page("BasePage")
 	check(base_page.get_theme_stylebox("normal", "Button") is HubMetalStyleBox, "additional hub actions use matte metal")

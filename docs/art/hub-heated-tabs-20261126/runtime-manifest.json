@@ -1,0 +1,27 @@
+[
+  {
+    "path": "scripts/demo/hub_metal_style_box.gd",
+    "sha256": "ace73c54dcb35a62782ae3648e66b915294e66a85ae3815cce8d8067239ddcde",
+    "matches_tested_copy": true
+  },
+  {
+    "path": "scenes/demo/hub/expedition_dashboard.tscn",
+    "sha256": "f0fe5b1d95bff452ca09436e1bf3ebd808ac1779d9eabca43cca376959b1bfda",
+    "matches_tested_copy": true
+  },
+  {
+    "path": "assets/ui/hub/r04/tab_selected.tres",
+    "sha256": "6f1f3458803a62d5fbf0279af87c8de9ab30e4290521f0d6820332a6c1b0bf62",
+    "matches_tested_copy": true
+  },
+  {
+    "path": "assets/ui/hub/r04/tab_selected_hover.tres",
+    "sha256": "334e0f3fd93fbb695de8e4680b340552c0e2f81a95e16133c169dbbe23732a72",
+    "matches_tested_copy": true
+  },
+  {
+    "path": "tests/test_hub_dashboard.gd",
+    "sha256": "356762f7c19049f7b7cc6d9fbd6b4f365da2128b863d21e300bd3c81ccb44dc9",
+    "matches_tested_copy": true
+  }
+]
