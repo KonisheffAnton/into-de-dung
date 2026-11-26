@@ -1,0 +1,15 @@
+{
+  "provider": "built-in image_gen",
+  "request": {
+    "prompt": "Use case: stylized-concept. Asset type: production MATERIAL TEXTURE for the face of premium fantasy RPG user-interface buttons. Generate a single seamless tileable square swatch filling the whole canvas edge to edge. Orthographic, absolutely flat front view, no perspective, no object border. Material: hand-forged iron, dense irregular shallow hammer impressions, fine scuffing and dark mill-scale patina, restrained tiny tool marks; tactile crafted metal rather than smooth plastic or stone. Art direction: beautifully hand-painted fantasy strategy game material, precise small hard-edged shapes and restrained painterly detail, readable at small UI size. Neutral middle gray palette centered around RGB128 (not dark black), mostly grayscale, restrained warm/cool variation. Diffuse even illumination, NO glossy shine, NO specular white highlights, NO gradient hotspot, NO bloom, NO vignette. Broad shallow gently irregular hammer facets with varied scale and rotation, subtle mottling between facets, no regular rows, no polka dots, no scratches that resemble letters. Keep enough quietness for cream text rendered over it later. All edges must tile seamlessly, even average brightness across entire canvas. High-resolution crisp surface detail. No buttons, no frame, no rivets, no border, no bevel, no drop shadows, no text, no icons, no symbols, no logo, no transparency. This is a material sheet only, not a presentation board, not a UI mockup, not a photo of a panel.",
+    "transparent_background": false
+  },
+  "native_source": "D:/Codex/home/generated_images/01a20706-1f80-7ce2-90d7-0fe6642ee458/exec-8d1fb18c-067b-49d2-a56f-32458f5ab49d.png",
+  "runtime": "assets/ui/hub/r04/forged-iron.png",
+  "transform": "byte-exact copy; no repaint/crop/rescale",
+  "sha256": "d63abc04eefd01e773a144bfd0e5266fa913aadd3ee92552c2bae5ea88a16628",
+  "native_size": [
+    1254,
+    1254
+  ]
+}

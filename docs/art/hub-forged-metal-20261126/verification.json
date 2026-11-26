@@ -1,0 +1,44 @@
+{
+  "base": "2ace0c25df7827a27706b2b9e9044318481628b4",
+  "report": "test_reports\\demo-31281f24de3d46aab80f2c4969123e28",
+  "checks": {
+    "import": {
+      "elapsed_seconds": 23.97097730002133,
+      "status": "PASS"
+    },
+    "startup": {
+      "elapsed_seconds": 3.8914723999914713,
+      "status": "PASS"
+    },
+    "hub_r04_ui": {
+      "elapsed_seconds": 9.765837299986742,
+      "status": "PASS"
+    },
+    "hub_dashboard": {
+      "elapsed_seconds": 15.702062299998943,
+      "status": "PASS"
+    }
+  },
+  "assertions": {
+    "hub_r04_ui": {
+      "passed": 100,
+      "failed": 0
+    },
+    "hub_dashboard": {
+      "passed": 96,
+      "failed": 0
+    }
+  },
+  "review": "APPROVE; see review.md",
+  "iterations": [
+    "vector relief: engine PASS; root rejected regular surface pattern",
+    "painted material and hierarchy: imagegen native texture and refined state palettes",
+    "real full screens and independent review: 1024/1280/1920 layout,1080/1440/2160 scale"
+  ],
+  "runtime_manifest_files": 11,
+  "gpu": "Godot4.7.2 / D3D12 Forward Mobile / NVIDIA RTX3050Laptop",
+  "manual_F5_Editor_DPI": "not run",
+  "full_core": "not run, presentation-only scope",
+  "user_art_acceptance": "open",
+  "archive_sha256": "e1342084a8720f573c54c59151148dd2b94487a153e004b88a5a5b7c6dda7fce"
+}

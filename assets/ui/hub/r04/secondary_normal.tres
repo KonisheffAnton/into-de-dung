@@ -1,6 +1,8 @@
-[gd_resource type="StyleBox" script_class="HubMetalStyleBox" load_steps=2 format=3]
+[gd_resource type="StyleBox" script_class="HubMetalStyleBox" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/demo/hub_metal_style_box.gd" id="1"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/hub/r04/forged-iron.png" id="surface"]
 
 [resource]
 script = ExtResource("1")
@@ -8,7 +10,9 @@ content_margin_left = 13.0
 content_margin_top = 8.0
 content_margin_right = 13.0
 content_margin_bottom = 8.0
-face_color = Color(0.16078, 0.18431, 0.19608, 1)
-rim_color = Color(0.39216, 0.42353, 0.42745, 1)
-edge_color = Color(0.50588, 0.53725, 0.50588, 1)
+face_color = Color(0.16078, 0.18824, 0.20000, 1)
+rim_color = Color(0.38431, 0.44314, 0.45490, 1)
+edge_color = Color(0.53725, 0.57255, 0.54510, 1)
 pressed = false
+surface_texture = ExtResource("surface")
+surface_pixels_per_unit = 4.0

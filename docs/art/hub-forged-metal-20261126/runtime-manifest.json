@@ -1,0 +1,46 @@
+[
+  {
+    "path": "scripts/demo/hub_metal_style_box.gd",
+    "sha256": "ade0415ec8a938074f6cd1e1d8fa54a5639b0520b155a2e2dd24e180ddf40adb"
+  },
+  {
+    "path": "tests/test_hub_r04_ui.gd",
+    "sha256": "e943f2620df5809f6622d2013d03284f8f5a24d323911d83d200674d8bf53f4a"
+  },
+  {
+    "path": "assets/ui/hub/r04/forged-iron.png",
+    "sha256": "d63abc04eefd01e773a144bfd0e5266fa913aadd3ee92552c2bae5ea88a16628"
+  },
+  {
+    "path": "assets/ui/hub/r04/button_disabled.tres",
+    "sha256": "afb2755bc11d40ed3ebaf32a324c48511721a60bf33c95eed301dd2ae5682d9c"
+  },
+  {
+    "path": "assets/ui/hub/r04/button_hover.tres",
+    "sha256": "b5fb4b2b9f49511c855faeb13a14969bf77b1da170a1192e07b9d2fb627a5768"
+  },
+  {
+    "path": "assets/ui/hub/r04/button_normal.tres",
+    "sha256": "0127f279c88ce6b2c4d6361f8f1f66b3d367fcea369862cee72f797f4ccf22c5"
+  },
+  {
+    "path": "assets/ui/hub/r04/button_pressed.tres",
+    "sha256": "82cb0002649bdb90065b1dce8441680b20e19204168f30a21103b2639a14a275"
+  },
+  {
+    "path": "assets/ui/hub/r04/secondary_disabled.tres",
+    "sha256": "8e2678bc36de177a6a93dcd21580a4c17cd07048c549be07dd6b8a4fcb7174cb"
+  },
+  {
+    "path": "assets/ui/hub/r04/secondary_hover.tres",
+    "sha256": "d38d2d90569bb03e8f8e29ab5309399ceee43552501744625cc58882ec8d77eb"
+  },
+  {
+    "path": "assets/ui/hub/r04/secondary_normal.tres",
+    "sha256": "2e1fbebfa9dbfb38ab51807220819cef34591891987fbd29ba13702e9d241e74"
+  },
+  {
+    "path": "assets/ui/hub/r04/secondary_pressed.tres",
+    "sha256": "8c6c41eb383a8e743d9d1520aff7a788843f528fc5047de1dcbc9400512a2592"
+  }
+]

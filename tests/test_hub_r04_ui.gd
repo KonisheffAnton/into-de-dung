@@ -110,7 +110,7 @@ func _run() -> void:
 		check((card.get_node("Illustration") as TextureRect).texture != null, "art field available for " + definition.id)
 	var original_theme := load("res://assets/ui/hub/skeleton_theme.tres") as Theme
 	check(original_theme.get_stylebox("normal", "Button") is StyleBoxFlat, "legacy parent theme is unchanged")
-	check(button.get_theme_stylebox("normal") is HubMetalStyleBox, "hub action has texture-free metal surface")
+	check(button.get_theme_stylebox("normal") is HubMetalStyleBox, "hub action keeps native metal contour")
 	check(option.get_theme_stylebox("normal") is HubMetalStyleBox, "option button inherits metal")
 	check(toggle.get_theme_stylebox("normal") is HubMetalStyleBox, "check button inherits metal")
 	check(button.get_theme_font("font").get_font_name().contains("Runic"), "button uses selected runic font")
