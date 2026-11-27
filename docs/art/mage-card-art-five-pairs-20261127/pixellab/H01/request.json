@@ -1,0 +1,12 @@
+{
+  "endpoint": "/generate-image-v2",
+  "payload": {
+    "description": "Use case: stylized-concept. Create ONE standalone landscape 2:1 spell-card illustration for a small tactical fantasy dungeon game. This is the artwork inside a card, not the card itself. Readable handcrafted fantasy pixel-art illustration, bold chunky shapes, controlled pixel clusters, crisp edges, restrained detail, strong clear silhouette and focal contrast. A dim desaturated stone dungeon backdrop, one prominent magical action. Rich but controlled colors compatible with warm parchment, burgundy leather and aged brass UI. Keep the essential subject in the middle 75 percent with a quiet upper-left corner for a future mana badge. Must remain readable at 226x104 and 112x52. Full bleed opaque background. No writing, letters, numbers, borders, card frame, UI, watermark, collage or multiple panels. No photorealism, no glossy 3D, no tiny busy ornaments. Depict the following composition:Two open hands cradle a small bright golden-green healing light above dark stone, with three simple emerald leaf-shaped motes rising from the light. Large warm hands, clear gentle bowl composition. Magical restoration, no potion bottle, no cross symbol, no text.",
+    "image_size": {
+      "width": 512,
+      "height": 256
+    },
+    "no_background": false,
+    "seed": 2026112715
+  }
+}

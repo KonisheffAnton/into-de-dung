@@ -1,0 +1,30 @@
+{
+  "base": "aeea510e84df36f27af888b6b0805bd0e55924ae",
+  "branch": "main",
+  "delivered": 39,
+  "requested": 40,
+  "blocker": "PixelLab H05: HTTP 402 Remaining: 0",
+  "status": "partial; awaiting provider balance",
+  "python_parse": "PASS",
+  "request_mapping_20": "PASS",
+  "package_and_handoff_links": "PASS",
+  "html_links": "PASS",
+  "raw_copy_integrity": "PASS",
+  "archive_sha256": "bc074d5c61aff7e5c28b0a6fafbbdf12361f4f6fbaa5a07f7c726356d898e883",
+  "archive_byte_exact": "PASS",
+  "protected_runtime_unchanged": "PASS",
+  "entry_document_chars": {
+    "AGENTS.md": 4565,
+    "docs/CODEX_HANDOFF.md": 2413,
+    "docs/PROJECT_CONTEXT.md": 3761,
+    "docs/CODEX_WORKFLOW.md": 4482
+  },
+  "independent_script_review": "APPROVE",
+  "visual_sheets_inspected": 4,
+  "godot_import_tests": "not run; static concepts only",
+  "user_art_acceptance": "pending",
+  "unrelated_worktree_preserved": "docs/art/battle-effects-static-20261127/",
+  "push": false,
+  "handoff_previous_chars": 2344,
+  "entry_document_note": "PROJECT_CONTEXT is 3761 chars versus guideline3500; inherited unchanged. Only HANDOFF changed among entry documents, now2413 chars."
+}

@@ -1,0 +1,448 @@
+{
+  "expected": 40,
+  "actual": 39,
+  "complete": false,
+  "unique_sources": true,
+  "imagegen_byte_exact_copy": true,
+  "pixellab_byte_exact_copy": true,
+  "images": [
+    {
+      "provider": "imagegen",
+      "id": "S01",
+      "file": "imagegen/S01.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "4a1a61a3444e0e96da38e281e5e00741fcaca896fa0f3277c71a0dfb79cf4fd9",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "S01",
+      "file": "pixellab/S01.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "3776c96e8b610ece5ab432ca82de04b0f3050bec07fcf32acc05cd4e5d69a28c",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "S02",
+      "file": "imagegen/S02.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "32597f4e6dec678435554a4ffcf54f302087a64d7317789ea7f420574848b458",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "S02",
+      "file": "pixellab/S02.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "c823eec42ea47f16893a3219154e9015b55d63e27399b96d5b99652b475d3f4e",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "S03",
+      "file": "imagegen/S03.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "7d69820d390a3dd0a5f511fa58488e802ae7ec133c607d8eb2af4e66a2fb4a29",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "S03",
+      "file": "pixellab/S03.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "4924621e55c76f813ae41d0cecf1093bdceecf355cabff1089599db725b3c6c9",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "S04",
+      "file": "imagegen/S04.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "acd2a4585a86f0111a2b76d1400ae232e4e3cf8f633fb7656fd68bb688fea52d",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "S04",
+      "file": "pixellab/S04.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "fa3ffdf694cba8a02fb382d5d538c93ee36253de2796a9fb24feac144c31cbfd",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "S05",
+      "file": "imagegen/S05.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "b301de209089735034233a7694de14f8fe539082d8eaa02cee1de3b99a6f54b3",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "S05",
+      "file": "pixellab/S05.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "d930ca91a5b58c4ab6174f0590a36aba0d4546f41fe0477fe4b92c0a4b264ce6",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "U01",
+      "file": "imagegen/U01.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "09644c763b87ad13b1cccbce113abe1eb4a9f0d30bf97b9ebfc3cd2366ff4c22",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "U01",
+      "file": "pixellab/U01.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "87cfecb1e0dca4077d33c1e578432778b9261af749459269884f78b04753502e",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "U02",
+      "file": "imagegen/U02.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "ec053e92a0ed0e33dae981bf957ab34274c1cdf9f5a0ca4340098b88edd9cc29",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "U02",
+      "file": "pixellab/U02.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "637af322eef919fca66f7dea695c1c310b25b05a7948d4e0b9662bb6aa99a1f2",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "U03",
+      "file": "imagegen/U03.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "2ef66e4b2f6bd5a52c0b02125b1841bbf0fc87dcbe8bbe0bac93450207fc483f",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "U03",
+      "file": "pixellab/U03.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "8e397dbfa7980b6597bd4f57fc96eeaefc571b457b2c0ce8c2cff2d0254da8f6",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "U04",
+      "file": "imagegen/U04.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "21eea9a092c67dd25d6b9a0f76e6785e30b4b07fcc1ee6a7129db77d5252af62",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "U04",
+      "file": "pixellab/U04.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "08651ab26a530dd0d9b7fc913bc3a8c5b9ff9284c00880239dcbf0bf25f5c43f",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "U05",
+      "file": "imagegen/U05.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "5af26248f748ed075eab1d426f1910e0cfb4361f7072029e486790a6578295d1",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "U05",
+      "file": "pixellab/U05.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "73848acde642f7ea338cd85520c2d8affcb520138ba9041271134a8e00e0f10d",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "F01",
+      "file": "imagegen/F01.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "63989550bd92d2a4331f1fe69be103361869a5e1f33b51d44edd6fdbe9762eb4",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "F01",
+      "file": "pixellab/F01.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "aedd467ad5cc48c5e72fe4c67e3d88383a71a9359fa86753854880a7ed167f75",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "F02",
+      "file": "imagegen/F02.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "56650d99662decf9bbcc2d6565f4657aacab970184317a6f0180364739071390",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "F02",
+      "file": "pixellab/F02.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "e4516e2668f2774f3bd0bbbc046e36e5cb4c4b95ae5d66258c92d9c53fce13b4",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "F03",
+      "file": "imagegen/F03.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "dc63cb7cf373b4f505589e84e21e482adc23f36d4de3925ce84945ad3cbb139e",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "F03",
+      "file": "pixellab/F03.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "1175b19cca8f9c6998805775517bb3abcbf1d951d72bf41311437b4834879689",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "F04",
+      "file": "imagegen/F04.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "d14c07d18240681ae1e25c3339057b3deb8d973767707e4811c886c9c5dd617e",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "F04",
+      "file": "pixellab/F04.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "7aace47d2ca9b012546b01672df64bb4c3c1715ea46724b6fbcacb599e36cfbd",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "F05",
+      "file": "imagegen/F05.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "0a99c1885310fcd4cc2694ce0ee4ca36934a0453795cdb5fb7e453e7939460e8",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "F05",
+      "file": "pixellab/F05.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "5f81c227a41a79a1f02fbf2571b623ed4ac176fde8aa304e59c8379e97e99f25",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "H01",
+      "file": "imagegen/H01.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "969fb111d2d6ab9cf4e87e0a9c67373085e0bca217cd7a52d12b57bdadf072ed",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "H01",
+      "file": "pixellab/H01.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "7f3957f6b308ea45fd0502b235e48b8ef90fec9700b1a2bb9ab23422957a2f5d",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "H02",
+      "file": "imagegen/H02.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "10d5438508775cb237dac94544023694b45db12032d977fe76d89a6181a4a5ae",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "H02",
+      "file": "pixellab/H02.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "5c202a59d2d598cb81f2505db9febdaaf86968508fd021adeb7eae19c42aa2c4",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "H03",
+      "file": "imagegen/H03.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "87766cf061bd50482af558b83713fb3468800e5ac87b25a23760646d5c73abf2",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "H03",
+      "file": "pixellab/H03.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "0ec059ea09ca73d5d1233e8666ccedcdeb4f1c44dce2583a2665c551ff52cd74",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "H04",
+      "file": "imagegen/H04.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "ffe729e70651840ca98593ad260edf10af05d6e01c5f27a990f8bfb7ddcaea08",
+      "opaque": true
+    },
+    {
+      "provider": "pixellab",
+      "id": "H04",
+      "file": "pixellab/H04.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "7ffe14518a744db4b48613b65944efa4e6a2501a4655cd190db9873e079e5697",
+      "opaque": true
+    },
+    {
+      "provider": "imagegen",
+      "id": "H05",
+      "file": "imagegen/H05.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "d49135009ef6b28a239210aecee6f9b59b435a586769157c4302b17fbd0f31fa",
+      "opaque": true
+    }
+  ],
+  "blocked": [
+    {
+      "provider": "pixellab",
+      "id": "H05",
+      "reason": "HTTP 402: Insufficient resources. Remaining: 0"
+    }
+  ],
+  "runtime_integration": false,
+  "user_art_acceptance": "pending"
+}

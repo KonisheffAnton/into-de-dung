@@ -1,0 +1,273 @@
+{
+  "base_commit": "aeea510e84df36f27af888b6b0805bd0e55924ae",
+  "endpoint": "/generate-image-v2",
+  "expected_variants": 20,
+  "completed_images": 19,
+  "failed_variants": [
+    "H05"
+  ],
+  "completed_generation_usage": 475.0,
+  "checks": {
+    "dimensions_512x256": true,
+    "all_opaque": true,
+    "unique_sha256": true,
+    "receipts_contain_no_authorization_headers": true
+  },
+  "files": [
+    {
+      "id": "S01",
+      "spell": "shield",
+      "path": "S01/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "3776c96e8b610ece5ab432ca82de04b0f3050bec07fcf32acc05cd4e5d69a28c",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "S02",
+      "spell": "shield",
+      "path": "S02/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "c823eec42ea47f16893a3219154e9015b55d63e27399b96d5b99652b475d3f4e",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "S03",
+      "spell": "shield",
+      "path": "S03/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "4924621e55c76f813ae41d0cecf1093bdceecf355cabff1089599db725b3c6c9",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "S04",
+      "spell": "shield",
+      "path": "S04/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "fa3ffdf694cba8a02fb382d5d538c93ee36253de2796a9fb24feac144c31cbfd",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "S05",
+      "spell": "shield",
+      "path": "S05/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "d930ca91a5b58c4ab6174f0590a36aba0d4546f41fe0477fe4b92c0a4b264ce6",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "U01",
+      "spell": "undead",
+      "path": "U01/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "87cfecb1e0dca4077d33c1e578432778b9261af749459269884f78b04753502e",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "U02",
+      "spell": "undead",
+      "path": "U02/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "637af322eef919fca66f7dea695c1c310b25b05a7948d4e0b9662bb6aa99a1f2",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "U03",
+      "spell": "undead",
+      "path": "U03/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "8e397dbfa7980b6597bd4f57fc96eeaefc571b457b2c0ce8c2cff2d0254da8f6",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "U04",
+      "spell": "undead",
+      "path": "U04/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "08651ab26a530dd0d9b7fc913bc3a8c5b9ff9284c00880239dcbf0bf25f5c43f",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "U05",
+      "spell": "undead",
+      "path": "U05/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "73848acde642f7ea338cd85520c2d8affcb520138ba9041271134a8e00e0f10d",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "F01",
+      "spell": "freeze",
+      "path": "F01/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "aedd467ad5cc48c5e72fe4c67e3d88383a71a9359fa86753854880a7ed167f75",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "F02",
+      "spell": "freeze",
+      "path": "F02/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "e4516e2668f2774f3bd0bbbc046e36e5cb4c4b95ae5d66258c92d9c53fce13b4",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "F03",
+      "spell": "freeze",
+      "path": "F03/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "1175b19cca8f9c6998805775517bb3abcbf1d951d72bf41311437b4834879689",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "F04",
+      "spell": "freeze",
+      "path": "F04/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "7aace47d2ca9b012546b01672df64bb4c3c1715ea46724b6fbcacb599e36cfbd",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "F05",
+      "spell": "freeze",
+      "path": "F05/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "5f81c227a41a79a1f02fbf2571b623ed4ac176fde8aa304e59c8379e97e99f25",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "H01",
+      "spell": "heal",
+      "path": "H01/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "7f3957f6b308ea45fd0502b235e48b8ef90fec9700b1a2bb9ab23422957a2f5d",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "H02",
+      "spell": "heal",
+      "path": "H02/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "5c202a59d2d598cb81f2505db9febdaaf86968508fd021adeb7eae19c42aa2c4",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "H03",
+      "spell": "heal",
+      "path": "H03/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "0ec059ea09ca73d5d1233e8666ccedcdeb4f1c44dce2583a2665c551ff52cd74",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "H04",
+      "spell": "heal",
+      "path": "H04/image.png",
+      "width": 512,
+      "height": 256,
+      "opaque": true,
+      "sha256": "7ffe14518a744db4b48613b65944efa4e6a2501a4655cd190db9873e079e5697",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      }
+    },
+    {
+      "id": "H05",
+      "spell": "heal",
+      "status": "failed",
+      "http_status": 402,
+      "detail": "Insufficient resources. Remaining: 0",
+      "image": null
+    }
+  ]
+}
