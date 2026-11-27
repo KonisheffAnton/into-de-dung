@@ -1,0 +1,12 @@
+{
+  "endpoint": "/generate-image-v2",
+  "payload": {
+    "description": "A wide transparent sprite sheet of exactly THREE DIFFERENT standalone shield magical special effects. Three equal columns; each effect fits entirely within its own 170x256 region with 15px clear margin. Left: Protective dome: thin cyan hemispherical energy shell, clear center, thick small bright rim accents. Middle: Orbiting plates: three separated curved blue magical shield plates guarding an empty central space. Right: Runic ward: a low pale blue elliptical rune ring with four short upright protective pillars of light. ONLY particles and magical energy shapes, empty central gaps. Clean fantasy pixel art, broad cohesive clusters, sparse particles, crisp edges, limited palette, no noisy dithering. No person, body, character, humanoid, statue, mannequin, floor, tile, pedestal, scenery, UI border, icon badge, text, labels or numbers. Transparent background. THREE distinct design alternatives, NOT animation frames. Keep all three complete without touching their region boundaries. IMPORTANT SPACING: each of the three designs must be SMALL, maximum120 pixels wide and180 pixels tall. Center at x85,x256,x427. All artwork including particles must stay inside x25-145, x196-316 and x367-487 respectively, y35-220. At least25 pixels of completely empty transparent margin on left and right of each column. Absolutely no facial, head or body shape. Avoid bright opaque filled centers; transparent gaps are essential.",
+    "image_size": {
+      "width": 512,
+      "height": 256
+    },
+    "no_background": true,
+    "seed": 202611270
+  }
+}

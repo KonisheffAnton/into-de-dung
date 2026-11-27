@@ -1,0 +1,15 @@
+{
+  "endpoint": "/create-image-pixen",
+  "payload": {
+    "description": "One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Life spiral: one mint-green spiral curling upward with three bright droplets.",
+    "image_size": {
+      "width": 128,
+      "height": 128
+    },
+    "no_background": true,
+    "outline": "selective outline",
+    "detail": "medium detail",
+    "enhance_prompt": false,
+    "seed": 202611272
+  }
+}

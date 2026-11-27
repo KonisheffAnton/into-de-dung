@@ -1,0 +1,261 @@
+[
+  {
+    "id": "healG1",
+    "family": "heal",
+    "variant": 1,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-60700532-055b-4b5f-93b4-f1060db35f63.png",
+    "prompt": "Use case: stylized-concept. Asset: one static battle VFX concept sprite for a compact fantasy tactical game, HEALING variant G1 'ascending leaves'. Draw ONLY a green and warm ivory healing effect: a thin low elliptical ring seen in 2:1 isometric ground perspective, with three elegant curved ascending wisps carrying a few large luminous leaf-shaped motes. Keep the middle and upper center empty for an existing warrior; no human or silhouette. Overall transparent sprite box approximately square; ground ellipse centered at 65% image height and width 55% image width, wisps rise to 20% height. Clean readable pixel-art clusters, broad simple shapes, restrained light highlights, sparse particles, no noisy texture, no blurred bloom, no text, no UI icon, no badge, no tile or background, no animation frames. This will be displayed around a 60px tall hero on a 128px wide tile, so it must remain clear at 128px square. Actually transparent background. One effect, one variant."
+  },
+  {
+    "id": "healG2",
+    "family": "heal",
+    "variant": 2,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-644f8624-68f0-4f1b-b9c2-dd06a583124b.png",
+    "prompt": "Use case: stylized-concept. Draw one static battle VFX sprite ONLY: HEALING variant G2: three sparse ivory-green four-point healing sparks rising vertically between two soft emerald ribbon arcs shaped like sheltering palms, very thin small green oval footprint. Clean fantasy pixel art, large cohesive clusters and crisp edges, no noisy dithering or blur. Intended to overlay a compact 60px tall hero on a 128px wide isometric 2:1 tile. Empty central space for existing hero, no character/silhouette/mannequin. One effect centered on transparent square canvas. Ground/foot center at (50%,75%); effect fits x20-80%, y15-85%. Sparse decorative particles, restrained glow. No text, frames, badges, icons, tile, background, animation sheet. Truly transparent background."
+  },
+  {
+    "id": "healG3",
+    "family": "heal",
+    "variant": 3,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-f5b22bd3-714a-4ff2-b8f8-1f7495deb1a9.png",
+    "prompt": "Use case: stylized-concept. Draw one static battle VFX sprite ONLY: HEALING variant G3: a compact mint-green spiral ribbon curling upward once from the feet to the waist, accompanied by exactly three luminous droplet beads; no starburst, no leaves. Clean fantasy pixel art, large cohesive clusters and crisp edges, no noisy dithering or blur. Intended to overlay a compact 60px tall hero on a 128px wide isometric 2:1 tile. Empty central space for existing hero, no character/silhouette/mannequin. One effect centered on transparent square canvas. Ground/foot center at (50%,75%); effect fits x20-80%, y15-85%. Sparse decorative particles, restrained glow. No text, frames, badges, icons, tile, background, animation sheet. Truly transparent background."
+  },
+  {
+    "id": "freezeG1",
+    "family": "freeze",
+    "variant": 1,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-060e9b5e-3860-4ff3-85e0-af13d79ecc8b.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Заморозка: Ice cuffs: jagged translucent cyan ice crystals gripping the feet and shins, open center."
+  },
+  {
+    "id": "freezeG2",
+    "family": "freeze",
+    "variant": 2,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-c2787a4f-6776-473b-b5ce-53f52bf635ca.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Заморозка: Ice cocoon: a faceted transparent pale blue ice shell enclosing an empty upright space, front mostly clear."
+  },
+  {
+    "id": "freezeG3",
+    "family": "freeze",
+    "variant": 3,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-3872e699-5d6e-4443-9355-121754e39ed4.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Заморозка: Frost spiral: two thin icy blue arcs with sparse sharp snowflake shards wrapping an empty center."
+  },
+  {
+    "id": "shieldG1",
+    "family": "shield",
+    "variant": 1,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-4161ef3c-ae73-45b0-95a1-e46671c1e334.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Щит: Protective dome: thin cyan hemispherical energy shell, clear center, thick small bright rim accents."
+  },
+  {
+    "id": "shieldG2",
+    "family": "shield",
+    "variant": 2,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-3450b82e-4800-4f55-802e-6bd300918192.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Щит: Orbiting plates: three separated curved blue magical shield plates guarding an empty central space."
+  },
+  {
+    "id": "shieldG3",
+    "family": "shield",
+    "variant": 3,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-a06daa67-1461-4133-a4a6-bf725b0ceb14.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Щит: Runic ward: a low pale blue elliptical rune ring with four short upright protective pillars of light."
+  },
+  {
+    "id": "stunG1",
+    "family": "stun",
+    "variant": 1,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-febce1d0-ba4d-4a20-916e-bc6130c45d87.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Оглушение: Dazed stars: three small ochre yellow stars on a thin broken elliptical orbit above an empty head space."
+  },
+  {
+    "id": "stunG2",
+    "family": "stun",
+    "variant": 2,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-d5ec6543-196d-40fb-b8ef-59be5632f3cf.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Оглушение: Impact daze: three angular ivory-yellow sparks and two small curved ochre swirls above an empty head space."
+  },
+  {
+    "id": "stunG3",
+    "family": "stun",
+    "variant": 3,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-9e82b194-3b33-42a4-b708-8230070c95e3.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Оглушение: Dizzy orbit: two pale gold rings crossing with three small round motes above an empty head space."
+  },
+  {
+    "id": "entangleG1",
+    "family": "entangle",
+    "variant": 1,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-8def331d-0789-4bd0-8d85-29fa31f0159c.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Путы: Root grip: thick brown roots curling inward around empty ankle space, sparse small moss-green leaves."
+  },
+  {
+    "id": "entangleG2",
+    "family": "entangle",
+    "variant": 2,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-1855e994-e828-4ae7-9009-01a1c629f754.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Путы: Vine bonds: two dark green thorny vine loops climbing from the ground to empty knee space."
+  },
+  {
+    "id": "entangleG3",
+    "family": "entangle",
+    "variant": 3,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-d2532b5c-08f5-45a0-8bff-4f40affa6ec0.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Путы: Bramble cage: four short hooked woody thorn stems reaching inward around empty leg space."
+  },
+  {
+    "id": "bleedG1",
+    "family": "bleed",
+    "variant": 1,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-bdabb406-a71b-4594-a8ea-61c109d3b73e.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Кровотечение: Falling drops: three dark crimson blood drops descending beside empty body space into a small irregular stain. Use solid clean pixels with actual alpha; no checkerboard pattern anywhere."
+  },
+  {
+    "id": "bleedG2",
+    "family": "bleed",
+    "variant": 2,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-510c9a93-c64a-4c7e-9c6d-03d05a025c70.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Кровотечение: Wound slash: two small deep red diagonal curved streaks and a few red drops, compact waist-height hit effect. Use solid clean pixels with actual alpha; no checkerboard pattern anywhere."
+  },
+  {
+    "id": "bleedG3",
+    "family": "bleed",
+    "variant": 3,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-a1bc01ef-7793-4660-b1d8-a8289f2641f0.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Кровотечение: Blood pulse: a thin broken crimson oval pool with two short upward splashes, no gore or body. Use solid clean pixels with actual alpha; no checkerboard pattern anywhere."
+  },
+  {
+    "id": "burnG1",
+    "family": "burn",
+    "variant": 1,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-ed7ed9e2-861a-45b9-be1b-11b0ff66a411.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Горение: Flame tongues: three low orange fire tongues with warm yellow cores around empty shin space. Use solid clean pixels with actual alpha; no checkerboard pattern anywhere."
+  },
+  {
+    "id": "burnG2",
+    "family": "burn",
+    "variant": 2,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-28c2cb3a-daff-4ff8-9bfb-cb05a786a582.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Горение: Ember coil: one narrow orange-red flame ribbon winding upward once with sparse hot embers. Use solid clean pixels with actual alpha; no checkerboard pattern anywhere."
+  },
+  {
+    "id": "burnG3",
+    "family": "burn",
+    "variant": 3,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-8a88e232-f3dc-4030-a34f-daf150818120.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Горение: Shoulder embers: two separated small flame licks flanking empty torso space, sparse trailing embers. Use solid clean pixels with actual alpha; no checkerboard pattern anywhere."
+  },
+  {
+    "id": "poisonG1",
+    "family": "poison",
+    "variant": 1,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-ac7e2463-afc9-42c4-91b5-3b1a82b455d3.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Яд: Toxic wisps: three thin dark emerald sickly green curling vapour wisps around empty torso space, sparse tiny bubbles. Use solid clean pixels with actual alpha; no checkerboard pattern anywhere."
+  },
+  {
+    "id": "poisonG2",
+    "family": "poison",
+    "variant": 2,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-43fb4843-a3c4-4b57-bc4f-d61a1a86a5fc.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Яд: Venom droplets: three suspended muted green teardrops with a low broken toxic green haze ring. Use solid clean pixels with actual alpha; no checkerboard pattern anywhere."
+  },
+  {
+    "id": "poisonG3",
+    "family": "poison",
+    "variant": 3,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-07ef6e8e-172e-4e92-bdc0-573b1d5d905b.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Яд: Poison fumes: two compact olive-green smoke curls rising around empty leg space, rounded silhouettes. Use solid clean pixels with actual alpha; no checkerboard pattern anywhere."
+  },
+  {
+    "id": "acidG1",
+    "family": "acid",
+    "variant": 1,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-f26b697e-3b08-415c-9cd9-d4c6f7970aa3.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Кислота: Acid splash: sharp vivid yellow-lime splash around empty boot space with three pointed flying droplets. Use solid clean pixels with actual alpha; no checkerboard pattern anywhere."
+  },
+  {
+    "id": "acidG2",
+    "family": "acid",
+    "variant": 2,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-329bd51e-a317-4f38-9ff6-29c40ce7c265.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Кислота: Corrosion fizz: small irregular lime-green puddle, bright bubbles, short wisps clinging to empty shins. Use solid clean pixels with actual alpha; no checkerboard pattern anywhere."
+  },
+  {
+    "id": "acidG3",
+    "family": "acid",
+    "variant": 3,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-f57deef1-8c7e-4fb9-83d4-3330867a596e.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Кислота: Acid streaks: two yellow-green corrosive liquid trails beside empty lower body space ending in tiny splashes. Use solid clean pixels with actual alpha; no checkerboard pattern anywhere."
+  },
+  {
+    "id": "wetG1",
+    "family": "wet",
+    "variant": 1,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-43ac6c68-bbe9-4e2f-8788-56c05ca3a656.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Мокрота: Wet droplets: sparse clear cobalt-blue water drops falling around empty torso space, small ripple below. Use solid clean pixels with actual alpha; no checkerboard pattern anywhere."
+  },
+  {
+    "id": "wetG2",
+    "family": "wet",
+    "variant": 2,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-9f929013-3d78-423e-a507-66dc33dcfa21.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Мокрота: Water splash: low clear blue crown splash surrounding empty feet, no big wave. Use solid clean pixels with actual alpha; no checkerboard pattern anywhere."
+  },
+  {
+    "id": "wetG3",
+    "family": "wet",
+    "variant": 3,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-b2ca3e00-055d-4d85-b864-94b9c9961fd3.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Мокрота: Water ribbons: two thin transparent blue trails descending down the sides of an empty body, little droplets. Use solid clean pixels with actual alpha; no checkerboard pattern anywhere."
+  },
+  {
+    "id": "summonG1",
+    "family": "summon",
+    "variant": 1,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-ee7396ef-7402-4552-8324-8db6019d78fc.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Призыв: Summon seal: thin light blue elliptical magic seal on the ground with four short vertical beams, empty middle. Use solid clean pixels with actual alpha; no checkerboard pattern anywhere."
+  },
+  {
+    "id": "summonG2",
+    "family": "summon",
+    "variant": 2,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-58291b72-3d4b-4af1-95c6-b839e96b4a4b.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Призыв: Portal rim: upright cyan oval portal ring with dark transparent opening and tiny angular bright fragments. Use solid clean pixels with actual alpha; no checkerboard pattern anywhere."
+  },
+  {
+    "id": "summonG3",
+    "family": "summon",
+    "variant": 3,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-45e1d8f7-b14c-412a-9306-72bc36b13642.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Призыв: Arrival burst: blue-white shards rising outward from a small oval footprint, open center for a summoned unit. Use solid clean pixels with actual alpha; no checkerboard pattern anywhere."
+  },
+  {
+    "id": "raiseG1",
+    "family": "raise",
+    "variant": 1,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-401ab7c0-64f4-4ad8-8fee-a002cedd060b.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Поднятие: Soul wisps: three slender lavender-white wisps rising from a small low purple ring, empty middle. Solid clean pixels; actual alpha, no checkerboard pattern."
+  },
+  {
+    "id": "raiseG2",
+    "family": "raise",
+    "variant": 2,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-1b9127ca-f92a-4e62-9931-de81e5f1a80d.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Поднятие: Return spiral: one narrow violet spiral lifting upward with pale lilac floating motes. Solid clean pixels; actual alpha, no checkerboard pattern."
+  },
+  {
+    "id": "raiseG3",
+    "family": "raise",
+    "variant": 3,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-99accd9c-6496-4076-b9d5-3c9e3713d4f0.png",
+    "prompt": "Use case: stylized-concept. One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. Поднятие: Revival rays: four pale purple upward light streaks emerging from a broken oval ground sigil, empty center. Solid clean pixels; actual alpha, no checkerboard pattern."
+  },
+  {
+    "id": "stunG1v2",
+    "family": "stun",
+    "variant": 1,
+    "source": "D:\\Codex\\home\\generated_images\\01a21bda-970e-76b1-a8b7-78cb37c6e7e6\\exec-82aacbf9-1954-4fa5-b245-3a4a15e5cba8.png",
+    "prompt": "A single clean static pixel-art stun VFX sprite: exactly three small golden five-point stars orbiting along one very thin broken golden ellipse. Compact horizontal arrangement. Only gold stars and an orbit line, absolutely no glow haze, no texture, no checkerboard, no floor or body. Crisp simple pixel clusters, 5 gold shades. Pure transparent background everywhere between the stars and line. No text, icons border, frames or animation. Suitable above a tiny fantasy fighter's head at 38x20 pixels. One design on square transparent canvas."
+  }
+]

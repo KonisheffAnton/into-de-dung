@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-27",
+  "scope": "Static battle VFX concepts only, 3 ImageGen + 3 PixelLab per family, no runtime integration.",
+  "common": "One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. ",
+  "families": [
+    {
+      "id": "heal",
+      "title": "Исцеление",
+      "variants": [
+        "Ascending leaves: a low emerald ring and three curved upward wisps carrying luminous leaves.",
+        "Healing sparks: two green sheltering arcs and three ivory four-point sparks rising between them.",
+        "Life spiral: one mint-green spiral curling upward with three bright droplets."
+      ]
+    },
+    {
+      "id": "freeze",
+      "title": "Заморозка",
+      "variants": [
+        "Ice cuffs: jagged translucent cyan ice crystals gripping the feet and shins, open center.",
+        "Ice cocoon: a faceted transparent pale blue ice shell enclosing an empty upright space, front mostly clear.",
+        "Frost spiral: two thin icy blue arcs with sparse sharp snowflake shards wrapping an empty center."
+      ]
+    },
+    {
+      "id": "shield",
+      "title": "Щит",
+      "variants": [
+        "Protective dome: thin cyan hemispherical energy shell, clear center, thick small bright rim accents.",
+        "Orbiting plates: three separated curved blue magical shield plates guarding an empty central space.",
+        "Runic ward: a low pale blue elliptical rune ring with four short upright protective pillars of light."
+      ]
+    },
+    {
+      "id": "stun",
+      "title": "Оглушение",
+      "variants": [
+        "Dazed stars: three small ochre yellow stars on a thin broken elliptical orbit above an empty head space.",
+        "Impact daze: three angular ivory-yellow sparks and two small curved ochre swirls above an empty head space.",
+        "Dizzy orbit: two pale gold rings crossing with three small round motes above an empty head space."
+      ]
+    },
+    {
+      "id": "entangle",
+      "title": "Путы",
+      "variants": [
+        "Root grip: thick brown roots curling inward around empty ankle space, sparse small moss-green leaves.",
+        "Vine bonds: two dark green thorny vine loops climbing from the ground to empty knee space.",
+        "Bramble cage: four short hooked woody thorn stems reaching inward around empty leg space."
+      ]
+    },
+    {
+      "id": "bleed",
+      "title": "Кровотечение",
+      "variants": [
+        "Falling drops: three dark crimson blood drops descending beside empty body space into a small irregular stain.",
+        "Wound slash: two small deep red diagonal curved streaks and a few red drops, compact waist-height hit effect.",
+        "Blood pulse: a thin broken crimson oval pool with two short upward splashes, no gore or body."
+      ]
+    },
+    {
+      "id": "burn",
+      "title": "Горение",
+      "variants": [
+        "Flame tongues: three low orange fire tongues with warm yellow cores around empty shin space.",
+        "Ember coil: one narrow orange-red flame ribbon winding upward once with sparse hot embers.",
+        "Shoulder embers: two separated small flame licks flanking empty torso space, sparse trailing embers."
+      ]
+    },
+    {
+      "id": "poison",
+      "title": "Яд",
+      "variants": [
+        "Toxic wisps: three thin dark emerald sickly green curling vapour wisps around empty torso space, sparse tiny bubbles.",
+        "Venom droplets: three suspended muted green teardrops with a low broken toxic green haze ring.",
+        "Poison fumes: two compact olive-green smoke curls rising around empty leg space, rounded silhouettes."
+      ]
+    },
+    {
+      "id": "acid",
+      "title": "Кислота",
+      "variants": [
+        "Acid splash: sharp vivid yellow-lime splash around empty boot space with three pointed flying droplets.",
+        "Corrosion fizz: small irregular lime-green puddle, bright bubbles, short wisps clinging to empty shins.",
+        "Acid streaks: two yellow-green corrosive liquid trails beside empty lower body space ending in tiny splashes."
+      ]
+    },
+    {
+      "id": "wet",
+      "title": "Мокрота",
+      "variants": [
+        "Wet droplets: sparse clear cobalt-blue water drops falling around empty torso space, small ripple below.",
+        "Water splash: low clear blue crown splash surrounding empty feet, no big wave.",
+        "Water ribbons: two thin transparent blue trails descending down the sides of an empty body, little droplets."
+      ]
+    },
+    {
+      "id": "summon",
+      "title": "Призыв",
+      "variants": [
+        "Summon seal: thin light blue elliptical magic seal on the ground with four short vertical beams, empty middle.",
+        "Portal rim: upright cyan oval portal ring with dark transparent opening and tiny angular bright fragments.",
+        "Arrival burst: blue-white shards rising outward from a small oval footprint, open center for a summoned unit."
+      ]
+    },
+    {
+      "id": "raise",
+      "title": "Поднятие",
+      "variants": [
+        "Soul wisps: three slender lavender-white wisps rising from a small low purple ring, empty middle.",
+        "Return spiral: one narrow violet spiral lifting upward with pale lilac floating motes.",
+        "Revival rays: four pale purple upward light streaks emerging from a broken oval ground sigil, empty center."
+      ]
+    }
+  ]
+}

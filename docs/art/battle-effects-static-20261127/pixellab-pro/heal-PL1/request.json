@@ -1,0 +1,15 @@
+{
+  "endpoint": "/create-image-pixen",
+  "payload": {
+    "description": "One static battle VFX sprite ONLY, clean fantasy pixel art with broad cohesive clusters and crisp edges, sparse particles and restrained highlights. Intended around an existing compact 60px tall warrior standing on a 128px wide 2:1 isometric tile. Empty center for the existing figure. No character, silhouette, mannequin, text, badge, icon border, background, tile, scenery or animation frames. Transparent square canvas. Ground foot center (50%,75%), effect fits within x15-85%, y10-88%. Preserve large transparent gaps, no blur or noisy bloom. A wide transparent sprite sheet of exactly THREE DIFFERENT standalone heal magical special effects. Three equal columns; each effect fits entirely within its own 170x256 region with 15px clear margin. Left: Ascending leaves: a low emerald ring and three curved upward wisps carrying luminous leaves. Middle: Healing sparks: two green sheltering arcs and three ivory four-point sparks rising between them. Right: Life spiral: one mint-green spiral curling upward with three bright droplets. ONLY particles and magical energy shapes, empty central gaps. Clean fantasy pixel art, broad cohesive clusters, sparse particles, crisp edges, limited palette, no noisy dithering. No person, body, character, humanoid, statue, mannequin, floor, tile, pedestal, scenery, UI border, icon badge, text, labels or numbers. Transparent background. THREE distinct design alternatives, NOT animation frames. Keep all three complete without touching their region boundaries.",
+    "image_size": {
+      "width": 128,
+      "height": 128
+    },
+    "no_background": true,
+    "outline": "selective outline",
+    "detail": "medium detail",
+    "enhance_prompt": false,
+    "seed": 202611270
+  }
+}

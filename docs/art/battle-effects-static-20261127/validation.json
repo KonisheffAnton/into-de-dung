@@ -1,0 +1,329 @@
+{
+  "concept_variants": 72,
+  "families": 12,
+  "imagegen_selected": 36,
+  "imagegen_originals": 37,
+  "pixellab_sheets": 12,
+  "pixellab_variants": 36,
+  "all_expected_files_present": true,
+  "transparent_sources": true,
+  "original_copy_checks": [
+    {
+      "id": "healG1",
+      "sha256": "47244d923966df7ce9a0adc61ec82ad08a752f9083972f9b3055f938590f4ceb",
+      "source_copy_exact": true
+    },
+    {
+      "id": "healG2",
+      "sha256": "58997f2eebb76287a43939982beafb44aa3b6e232148ef030896c459f2668c80",
+      "source_copy_exact": true
+    },
+    {
+      "id": "healG3",
+      "sha256": "e9a22a3da55d0065579c59ae3d1cc4892cc21d06fb739b8aed15c060e82e3b87",
+      "source_copy_exact": true
+    },
+    {
+      "id": "freezeG1",
+      "sha256": "f9c59ffe103e342344b4f54fe7a6ff7c14e77d53c561318462b34f5e604f8344",
+      "source_copy_exact": true
+    },
+    {
+      "id": "freezeG2",
+      "sha256": "53fd07b5e7b4a6dca2b920749e1932e0f73374392407827dbff040ecdb3bec0c",
+      "source_copy_exact": true
+    },
+    {
+      "id": "freezeG3",
+      "sha256": "a29344bd26b59411e38d76f70573cd93dd967f18789a68213fd22a4d43ee76c2",
+      "source_copy_exact": true
+    },
+    {
+      "id": "shieldG1",
+      "sha256": "3e2c9435270e106eef7d59e433ca9c093e8f5aa5ff4a5d57c89b4ae2ac6db51b",
+      "source_copy_exact": true
+    },
+    {
+      "id": "shieldG2",
+      "sha256": "01b9079230defd39641c4ec85f44a50c65f400a3546c1f80a008681548d82b3f",
+      "source_copy_exact": true
+    },
+    {
+      "id": "shieldG3",
+      "sha256": "e93ac22c5d82e16da4e558841cf865fc4b21029e070f92ff8f730ff98a86525f",
+      "source_copy_exact": true
+    },
+    {
+      "id": "stunG1",
+      "sha256": "5e84b9c68df614d2bd7b1255cc1eff9a4283d97992ff142a30f73c4c8e2009e0",
+      "source_copy_exact": true
+    },
+    {
+      "id": "stunG2",
+      "sha256": "55078840383a0980688064cc97c09fc152a3ab8a9ade2de262c3a4a37f041fe9",
+      "source_copy_exact": true
+    },
+    {
+      "id": "stunG3",
+      "sha256": "8aa804856fc7c8dc67b0a56dab96f38e301089c36e6b6441520e9fa7fe6385bb",
+      "source_copy_exact": true
+    },
+    {
+      "id": "entangleG1",
+      "sha256": "77c7b95481a12e0ebea6802edf9670ebfd2c950d43483234987c8567f390b21d",
+      "source_copy_exact": true
+    },
+    {
+      "id": "entangleG2",
+      "sha256": "0016fe0a9e4ff761d2198be101a805d25e506a4a49c3760a87dec50d00ef7774",
+      "source_copy_exact": true
+    },
+    {
+      "id": "entangleG3",
+      "sha256": "c308529dcea94104249817d0390f25a35376c2711f2310cffcb3a08d01960b85",
+      "source_copy_exact": true
+    },
+    {
+      "id": "bleedG1",
+      "sha256": "9aa2abd2b9adb122b6eeb8fd380e64f5ae91541368aec6f2ad12dc48dc427fb8",
+      "source_copy_exact": true
+    },
+    {
+      "id": "bleedG2",
+      "sha256": "1b2d2fa04d492afa3cbe3401147ad3f975f9ce1c82ef2782b202d8e939868ef9",
+      "source_copy_exact": true
+    },
+    {
+      "id": "bleedG3",
+      "sha256": "60d19f6fdd7308365faf1d3a2f99549b474ef1c68d97febd89b4dac89afa3948",
+      "source_copy_exact": true
+    },
+    {
+      "id": "burnG1",
+      "sha256": "d75d7ee37bcca1167f9e97cc03359c48f86e8197aa210b783c586dd0cc99ed79",
+      "source_copy_exact": true
+    },
+    {
+      "id": "burnG2",
+      "sha256": "0a2e8d5098dda20543a8a24c9e951f3a26cebd6aafcae594c39e557513372878",
+      "source_copy_exact": true
+    },
+    {
+      "id": "burnG3",
+      "sha256": "1ff605f357661b0b377c70cf5235716b0f3bf413fc90c6534294983775fb9dbf",
+      "source_copy_exact": true
+    },
+    {
+      "id": "poisonG1",
+      "sha256": "6b8b587118f4ea04327d293a8740bcd0f06b9922ba19f242200131bfa2f6b4d3",
+      "source_copy_exact": true
+    },
+    {
+      "id": "poisonG2",
+      "sha256": "7bc7e650f786784aa86168e8684eff56c14a30bd0aa922ea36a0339dff407f8f",
+      "source_copy_exact": true
+    },
+    {
+      "id": "poisonG3",
+      "sha256": "d86022d593a08cc00a833f9d8a6a00330c5c1c364c2162b02896978fc66fa7b3",
+      "source_copy_exact": true
+    },
+    {
+      "id": "acidG1",
+      "sha256": "fe4804a0c4e804bac8d09c66c58c4c44a49d98a21f142edbab71878c281dd718",
+      "source_copy_exact": true
+    },
+    {
+      "id": "acidG2",
+      "sha256": "121a2a47bd3d7f14b846f694d30c3ee9ecbb10ef4d0c289e03bd90fd8252aaf3",
+      "source_copy_exact": true
+    },
+    {
+      "id": "acidG3",
+      "sha256": "508976948de2e05e3754d46537dabcba1a0f4e15a79e5584b51e65c24c508459",
+      "source_copy_exact": true
+    },
+    {
+      "id": "wetG1",
+      "sha256": "cc12784feca768c2762242daa6beee29448b5e5bff560d6dffe9a6b9a0b74729",
+      "source_copy_exact": true
+    },
+    {
+      "id": "wetG2",
+      "sha256": "c428f1497a3a71ada003ba3df7f589bc8efa56a6ab20db37cc6cbcd757cfca11",
+      "source_copy_exact": true
+    },
+    {
+      "id": "wetG3",
+      "sha256": "a7d3ecbd6d28af36153db2da6a5b5b6b7d1d1777cc9a2c719a7fe93936a1ab21",
+      "source_copy_exact": true
+    },
+    {
+      "id": "summonG1",
+      "sha256": "93f177a3e5bb52104f9e41a3de74f8630cd56fcd63fcc137fd142363868be71d",
+      "source_copy_exact": true
+    },
+    {
+      "id": "summonG2",
+      "sha256": "0ead618e8572d01713073501ec5e4cdfd79b44a248547a77c15e4d4493cdc95d",
+      "source_copy_exact": true
+    },
+    {
+      "id": "summonG3",
+      "sha256": "0d030ddb1ec81cbddd0aa4144ee258c4b2b69e6cc0d04271094f687949ebd2f9",
+      "source_copy_exact": true
+    },
+    {
+      "id": "raiseG1",
+      "sha256": "7599a405847ff5fa6a04eb4cc61935a156d9e357b8bc9a55dcb50aea9bfa252b",
+      "source_copy_exact": true
+    },
+    {
+      "id": "raiseG2",
+      "sha256": "d64d8c584d9ca5df5f16a6ffd02fa1f9d08f38a45533a0fc14e1d279ac3dc042",
+      "source_copy_exact": true
+    },
+    {
+      "id": "raiseG3",
+      "sha256": "7864ce4e9e8838d96944c3a041505ac52243f26631e32871378c76dee2152b03",
+      "source_copy_exact": true
+    },
+    {
+      "id": "stunG1v2",
+      "sha256": "1b365823ba928fd1902a1dcddeb8b0d32566668b2a9d3bc73ce983290d5c2fa5",
+      "source_copy_exact": true
+    }
+  ],
+  "pixellab_usage_records": [
+    {
+      "record": "pixellab\\freeze-PL1\\response.json",
+      "generations": 1.0,
+      "png_present": true
+    },
+    {
+      "record": "pixellab\\freeze-PL2\\response.json",
+      "generations": 1.0,
+      "png_present": true
+    },
+    {
+      "record": "pixellab\\freeze-PL3\\response.json",
+      "generations": 1.0,
+      "png_present": true
+    },
+    {
+      "record": "pixellab\\heal-PL1\\response.json",
+      "generations": 1.0,
+      "png_present": true
+    },
+    {
+      "record": "pixellab\\heal-PL2\\response.json",
+      "generations": 1.0,
+      "png_present": true
+    },
+    {
+      "record": "pixellab\\heal-PL3\\response.json",
+      "generations": 1.0,
+      "png_present": true
+    },
+    {
+      "record": "pixellab\\shield-PL1\\response.json",
+      "generations": 1.0,
+      "png_present": true
+    },
+    {
+      "record": "pixellab-pro\\acid-PL1\\response.json",
+      "generations": 25.0,
+      "png_present": true
+    },
+    {
+      "record": "pixellab-pro\\bleed-PL1\\response.json",
+      "generations": 25.0,
+      "png_present": true
+    },
+    {
+      "record": "pixellab-pro\\burn-PL1\\response.json",
+      "generations": 25.0,
+      "png_present": true
+    },
+    {
+      "record": "pixellab-pro\\entangle-PL1\\response.json",
+      "generations": 25.0,
+      "png_present": true
+    },
+    {
+      "record": "pixellab-pro\\freeze-PL1\\response.json",
+      "generations": 25.0,
+      "png_present": true
+    },
+    {
+      "record": "pixellab-pro\\heal-PL1\\response.json",
+      "generations": 25.0,
+      "png_present": true
+    },
+    {
+      "record": "pixellab-pro\\poison-PL1\\response.json",
+      "generations": 25.0,
+      "png_present": true
+    },
+    {
+      "record": "pixellab-pro\\raise-PL1\\response.json",
+      "generations": 25.0,
+      "png_present": true
+    },
+    {
+      "record": "pixellab-pro\\shield-PL1\\response.json",
+      "generations": 25.0,
+      "png_present": true
+    },
+    {
+      "record": "pixellab-pro\\stun-PL1\\response.json",
+      "generations": 25.0,
+      "png_present": true
+    },
+    {
+      "record": "pixellab-pro\\summon-PL1\\response.json",
+      "generations": 25.0,
+      "png_present": true
+    },
+    {
+      "record": "pixellab-pro\\wet-PL1\\response.json",
+      "generations": 25.0,
+      "png_present": true
+    }
+  ],
+  "pixellab_recorded_generations": 307.0,
+  "pixellab_refinement_http": 402,
+  "pixellab_remaining_at_failure": 0,
+  "edge_touching_variants": [
+    "healPL2",
+    "healPL3",
+    "freezePL1",
+    "freezePL2",
+    "freezePL3",
+    "shieldPL1",
+    "shieldPL3",
+    "burnPL1",
+    "burnPL2",
+    "acidPL1",
+    "wetPL1",
+    "wetPL2",
+    "wetPL3",
+    "summonPL3",
+    "raisePL1",
+    "raisePL2",
+    "raisePL3"
+  ],
+  "known_art_limitations": [
+    "PixelLab columns touching edges may be cropped or contain adjacent particles; marked in gallery.",
+    "stunPL2 has an unwanted white central shape.",
+    "freezePL2 and summonPL2 obscure the figure in this foreground-only preview.",
+    "No front/back layer split or game integration."
+  ],
+  "python_parse": "PASS",
+  "javascript_syntax": "PASS",
+  "gallery_embedded_sources": 48,
+  "comparison_pngs": 13,
+  "browser_qa": "NOT RUN: file URL blocked by browser security policy; no workaround attempted",
+  "godot_import_and_game_tests": "NOT RUN: static art and offline presentation only",
+  "art_acceptance": "OPEN"
+}

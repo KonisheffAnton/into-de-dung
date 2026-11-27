@@ -1,0 +1,2306 @@
+[
+  {
+    "family": "heal",
+    "title": "Исцеление",
+    "variant": 1,
+    "name": "Восходящие листья",
+    "id": "healG1",
+    "source": "imagegen/healG1.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      139,
+      492,
+      1010,
+      583
+    ],
+    "dst": [
+      48.0,
+      71.05742574257425,
+      64.0,
+      36.94257425742574
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "47244d923966df7ce9a0adc61ec82ad08a752f9083972f9b3055f938590f4ceb",
+    "touches_region_edge": false
+  },
+  {
+    "family": "heal",
+    "title": "Исцеление",
+    "variant": 2,
+    "name": "Искры заботы",
+    "id": "healG2",
+    "source": "imagegen/healG2.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      208,
+      242,
+      838,
+      770
+    ],
+    "dst": [
+      48.0,
+      49.19331742243436,
+      64.0,
+      58.80668257756564
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "58997f2eebb76287a43939982beafb44aa3b6e232148ef030896c459f2668c80",
+    "touches_region_edge": false
+  },
+  {
+    "family": "heal",
+    "title": "Исцеление",
+    "variant": 3,
+    "name": "Спираль жизни",
+    "id": "healG3",
+    "source": "imagegen/healG3.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      341,
+      426,
+      566,
+      626
+    ],
+    "dst": [
+      48.35463258785943,
+      38.0,
+      63.290734824281145,
+      70.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "e9a22a3da55d0065579c59ae3d1cc4892cc21d06fb739b8aed15c060e82e3b87",
+    "touches_region_edge": false
+  },
+  {
+    "family": "heal",
+    "title": "Исцеление",
+    "variant": 1,
+    "name": "Восходящие листья",
+    "id": "healPL1",
+    "source": "pixellab-pro/heal-PL1/image.png",
+    "provider": "PL",
+    "caveat": "",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      3,
+      10,
+      153,
+      235
+    ],
+    "dst": [
+      57.212765957446805,
+      38.0,
+      45.57446808510638,
+      70.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "9fc0c0215b3233f961d583494515125be33d658e7eb3382d5948c484c4fb0dfe",
+    "touches_region_edge": false
+  },
+  {
+    "family": "heal",
+    "title": "Исцеление",
+    "variant": 2,
+    "name": "Искры заботы",
+    "id": "healPL2",
+    "source": "pixellab-pro/heal-PL1/image.png",
+    "provider": "PL",
+    "caveat": "Пиксели у края колонки — нужна доводка",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      175,
+      25,
+      166,
+      207
+    ],
+    "dst": [
+      51.932367149758456,
+      38.0,
+      56.13526570048309,
+      70.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "9fc0c0215b3233f961d583494515125be33d658e7eb3382d5948c484c4fb0dfe",
+    "touches_region_edge": true
+  },
+  {
+    "family": "heal",
+    "title": "Исцеление",
+    "variant": 3,
+    "name": "Спираль жизни",
+    "id": "healPL3",
+    "source": "pixellab-pro/heal-PL1/image.png",
+    "provider": "PL",
+    "caveat": "Пиксели у края колонки — нужна доводка",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      341,
+      12,
+      162,
+      221
+    ],
+    "dst": [
+      54.34389140271493,
+      38.0,
+      51.31221719457013,
+      70.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "9fc0c0215b3233f961d583494515125be33d658e7eb3382d5948c484c4fb0dfe",
+    "touches_region_edge": true
+  },
+  {
+    "family": "freeze",
+    "title": "Заморозка",
+    "variant": 1,
+    "name": "Ледяные оковы",
+    "id": "freezeG1",
+    "source": "imagegen/freezeG1.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      153,
+      544,
+      915,
+      514
+    ],
+    "dst": [
+      64.0,
+      90.024043715847,
+      32.0,
+      17.975956284153007
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "f9c59ffe103e342344b4f54fe7a6ff7c14e77d53c561318462b34f5e604f8344",
+    "touches_region_edge": false
+  },
+  {
+    "family": "freeze",
+    "title": "Заморозка",
+    "variant": 2,
+    "name": "Ледяная оболочка",
+    "id": "freezeG2",
+    "source": "imagegen/freezeG2.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      235,
+      138,
+      773,
+      941
+    ],
+    "dst": [
+      51.24867162592986,
+      38.0,
+      57.50265674814028,
+      70.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "53fd07b5e7b4a6dca2b920749e1932e0f73374392407827dbff040ecdb3bec0c",
+    "touches_region_edge": false
+  },
+  {
+    "family": "freeze",
+    "title": "Заморозка",
+    "variant": 3,
+    "name": "Морозная спираль",
+    "id": "freezeG3",
+    "source": "imagegen/freezeG3.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      247,
+      201,
+      805,
+      892
+    ],
+    "dst": [
+      48.413677130044846,
+      38.0,
+      63.172645739910315,
+      70.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "a29344bd26b59411e38d76f70573cd93dd967f18789a68213fd22a4d43ee76c2",
+    "touches_region_edge": false
+  },
+  {
+    "family": "freeze",
+    "title": "Заморозка",
+    "variant": 1,
+    "name": "Ледяные оковы",
+    "id": "freezePL1",
+    "source": "pixellab-pro/freeze-PL1/image.png",
+    "provider": "PL",
+    "caveat": "Пиксели у края колонки — нужна доводка",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      0,
+      124,
+      156,
+      119
+    ],
+    "dst": [
+      64.0,
+      83.58974358974359,
+      32.0,
+      24.41025641025641
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "210c3af94aef71236a8c102bec02eea66cf6c69dcf18cea5b1fefd0ae548c58e",
+    "touches_region_edge": true
+  },
+  {
+    "family": "freeze",
+    "title": "Заморозка",
+    "variant": 2,
+    "name": "Ледяная оболочка",
+    "id": "freezePL2",
+    "source": "pixellab-pro/freeze-PL1/image.png",
+    "provider": "PL",
+    "caveat": "Пиксели у края колонки — нужна доводка",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      179,
+      12,
+      162,
+      239
+    ],
+    "dst": [
+      56.27615062761507,
+      38.0,
+      47.44769874476987,
+      70.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "210c3af94aef71236a8c102bec02eea66cf6c69dcf18cea5b1fefd0ae548c58e",
+    "touches_region_edge": true
+  },
+  {
+    "family": "freeze",
+    "title": "Заморозка",
+    "variant": 3,
+    "name": "Морозная спираль",
+    "id": "freezePL3",
+    "source": "pixellab-pro/freeze-PL1/image.png",
+    "provider": "PL",
+    "caveat": "Край спирали обрезан исходным листом",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      341,
+      19,
+      171,
+      210
+    ],
+    "dst": [
+      51.5,
+      38.0,
+      57.0,
+      70.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "210c3af94aef71236a8c102bec02eea66cf6c69dcf18cea5b1fefd0ae548c58e",
+    "touches_region_edge": true
+  },
+  {
+    "family": "shield",
+    "title": "Щит",
+    "variant": 1,
+    "name": "Защитный купол",
+    "id": "shieldG1",
+    "source": "imagegen/shieldG1.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      110,
+      254,
+      1023,
+      767
+    ],
+    "dst": [
+      48.0,
+      60.01564027370479,
+      64.0,
+      47.98435972629521
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "3e2c9435270e106eef7d59e433ca9c093e8f5aa5ff4a5d57c89b4ae2ac6db51b",
+    "touches_region_edge": false
+  },
+  {
+    "family": "shield",
+    "title": "Щит",
+    "variant": 2,
+    "name": "Орбитальные пластины",
+    "id": "shieldG2",
+    "source": "imagegen/shieldG2.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      158,
+      218,
+      939,
+      844
+    ],
+    "dst": [
+      48.0,
+      50.47497337593184,
+      64.0,
+      57.52502662406816
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "01b9079230defd39641c4ec85f44a50c65f400a3546c1f80a008681548d82b3f",
+    "touches_region_edge": false
+  },
+  {
+    "family": "shield",
+    "title": "Щит",
+    "variant": 3,
+    "name": "Рунный оберег",
+    "id": "shieldG3",
+    "source": "imagegen/shieldG3.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      191,
+      690,
+      869,
+      430
+    ],
+    "dst": [
+      49.68604651162791,
+      78.0,
+      60.627906976744185,
+      30.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "e93ac22c5d82e16da4e558841cf865fc4b21029e070f92ff8f730ff98a86525f",
+    "touches_region_edge": false
+  },
+  {
+    "family": "shield",
+    "title": "Щит",
+    "variant": 1,
+    "name": "Защитный купол",
+    "id": "shieldPL1",
+    "source": "pixellab-pro/shield-PL1/image.png",
+    "provider": "PL",
+    "caveat": "Тесный край исходного листа",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      0,
+      51,
+      162,
+      132
+    ],
+    "dst": [
+      48.0,
+      55.851851851851855,
+      64.0,
+      52.148148148148145
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "e2723192d121dd2603efe4bad61f4b6f803c4c79baa41e766c31a7dab0d41bcc",
+    "touches_region_edge": true
+  },
+  {
+    "family": "shield",
+    "title": "Щит",
+    "variant": 2,
+    "name": "Орбитальные пластины",
+    "id": "shieldPL2",
+    "source": "pixellab-pro/shield-PL1/image.png",
+    "provider": "PL",
+    "caveat": "",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      185,
+      53,
+      142,
+      143
+    ],
+    "dst": [
+      48.0,
+      43.54929577464789,
+      64.0,
+      64.45070422535211
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "e2723192d121dd2603efe4bad61f4b6f803c4c79baa41e766c31a7dab0d41bcc",
+    "touches_region_edge": false
+  },
+  {
+    "family": "shield",
+    "title": "Щит",
+    "variant": 3,
+    "name": "Рунный оберег",
+    "id": "shieldPL3",
+    "source": "pixellab-pro/shield-PL1/image.png",
+    "provider": "PL",
+    "caveat": "Тесный край исходного листа",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      352,
+      79,
+      160,
+      99
+    ],
+    "dst": [
+      55.75757575757576,
+      78.0,
+      48.484848484848484,
+      30.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "e2723192d121dd2603efe4bad61f4b6f803c4c79baa41e766c31a7dab0d41bcc",
+    "touches_region_edge": true
+  },
+  {
+    "family": "stun",
+    "title": "Оглушение",
+    "variant": 1,
+    "name": "Звёзды над головой",
+    "id": "stunG1",
+    "source": "imagegen/stunG1v2.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1536,
+      1024
+    ],
+    "src": [
+      384,
+      322,
+      742,
+      342
+    ],
+    "dst": [
+      61.0,
+      40,
+      38.0,
+      17.514824797843666
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "sha256": "1b365823ba928fd1902a1dcddeb8b0d32566668b2a9d3bc73ce983290d5c2fa5",
+    "touches_region_edge": false
+  },
+  {
+    "family": "stun",
+    "title": "Оглушение",
+    "variant": 2,
+    "name": "Искры удара",
+    "id": "stunG2",
+    "source": "imagegen/stunG2.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      342,
+      132,
+      548,
+      624
+    ],
+    "dst": [
+      71.21794871794872,
+      40,
+      17.564102564102562,
+      20.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "55078840383a0980688064cc97c09fc152a3ab8a9ade2de262c3a4a37f041fe9",
+    "touches_region_edge": false
+  },
+  {
+    "family": "stun",
+    "title": "Оглушение",
+    "variant": 3,
+    "name": "Кружение",
+    "id": "stunG3",
+    "source": "imagegen/stunG3.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      308,
+      113,
+      637,
+      334
+    ],
+    "dst": [
+      61.0,
+      40,
+      38.0,
+      19.92464678178964
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "8aa804856fc7c8dc67b0a56dab96f38e301089c36e6b6441520e9fa7fe6385bb",
+    "touches_region_edge": false
+  },
+  {
+    "family": "stun",
+    "title": "Оглушение",
+    "variant": 1,
+    "name": "Звёзды над головой",
+    "id": "stunPL1",
+    "source": "pixellab-pro/stun-PL1/image.png",
+    "provider": "PL",
+    "caveat": "",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      8,
+      56,
+      146,
+      118
+    ],
+    "dst": [
+      67.62711864406779,
+      40,
+      24.745762711864405,
+      20.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "34462e7c7687e230dc7f1eb60507e4a6508c76d0bcf16a07c2e862c87d83c254",
+    "touches_region_edge": false
+  },
+  {
+    "family": "stun",
+    "title": "Оглушение",
+    "variant": 2,
+    "name": "Искры удара",
+    "id": "stunPL2",
+    "source": "pixellab-pro/stun-PL1/image.png",
+    "provider": "PL",
+    "caveat": "Лишнее белое пятно в центре — требует правки",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      183,
+      53,
+      149,
+      131
+    ],
+    "dst": [
+      68.62595419847328,
+      40,
+      22.748091603053435,
+      20.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "34462e7c7687e230dc7f1eb60507e4a6508c76d0bcf16a07c2e862c87d83c254",
+    "touches_region_edge": false
+  },
+  {
+    "family": "stun",
+    "title": "Оглушение",
+    "variant": 3,
+    "name": "Кружение",
+    "id": "stunPL3",
+    "source": "pixellab-pro/stun-PL1/image.png",
+    "provider": "PL",
+    "caveat": "",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      368,
+      60,
+      137,
+      121
+    ],
+    "dst": [
+      68.67768595041322,
+      40,
+      22.644628099173556,
+      20.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "34462e7c7687e230dc7f1eb60507e4a6508c76d0bcf16a07c2e862c87d83c254",
+    "touches_region_edge": false
+  },
+  {
+    "family": "entangle",
+    "title": "Путы",
+    "variant": 1,
+    "name": "Корни у ног",
+    "id": "entangleG1",
+    "source": "imagegen/entangleG1.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      65,
+      575,
+      1122,
+      516
+    ],
+    "dst": [
+      48.0,
+      78.56684491978609,
+      63.99999999999999,
+      29.4331550802139
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "77c7b95481a12e0ebea6802edf9670ebfd2c950d43483234987c8567f390b21d",
+    "touches_region_edge": false
+  },
+  {
+    "family": "entangle",
+    "title": "Путы",
+    "variant": 2,
+    "name": "Лозовые путы",
+    "id": "entangleG2",
+    "source": "imagegen/entangleG2.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      172,
+      534,
+      919,
+      604
+    ],
+    "dst": [
+      51.091059602649004,
+      70.0,
+      57.81788079470199,
+      38.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "0016fe0a9e4ff761d2198be101a805d25e506a4a49c3760a87dec50d00ef7774",
+    "touches_region_edge": false
+  },
+  {
+    "family": "entangle",
+    "title": "Путы",
+    "variant": 3,
+    "name": "Терновая клетка",
+    "id": "entangleG3",
+    "source": "imagegen/entangleG3.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      171,
+      476,
+      904,
+      632
+    ],
+    "dst": [
+      52.82278481012658,
+      70.0,
+      54.35443037974684,
+      38.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "c308529dcea94104249817d0390f25a35376c2711f2310cffcb3a08d01960b85",
+    "touches_region_edge": false
+  },
+  {
+    "family": "entangle",
+    "title": "Путы",
+    "variant": 1,
+    "name": "Корни у ног",
+    "id": "entanglePL1",
+    "source": "pixellab-pro/entangle-PL1/image.png",
+    "provider": "PL",
+    "caveat": "",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      3,
+      32,
+      158,
+      215
+    ],
+    "dst": [
+      66.03720930232558,
+      70.0,
+      27.925581395348836,
+      38.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "2b6c1f03cde596e246f98755f8c142ba28bf2d91849a63e8c3cb6e691edd4b59",
+    "touches_region_edge": false
+  },
+  {
+    "family": "entangle",
+    "title": "Путы",
+    "variant": 2,
+    "name": "Лозовые путы",
+    "id": "entanglePL2",
+    "source": "pixellab-pro/entangle-PL1/image.png",
+    "provider": "PL",
+    "caveat": "",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      195,
+      18,
+      128,
+      230
+    ],
+    "dst": [
+      69.42608695652174,
+      70.0,
+      21.14782608695652,
+      38.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "2b6c1f03cde596e246f98755f8c142ba28bf2d91849a63e8c3cb6e691edd4b59",
+    "touches_region_edge": false
+  },
+  {
+    "family": "entangle",
+    "title": "Путы",
+    "variant": 3,
+    "name": "Терновая клетка",
+    "id": "entanglePL3",
+    "source": "pixellab-pro/entangle-PL1/image.png",
+    "provider": "PL",
+    "caveat": "",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      358,
+      41,
+      151,
+      180
+    ],
+    "dst": [
+      64.06111111111112,
+      70.0,
+      31.877777777777776,
+      38.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "2b6c1f03cde596e246f98755f8c142ba28bf2d91849a63e8c3cb6e691edd4b59",
+    "touches_region_edge": false
+  },
+  {
+    "family": "bleed",
+    "title": "Кровотечение",
+    "variant": 1,
+    "name": "Падающие капли",
+    "id": "bleedG1",
+    "source": "imagegen/bleedG1.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      417,
+      278,
+      446,
+      798
+    ],
+    "dst": [
+      66.58646616541354,
+      60.0,
+      26.82706766917293,
+      48.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "9aa2abd2b9adb122b6eeb8fd380e64f5ae91541368aec6f2ad12dc48dc427fb8",
+    "touches_region_edge": false
+  },
+  {
+    "family": "bleed",
+    "title": "Кровотечение",
+    "variant": 2,
+    "name": "Рваный след",
+    "id": "bleedG2",
+    "source": "imagegen/bleedG2.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      218,
+      401,
+      818,
+      484
+    ],
+    "dst": [
+      56.0,
+      79.59902200488997,
+      48.0,
+      28.400977995110026
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "1b2d2fa04d492afa3cbe3401147ad3f975f9ce1c82ef2782b202d8e939868ef9",
+    "touches_region_edge": false
+  },
+  {
+    "family": "bleed",
+    "title": "Кровотечение",
+    "variant": 3,
+    "name": "Пульс крови",
+    "id": "bleedG3",
+    "source": "imagegen/bleedG3.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      190,
+      737,
+      858,
+      349
+    ],
+    "dst": [
+      56.0,
+      88.47552447552448,
+      48.0,
+      19.524475524475523
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "60d19f6fdd7308365faf1d3a2f99549b474ef1c68d97febd89b4dac89afa3948",
+    "touches_region_edge": false
+  },
+  {
+    "family": "bleed",
+    "title": "Кровотечение",
+    "variant": 1,
+    "name": "Падающие капли",
+    "id": "bleedPL1",
+    "source": "pixellab-pro/bleed-PL1/image.png",
+    "provider": "PL",
+    "caveat": "",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      20,
+      18,
+      83,
+      209
+    ],
+    "dst": [
+      70.4688995215311,
+      60.0,
+      19.0622009569378,
+      48.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "a654a81c895a6e6241dd311e9618fa335e048e3102d6d6082c74ba6a84943f2c",
+    "touches_region_edge": false
+  },
+  {
+    "family": "bleed",
+    "title": "Кровотечение",
+    "variant": 2,
+    "name": "Рваный след",
+    "id": "bleedPL2",
+    "source": "pixellab-pro/bleed-PL1/image.png",
+    "provider": "PL",
+    "caveat": "",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      175,
+      53,
+      120,
+      143
+    ],
+    "dst": [
+      59.86013986013986,
+      60.0,
+      40.27972027972028,
+      48.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "a654a81c895a6e6241dd311e9618fa335e048e3102d6d6082c74ba6a84943f2c",
+    "touches_region_edge": false
+  },
+  {
+    "family": "bleed",
+    "title": "Кровотечение",
+    "variant": 3,
+    "name": "Пульс крови",
+    "id": "bleedPL3",
+    "source": "pixellab-pro/bleed-PL1/image.png",
+    "provider": "PL",
+    "caveat": "",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      342,
+      83,
+      159,
+      114
+    ],
+    "dst": [
+      56.0,
+      73.58490566037736,
+      48.0,
+      34.41509433962264
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "a654a81c895a6e6241dd311e9618fa335e048e3102d6d6082c74ba6a84943f2c",
+    "touches_region_edge": false
+  },
+  {
+    "family": "burn",
+    "title": "Горение",
+    "variant": 1,
+    "name": "Языки пламени",
+    "id": "burnG1",
+    "source": "imagegen/burnG1.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      148,
+      626,
+      937,
+      468
+    ],
+    "dst": [
+      50.0,
+      78.03201707577375,
+      60.0,
+      29.967982924226252
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "d75d7ee37bcca1167f9e97cc03359c48f86e8197aa210b783c586dd0cc99ed79",
+    "touches_region_edge": false
+  },
+  {
+    "family": "burn",
+    "title": "Горение",
+    "variant": 2,
+    "name": "Угольный виток",
+    "id": "burnG2",
+    "source": "imagegen/burnG2.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      289,
+      151,
+      658,
+      976
+    ],
+    "dst": [
+      60.44877049180328,
+      50.0,
+      39.10245901639344,
+      58.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "0a2e8d5098dda20543a8a24c9e951f3a26cebd6aafcae594c39e557513372878",
+    "touches_region_edge": false
+  },
+  {
+    "family": "burn",
+    "title": "Горение",
+    "variant": 3,
+    "name": "Жар у плеч",
+    "id": "burnG3",
+    "source": "imagegen/burnG3.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      248,
+      214,
+      747,
+      400
+    ],
+    "dst": [
+      50.0,
+      75.8714859437751,
+      60.0,
+      32.1285140562249
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "1ff605f357661b0b377c70cf5235716b0f3bf413fc90c6534294983775fb9dbf",
+    "touches_region_edge": false
+  },
+  {
+    "family": "burn",
+    "title": "Горение",
+    "variant": 1,
+    "name": "Языки пламени",
+    "id": "burnPL1",
+    "source": "pixellab-pro/burn-PL1/image.png",
+    "provider": "PL",
+    "caveat": "Пиксели у края колонки — нужна доводка",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      0,
+      132,
+      164,
+      116
+    ],
+    "dst": [
+      50.0,
+      65.5609756097561,
+      60.0,
+      42.4390243902439
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "71e4f50e8d78fba70c65f6636cfd69c199e9bf81ba82bfbf2547e95315f8dd97",
+    "touches_region_edge": true
+  },
+  {
+    "family": "burn",
+    "title": "Горение",
+    "variant": 2,
+    "name": "Угольный виток",
+    "id": "burnPL2",
+    "source": "pixellab-pro/burn-PL1/image.png",
+    "provider": "PL",
+    "caveat": "Пиксели у края колонки — нужна доводка",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      210,
+      0,
+      105,
+      253
+    ],
+    "dst": [
+      67.96442687747036,
+      50.0,
+      24.07114624505929,
+      58.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "71e4f50e8d78fba70c65f6636cfd69c199e9bf81ba82bfbf2547e95315f8dd97",
+    "touches_region_edge": true
+  },
+  {
+    "family": "burn",
+    "title": "Горение",
+    "variant": 3,
+    "name": "Жар у плеч",
+    "id": "burnPL3",
+    "source": "pixellab-pro/burn-PL1/image.png",
+    "provider": "PL",
+    "caveat": "",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      368,
+      23,
+      140,
+      104
+    ],
+    "dst": [
+      50.0,
+      63.42857142857143,
+      60.0,
+      44.57142857142857
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "71e4f50e8d78fba70c65f6636cfd69c199e9bf81ba82bfbf2547e95315f8dd97",
+    "touches_region_edge": false
+  },
+  {
+    "family": "poison",
+    "title": "Яд",
+    "variant": 1,
+    "name": "Токсичные завитки",
+    "id": "poisonG1",
+    "source": "imagegen/poisonG1.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      151,
+      90,
+      954,
+      942
+    ],
+    "dst": [
+      51.0,
+      50.729559748427675,
+      58.0,
+      57.270440251572325
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "6b8b587118f4ea04327d293a8740bcd0f06b9922ba19f242200131bfa2f6b4d3",
+    "touches_region_edge": false
+  },
+  {
+    "family": "poison",
+    "title": "Яд",
+    "variant": 2,
+    "name": "Ядовитые капли",
+    "id": "poisonG2",
+    "source": "imagegen/poisonG2.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      115,
+      117,
+      1017,
+      1040
+    ],
+    "dst": [
+      51.0,
+      48.68829891838742,
+      58.0,
+      59.31170108161258
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "7bc7e650f786784aa86168e8684eff56c14a30bd0aa922ea36a0339dff407f8f",
+    "touches_region_edge": false
+  },
+  {
+    "family": "poison",
+    "title": "Яд",
+    "variant": 3,
+    "name": "Ядовитый дым",
+    "id": "poisonG3",
+    "source": "imagegen/poisonG3.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      153,
+      348,
+      946,
+      747
+    ],
+    "dst": [
+      51.0,
+      62.20084566596194,
+      58.0,
+      45.79915433403806
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "d86022d593a08cc00a833f9d8a6a00330c5c1c364c2162b02896978fc66fa7b3",
+    "touches_region_edge": false
+  },
+  {
+    "family": "poison",
+    "title": "Яд",
+    "variant": 1,
+    "name": "Токсичные завитки",
+    "id": "poisonPL1",
+    "source": "pixellab-pro/poison-PL1/image.png",
+    "provider": "PL",
+    "caveat": "",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      12,
+      10,
+      131,
+      226
+    ],
+    "dst": [
+      62.030973451327434,
+      46.00000000000001,
+      35.93805309734513,
+      61.99999999999999
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "023b2d6715da8aa7b14401a15c89d7a5f0e80c24ca094da077fdac8b11d3e69c",
+    "touches_region_edge": false
+  },
+  {
+    "family": "poison",
+    "title": "Яд",
+    "variant": 2,
+    "name": "Ядовитые капли",
+    "id": "poisonPL2",
+    "source": "pixellab-pro/poison-PL1/image.png",
+    "provider": "PL",
+    "caveat": "",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      189,
+      32,
+      139,
+      197
+    ],
+    "dst": [
+      58.12690355329949,
+      46.0,
+      43.746192893401016,
+      62.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "023b2d6715da8aa7b14401a15c89d7a5f0e80c24ca094da077fdac8b11d3e69c",
+    "touches_region_edge": false
+  },
+  {
+    "family": "poison",
+    "title": "Яд",
+    "variant": 3,
+    "name": "Ядовитый дым",
+    "id": "poisonPL3",
+    "source": "pixellab-pro/poison-PL1/image.png",
+    "provider": "PL",
+    "caveat": "",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      356,
+      61,
+      153,
+      166
+    ],
+    "dst": [
+      51.4277108433735,
+      46.0,
+      57.14457831325301,
+      62.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "023b2d6715da8aa7b14401a15c89d7a5f0e80c24ca094da077fdac8b11d3e69c",
+    "touches_region_edge": false
+  },
+  {
+    "family": "acid",
+    "title": "Кислота",
+    "variant": 1,
+    "name": "Кислотный всплеск",
+    "id": "acidG1",
+    "source": "imagegen/acidG1.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      116,
+      553,
+      1025,
+      611
+    ],
+    "dst": [
+      51.0,
+      73.42634146341463,
+      58.0,
+      34.57365853658537
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "fe4804a0c4e804bac8d09c66c58c4c44a49d98a21f142edbab71878c281dd718",
+    "touches_region_edge": false
+  },
+  {
+    "family": "acid",
+    "title": "Кислота",
+    "variant": 2,
+    "name": "Шипучая лужа",
+    "id": "acidG2",
+    "source": "imagegen/acidG2.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      239,
+      737,
+      774,
+      435
+    ],
+    "dst": [
+      51.0,
+      75.40310077519379,
+      58.0,
+      32.5968992248062
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "121a2a47bd3d7f14b846f694d30c3ee9ecbb10ef4d0c289e03bd90fd8252aaf3",
+    "touches_region_edge": false
+  },
+  {
+    "family": "acid",
+    "title": "Кислота",
+    "variant": 3,
+    "name": "Кислотные потёки",
+    "id": "acidG3",
+    "source": "imagegen/acidG3.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      143,
+      332,
+      966,
+      742
+    ],
+    "dst": [
+      51.0,
+      63.44927536231884,
+      58.0,
+      44.55072463768116
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "508976948de2e05e3754d46537dabcba1a0f4e15a79e5584b51e65c24c508459",
+    "touches_region_edge": false
+  },
+  {
+    "family": "acid",
+    "title": "Кислота",
+    "variant": 1,
+    "name": "Кислотный всплеск",
+    "id": "acidPL1",
+    "source": "pixellab-pro/acid-PL1/image.png",
+    "provider": "PL",
+    "caveat": "Пиксели у края колонки — нужна доводка",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      0,
+      46,
+      156,
+      194
+    ],
+    "dst": [
+      60.70103092783505,
+      60.0,
+      38.5979381443299,
+      48.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "f70e0814e2392d50d2caf205142d40bad0456adbd27f4bc9fd68b5f255e9c5f8",
+    "touches_region_edge": true
+  },
+  {
+    "family": "acid",
+    "title": "Кислота",
+    "variant": 2,
+    "name": "Шипучая лужа",
+    "id": "acidPL2",
+    "source": "pixellab-pro/acid-PL1/image.png",
+    "provider": "PL",
+    "caveat": "",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      178,
+      105,
+      156,
+      132
+    ],
+    "dst": [
+      51.63636363636364,
+      60.0,
+      56.72727272727273,
+      48.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "f70e0814e2392d50d2caf205142d40bad0456adbd27f4bc9fd68b5f255e9c5f8",
+    "touches_region_edge": false
+  },
+  {
+    "family": "acid",
+    "title": "Кислота",
+    "variant": 3,
+    "name": "Кислотные потёки",
+    "id": "acidPL3",
+    "source": "pixellab-pro/acid-PL1/image.png",
+    "provider": "PL",
+    "caveat": "",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      358,
+      56,
+      150,
+      175
+    ],
+    "dst": [
+      59.42857142857143,
+      60.0,
+      41.142857142857146,
+      48.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "f70e0814e2392d50d2caf205142d40bad0456adbd27f4bc9fd68b5f255e9c5f8",
+    "touches_region_edge": false
+  },
+  {
+    "family": "wet",
+    "title": "Мокрота",
+    "variant": 1,
+    "name": "Капли воды",
+    "id": "wetG1",
+    "source": "imagegen/wetG1.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      320,
+      155,
+      624,
+      1006
+    ],
+    "dst": [
+      62.01192842942346,
+      50.0,
+      35.97614314115308,
+      58.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "cc12784feca768c2762242daa6beee29448b5e5bff560d6dffe9a6b9a0b74729",
+    "touches_region_edge": false
+  },
+  {
+    "family": "wet",
+    "title": "Мокрота",
+    "variant": 2,
+    "name": "Водяная корона",
+    "id": "wetG2",
+    "source": "imagegen/wetG2.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      203,
+      713,
+      823,
+      442
+    ],
+    "dst": [
+      55.0,
+      81.14702308626974,
+      50.0,
+      26.852976913730256
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "c428f1497a3a71ada003ba3df7f589bc8efa56a6ab20db37cc6cbcd757cfca11",
+    "touches_region_edge": false
+  },
+  {
+    "family": "wet",
+    "title": "Мокрота",
+    "variant": 3,
+    "name": "Водяные ленты",
+    "id": "wetG3",
+    "source": "imagegen/wetG3.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      227,
+      194,
+      783,
+      880
+    ],
+    "dst": [
+      55.0,
+      51.805874840357596,
+      50.0,
+      56.194125159642404
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "a7d3ecbd6d28af36153db2da6a5b5b6b7d1d1777cc9a2c719a7fe93936a1ab21",
+    "touches_region_edge": false
+  },
+  {
+    "family": "wet",
+    "title": "Мокрота",
+    "variant": 1,
+    "name": "Капли воды",
+    "id": "wetPL1",
+    "source": "pixellab-pro/wet-PL1/image.png",
+    "provider": "PL",
+    "caveat": "Пиксели у края колонки — нужна доводка",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      0,
+      3,
+      151,
+      249
+    ],
+    "dst": [
+      62.4136546184739,
+      50.0,
+      35.17269076305221,
+      58.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "bdca900ae26100c5bd86ba72b6a9b3e44e7ba4910f9a35456777834b691866aa",
+    "touches_region_edge": true
+  },
+  {
+    "family": "wet",
+    "title": "Мокрота",
+    "variant": 2,
+    "name": "Водяная корона",
+    "id": "wetPL2",
+    "source": "pixellab-pro/wet-PL1/image.png",
+    "provider": "PL",
+    "caveat": "Пиксели у края колонки — нужна доводка",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      172,
+      155,
+      169,
+      92
+    ],
+    "dst": [
+      55.0,
+      80.7810650887574,
+      50.0,
+      27.218934911242606
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "bdca900ae26100c5bd86ba72b6a9b3e44e7ba4910f9a35456777834b691866aa",
+    "touches_region_edge": true
+  },
+  {
+    "family": "wet",
+    "title": "Мокрота",
+    "variant": 3,
+    "name": "Водяные ленты",
+    "id": "wetPL3",
+    "source": "pixellab-pro/wet-PL1/image.png",
+    "provider": "PL",
+    "caveat": "Пиксели у края колонки — нужна доводка",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      359,
+      3,
+      153,
+      236
+    ],
+    "dst": [
+      61.19915254237288,
+      50.0,
+      37.60169491525424,
+      58.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "bdca900ae26100c5bd86ba72b6a9b3e44e7ba4910f9a35456777834b691866aa",
+    "touches_region_edge": true
+  },
+  {
+    "family": "summon",
+    "title": "Призыв",
+    "variant": 1,
+    "name": "Печать призыва",
+    "id": "summonG1",
+    "source": "imagegen/summonG1.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      164,
+      622,
+      927,
+      539
+    ],
+    "dst": [
+      47.5,
+      70.20604099244875,
+      65.0,
+      37.793959007551244
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "93f177a3e5bb52104f9e41a3de74f8630cd56fcd63fcc137fd142363868be71d",
+    "touches_region_edge": false
+  },
+  {
+    "family": "summon",
+    "title": "Призыв",
+    "variant": 2,
+    "name": "Портал",
+    "id": "summonG2",
+    "source": "imagegen/summonG2.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      267,
+      114,
+      718,
+      993
+    ],
+    "dst": [
+      54.69284994964753,
+      38.0,
+      50.61430010070494,
+      70.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "0ead618e8572d01713073501ec5e4cdfd79b44a248547a77c15e4d4493cdc95d",
+    "touches_region_edge": false
+  },
+  {
+    "family": "summon",
+    "title": "Призыв",
+    "variant": 3,
+    "name": "Всплеск прибытия",
+    "id": "summonG3",
+    "source": "imagegen/summonG3.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      155,
+      285,
+      940,
+      825
+    ],
+    "dst": [
+      47.5,
+      50.952127659574465,
+      65.0,
+      57.047872340425535
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "0d030ddb1ec81cbddd0aa4144ee258c4b2b69e6cc0d04271094f687949ebd2f9",
+    "touches_region_edge": false
+  },
+  {
+    "family": "summon",
+    "title": "Призыв",
+    "variant": 1,
+    "name": "Печать призыва",
+    "id": "summonPL1",
+    "source": "pixellab-pro/summon-PL1/image.png",
+    "provider": "PL",
+    "caveat": "",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      2,
+      44,
+      168,
+      136
+    ],
+    "dst": [
+      47.5,
+      55.38095238095238,
+      65.0,
+      52.61904761904762
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "6fb5c12d340e8a32201eb9e3cd8824ce70ecd0bf7963d0a9f9a118e920d6ee67",
+    "touches_region_edge": false
+  },
+  {
+    "family": "summon",
+    "title": "Призыв",
+    "variant": 2,
+    "name": "Портал",
+    "id": "summonPL2",
+    "source": "pixellab-pro/summon-PL1/image.png",
+    "provider": "PL",
+    "caveat": "",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      196,
+      36,
+      122,
+      171
+    ],
+    "dst": [
+      55.02923976608187,
+      38.0,
+      49.941520467836256,
+      70.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "6fb5c12d340e8a32201eb9e3cd8824ce70ecd0bf7963d0a9f9a118e920d6ee67",
+    "touches_region_edge": false
+  },
+  {
+    "family": "summon",
+    "title": "Призыв",
+    "variant": 3,
+    "name": "Всплеск прибытия",
+    "id": "summonPL3",
+    "source": "pixellab-pro/summon-PL1/image.png",
+    "provider": "PL",
+    "caveat": "Пиксели у края колонки — нужна доводка",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      341,
+      28,
+      171,
+      180
+    ],
+    "dst": [
+      47.5,
+      39.578947368421055,
+      65.0,
+      68.42105263157895
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "6fb5c12d340e8a32201eb9e3cd8824ce70ecd0bf7963d0a9f9a118e920d6ee67",
+    "touches_region_edge": true
+  },
+  {
+    "family": "raise",
+    "title": "Поднятие",
+    "variant": 1,
+    "name": "Духи-проводники",
+    "id": "raiseG1",
+    "source": "imagegen/raiseG1.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      253,
+      131,
+      743,
+      1015
+    ],
+    "dst": [
+      54.37931034482759,
+      38.0,
+      51.241379310344826,
+      70.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "7599a405847ff5fa6a04eb4cc61935a156d9e357b8bc9a55dcb50aea9bfa252b",
+    "touches_region_edge": false
+  },
+  {
+    "family": "raise",
+    "title": "Поднятие",
+    "variant": 2,
+    "name": "Возвратная спираль",
+    "id": "raiseG2",
+    "source": "imagegen/raiseG2.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      340,
+      143,
+      572,
+      968
+    ],
+    "dst": [
+      59.31818181818182,
+      38.0,
+      41.36363636363636,
+      70.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "d64d8c584d9ca5df5f16a6ffd02fa1f9d08f38a45533a0fc14e1d279ac3dc042",
+    "touches_region_edge": false
+  },
+  {
+    "family": "raise",
+    "title": "Поднятие",
+    "variant": 3,
+    "name": "Лучи возрождения",
+    "id": "raiseG3",
+    "source": "imagegen/raiseG3.png",
+    "provider": "G",
+    "caveat": "",
+    "size": [
+      1254,
+      1254
+    ],
+    "src": [
+      184,
+      169,
+      886,
+      969
+    ],
+    "dst": [
+      47.99793601651187,
+      38.0,
+      64.00412796697626,
+      70.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "7864ce4e9e8838d96944c3a041505ac52243f26631e32871378c76dee2152b03",
+    "touches_region_edge": false
+  },
+  {
+    "family": "raise",
+    "title": "Поднятие",
+    "variant": 1,
+    "name": "Духи-проводники",
+    "id": "raisePL1",
+    "source": "pixellab-pro/raise-PL1/image.png",
+    "provider": "PL",
+    "caveat": "Пиксели у края колонки — нужна доводка",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      24,
+      4,
+      118,
+      252
+    ],
+    "dst": [
+      63.611111111111114,
+      38.0,
+      32.77777777777778,
+      70.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "3da2c215fe2da68d067d6cf79611f1794b75a39668ef1e7632f30fac0be73631",
+    "touches_region_edge": true
+  },
+  {
+    "family": "raise",
+    "title": "Поднятие",
+    "variant": 2,
+    "name": "Возвратная спираль",
+    "id": "raisePL2",
+    "source": "pixellab-pro/raise-PL1/image.png",
+    "provider": "PL",
+    "caveat": "Пиксели у края колонки — нужна доводка",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      205,
+      1,
+      100,
+      255
+    ],
+    "dst": [
+      66.27450980392157,
+      38.0,
+      27.450980392156865,
+      70.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "3da2c215fe2da68d067d6cf79611f1794b75a39668ef1e7632f30fac0be73631",
+    "touches_region_edge": true
+  },
+  {
+    "family": "raise",
+    "title": "Поднятие",
+    "variant": 3,
+    "name": "Лучи возрождения",
+    "id": "raisePL3",
+    "source": "pixellab-pro/raise-PL1/image.png",
+    "provider": "PL",
+    "caveat": "Пиксели у края колонки — нужна доводка",
+    "size": [
+      512,
+      256
+    ],
+    "src": [
+      356,
+      0,
+      148,
+      256
+    ],
+    "dst": [
+      59.765625,
+      38.0,
+      40.46875,
+      70.0
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "3da2c215fe2da68d067d6cf79611f1794b75a39668ef1e7632f30fac0be73631",
+    "touches_region_edge": true
+  }
+]

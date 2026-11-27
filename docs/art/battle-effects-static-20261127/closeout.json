@@ -1,0 +1,30 @@
+{
+  "base": "025237292e2e8af13a70bf4049b2d1c957ae32c5",
+  "initial_head": "aeea510e84df36f27af888b6b0805bd0e55924ae",
+  "archive_exact": true,
+  "archive_sha256": "c66928bca94b5ba2470658828e41d213108653adb2e6d07d079c21eace57abe4",
+  "sizes": {
+    "AGENTS.md": {
+      "before_chars": 4565,
+      "after_chars": 4565
+    },
+    "docs/CODEX_HANDOFF.md": {
+      "before_chars": 2413,
+      "after_chars": 2316
+    },
+    "docs/PROJECT_CONTEXT.md": {
+      "before_chars": 3761,
+      "after_chars": 3761
+    },
+    "docs/CODEX_WORKFLOW.md": {
+      "before_chars": 4482,
+      "after_chars": 4482
+    }
+  },
+  "local_links_checked": 20,
+  "independent_review": "APPROVE",
+  "runtime_and_protected_changes": [],
+  "scope": "Static art concepts and offline preview tooling only",
+  "manual_acceptance": "OPEN",
+  "push": false
+}

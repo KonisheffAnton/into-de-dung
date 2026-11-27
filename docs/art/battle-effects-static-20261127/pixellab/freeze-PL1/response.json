@@ -1,0 +1,15 @@
+{
+  "usage": {
+    "type": "generations",
+    "generations": 1.0
+  },
+  "image": {
+    "type": "base64",
+    "base64": {
+      "omitted_base64_chars": 15200
+    },
+    "format": "png"
+  },
+  "enhanced_prompt": null,
+  "enhance_usage": null
+}
