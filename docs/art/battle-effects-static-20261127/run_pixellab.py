@@ -70,4 +70,3 @@ if __name__=='__main__':
     if '--probe' in sys.argv: tasks=tasks[:1]
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         for result in pool.map(run,tasks): print(result,flush=True)
-

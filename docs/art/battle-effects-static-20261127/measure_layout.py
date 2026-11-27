@@ -26,4 +26,3 @@ for record in build_gallery.records():
         result.append({**record,'size':[width,height],'src':[x0+a,b,c-a,d-b],'dst':[80-w/2,y,w,h],'alpha_extrema':alpha.getextrema(),'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'touches_region_edge':a==0 or b==0 or c==x1-x0 or d==height})
 (ROOT/'layout.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print('Measured',len(result),'variants; alpha and bounds recorded without changing originals')
-

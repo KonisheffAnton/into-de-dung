@@ -51,4 +51,3 @@ foreach ($group in ($items | Group-Object family)) {
 $overview.Save((Join-Path $root 'overview.png'),[Drawing.Imaging.ImageFormat]::Png)
 $og.Dispose();$overview.Dispose();$field.Dispose();$font.Dispose();$small.Dispose();$titleFont.Dispose();$white.Dispose();$muted.Dispose();$warn.Dispose()
 Write-Output 'Rendered 12 comparison sheets and overview; source PNGs unchanged'
-
