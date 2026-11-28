@@ -30,6 +30,8 @@ static func check(command: Command, context: ActionContext, max_commands: int, m
 				result.reason = &"reaction/internal_stop"
 			elif result.accepted is AttackHitCommand:
 				result.reason = &"attack/internal_hit"
+			elif result.accepted is ClassV09HitEffectCommand:
+				result.reason = &"class/internal_hit_effect"
 			elif result.accepted is ArtifactHitEffectCommand or result.accepted is ArtifactFormationCommand or result.accepted is ArtifactRepairCommand:
 				result.reason = &"artifact/internal_command"
 			elif result.accepted is MoveFallCommand:

@@ -97,6 +97,17 @@ archetype fighter и фракция player/enemy. Полный снимок тр
 не из будущего. Метка не использует legacy warrior.ready_turn Рассекающего удара,
 копируется отдельно и сохраняется при refill; новый serial хода разрешает приём.
 
+Optional CombatPerks7.class_v09 содержит `random_active:String` и
+`ready_turns:Dictionary`: ровно выбранный случайный ID из пула своего класса
+и целые serial0..<MAX_ID по точному набору управляемых откатов. Каталог и
+набор ключей задают ClassV09Catalog/State; Unit9 связывает его с archetype_id
+и player/enemy. Пустое/неполное/чужое состояние отклоняется. При выборе Cover
+или Kick соответствующий прежний capability должен присутствовать, и наоборот;
+Fighter сохраняет Warrior DTO фиксированного Cleave. Других случайных активок
+этот выбор не выдаёт. Full snapshot требует ability clock: ready не может
+опережать текущий serial более чем на CD+1, при serial0 все ready0.
+Snapshot/clone/Spatial Guard сохраняют независимый DTO; refill его не сбрасывает.
+
 В режиме9 optional `status_order:Array[String]` хранит уникальные активные
 burning/bleeding/acid/poison в порядке последнего наложения. Пустое поле не
 пишется и отклоняется; отсутствие допустимо только без активных состояний.

@@ -18,6 +18,8 @@ var warrior: Dictionary = {}
 var cover_v09: Dictionary = {}
 ## Выдача Пинка и его собственный serial не используют откат Рассекающего удара.
 var kick_v09: Dictionary = {}
+## Выбранная случайная активка и личные откаты новых приёмов.
+var class_v09: Dictionary = {}
 
 func to_dict() -> Dictionary:
 	if get_script() != CombatPerksState or definition == null or definition.get_script() != CombatPerksDefinition: return {}
@@ -30,6 +32,7 @@ func to_dict() -> Dictionary:
 	if not warrior.is_empty(): value["warrior"] = warrior.duplicate(true)
 	if not cover_v09.is_empty(): value["cover_v09"] = cover_v09.duplicate(true)
 	if not kick_v09.is_empty(): value["kick_v09"] = kick_v09.duplicate(true)
+	if not class_v09.is_empty(): value["class_v09"] = class_v09.duplicate(true)
 	return value if valid(value) else {}
 
 static func valid(value: Variant) -> bool:
@@ -46,6 +49,9 @@ static func valid(value: Variant) -> bool:
 	if value.has("kick_v09"):
 		shape["kick_v09"] = TYPE_DICTIONARY
 		if not WarriorKit.valid_kick_v09(value.kick_v09): return false
+	if value.has("class_v09"):
+		shape["class_v09"] = TYPE_DICTIONARY
+		if not ClassV09State.valid(value.class_v09): return false
 	if not ItemSimulationSnapshot._shape(value, shape): return false
 	if value.schema_version != 7: return false
 	if not ItemSimulationSnapshot._shape(value.definition, {"sneak_attack": TYPE_BOOL, "tank_reactions": TYPE_BOOL,
@@ -80,6 +86,7 @@ static func from_dict(value: Dictionary) -> CombatPerksState:
 	result.warrior = value.get("warrior", {}).duplicate(true)
 	result.cover_v09 = value.get("cover_v09", {}).duplicate(true)
 	result.kick_v09 = value.get("kick_v09", {}).duplicate(true)
+	result.class_v09 = value.get("class_v09", {}).duplicate(true)
 	result.mode = value.mode
 	result.cover_target_id = value.cover_target_id
 	result.reaction_left = value.reaction_left

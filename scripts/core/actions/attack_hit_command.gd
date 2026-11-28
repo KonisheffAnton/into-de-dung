@@ -21,6 +21,12 @@ var _stun_seal: bool = false
 var _artifact_values: Dictionary = {}
 var _artifact_freeze_gate: bool = false
 var _artifact_seal: Array = [{}, false]
+var _class_effect: bool = false
+var _class_effect_seal: bool = false
+
+func bind_class_effect(enabled: bool) -> void:
+	_class_effect = enabled
+	_class_effect_seal = enabled
 
 func bind_artifacts(values: Dictionary, freeze_allowed: bool) -> void:
 	_artifact_values = values.duplicate(true)
@@ -70,6 +76,8 @@ func copy_for_queue() -> Command:
 	copy._artifact_values = _artifact_values.duplicate(true)
 	copy._artifact_freeze_gate = _artifact_freeze_gate
 	copy._artifact_seal = _artifact_seal.duplicate(true)
+	copy._class_effect = _class_effect
+	copy._class_effect_seal = _class_effect_seal
 	return copy
 
 func validate(context: ActionContext) -> StringName:
@@ -117,6 +125,13 @@ func execute(context: ActionContext) -> CommandStepResult:
 					# Смерть от толчка/падения ниже по очереди не превращается в прямое убийство.
 					var eligible: bool = fire_hp > 0 if effect == "ember" else (event.hit.hp_after == 0 if effect == "harvest" else _artifact_freeze_gate)
 					spatial_result.mandatory.append(ArtifactHitEffectCommand.new(_actor.id, _target.id, _definition_id, effect, eligible, request.source, event.hit_id, _artifact_values))
+		if spatial_result.status == &"APPLIED" and _class_effect:
+			for event: Dictionary in spatial_result.events:
+				if event.kind != &"hit_resolved": continue
+				var fire_hp := 0.0
+				for row: Dictionary in event.hit.rows:
+					if row.type == &"fire": fire_hp += float(row.hp_damage)
+				spatial_result.mandatory.append(ClassV09HitEffectCommand.new(_actor, _target, _definition_id, fire_hp > 0.0, request.source, event.hit_id))
 		return spatial_result
 	var result := super.execute(context)
 	# Для legacy HP pipeline также сохраняем отказ с реальным префиксом урона.
@@ -135,6 +150,10 @@ func _binding_reason(context: ActionContext) -> StringName:
 	if _entangle_on_physical_hp != _entangle_seal: return &"control/invalid_source"
 	if _stun_on_physical_hp != _stun_seal: return &"control/invalid_source"
 	if [_artifact_values, _artifact_freeze_gate] != _artifact_seal: return &"artifact/invalid_source"
+	if _class_effect != _class_effect_seal: return &"class/invalid_hit_effect"
+	if _class_effect:
+		var rules := context.get_attack_rules()
+		if _actor.rules_version != 9 or rules == null or not ClassV09Kit.valid_definition(rules.get_definition(_definition_id)) or request.armor_mode != &"armor": return &"class/invalid_hit_effect"
 	if not _artifact_values.is_empty():
 		if not BattleArtifactRules.references_valid(context) or context.get_state().artifacts.to_dict() != _artifact_values or not context.get_state().artifacts.ordinary(_actor.id, _definition_id) or request.armor_mode != &"armor" or (_p07_binding != null and _p07_binding.values.get("reaction", false)): return &"artifact/invalid_source"
 	if _stun_on_physical_hp:

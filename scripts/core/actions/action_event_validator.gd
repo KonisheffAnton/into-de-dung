@@ -5,6 +5,12 @@ const MAX_ID: int = 9223372036854775807
 
 # Статический валидатор не удерживает состояние очереди и проверяет только DTO события.
 static func valid_draft(draft: Dictionary, context: ActionContext = null) -> bool:
+	if draft.has("class_ready_turn"):
+		if draft.get("kind") != &"attacked" or typeof(draft.get("attack_definition_id")) != TYPE_STRING_NAME or not ClassV09Kit.is_attack(draft.attack_definition_id) or draft.has("bonus_cost") or draft.has("extra_attack") or draft.has("warrior_ready_turn") or draft.has("kick_used_serial"): return false
+		if typeof(draft.class_ready_turn) != TYPE_INT or draft.class_ready_turn < 3 or draft.class_ready_turn >= MAX_ID or typeof(draft.get("modifiers")) != TYPE_DICTIONARY or draft.modifiers.get("rules_version") != 9: return false
+		var clean := draft.duplicate(true)
+		clean.erase("class_ready_turn")
+		return valid_draft(clean, context)
 	if draft.has("kick_used_serial"):
 		if draft.get("kind") != &"attacked" or draft.get("attack_definition_id") != WarriorKit.KICK or draft.has("bonus_cost") or draft.has("extra_attack") or draft.has("warrior_ready_turn"): return false
 		if typeof(draft.get("modifiers")) != TYPE_DICTIONARY or draft.modifiers.get("rules_version") != 9: return false

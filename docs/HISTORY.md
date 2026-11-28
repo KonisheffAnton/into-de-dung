@@ -1,5 +1,12 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: личные классовые откаты и Огненная стрела — 2026-11-28
+
+[Контракт](BALANCE_V09.md): один random, actor-owned CD и настоящий FireArrow
+с HP-условием поджога. Import/FireArrow500/state82/core9428 и адресные регрессии
+PASS; critical23-file review APPROVE. stage13-*-validation.json.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261128-14.md).
+
 ## Баланс v0.9: классовые добавки и перемещение — 2026-11-28
 
 [Контракт](BALANCE_V09.md): Rogue/Archer/Mage, actual movement history,

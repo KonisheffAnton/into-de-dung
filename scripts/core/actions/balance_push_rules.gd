@@ -57,12 +57,13 @@ class Binding extends RefCounted:
 static func _empty() -> Dictionary:
 	return {"reason": &"", "binding": null}
 
-static func prepare_attack(context: ActionContext, actor: UnitState, target: UnitState, raw_attack: float, hit_amount: float, main_after: int, spatial: bool = false, armor_request: DamageRequest = null, impact_multiplier: int = 1, reaction: bool = false, cover: UnitState = null, chain_push: bool = false, equipment_followup: bool = false, kick: bool = false) -> Dictionary:
+static func prepare_attack(context: ActionContext, actor: UnitState, target: UnitState, raw_attack: float, hit_amount: float, main_after: int, spatial: bool = false, armor_request: DamageRequest = null, impact_multiplier: int = 1, reaction: bool = false, cover: UnitState = null, chain_push: bool = false, equipment_followup: bool = false, kick: bool = false, impact_override: int = -1) -> Dictionary:
 	if impact_multiplier not in [1, 2]: return {"reason": &"balance/invalid_multiplier", "binding": null}
+	if impact_override != -1 and not spatial: return {"reason": &"balance/invalid_stat", "binding": null}
 	if reaction and (not spatial or armor_request == null): return {"reason": &"reaction/armor_required", "binding": null}
 	if equipment_followup and (reaction or not spatial or armor_request == null): return {"reason": &"attack/invalid_followup", "binding": null}
 	if kick and (reaction or equipment_followup or not spatial or armor_request == null or not (WarriorKit.kick_owned(actor) if actor != null and actor.rules_version == 9 else WarriorKit.enabled(actor))): return {"reason": &"warrior/invalid_kick", "binding": null}
-	if spatial: return _prepare_spatial_attack(context, actor, target, raw_attack, hit_amount, main_after, armor_request, impact_multiplier, reaction, cover, chain_push, equipment_followup, kick)
+	if spatial: return _prepare_spatial_attack(context, actor, target, raw_attack, hit_amount, main_after, armor_request, impact_multiplier, reaction, cover, chain_push, equipment_followup, kick, impact_override)
 	var out := _empty()
 	if context == null or context.get_state() == null or context.get_state().get_board() == null or actor == null or target == null or actor.get_script() != UnitState or target.get_script() != UnitState:
 		out["reason"] = &"balance/invalid_binding"; return out
@@ -357,7 +358,7 @@ static func spatial_hp(binding: Binding, request: DamageRequest, context: Action
 		return {"result": result, "binding": binding}
 	return {"result": result, "binding": spatial_phase(binding, done, binding.values["phase"])}
 
-static func _prepare_spatial_attack(context: ActionContext, actor: UnitState, target: UnitState, raw_attack: float, hit_amount: float, main_after: int, armor_request: DamageRequest = null, impact_multiplier: int = 1, reaction: bool = false, cover: UnitState = null, chain_push: bool = false, equipment_followup: bool = false, kick: bool = false) -> Dictionary:
+static func _prepare_spatial_attack(context: ActionContext, actor: UnitState, target: UnitState, raw_attack: float, hit_amount: float, main_after: int, armor_request: DamageRequest = null, impact_multiplier: int = 1, reaction: bool = false, cover: UnitState = null, chain_push: bool = false, equipment_followup: bool = false, kick: bool = false, impact_override: int = -1) -> Dictionary:
 	var out := _empty()
 	if context == null or context.get_state() == null or context.get_state().get_board() == null or actor == null or target == null or actor.vitals == null or target.vitals == null or actor.stats == null or target.stats == null:
 		out["reason"] = &"balance/invalid_binding"; return out
@@ -368,6 +369,8 @@ static func _prepare_spatial_attack(context: ActionContext, actor: UnitState, ta
 	if not board.is_in_bounds(actor.cell) or not board.is_in_bounds(target.cell) or actor.cell == target.cell or (actor.cell.x != target.cell.x and actor.cell.y != target.cell.y):
 		out["reason"] = &"balance/invalid_binding"; return out
 	var impact := 3.0 if kick and actor.rules_version == 9 else _stat(actor, StatTypes.StatType.IMPACT_POWER)
+	if impact_override < -1 or impact_override > ArmorRuntime.MAX_EXACT_HP or (impact_override >= 0 and actor.rules_version != 9): out["reason"] = &"balance/invalid_stat"; return out
+	if impact_override >= 0: impact = float(impact_override)
 	var maximum := ControlRules.balance_maximum(target, _stat(target, StatTypes.StatType.BALANCE_MAX))
 	var before := target.vitals.get_balance()
 	var v09 := actor.rules_version == 9

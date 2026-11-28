@@ -70,6 +70,7 @@ static func definition(id: StringName, rules_version: int = 0) -> AttackDefiniti
 	return result
 
 static func valid_definition(value: AttackDefinition) -> bool:
+	if ClassV09Kit.is_attack(value.id): return ClassV09Kit.valid_definition(value)
 	if not is_skill(value.id): return value.cooldown_turns == 0
 	var policy_valid: bool = value.bleeding_policy in [&"bypass_hp_gate", &"physical_hp"] if value.id == CLEAVE else value.bleeding_policy == &""
 	return value.profile == AttackRules.ARMOR_PROFILE and value.damage_components.is_empty() and value.backstab_bonus_percent == 0 and not value.entangle_on_physical_hp and not value.stun_on_physical_hp and not value.sneak_attack_enabled and not value.reaction_strike and value.chain_push and value.critical_on_control and value.cooldown_turns == (1 if value.id == CLEAVE else 0) and policy_valid

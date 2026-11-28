@@ -381,6 +381,7 @@ func _validated_snapshot_components() -> Dictionary:
 		if perks_data.is_empty() or (combat_perks.mode == CombatPerksState.Mode.COVER and combat_perks.cover_target_id == id): return {}
 		if not combat_perks.cover_v09.is_empty() and (rules_version != 9 or archetype_id != &"shieldbearer" or combat_perks.cover_v09.target_id == id or combat_perks.mode == CombatPerksState.Mode.COVER): return {}
 		if not combat_perks.kick_v09.is_empty() and (rules_version != 9 or archetype_id != &"fighter" or faction not in [Faction.Type.PLAYER, Faction.Type.ENEMY]): return {}
+		if not combat_perks.class_v09.is_empty() and (rules_version != 9 or faction not in [Faction.Type.PLAYER, Faction.Type.ENEMY] or not ClassV09Kit.perks_valid(archetype_id, perks_data)): return {}
 	if elemental != null:
 		if action_resources == null or armor == null or bleeding == null or not bleeding.stacked or not bleeding_data.get("stacked", false): return {}
 		if elemental_data["burning_stacks"] > 0 and bleeding_data["stacks"] > 0: return {}
@@ -513,6 +514,7 @@ static func validate_snapshot_dict(data: Variant) -> bool:
 		if d["combat_perks"].get("mode") == CombatPerksState.Mode.COVER and d["combat_perks"].get("cover_target_id") == d["id"]: return false
 		if d["combat_perks"].has("cover_v09") and (not d.has("rules_version") or d.archetype_id != "shieldbearer" or d.combat_perks.cover_v09.target_id == d.id or d.combat_perks.mode == CombatPerksState.Mode.COVER): return false
 		if d["combat_perks"].has("kick_v09") and (not d.has("rules_version") or d.archetype_id != "fighter" or d.faction not in [0, 1]): return false
+		if d["combat_perks"].has("class_v09") and (not d.has("rules_version") or d.faction not in [0, 1] or not ClassV09Kit.perks_valid(StringName(d.archetype_id), d["combat_perks"])): return false
 	if d.has("elemental") and not ElementalState.valid(d["elemental"]): return false
 	if d.has("rules_version") and not BalanceV09StatusOrder.matches(d.get("status_order", []), d.get("elemental", {}), d.get("bleeding", {})): return false
 	if d.get("elemental", {}).has("poison_queue") and not d.has("rules_version"): return false

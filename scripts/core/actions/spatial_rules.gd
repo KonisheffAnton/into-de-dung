@@ -411,6 +411,9 @@ static func capture_guard(context: ActionContext, units: Array[UnitState], cells
 		if unit.combat_perks != null and not unit.combat_perks.kick_v09.is_empty():
 			if not WarriorKit.kick_owned(unit) or unit.faction not in [Faction.Type.PLAYER, Faction.Type.ENEMY] or state.abilities == null: return null
 			if unit.combat_perks.kick_v09.used_serial > state.abilities.serials[unit.faction]: return null
+		if unit.combat_perks != null and not unit.combat_perks.class_v09.is_empty():
+			if unit.rules_version != 9 or unit.faction not in [Faction.Type.PLAYER, Faction.Type.ENEMY] or state.abilities == null or not ClassV09Kit.perks_valid(unit.archetype_id, unit.combat_perks.to_dict()): return null
+			if not ClassV09Kit.clock_valid(unit.combat_perks.class_v09, state.abilities.serials[unit.faction]): return null
 		guard.values["participants"][unit.id]["control"] = unit.control.to_dict() if unit.control != null else {}
 		if unit.control != null and (unit.control.get_script() != ControlState or not ControlState.valid(unit.control.to_dict())): return null
 		if unit.rules_version == 9:

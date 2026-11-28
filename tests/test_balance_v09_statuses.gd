@@ -479,6 +479,8 @@ func _wet_marker_callback_prefix() -> void:
 		if legacy:
 			actor.rules_version = 0
 			target.rules_version = 0
+			actor.has_moved = false
+			target.has_moved = false
 		var flip := func() -> void: target.rules_version = 9 if legacy else 0
 		target.elemental.changed.connect(flip)
 		var command := ElementalCastCommand.new(actor.id, target.id, &"wet", session.context.get_revision())

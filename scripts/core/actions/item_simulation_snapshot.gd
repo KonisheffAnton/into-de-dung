@@ -771,6 +771,9 @@ static func _validate(data: Dictionary, captured_board: SimulationSnapshot = nul
 	for unit: Dictionary in units:
 		if unit.get("armor", {}).has("protection_v09") and not data.has("abilities"): return "ability/protection_capability"
 		if unit.get("combat_perks", {}).has("cover_v09") and not data.has("abilities"): return "ability/cover_capability"
+		if unit.get("combat_perks", {}).has("class_v09"):
+			if not data.has("abilities"): return "ability/class_capability"
+			if not ClassV09Kit.clock_valid(unit.combat_perks.class_v09, data.abilities.serials[unit.faction]): return "ability/class_serial"
 		if unit.get("combat_perks", {}).has("kick_v09"):
 			if not data.has("abilities"): return "ability/kick_capability"
 			if unit.combat_perks.kick_v09.used_serial > data.abilities.serials[unit.faction]: return "ability/kick_serial"

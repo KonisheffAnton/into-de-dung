@@ -66,6 +66,8 @@ func validate() -> StringName:
 		return &"" if cooldown_turns == 1 and mana_cost == 0 and amount == 0 else &"ability/invalid_cover"
 	if ability_id == &"attack:warrior_cleave":
 		return &"" if cooldown_turns == 1 and mana_cost == 0 and amount == 0 else &"ability/invalid_warrior_cleave"
+	if ClassV09Catalog.class_of(ability_id) != &"" and not ClassV09Catalog.is_legacy_runtime(ability_id):
+		return &"" if cooldown_turns == ClassV09Catalog.cooldown(ability_id) and mana_cost == 0 and amount == 0 else &"ability/invalid_class_v09"
 	if cooldown_turns != 0:
 		return &"ability/unsupported_cooldown"
 	if mana_cost != 0 or amount != 0:
