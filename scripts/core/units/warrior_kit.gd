@@ -13,6 +13,12 @@ static func valid(value: Variant) -> bool:
 static func enabled(unit: UnitState) -> bool:
 	return unit != null and unit.combat_perks != null and valid(unit.combat_perks.warrior)
 
+static func valid_kick_v09(value: Variant) -> bool:
+	return ItemSimulationSnapshot._shape(value, {"used_serial": TYPE_INT}) and value.used_serial >= 0 and value.used_serial < ActionContext.MAX_ID
+
+static func kick_owned(unit: UnitState) -> bool:
+	return unit != null and unit.rules_version == 9 and unit.archetype_id == &"fighter" and unit.combat_perks != null and valid_kick_v09(unit.combat_perks.kick_v09)
+
 static func recovery_factor(unit: UnitState) -> float:
 	return 1.2 if enabled(unit) else 1.0
 
@@ -24,10 +30,15 @@ static func is_skill(id: StringName) -> bool:
 
 static func admission(context: ActionContext, actor: UnitState, id: StringName) -> StringName:
 	if not is_skill(id): return &""
-	if not enabled(actor) or actor.armor == null or not actor.armor.fractional: return &"warrior/capability_required"
+	if actor == null: return &"warrior/capability_required"
+	var v09_kick := actor.rules_version == 9 and id == KICK
+	if v09_kick:
+		if not kick_owned(actor) or actor.armor == null: return &"warrior/capability_required"
+	elif not enabled(actor) or actor.armor == null or not actor.armor.fractional: return &"warrior/capability_required"
 	var clock := context.get_state().abilities
 	if clock == null or not BattleAbilityState.valid(clock.to_dict()): return &"warrior/invalid_clock"
 	if clock.stage != "active" or clock.team != actor.faction or BattleAbilityState.battle_over(context.get_state()): return &"warrior/not_active_turn"
+	if v09_kick and actor.combat_perks.kick_v09.used_serial >= clock.serials[actor.faction]: return &"warrior/already_used"
 	if id == CLEAVE:
 		var serial: int = clock.serials[actor.faction]
 		if serial < actor.combat_perks.warrior.ready_turn: return &"warrior/cooldown"

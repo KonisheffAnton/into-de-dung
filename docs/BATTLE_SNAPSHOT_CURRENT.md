@@ -83,6 +83,12 @@ Full item snapshot требует часы своей команды в active/c
 очищают его. Guard проверяет total и subset, положительный debit тратит subset
 первым. Checked clone и restore сохраняют оба значения.
 
+Optional CombatPerks7.kick_v09 хранит ровно `used_serial:int` (0 — ещё не
+использован); непустой DTO выдаёт случайный Пинок. Нужны Unit rules9,
+archetype fighter и фракция player/enemy. Полный снимок требует часы и serial
+не из будущего. Метка не использует legacy warrior.ready_turn Рассекающего удара,
+копируется отдельно и сохраняется при refill; новый serial хода разрешает приём.
+
 В режиме9 optional `status_order:Array[String]` хранит уникальные активные
 burning/bleeding/acid/poison в порядке последнего наложения. Пустое поле не
 пишется и отклоняется; отсутствие допустимо только без активных состояний.

@@ -61,7 +61,7 @@ static func prepare_attack(context: ActionContext, actor: UnitState, target: Uni
 	if impact_multiplier not in [1, 2]: return {"reason": &"balance/invalid_multiplier", "binding": null}
 	if reaction and (not spatial or armor_request == null): return {"reason": &"reaction/armor_required", "binding": null}
 	if equipment_followup and (reaction or not spatial or armor_request == null): return {"reason": &"attack/invalid_followup", "binding": null}
-	if kick and (reaction or equipment_followup or not spatial or armor_request == null or not WarriorKit.enabled(actor)): return {"reason": &"warrior/invalid_kick", "binding": null}
+	if kick and (reaction or equipment_followup or not spatial or armor_request == null or not (WarriorKit.kick_owned(actor) if actor != null and actor.rules_version == 9 else WarriorKit.enabled(actor))): return {"reason": &"warrior/invalid_kick", "binding": null}
 	if spatial: return _prepare_spatial_attack(context, actor, target, raw_attack, hit_amount, main_after, armor_request, impact_multiplier, reaction, cover, chain_push, equipment_followup, kick)
 	var out := _empty()
 	if context == null or context.get_state() == null or context.get_state().get_board() == null or actor == null or target == null or actor.get_script() != UnitState or target.get_script() != UnitState:
@@ -299,7 +299,14 @@ static func spatial_valid(binding: Binding, context: ActionContext, phase: Strin
 		if not guard.refs["participants"].has(id): return false
 		var pinned: Dictionary = guard.refs["participants"][id]
 		if pinned["unit"] != unit or pinned["stats"] != binding.get(role + "_stats") or pinned["vitals"] != binding.get(role + "_vitals") or pinned["owner"] != binding.get(role + "_owner"): return false
-	return guard.debit(binding.actor.id, 0 if binding.values.get("reaction", false) or binding.values.get("equipment_followup", false) or binding.values.get("kick", false) else -1, 0.0, -1 if binding.values.get("kick", false) else 0).stance(binding.actor.id, binding.values["actor_guard_before"]).check(context) if admission else guard.check(context)
+	if not admission: return guard.check(context)
+	if binding.values.has("kick_movement_before"):
+		# Допуск сравнивает с сохранённым до оплаты total/subset, не перечитывает live baseline.
+		var before: Dictionary = binding.values.kick_movement_before
+		guard = guard.temporary_movement_phase(binding.actor.id, before.move, before.temporary_move)
+	else:
+		guard = guard.debit(binding.actor.id, 0 if binding.values.get("reaction", false) or binding.values.get("equipment_followup", false) or binding.values.get("kick", false) else -1, 0.0, -1 if binding.values.get("kick", false) else 0)
+	return guard.stance(binding.actor.id, binding.values["actor_guard_before"]).check(context)
 
 static func spatial_phase(binding: Binding, guard: SpatialRules.Guard, phase: StringName) -> Binding:
 	var next := binding.copy()
@@ -360,7 +367,7 @@ static func _prepare_spatial_attack(context: ActionContext, actor: UnitState, ta
 	var board := state.get_board()
 	if not board.is_in_bounds(actor.cell) or not board.is_in_bounds(target.cell) or actor.cell == target.cell or (actor.cell.x != target.cell.x and actor.cell.y != target.cell.y):
 		out["reason"] = &"balance/invalid_binding"; return out
-	var impact := _stat(actor, StatTypes.StatType.IMPACT_POWER)
+	var impact := 3.0 if kick and actor.rules_version == 9 else _stat(actor, StatTypes.StatType.IMPACT_POWER)
 	var maximum := ControlRules.balance_maximum(target, _stat(target, StatTypes.StatType.BALANCE_MAX))
 	var before := target.vitals.get_balance()
 	var v09 := actor.rules_version == 9
@@ -376,7 +383,7 @@ static func _prepare_spatial_attack(context: ActionContext, actor: UnitState, ta
 	if target.guard_stance: impact = BalancePoints.guard_impact(impact)
 	if kick:
 		# У пинка собственная сила воздействия без множителя высоты/крита и округления до единицы.
-		impact = maxf(0.0, _stat(actor, StatTypes.StatType.POWER)) / 4.0
+		impact = (1.0 if target.guard_stance else 3.0) if v09 else maxf(0.0, _stat(actor, StatTypes.StatType.POWER)) / 4.0
 		if not is_finite(impact): out["reason"] = &"balance/invalid_stat"; return out
 	if reaction: impact = 0.0
 	# Сила цепного столкновения сохраняет точность урона; в равновесие пишутся только очки.
@@ -441,13 +448,16 @@ static func _prepare_spatial_attack(context: ActionContext, actor: UnitState, ta
 		binding.blocker_stats = blocker.stats; binding.blocker_vitals = blocker.vitals; binding.blocker_owner = state.get_owner(blocker.id)
 	binding.attack_source = DamageSource.new(&"attack", 0, actor.cell, actor.id, actor.id)
 	# Продолжение серии сохраняет обычный impact, но main уже оплачен корнем.
-	binding.spatial_guard = guard.debit(actor.id, 0 if reaction or equipment_followup or kick else 1, 0.0, 1 if kick else 0).stance(actor.id, actor.guard_stance if reaction else false)
+	binding.spatial_guard = guard.debit(actor.id, 0 if reaction or equipment_followup or kick else 1, 2.0 if kick and v09 else 0.0, 1 if kick and not v09 else 0).stance(actor.id, actor.guard_stance if reaction else false)
 	binding.values = {"spatial": true, "phase": &"balance", "actor_id": actor.id, "target_id": target.id, "blocker_id": blocker.id if blocker != null else 0, "raw_attack": raw_attack, "hit_amount": hit_amount, "impact": impact, "multiplier": multiplier, "balance_before": before, "balance_after": balance_after, "balance_max": maximum, "broke": broke, "main_after": main_after, "direction": direction, "attack_source": binding.attack_source.to_dict(), "expected_hp_before": target.vitals.get_hp()}
 	if not chain.is_empty(): binding.values["chain"] = chain
 	binding.values["actor_guard_before"] = actor.guard_stance
 	if reaction: binding.values["reaction"] = true
 	if equipment_followup: binding.values["equipment_followup"] = true
 	if kick: binding.values["kick"] = true
+	if kick and v09:
+		var original: Dictionary = guard.values.participants[actor.id]
+		binding.values["kick_movement_before"] = {"move": original.move, "temporary_move": original.temporary_move}
 	if armor_request != null:
 		# Одиночный упор не переносит урон оружия; столкновение тел сохраняет
 		# прежнюю базу, а K16 позднее подставляет дошедшую силу через retarget.

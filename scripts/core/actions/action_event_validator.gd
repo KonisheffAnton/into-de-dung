@@ -5,6 +5,20 @@ const MAX_ID: int = 9223372036854775807
 
 # Статический валидатор не удерживает состояние очереди и проверяет только DTO события.
 static func valid_draft(draft: Dictionary, context: ActionContext = null) -> bool:
+	if draft.has("kick_used_serial"):
+		if draft.get("kind") != &"attacked" or draft.get("attack_definition_id") != WarriorKit.KICK or draft.has("bonus_cost") or draft.has("extra_attack") or draft.has("warrior_ready_turn"): return false
+		if typeof(draft.get("modifiers")) != TYPE_DICTIONARY or draft.modifiers.get("rules_version") != 9: return false
+		if draft.modifiers.get("critical") != false or draft.modifiers.get("height_bonus") != 0 or draft.modifiers.get("surround_bonus") != 0 or draft.modifiers.get("class_bonus") != 0: return false
+		for key: String in ["main_cost", "main_before", "main_after", "kick_used_serial"]:
+			if typeof(draft.get(key)) != TYPE_INT: return false
+		for key: String in ["move_cost", "move_before", "move_after"]:
+			if typeof(draft.get(key)) != TYPE_FLOAT: return false
+		if draft.main_cost != 0 or draft.main_before < 0 or draft.main_before > 4096 or draft.main_after != draft.main_before or draft.kick_used_serial < 1 or draft.kick_used_serial >= MAX_ID: return false
+		if draft.move_cost != 2.0 or not is_finite(draft.move_before) or draft.move_before < 2.0 or draft.move_before > ArmorRuntime.MAX_EXACT_HP or draft.move_after != draft.move_before - 2.0: return false
+		var clean := draft.duplicate(true)
+		for key: String in ["move_cost", "move_before", "move_after", "kick_used_serial"]: clean.erase(key)
+		clean.main_cost = 1; clean.main_before = 1; clean.main_after = 0
+		return valid_draft(clean, context)
 	if draft.get("kind") == &"reaction_v09_used":
 		if not ItemSimulationSnapshot._shape(draft, {"kind": TYPE_STRING_NAME, "actor_unit_id": TYPE_INT, "target_unit_id": TYPE_INT, "mode": TYPE_INT, "move_before": TYPE_FLOAT, "move_after": TYPE_FLOAT}): return false
 		return draft.actor_unit_id > 0 and draft.actor_unit_id < MAX_ID and draft.target_unit_id > 0 and draft.target_unit_id < MAX_ID and draft.actor_unit_id != draft.target_unit_id and draft.mode in [CombatPerksState.Mode.OPPORTUNIST, CombatPerksState.Mode.COUNTERATTACK] and is_finite(draft.move_before) and draft.move_before >= 2.0 and draft.move_before <= ArmorRuntime.MAX_EXACT_HP and draft.move_after == draft.move_before - 2.0
@@ -240,6 +254,12 @@ static func _valid_transit_draft(draft: Dictionary, context: ActionContext) -> b
 	return valid_draft(adjacent, context) and float(draft["move_cost"]) >= float(path_value.size() - 1)
 
 static func _valid_safe_retreat_draft(draft: Dictionary, context: ActionContext) -> bool:
+	if draft.has("rules_version") or draft.has("retreat_surcharge"):
+		if typeof(draft.get("rules_version")) != TYPE_INT or draft.rules_version != 9 or typeof(draft.get("retreat_surcharge")) != TYPE_FLOAT or draft.retreat_surcharge not in [0.0, 2.0]: return false
+		if typeof(draft.get("move_cost")) != TYPE_FLOAT or draft.move_cost < 1.0 + draft.retreat_surcharge or draft.get("main_cost") != 0: return false
+		var clean := draft.duplicate(true)
+		clean.erase("rules_version"); clean.erase("retreat_surcharge")
+		return _valid_safe_retreat_draft(clean, context)
 	var fields := {"kind": TYPE_STRING_NAME, "actor_unit_id": TYPE_INT, "target_unit_id": TYPE_INT, "from_cell": TYPE_VECTOR2I, "to_cell": TYPE_VECTOR2I, "movement_kind": TYPE_STRING_NAME, "move_cost": TYPE_FLOAT, "move_before": TYPE_FLOAT, "move_after": TYPE_FLOAT, "main_cost": TYPE_INT, "main_before": TYPE_INT, "main_after": TYPE_INT}
 	if not ItemSimulationSnapshot._shape(draft, fields): return false
 	if context == null or context.get_move_rules() == null or context.get_move_rules().get_profile() != &"spatial_move_v1": return false

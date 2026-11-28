@@ -80,6 +80,7 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var resources: ActionResources = prepared["resources"]
 	var main_before := resources.get_main_left()
 	var kick := _attack_definition_id == WarriorKit.KICK
+	var v09_kick := kick and actor.rules_version == 9
 	var main_cost := 0 if _reaction or _extra_attack or kick else 1
 	var bonus_before := resources.get_bonus_left()
 	var main_after := main_before - main_cost
@@ -90,6 +91,11 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var stopped: CombatPerksState = target.combat_perks
 	var reaction_events: Array[Dictionary] = []
 	var warrior_after: Dictionary = {}
+	var kick_after: Dictionary = {}
+	if v09_kick:
+		kick_after = actor.combat_perks.to_dict()
+		kick_after.kick_v09.used_serial = context.get_state().abilities.serials[actor.faction]
+		binding.spatial_guard = binding.spatial_guard.perks_phase(actor.id, actor.combat_perks, kick_after)
 	if _attack_definition_id == WarriorKit.CLEAVE:
 		warrior_after = actor.combat_perks.to_dict()
 		warrior_after.warrior.ready_turn = context.get_state().abilities.serials[actor.faction] + 2
@@ -109,7 +115,9 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var attack_kind: StringName = &"counterattacked" if _counter else (&"opportunity_attacked" if _reaction else &"attacked")
 	var event := {"kind": attack_kind, "actor_unit_id": actor.id, "target_unit_id": target.id, "attack_definition_id": _attack_definition_id, "actor_cell": actor.cell, "target_cell": target.cell, "main_cost": main_cost, "main_before": main_before, "main_after": main_after}
 	if _extra_attack: event["extra_attack"] = true
-	if kick: event.merge({"bonus_cost": 1, "bonus_before": bonus_before, "bonus_after": bonus_before - 1})
+	if v09_kick:
+		event.merge({"move_cost": 2.0, "move_before": actor.move_points_left, "move_after": actor.move_points_left - 2.0, "kick_used_serial": kick_after.kick_v09.used_serial})
+	elif kick: event.merge({"bonus_cost": 1, "bonus_before": bonus_before, "bonus_after": bonus_before - 1})
 	if not warrior_after.is_empty(): event["warrior_ready_turn"] = warrior_after.warrior.ready_turn
 	if prepared.has("modifiers"): event["modifiers"] = prepared["modifiers"]
 	var hit := AttackHitCommand.new(prepared["request"] as DamageRequest, actor, target, resources, actor.cell, target.cell, main_after, binding)
@@ -119,7 +127,10 @@ func execute(context: ActionContext) -> CommandStepResult:
 	hit.bind_artifacts(prepared.get("artifact_values", {}), prepared.get("artifact_freeze_gate", false))
 	if main_cost > 0 and not resources.try_spend_main(main_cost):
 		return CommandStepResult.faulted(&"attack/invalid_runtime")
-	if kick and not resources.try_spend_bonus(1): return CommandStepResult.faulted(&"attack/invalid_runtime")
+	if v09_kick:
+		actor.spend_move_points(2.0)
+		actor.combat_perks.kick_v09 = kick_after.kick_v09.duplicate(true)
+	elif kick and not resources.try_spend_bonus(1): return CommandStepResult.faulted(&"attack/invalid_runtime")
 	if kick: changes[actor.id] = CombatPerkGuard.record(actor, actor.combat_perks)
 	if not warrior_after.is_empty():
 		actor.combat_perks.warrior = warrior_after.warrior.duplicate(true)
@@ -226,7 +237,6 @@ func _prepare(context: ActionContext) -> Dictionary:
 	if actor.rules_version == 9 or target.rules_version == 9:
 		if actor.rules_version != target.rules_version: return {"reason": &"balance/mixed_rules"}
 		if not armor_profile: return {"reason": &"balance/armor_required"}
-		if kick: return {"reason": &"balance/action_pending"}
 	if not spatial and (actor.control != null or target.control != null):
 		result["reason"] = &"control/spatial_required"; return result
 	if target.control != null and (target.control.get_script() != ControlState or not ControlState.valid(target.control.to_dict())):
@@ -289,7 +299,10 @@ func _prepare(context: ActionContext) -> Dictionary:
 	var reach_reason := AttackReachCheck.inspect_spatial(board, actor, target, reach) if spatial else AttackReachCheck.inspect(board, actor, target, reach)
 	if reach_reason != &"":
 		result["reason"] = reach_reason; return result
-	if kick and resources.get_bonus_left() < 1: return {"reason": &"attack/insufficient_bonus"}
+	if kick:
+		if actor.rules_version == 9:
+			if not is_finite(actor.move_points_left) or actor.move_points_left < 2.0 or actor.move_points_left > ArmorRuntime.MAX_EXACT_HP: return {"reason": &"attack/insufficient_move"}
+		elif resources.get_bonus_left() < 1: return {"reason": &"attack/insufficient_bonus"}
 	if not _reaction and not _extra_attack and not kick and resources.get_main_left() < 1:
 		result["reason"] = &"attack/insufficient_main"; return result
 	var strength := actor_copy.get_value(StatTypes.StatType.STRENGTH)
@@ -302,7 +315,7 @@ func _prepare(context: ActionContext) -> Dictionary:
 	if definition.sneak_attack_enabled and MeleeThreat.has_sneak(actor): threats = MeleeThreat.participants(context, target)
 	var sneak_percent := 50 if threats.size() >= 2 and threats.has(actor.id) else 0
 	var critical: bool = (definition.critical_on_control and ControlRules.critical_target(target)) or ElementalRules.is_frozen(target)
-	if actor.rules_version == 9 and _reaction: critical = false
+	if actor.rules_version == 9 and (_reaction or kick): critical = false
 	var critical_multiplier: int = 2 if critical else 1
 	if definition.backstab_bonus_percent > 0 or definition.critical_on_control or definition.sneak_attack_enabled or ElementalRules.is_frozen(target):
 		result["modifiers"] = {"backstab_percent": backstab_percent, "critical": critical}
@@ -347,6 +360,9 @@ func _prepare(context: ActionContext) -> Dictionary:
 				# применения, позиционных добавок и воздействия. Main остаётся нетронутым.
 				raw = BalanceV09Attack.components(strength + weapon, 0, false, "physical", 0, 0, [])
 				result["modifiers"] = {"rules_version": 9, "critical": false, "height_bonus": 0, "surround_bonus": 0, "class_bonus": 0}
+			elif kick:
+				raw = BalanceV09Attack.components(1.0, 0, false, "physical", 0, 0, [])
+				result["modifiers"] = {"rules_version": 9, "critical": false, "height_bonus": 0, "surround_bonus": 0, "class_bonus": 0}
 		elif actor.armor != null and actor.armor.fractional:
 			var attribute_values := CharacterAttack.values(actor_copy)
 			if attribute_values.is_empty(): result["reason"] = &"attack/invalid_stat"; return result
@@ -358,7 +374,7 @@ func _prepare(context: ActionContext) -> Dictionary:
 		var plan := ArmorHitExecutor.prepare(request, ArmorRuntime.capture(state.get_owner(target.id)), target.vitals.get_hp(), target_copy.get_value(StatTypes.StatType.HP_MAX), context.get_rng(), ElementalRules.is_frozen(target), context)
 		if plan.get("reason", &"") != &"": result["reason"] = plan["reason"]; return result
 		request.amount = float(plan["hp_before"] - plan["hp_after"])
-		var binding_result := BalancePushRules.prepare_attack(context, actor, target, strength + weapon, request.amount, resources.get_main_left() - (0 if _reaction or _extra_attack or kick else 1), true, request, critical_multiplier, _reaction, cover, definition.chain_push, _extra_attack, kick)
+		var binding_result := BalancePushRules.prepare_attack(context, actor, target, 1.0 if kick and actor.rules_version == 9 else strength + weapon, request.amount, resources.get_main_left() - (0 if _reaction or _extra_attack or kick else 1), true, request, critical_multiplier, _reaction, cover, definition.chain_push, _extra_attack, kick)
 		if binding_result.get("reason", &"") != &"": return binding_result
 		var binding: BalancePushRules.Binding = binding_result["binding"]
 		var touches: int = int(binding.values.get("admission_board_touches", 0)) + (1 if plan["hp_after"] == 0 else 0)

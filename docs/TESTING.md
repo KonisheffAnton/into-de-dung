@@ -7,7 +7,9 @@ balance_v09_hit_integration balance_v09_equilibrium balance_v09_control_state
 balance_v09_spatial balance_v09_poison balance_v09_statuses
 balance_v09_protection balance_v09_protection_runtime
 balance_v09_cover balance_v09_cover_runtime balance_v09_cover_geometry
-balance_v09_reactions balance_v09_temporary_move` одной строкой.
+balance_v09_reactions balance_v09_temporary_move balance_v09_movement_actions` одной строкой.
+Пинок/отход дополнительно: warrior_class/safe_retreat_integration/ally_transit,
+spatial/chain, реакции, temporary_move, schema/restore и прогнозы.
 Временное движение дополнительно: host_cards/return_effects/mage_return,
 schema/restore, cover/reactions, spatial_guard_stats и action_clone_worker.
 Реакции дополнительно: core_reactions/counterattack/reaction_bonus,

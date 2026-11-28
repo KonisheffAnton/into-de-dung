@@ -159,6 +159,7 @@ func _two_departures_and_retreat() -> void:
 	shield = session.units[0]
 	first = session.units[1]
 	shield.move_points_left = 4.0
+	first.archetype_id = &"rogue"
 	var retreat := _parity(session, _leave(session, first, Vector2i(4, 4), &"safe_retreat"), ActionReceipt.APPLIED, "safe retreat exit")
 	check(_events(retreat, &"opportunity_attacked").is_empty() and _events(retreat, &"reaction_v09_used").is_empty() and shield.move_points_left == 4.0 and first.cell == Vector2i(4, 4), "safe retreat does not trigger opportunity")
 	session.close()

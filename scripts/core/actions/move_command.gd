@@ -89,6 +89,7 @@ func validate(context: ActionContext) -> StringName:
 		return &"move/missing_actor"
 	if not actor.is_alive():
 		return &"move/dead_actor"
+	if _movement_kind == &"safe_retreat" and actor.rules_version == 9 and actor.archetype_id != &"rogue": return &"move/retreat_class_required"
 	var control_reason := ControlRules.action_reason(actor, true)
 	if control_reason != &"": return control_reason
 	if actor.armor != null and rules.get_profile() != &"spatial_move_v1": return &"armor/legacy_unsupported"
@@ -102,13 +103,15 @@ func validate(context: ActionContext) -> StringName:
 		return &"move/start_mismatch"
 	if board.occupant_at(actor.cell) != actor:
 		return &"move/actor_not_placed"
-	var check := MovePathCheck.inspect(board, actor, _path, rules.get_max_height_step(), actor.move_points_left, rules.get_profile())
+	var surcharge := 2.0 if _movement_kind == &"safe_retreat" and actor.rules_version == 9 else 0.0
+	if surcharge > 0.0 and actor.move_points_left < surcharge: return &"move/insufficient_move"
+	var check := MovePathCheck.inspect(board, actor, _path, rules.get_max_height_step(), actor.move_points_left - surcharge, rules.get_profile())
 	if check.get_reason() != &"":
 		return check.get_reason()
 	var required: int = _path.size() - 1
 	if rules.get_profile() == &"spatial_move_v1":
 		if actor.action_resources == null or SpatialRules.capture_guard(context, [actor], _path, {}) == null: return &"move/invalid_runtime"
-		if _movement_kind == &"safe_retreat" and actor.action_resources.get_main_left() < 1: return &"move/insufficient_main"
+		if _movement_kind == &"safe_retreat" and actor.rules_version != 9 and actor.action_resources.get_main_left() < 1: return &"move/insufficient_main"
 		if actor.armor != null:
 			var armor_reason := _armor_path_reason(context, actor)
 			if armor_reason != &"": return armor_reason
@@ -271,7 +274,9 @@ func _execute_spatial_edge(context: ActionContext, board: BattleBoard, actor: Un
 	# Один сегмент заканчивается на первой свободной клетке, каждая грань оплачивается.
 	var end_index := spatial_segment_end(_path, _continuation_index, provider)
 	var edge: Array[Vector2i] = _path.slice(_continuation_index - 1, end_index + 1)
-	var check := MovePathCheck.inspect(board, actor, edge, rules.get_max_height_step(), actor.move_points_left, rules.get_profile())
+	var surcharge := 2.0 if _movement_kind == &"safe_retreat" and actor.rules_version == 9 and _continuation_index == 1 else 0.0
+	if surcharge > 0.0 and actor.move_points_left < surcharge: return CommandStepResult.interrupted(&"move/budget_exhausted")
+	var check := MovePathCheck.inspect(board, actor, edge, rules.get_max_height_step(), actor.move_points_left - surcharge, rules.get_profile())
 	if check.get_reason() != &"":
 		var reason := check.get_reason()
 		if reason in [&"move/out_of_bounds", &"move/blocked"]: return CommandStepResult.interrupted(&"move/path_blocked")
@@ -307,11 +312,11 @@ func _execute_spatial_edge(context: ActionContext, board: BattleBoard, actor: Un
 		required = 1 + (1 if plan["hp_after"] == 0 else 0)
 	if board.board_version > MAX_ID - required: return CommandStepResult.faulted(&"move/board_version_exhausted")
 	var before := actor.move_points_left
-	var cost := check.get_total_cost()
+	var cost := check.get_total_cost() + surcharge
 	var temporary_before := actor.temporary_move_left
 	var after := before - cost
 	var id := actor.id
-	var main_cost := 1 if _movement_kind == &"safe_retreat" and _continuation_index == 1 else 0
+	var main_cost := 1 if _movement_kind == &"safe_retreat" and actor.rules_version != 9 and _continuation_index == 1 else 0
 	var main_before := actor.action_resources.get_main_left()
 	if main_cost > 0 and main_before < main_cost: return CommandStepResult.interrupted(&"move/insufficient_main")
 	var main_after := main_before - main_cost
@@ -331,6 +336,7 @@ func _execute_spatial_edge(context: ActionContext, board: BattleBoard, actor: Un
 	var event := {"kind": &"moved", "actor_unit_id": id, "target_unit_id": id, "from_cell": from, "to_cell": to, "movement_kind": _movement_kind, "move_cost": cost, "move_before": before, "move_after": after}
 	if _movement_kind == &"safe_retreat":
 		event.merge({"main_cost": main_cost, "main_before": main_before, "main_after": main_after})
+		if actor.rules_version == 9: event.merge({"rules_version": 9, "retreat_surcharge": surcharge})
 	if edge.size() > 2: event["transit_path"] = edge.duplicate()
 	var allies_unchanged := actor.faction == actor_faction
 	for participant in participants:

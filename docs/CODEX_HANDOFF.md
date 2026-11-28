@@ -1,37 +1,38 @@
-# Передача — 2026-11-28: баланс v0.9, временное движение
+# Передача — 2026-11-28: баланс v0.9, Пинок и отход
 
 D:/Games/into-de-dung; codex/balance-v09; общий base87d2a199,
-base пакета06dd2965. U поручил весь баланс; цель остаётся активной.
+base пакета6c6f26f6. U поручил весь баланс; цель остаётся активной.
 Решения/остаток — [BALANCE_V09](BALANCE_V09.md), там точный исходник.
 Особенности (одна при найме), школы/цены и улучшения вещей отложены.
 
 Готовы модели прогрессии/цен, recovery, целые попадания, срыв/Путы/цепь,
-порядок состояний/яд, слои щита, Raise Shields, Прикрытие и move2 реакции.
-Новый пакет: temporary_move_left — подмножество общего остатка движения.
-Лёгкий шаг выдаёт2, любой расход берёт их первыми. End снимает только остаток
-у всех бойцов команды, включая погибшего/бывшего носителя; refill/очистка
-эффектов обнуляют. DTO/clone/guards/rollback сохраняют обе величины.
-Production factory/profile ещё V1; пользовательские сохранения не тронуты.
+состояния/яд, слои щита, Raise Shields, Прикрытие, move2 реакции и temp-first.
+Новый пакет: Пинок выдан отдельным kick_v09 у Воина, move2/once own serial,
+raw1/I3 без усилений; Guard даёт HP0/I1. Метка независима от Cleave cooldown.
+Безопасный отход Разбойника проверяет весь бюджет пути+2 и списывает надбавку
+в первом участке, main0. Bleed/опасности пути сохраняются. Guard/DTO/copy/
+preview учитывают обе оплаты. Production factory/profile ещё V1;
+пользовательские сохранения не тронуты, UI нового баланса впереди.
 
-Import/temporary305 PASS, независимое ревью APPROVE; core9428 PASS.
-Пройдены legacy host114/return24/mage_return421, schema593/restore2112,
-guard15/cover138/reactions388 и настоящий clone-worker65. Реальные карты,
-маршруты, границы часов/смерти и snapshot/clone/live совпадают.
-Хеши/область — stage09-*-validation.json в
- test_reports/demo-70e508441424494bbbb426d1f22914e4 и контракт.
+Import/actions431 PASS, независимое ревью APPROVE. Регрессия warrior67/
+safe133/spatial192/reactions388/temp305/chain636/schema593/restore2112 PASS.
+Первый прогон выявил legacy bonus-refund в admission Пинка, исправлен через
+сохранённые до оплаты total/subset. Проверены next serial, Guard, push/wall,
+маршрут2клетки/bleed и snapshot/clone/live. Хеши — stage10-reviewed-validation.json
+в test_reports/demo-70e508441424494bbbb426d1f22914e4; детали в контракте.
+Core9428 PASS на предшествующем6c6f26f6; для этого пакета не повторён.
 Full/GPU/F5 и игровая приёмка не выполнены.
 
-Дальше: Пинок/Безопасный отход, классы/15карт, профиль/миграция/экономика/UI,
-полный бой/три политики. Кодер v09_recovery пишет только Stage10
- test_balance_v09_movement_actions.gd, вне коммита Stage09. Root делает runtime:
-Пинок — случайная активка Воина, независимый used_serial (не Cleave cooldown),
-move2/урон1/I3 без крита и добавок; отход — фиксированный у Разбойника,
-цена пути+2 один раз, main0. Учитывать temporary-first, guards/DTO/preview.
+Дальше: остальные классовые пассивки/активки, 15карт, профиль/миграция/
+экономика/UI, полный бой/три политики. Scout combat_map: общий ability ledger
+платит только mage cooldowns, не actor skills; выбранной случайной активки
+в HeroDirectProgression пока нет. Двухцелевой атаки нет, только extra attack
+по прежней цели. Для общего классового пакета нужно архитектурное ревью.
 Текущий status сверить; чужое сохранять. D — нарушение, резерв B−D.
 
 Один isolated runner; без root import/push/sidebar/расписаний, арт не внедрять.
 Core/save разрешено менять для всей цели; frozen/Q1–Q6 не трогать.
-[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261128-10.md).
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261128-11.md).
 Завершение: проверки, свой локальный Conventional Commit, короткий HANDOFF;
 прежний побайтно отдельно + HISTORY. В финале/при блокере предложить новый чат
 и полный промпт: HEAD, результат, docs/artifacts, остаток, ограничения, проверки
