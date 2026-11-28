@@ -85,8 +85,88 @@ func parity(kind: String) -> void:
 	worker.close()
 	s.close()
 
+func class_wet_worker_parity() -> void:
+	var s := BattleArmorSession.new()
+	for y: int in s.board.height:
+		for x: int in s.board.width:
+			s.board.set_height_steps(Vector2i(x, y), 0)
+			s.board.set_terrain(Vector2i(x, y), TerrainType.Type.FLOOR)
+	for index: int in s.units.size():
+		var unit := s.units[index]
+		unit.rules_version = 9
+		unit.status_order.clear()
+		unit.stats.set_base_value(StatTypes.StatType.RECOVERY, 2.0)
+		unit.stats.set_base_value(StatTypes.StatType.HP_MAX, 50.0)
+		unit.stats.set_base_value(StatTypes.StatType.BALANCE_MAX, 5.0)
+		unit.vitals.set_hp(50.0)
+		unit.vitals.set_balance(0.0)
+		unit.control = ControlState.new()
+		unit.elemental = ElementalState.new()
+		unit.bleeding = BleedingState.new()
+		unit.bleeding.stacked = true
+		unit.combat_perks = CombatPerksState.new()
+		unit.armor.natural = {"physical": 0, "fire": 0}
+		unit.armor.perks.clear()
+		unit.armor.shield.clear()
+		unit.armor.raised_shield.clear()
+		for item: ItemInstance in s.state.get_owner(unit.id)._items.values():
+			if item.get_definition().id == &"demo_guard_amulet": s.state.get_inventory(unit.id).remove_item(item)
+			item.armor_remaining = 0
+		unit.try_refill_turn_resources()
+		check(s.board.move_unit(unit, Vector2i(index, 0)), "class Wet worker parks unit")
+	var actor := s.units[0]
+	var target := s.units[1]
+	check(s.board.move_unit(actor, Vector2i(3, 3)) and s.board.move_unit(target, Vector2i(4, 3)), "class Wet worker places Mage and enemy")
+	actor.archetype_id = &"mage"
+	actor.has_moved = false
+	actor.action_resources._set_for_refill(1, 0)
+	actor.combat_perks.class_v09 = ClassV09State.make(&"mage", &"unit.wet")
+	var old_rules := s.context.get_attack_rules()
+	var definitions: Array[AttackDefinition] = old_rules.get_definitions()
+	definitions[0].damage_components.clear()
+	definitions.append(ClassV09Kit.definition(ClassV09Kit.FIRE_ARROW))
+	s.context._attack_rules = AttackRules.new(old_rules._actors, old_rules._pairs, definitions)
+	var item_definitions: Dictionary = {}
+	for owner: ItemOwnerState in s.state.get_owners():
+		for id: StringName in owner._definitions: item_definitions[id] = owner._definitions[id].duplicate(true)
+	var clock := BattleAbilityState.create(AbilityCatalog.build(s.context.get_attack_rules(), item_definitions, true, true))
+	clock.serials = [1, 1]
+	clock.ended = [0, 1]
+	clock.team = Faction.Type.PLAYER
+	clock.stage = "active"
+	clock.mage_allowed = true
+	s.state.abilities = clock
+	var command := ClassV09SupportCommand.new(actor.id, target.id, &"unit.wet", s.context.get_revision())
+	var before := snapshot(s)
+	check(not before.is_empty() and ClassV09State.valid_for(&"mage", actor.combat_perks.class_v09) and BattleAbilityState.valid(clock.to_dict()), "class Wet worker fixture is a valid rules9 snapshot")
+	var counters := s.context.simulation_counters()
+	var rng := s.context.get_rng().to_dict().duplicate(true)
+	var allocator := UnitId.get_counter()
+	var expected := ForecastSimulation.run(s.context, s._queue, command)
+	var prepared := ForecastSimulation.prepare(s.context, s._queue, command, true)
+	check(prepared != null and prepared.reason == &"" and prepared.clone_requested and prepared.cloned_state != null, "class Wet prepares a checked clone before thread")
+	var worker := Worker.new()
+	worker.start(prepared)
+	var result := await take(worker)
+	check(worker.last_preparation == &"clone", "class Wet actual worker path uses clone without fallback")
+	if OS.get_cmdline_user_args().has("--emit-parity"):
+		var probe := preload("res://tests/fixtures/forecast_result_probe.gd")
+		print("ACTION_FORECAST_PARITY " + JSON.stringify({"label": "class_wet", "digest": probe.digest(probe.values(result))}))
+	check(result.status == ActionReceipt.APPLIED and expected.status == ActionReceipt.APPLIED, "class Wet worker and sync forecast apply")
+	check(result.status == expected.status and result.reason == expected.reason and result.events == expected.events and result.steps == expected.steps, "class Wet worker matches sync receipt")
+	check(result.snapshot_before == expected.snapshot_before and result.snapshot_after == expected.snapshot_after and result.units_before == expected.units_before and result.units_after == expected.units_after and result.items == expected.items and result.corpses_after == expected.corpses_after, "class Wet worker matches complete sync values")
+	check(result.admission_after == expected.admission_after and result.rng_after == expected.rng_after and result.counters_after == expected.counters_after, "class Wet worker matches admission RNG counters")
+	check(snapshot(s) == before and s.context.simulation_counters() == counters and s.context.get_rng().to_dict() == rng and UnitId.get_counter() == allocator, "class Wet sync and thread leave live inputs untouched")
+	check(worker.take_finished() == null and ForecastSimulation.run_prepared(prepared).reason == &"preview/request_consumed", "class Wet worker prepared request is one-shot")
+	var live := s._queue.submit(command, s.context)
+	check(live.status == ActionReceipt.APPLIED and live.get_events() == result.events and live.get_steps() == result.steps and snapshot(s) == result.snapshot_after and s.context.get_rng().to_dict() == result.rng_after and s.context.simulation_counters() == result.counters_after, "class Wet live queue matches thread result")
+	check(target.elemental.wet_turns == 3 and actor.action_resources.get_main_left() == 0 and actor.combat_perks.class_v09.ready_turns == {"attack:v09_fire_arrow": 0}, "class Wet worker live state writes status and main with CD0")
+	worker.close()
+	s.close()
+
 func run() -> void:
 	for kind: String in ["guard", "opportunity", "cover", "heal", "summon", "raise", "armor"]: await parity(kind)
+	await class_wet_worker_parity()
 	var s := PlayerTurnFixture.create()
 	s.selected_unit().vitals.set_hp(10.0)
 	check(s.healing_hint_reason() == s.healing_reason() and s.summoning_hint_reason() == s.summoning_reason() and s.raise_hint_cells() == s.raise_cells(), "valid hints match strict checks")

@@ -42,12 +42,33 @@ static func clock_valid(value: Dictionary, serial: int) -> bool:
 
 static func admission(context: ActionContext, actor: UnitState, id: StringName) -> StringName:
 	if not is_attack(id): return &""
+	return _owned_admission(context, actor, ability_id(id))
+
+static func is_support(id: StringName) -> bool:
+	return id in [&"unit.wet", &"unit.freeze", &"unit.armor_restore"]
+
+static func support_definition(id: StringName) -> AbilityDefinition:
+	if not is_support(id): return null
+	var value := AbilityDefinition.new()
+	value.ability_id = id
+	value.cooldown_turns = ClassV09Catalog.cooldown(id)
+	return value
+
+static func support_admission(context: ActionContext, actor: UnitState, id: StringName) -> StringName:
+	if not is_support(id): return &"class/unknown_ability"
+	var reason := _owned_admission(context, actor, id)
+	if reason != &"": return reason
+	var registered := context.get_state().abilities.definition(id)
+	if registered == null or registered.to_dict() != support_definition(id).to_dict(): return &"ability/unregistered_action"
+	return &""
+
+static func _owned_admission(context: ActionContext, actor: UnitState, id: StringName) -> StringName:
 	if context == null or context.get_state() == null or actor == null or actor.rules_version != 9 or actor.armor == null or actor.combat_perks == null: return &"class/not_owned"
 	if actor.faction not in [Faction.Type.PLAYER, Faction.Type.ENEMY]: return &"class/not_owned"
 	var perks := actor.combat_perks.to_dict()
-	if not perks.has("class_v09") or not perks_valid(actor.archetype_id, perks) or not ClassV09State.owns(perks.class_v09, ability_id(id)): return &"class/not_owned"
+	if not perks.has("class_v09") or not perks_valid(actor.archetype_id, perks) or not ClassV09State.owns(perks.class_v09, id): return &"class/not_owned"
 	var clock := context.get_state().abilities
 	if clock == null or not BattleAbilityState.valid(clock.to_dict()) or not clock_valid(perks.class_v09, clock.serials[actor.faction]): return &"class/invalid_clock"
 	if clock.stage != "active" or clock.team != actor.faction or BattleAbilityState.battle_over(context.get_state()): return &"class/not_active_turn"
-	if ClassV09State.paid(perks.class_v09, ability_id(id), clock.serials[actor.faction]).is_empty(): return &"class/cooldown"
+	if ClassV09State.paid(perks.class_v09, id, clock.serials[actor.faction]).is_empty(): return &"class/cooldown"
 	return &""

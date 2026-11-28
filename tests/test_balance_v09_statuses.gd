@@ -443,7 +443,7 @@ func _public_cast_prepayment() -> void:
 		if coat != null: coat.armor_remaining = 5 if case_name == "armor" else 0
 		var effect: StringName = &"burning" if case_name == "burning" else &"freeze"
 		var ticks := 2 if case_name == "duration" else 1
-		var expected: StringName = &"status/invalid_duration" if case_name == "duration" else &"status/armor_gate" if case_name == "armor" else &"balance/legacy_ability"
+		var expected: StringName = &"balance/legacy_ability"
 		var before := _snapshot(session)
 		var rng_before := session.context.get_rng().to_dict().duplicate(true)
 		var counters_before := session.context.simulation_counters()
@@ -481,16 +481,27 @@ func _wet_marker_callback_prefix() -> void:
 			target.rules_version = 0
 			actor.has_moved = false
 			target.has_moved = false
+		else:
+			actor.archetype_id = &"mage"
+			actor.combat_perks = CombatPerksState.new()
+			actor.combat_perks.class_v09 = ClassV09State.make(&"mage", &"unit.wet")
+			var item_definitions: Dictionary = {}
+			for owner: ItemOwnerState in session.state.get_owners():
+				for item_id: StringName in owner._definitions: item_definitions[item_id] = owner._definitions[item_id].duplicate(true)
+			var ability := BattleAbilityState.create(AbilityCatalog.build(session.context.get_attack_rules(), item_definitions, true, true))
+			ability.serials = [1, 1]; ability.ended = [0, 1]; ability.team = Faction.Type.PLAYER; ability.stage = "active"; ability.mage_allowed = true
+			session.state.abilities = ability
+			check(ClassV09State.valid_for(&"mage", actor.combat_perks.class_v09) and BattleAbilityState.valid(ability.to_dict()) and not _snapshot(session).is_empty(), "new wet callback fixture has selected Mage support and active ability clock")
 		var flip := func() -> void: target.rules_version = 9 if legacy else 0
 		target.elemental.changed.connect(flip)
-		var command := ElementalCastCommand.new(actor.id, target.id, &"wet", session.context.get_revision())
+		var command: Command = ElementalCastCommand.new(actor.id, target.id, &"wet", session.context.get_revision()) if legacy else ClassV09SupportCommand.new(actor.id, target.id, &"unit.wet", session.context.get_revision())
 		var receipt := session._queue.submit(command, session.context)
 		target.elemental.changed.disconnect(flip)
 		check(receipt.status == ActionReceipt.FAULTED and receipt.reason == &"status/checkpoint" and target.elemental.wet_turns == 3, "wet marker callback faults after actual status write in %s mode" % ("legacy" if legacy else "V09"))
 		var cast_seen := false
 		var status_event: Dictionary = {}
 		for event: Dictionary in receipt.get_events():
-			if event.get("kind") == &"elemental_cast": cast_seen = true
+			if event.get("kind") == (&"elemental_cast" if legacy else &"class_ability_used"): cast_seen = true
 			if event.get("kind") == &"elemental_changed": status_event = event
 		check(cast_seen and not status_event.is_empty(), "wet fault preserves cast and elemental status events")
 		if not status_event.is_empty():

@@ -220,7 +220,7 @@ func _execute_entry(entry: Dictionary, receipt: ActionReceipt, context: ActionCo
 		_fault(receipt, context, result.reason)
 		return
 	if not result.combat_perk_changes.is_empty():
-		if command.get_script() not in [AttackCommand, GuardCommand, BattleTurnRefill, PlayMageCardCommand, DeathEffectsCommand, RaiseCorpseCommand, BalanceV09CoverExpiryCommand]:
+		if command.get_script() not in [AttackCommand, ClassV09SupportCommand, GuardCommand, BattleTurnRefill, PlayMageCardCommand, DeathEffectsCommand, RaiseCorpseCommand, BalanceV09CoverExpiryCommand]:
 			_fault(receipt, context, &"perks/invalid_delta")
 			return
 		if _perk_guard == null:
@@ -369,6 +369,7 @@ static func _reserved_event_capacity(command: Command, context: ActionContext) -
 	return capacity
 
 static func _event_capacity(command: Command) -> int:
+	if command is ClassV09SupportCommand: return 4
 	if command is HazardCommand: return 3
 	if command is AcidCommand: return 2
 	if command is PlayMageCardCommand: return 9

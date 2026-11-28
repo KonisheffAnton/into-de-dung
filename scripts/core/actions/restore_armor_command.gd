@@ -42,42 +42,11 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var prepared := _prepare(context)
 	if prepared["reason"] != &"": return CommandStepResult.faulted(prepared["reason"])
 	var unit: UnitState = prepared["unit"]
-	var owner := context.get_state().get_owner(unit.id)
 	var guard: SpatialRules.Guard = prepared["guard"]
 	var plan: Dictionary = prepared["plan"]
-	var state := unit.armor
 	var step := CommandStepResult.faulted(&"armor/invalid_restore")
 	if prepared["cost"] > 0 and not unit.action_resources.try_spend_main(prepared["cost"]): return step
 	guard = guard.debit(unit.id, prepared["cost"], 0.0)
-	step.state_changed = prepared["cost"] > 0
-	var item_changes: Array[Dictionary] = []
-	var grant_changes: Array[Dictionary] = []
-	var event := {"kind": &"armor_changed", "actor_unit_id": _source.instigator_unit_id, "target_unit_id": unit.id, "source": _source.to_dict(), "items": item_changes, "grants": grant_changes}
-	if not guard.check(context): return step
-	for delta: Dictionary in plan["items"]:
-		var view: Dictionary = guard.values["participants"][unit.id]["armor"].duplicate(true)
-		for item: Dictionary in view["items"]:
-			if item["item_id"] == delta["id"]: item["remaining"] = delta["after"]
-		guard = guard.armor_phase(unit.id, view)
-		(owner._items[delta["id"]] as ItemInstance).armor_remaining = delta["after"]
-		item_changes.append(delta.duplicate(true))
-		step.state_changed = true
-		if step.events.is_empty(): step.events.append(event)
-		if not guard.check(context): return step
-		state.changed.emit(&"item", delta["id"], delta["before"], delta["after"])
-		if not guard.check(context): return step
-	if not plan["grant"].is_empty():
-		var grant: Dictionary = plan["grant"]
-		var view: Dictionary = guard.values["participants"][unit.id]["armor"].duplicate(true)
-		view["state"] = plan["after"]["state"].duplicate(true)
-		guard = guard.armor_phase(unit.id, view)
-		state.grants.append(grant.duplicate(true))
-		state.next_grant_id += 1
-		grant_changes.append({"id": grant["grant_id"], "before": 0, "after": grant["remaining"]})
-		step.state_changed = true
-		if step.events.is_empty(): step.events.append(event)
-		if not guard.check(context): return step
-		state.changed.emit(&"extra", grant["grant_id"], 0, grant["remaining"])
-		if not guard.check(context): return step
-	step.status = &"APPLIED"; step.reason = &""
+	step = ArmorRepairExecutor.apply(context, unit, plan, guard, _source)
+	step.state_changed = step.state_changed or prepared["cost"] > 0
 	return step

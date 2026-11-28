@@ -1,5 +1,13 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: выбранные умения Мага — 2026-11-29
+
+[Контракт](BALANCE_V09.md): Wet/Freeze/ArmorRestore, main/CD, guarded repair,
+истинный snapshot/clone/worker. Import/support528/status135/worker83 PASS;
+critical17-file review APPROVE. Регрессии/core9428 — до локальных review fixes,
+исправленный путь повторён. stage14-reviewed/regression-validation.json.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129.md).
+
 ## Баланс v0.9: личные классовые откаты и Огненная стрела — 2026-11-28
 
 [Контракт](BALANCE_V09.md): один random, actor-owned CD и настоящий FireArrow

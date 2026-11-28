@@ -25,10 +25,9 @@ func _prepare(context: ActionContext) -> Dictionary:
 	if not ElementalRules.valid_unit(actor) or not ElementalRules.valid_unit(target) or actor.armor == null or target.armor == null: return {"reason": &"status/capability_required"}
 	if actor.rules_version == 9 or target.rules_version == 9:
 		if actor.rules_version != target.rules_version: return {"reason": &"balance/mixed_rules"}
-		# Старый огненный cast считает raw по V1; новую классовую активку
-		# подключаем отдельно, не оплачивая несовместимую формулу.
-		if _effect == &"burning": return {"reason": &"balance/legacy_ability"}
-		if _effect == &"freeze" and _ticks != 1: return {"reason": &"status/invalid_duration"}
+		# В v0.9 класс и личный откат проверяет новая команда; старый cast
+		# не должен обходить выбор активки или оплачивать формулу V1.
+		return {"reason": &"balance/legacy_ability"}
 	if not actor.is_alive() or not target.is_alive(): return {"reason": &"status/dead_target"}
 	if context.get_state().is_summon_pending(actor.id): return {"reason": &"summon/pending"}
 	var reason := ControlRules.action_reason(actor)

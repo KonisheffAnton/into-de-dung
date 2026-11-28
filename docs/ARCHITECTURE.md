@@ -55,6 +55,9 @@ ClassV09Catalog описывает фиксированный приём и тр
 приёмы сохраняют собственные хранилища CD. ClassV09Kit подключает FireArrow
 через AttackCommand: A−1/range3/I0, guarded main/CD, затем внутренний
 ClassV09HitEffectCommand накладывает burn только после огненного урона HP.
+ClassV09SupportCommand исполняет выбранные Wet/Freeze/ArmorRestore: main1,
+range3, личный CD0/2/2, без внешней маны. Общий ArmorRepairExecutor пишет
+план ремонта с проверкой guard после каждого сигнала; план/цену задаёт caller.
 
 Характеристики [V1](CHARACTER_ATTRIBUTES_V1.md) включены в H1 и поход через
 `HeroHubBattleFactory`; контракт описывает формулы и границы legacy-сценариев.

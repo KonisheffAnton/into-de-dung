@@ -19,7 +19,7 @@ func start(prepared: ForecastSimulation.Prepared) -> void:
 	if prepared.reason != &"":
 		_refuse(prepared, prepared.reason)
 		return
-	if prepared.command == null or prepared.command.get_script() not in [GuardCommand, RaiseShieldsCommand, UseHealingItemCommand, UseSummoningItemCommand, RaiseCorpseCommand, RestoreArmorCommand, CollapsePhaseCommand, ElementalCastCommand, MageCastCommand, PlayMageCardCommand, MageDeckChangeCommand, ConfirmMageMulliganCommand]:
+	if prepared.command == null or prepared.command.get_script() not in [GuardCommand, RaiseShieldsCommand, UseHealingItemCommand, UseSummoningItemCommand, RaiseCorpseCommand, RestoreArmorCommand, CollapsePhaseCommand, ElementalCastCommand, ClassV09SupportCommand, MageCastCommand, PlayMageCardCommand, MageDeckChangeCommand, ConfirmMageMulliganCommand]:
 		_refuse(prepared, &"preview/unsupported_command")
 		return
 	if prepared.context == null or prepared.context.get_rng() == null:

@@ -5,6 +5,13 @@ const MAX_ID: int = 9223372036854775807
 
 # Статический валидатор не удерживает состояние очереди и проверяет только DTO события.
 static func valid_draft(draft: Dictionary, context: ActionContext = null) -> bool:
+	if draft.get("kind") == &"class_ability_used":
+		if not ItemSimulationSnapshot._shape(draft, {"kind": TYPE_STRING_NAME, "actor_unit_id": TYPE_INT, "target_unit_id": TYPE_INT, "ability_id": TYPE_STRING_NAME, "main_before": TYPE_INT, "main_after": TYPE_INT, "serial": TYPE_INT, "ready_turn": TYPE_INT}): return false
+		if not ClassV09Kit.is_support(draft.ability_id) or draft.actor_unit_id <= 0 or draft.actor_unit_id >= MAX_ID or draft.target_unit_id <= 0 or draft.target_unit_id >= MAX_ID: return false
+		if draft.main_before < 1 or draft.main_before > 4096 or draft.main_after != draft.main_before - 1 or draft.serial < 1 or draft.serial >= MAX_ID: return false
+		var cooldown := ClassV09Catalog.cooldown(draft.ability_id)
+		if cooldown == 0: return draft.ready_turn == 0
+		return draft.serial <= MAX_ID - cooldown - 2 and draft.ready_turn == draft.serial + cooldown + 1
 	if draft.has("class_ready_turn"):
 		if draft.get("kind") != &"attacked" or typeof(draft.get("attack_definition_id")) != TYPE_STRING_NAME or not ClassV09Kit.is_attack(draft.attack_definition_id) or draft.has("bonus_cost") or draft.has("extra_attack") or draft.has("warrior_ready_turn") or draft.has("kick_used_serial"): return false
 		if typeof(draft.class_ready_turn) != TYPE_INT or draft.class_ready_turn < 3 or draft.class_ready_turn >= MAX_ID or typeof(draft.get("modifiers")) != TYPE_DICTIONARY or draft.modifiers.get("rules_version") != 9: return false

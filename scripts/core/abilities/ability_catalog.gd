@@ -13,8 +13,11 @@ static func defaults() -> Array[AbilityDefinition]:
 	result.append(heal)
 	return result
 
-static func build(attack_rules: AttackRules, item_definitions: Dictionary, include_test_spells: bool = false) -> Array[AbilityDefinition]:
+static func build(attack_rules: AttackRules, item_definitions: Dictionary, include_test_spells: bool = false, include_class_v09: bool = false) -> Array[AbilityDefinition]:
 	var result := defaults()
+	if include_class_v09:
+		for id: StringName in [&"unit.wet", &"unit.freeze", &"unit.armor_restore"]:
+			result.append(ClassV09Kit.support_definition(id))
 	if include_test_spells:
 		for id: StringName in AbilityDefinition.TEST_EFFECTS:
 			var spell := _definition(id)
@@ -96,6 +99,7 @@ static func for_command(command: Command, context: ActionContext) -> AbilityDefi
 		if mode == CombatPerksState.Mode.COVER and actor != null and actor.rules_version == 9: id = &"unit.cover"
 	elif command is RaiseShieldsCommand: id = &"unit.raise_shields"
 	elif command is RestoreArmorCommand: id = &"restore_armor"
+	elif command is ClassV09SupportCommand: return ClassV09Kit.support_definition(command.get_ability_id())
 	elif command is CannibalizeCommand: id = &"troglodyte.cannibalize"
 	elif command is RaiseCorpseCommand: id = &"raise_corpse"
 	elif command is ElementalCastCommand: id = StringName("elemental:" + String((command as ElementalCastCommand)._effect))

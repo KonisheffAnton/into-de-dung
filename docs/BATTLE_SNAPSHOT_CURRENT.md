@@ -107,6 +107,9 @@ Fighter сохраняет Warrior DTO фиксированного Cleave. Др
 этот выбор не выдаёт. Full snapshot требует ability clock: ready не может
 опережать текущий serial более чем на CD+1, при serial0 все ready0.
 Snapshot/clone/Spatial Guard сохраняют независимый DTO; refill его не сбрасывает.
+Каталог дополнительно допускает только точные определения unit.wet/freeze/
+armor_restore из ClassV09Kit. Их личные откаты остаются в class_v09,
+а внешняя мана и ledger не изменяются. Новых обязательных полей снимка нет.
 
 В режиме9 optional `status_order:Array[String]` хранит уникальные активные
 burning/bleeding/acid/poison в порядке последнего наложения. Пустое поле не
