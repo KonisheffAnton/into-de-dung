@@ -1,0 +1,136 @@
+{
+  "date": "2026-11-28",
+  "imagegen_count": 5,
+  "pixellab_count": 0,
+  "pixellab_status": "blocked_zero_balance_no_generation_post",
+  "images": [
+    {
+      "id": "G1",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_bbox_gt8": [
+        316,
+        162,
+        923,
+        1023
+      ],
+      "transparent_pixels": 1125933,
+      "semitransparent_pixels": 446500,
+      "opaque_pixels": 83,
+      "copy_byte_exact": true,
+      "sha256": "8f0c452e0535651439bd035669a46563a11433483b959dc92522aba8a3b010bd"
+    },
+    {
+      "id": "G2",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_bbox_gt8": [
+        294,
+        161,
+        948,
+        1123
+      ],
+      "transparent_pixels": 1048183,
+      "semitransparent_pixels": 524324,
+      "opaque_pixels": 9,
+      "copy_byte_exact": true,
+      "sha256": "2f64c368764a90d19507b24aeb70a5ddde74e47608a8dea92295463f3f1e301c"
+    },
+    {
+      "id": "G3",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_bbox_gt8": [
+        274,
+        131,
+        963,
+        1111
+      ],
+      "transparent_pixels": 747106,
+      "semitransparent_pixels": 825410,
+      "opaque_pixels": 0,
+      "copy_byte_exact": true,
+      "sha256": "01e6162f99bdc23c5910bd1600e2f9e026e9c872b731ac3c3d0a92522534456c"
+    },
+    {
+      "id": "G4",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_bbox_gt8": [
+        325,
+        175,
+        908,
+        1003
+      ],
+      "transparent_pixels": 1194042,
+      "semitransparent_pixels": 378301,
+      "opaque_pixels": 173,
+      "copy_byte_exact": true,
+      "sha256": "754bd5d63c2cb193f35e88a9573a552a9761022d89d7e56669491b8e15a9cf90"
+    },
+    {
+      "id": "G5",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_bbox_gt8": [
+        326,
+        180,
+        923,
+        1056
+      ],
+      "transparent_pixels": 1136694,
+      "semitransparent_pixels": 435772,
+      "opaque_pixels": 50,
+      "copy_byte_exact": true,
+      "sha256": "40bd8378e2082dc0c4318387c071cb1056dbcc14c6de0abb09f44c219bd41dfb"
+    }
+  ],
+  "references_byte_exact": true,
+  "pixellab_prompts_under_2000": true,
+  "runtime_tests": "not_run_static_art_only",
+  "preview": {
+    "field_crop": [
+      806,
+      372,
+      160,
+      144
+    ],
+    "feet": [
+      80,
+      108
+    ],
+    "max_effect_size": [
+      70,
+      80
+    ],
+    "default_layer_opacity": 0.45,
+    "raw_png_opacity_unchanged": true,
+    "color_matrix_alpha_test": {
+      "source_alpha": 200,
+      "rendered_alpha": 90
+    },
+    "static_sheet_visually_inspected": true,
+    "visual_limit": "G1,G4,G5 obscure hero at 100% layer; preview opacity is not an alpha correction to raw PNG."
+  },
+  "syntax_checks": [
+    "Python compile",
+    "PowerShell parser",
+    "Node --check"
+  ],
+  "gallery_script_smoke": "PASS NodeVM stub DOM:10cards,5PL placeholders,image callbacks,75percent slider,toggle off; not browser QA"
+}

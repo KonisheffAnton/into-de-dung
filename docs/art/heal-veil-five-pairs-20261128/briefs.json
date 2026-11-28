@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-28",
+  "user_brief": "Зеленая пелена вокруг персонажа и плюсики парящие в ней; по5 от ImageGen иPixelLab, разные стили в рамках референса; только статика.",
+  "reference": "assets/art_presets/approved/character_skins_v1/red_bastion/still.png",
+  "common": "Use case: stylized-concept. Create ONE STATIC HEALING VFX overlay for the supplied game's character reference. Reference image is ONLY for visual language: compact fantasy sprites, broad clean readable pixel clusters, quiet shading, clear silhouette. Do not redraw or include its character. User specifically requests a GREEN SEMITRANSPARENT VEIL enveloping a character, with SMALL PLUS SIGNS floating INSIDE it. Draw only that translucent green veil and five legible + shapes, all equal-arm plus signs, not stars. The veil must be visibly filled with thin green translucent mist, not just an outline and not a hollow ring. Tall softly oval body-sized envelope; haze alpha roughly20-40%, edge folds40-55%, plus signs85-100%. Central haze thin enough to see an existing warrior through it when composited. No face, body, armor, weapons, floor, tile, UI, pedestal, leaf, vines, sparkles, ring, runes, text or grid pattern. Transparent RGBA outside and semitransparent RGBA inside; never paint a checkerboard. Canvas square, entire veil contained with generous15% clear outer padding, slightly taller than wide. Designed to display around a60px tall hero at approx70x80px, so keep forms broad and plus signs readable. Single drawing, no animation or sheet. Style: ",
+  "variants": [
+    {
+      "number": 1,
+      "name": "Мягкая дымка",
+      "style": "Soft luminous mist. A continuous rounded veil of pale emerald fog, with soft but controlled transitions and very faint green fog in the center. Muted emerald edges and mint highlights, five ivory-mint plus signs at different heights. Quiet magical atmosphere, simplest soft shading."
+    },
+    {
+      "number": 2,
+      "name": "Крупные пиксельные пятна",
+      "style": "Graphic clustered pixel art. A continuous veil constructed from three broad stepped semi-transparent jade-green masses, angular pixel-cluster outer edges, clear large areas, no dithering. Five small chunky pale lime plus signs with equal-length arms, lightly outlined in darker green."
+    },
+    {
+      "number": 3,
+      "name": "Живописная завеса",
+      "style": "Restrained hand-painted fantasy pixel-art hybrid matching the reference's broad shading. A continuous translucent green veil made of broad soft vertical brush-like swathes, slightly asymmetrical, deep emerald at the sides and fresh spring green at the upper edges. Five ivory green plus signs inside the veil. No grain."
+    },
+    {
+      "number": 4,
+      "name": "Облачная пелена",
+      "style": "Rounded cartoon-like pixel clusters. A continuous cloud veil with several broad soft scalloped lobes at the sides, translucent green cloud film in the center, light mint inner edges and sage-green outer shading. Five simple small bright medical plus signs floating at staggered heights; calm friendly restorative feeling."
+    },
+    {
+      "number": 5,
+      "name": "Световая вуаль",
+      "style": "Subtle aurora-like veil. Several overlapping broad translucent vertical curtains of emerald and pale mint light merge into one continuous green envelope, uneven gently wavering top edge. Thin internal light folds, five crisp mint-white floating plus signs. Clean restrained fantasy game shading, no neon oversaturation."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "PL1",
+    "status": "blocked_balance_zero_not_submitted",
+    "name": "Мягкая дымка",
+    "endpoint": "POST /v2/generate-image-v2",
+    "reference_file": "references/red-bastion.png",
+    "body": {
+      "description": "Static healing VFX ONLY, no character. Style reference is for compact fantasy game pixel-art clusters and quiet shading. Draw a GREEN SEMITRANSPARENT VEIL around an empty character-shaped volume and FIVE SMALL EQUAL-ARM PLUS SIGNS floating inside it. Green haze must fill the oval center thinly (alpha20-40%) so an existing hero remains visible; side folds40-55%, plus signs85-100%. Transparent RGBA outside. No character, body, armor, weapons, tile, floor, rings, stars, text, checkerboard. Canvas256x256 with15% clear padding; slightly taller than wide; readable around60px hero. No animation. Soft luminous mist. A continuous rounded veil of pale emerald fog, with soft but controlled transitions and very faint green fog in the center. Muted emerald edges and mint highlights, five ivory-mint plus signs at different heights. Quiet magical atmosphere, simplest soft shading.",
+      "image_size": {
+        "width": 256,
+        "height": 256
+      },
+      "no_background": true,
+      "seed": 202611281
+    },
+    "reference_images_template": [
+      {
+        "image": {
+          "base64": "<base64 bytes of reference_file>"
+        },
+        "size": {
+          "width": 256,
+          "height": 256
+        },
+        "usage_description": "Style reference only. Use the broad fantasy sprite clusters, quiet shading and clean readable silhouettes. Do not reproduce the character or weapons."
+      }
+    ]
+  },
+  {
+    "id": "PL2",
+    "status": "blocked_balance_zero_not_submitted",
+    "name": "Крупные пиксельные пятна",
+    "endpoint": "POST /v2/generate-image-v2",
+    "reference_file": "references/red-bastion.png",
+    "body": {
+      "description": "Static healing VFX ONLY, no character. Style reference is for compact fantasy game pixel-art clusters and quiet shading. Draw a GREEN SEMITRANSPARENT VEIL around an empty character-shaped volume and FIVE SMALL EQUAL-ARM PLUS SIGNS floating inside it. Green haze must fill the oval center thinly (alpha20-40%) so an existing hero remains visible; side folds40-55%, plus signs85-100%. Transparent RGBA outside. No character, body, armor, weapons, tile, floor, rings, stars, text, checkerboard. Canvas256x256 with15% clear padding; slightly taller than wide; readable around60px hero. No animation. Graphic clustered pixel art. A continuous veil constructed from three broad stepped semi-transparent jade-green masses, angular pixel-cluster outer edges, clear large areas, no dithering. Five small chunky pale lime plus signs with equal-length arms, lightly outlined in darker green.",
+      "image_size": {
+        "width": 256,
+        "height": 256
+      },
+      "no_background": true,
+      "seed": 202611282
+    },
+    "reference_images_template": [
+      {
+        "image": {
+          "base64": "<base64 bytes of reference_file>"
+        },
+        "size": {
+          "width": 256,
+          "height": 256
+        },
+        "usage_description": "Style reference only. Use the broad fantasy sprite clusters, quiet shading and clean readable silhouettes. Do not reproduce the character or weapons."
+      }
+    ]
+  },
+  {
+    "id": "PL3",
+    "status": "blocked_balance_zero_not_submitted",
+    "name": "Живописная завеса",
+    "endpoint": "POST /v2/generate-image-v2",
+    "reference_file": "references/red-bastion.png",
+    "body": {
+      "description": "Static healing VFX ONLY, no character. Style reference is for compact fantasy game pixel-art clusters and quiet shading. Draw a GREEN SEMITRANSPARENT VEIL around an empty character-shaped volume and FIVE SMALL EQUAL-ARM PLUS SIGNS floating inside it. Green haze must fill the oval center thinly (alpha20-40%) so an existing hero remains visible; side folds40-55%, plus signs85-100%. Transparent RGBA outside. No character, body, armor, weapons, tile, floor, rings, stars, text, checkerboard. Canvas256x256 with15% clear padding; slightly taller than wide; readable around60px hero. No animation. Restrained hand-painted fantasy pixel-art hybrid matching the reference's broad shading. A continuous translucent green veil made of broad soft vertical brush-like swathes, slightly asymmetrical, deep emerald at the sides and fresh spring green at the upper edges. Five ivory green plus signs inside the veil. No grain.",
+      "image_size": {
+        "width": 256,
+        "height": 256
+      },
+      "no_background": true,
+      "seed": 202611283
+    },
+    "reference_images_template": [
+      {
+        "image": {
+          "base64": "<base64 bytes of reference_file>"
+        },
+        "size": {
+          "width": 256,
+          "height": 256
+        },
+        "usage_description": "Style reference only. Use the broad fantasy sprite clusters, quiet shading and clean readable silhouettes. Do not reproduce the character or weapons."
+      }
+    ]
+  },
+  {
+    "id": "PL4",
+    "status": "blocked_balance_zero_not_submitted",
+    "name": "Облачная пелена",
+    "endpoint": "POST /v2/generate-image-v2",
+    "reference_file": "references/red-bastion.png",
+    "body": {
+      "description": "Static healing VFX ONLY, no character. Style reference is for compact fantasy game pixel-art clusters and quiet shading. Draw a GREEN SEMITRANSPARENT VEIL around an empty character-shaped volume and FIVE SMALL EQUAL-ARM PLUS SIGNS floating inside it. Green haze must fill the oval center thinly (alpha20-40%) so an existing hero remains visible; side folds40-55%, plus signs85-100%. Transparent RGBA outside. No character, body, armor, weapons, tile, floor, rings, stars, text, checkerboard. Canvas256x256 with15% clear padding; slightly taller than wide; readable around60px hero. No animation. Rounded cartoon-like pixel clusters. A continuous cloud veil with several broad soft scalloped lobes at the sides, translucent green cloud film in the center, light mint inner edges and sage-green outer shading. Five simple small bright medical plus signs floating at staggered heights; calm friendly restorative feeling.",
+      "image_size": {
+        "width": 256,
+        "height": 256
+      },
+      "no_background": true,
+      "seed": 202611284
+    },
+    "reference_images_template": [
+      {
+        "image": {
+          "base64": "<base64 bytes of reference_file>"
+        },
+        "size": {
+          "width": 256,
+          "height": 256
+        },
+        "usage_description": "Style reference only. Use the broad fantasy sprite clusters, quiet shading and clean readable silhouettes. Do not reproduce the character or weapons."
+      }
+    ]
+  },
+  {
+    "id": "PL5",
+    "status": "blocked_balance_zero_not_submitted",
+    "name": "Световая вуаль",
+    "endpoint": "POST /v2/generate-image-v2",
+    "reference_file": "references/red-bastion.png",
+    "body": {
+      "description": "Static healing VFX ONLY, no character. Style reference is for compact fantasy game pixel-art clusters and quiet shading. Draw a GREEN SEMITRANSPARENT VEIL around an empty character-shaped volume and FIVE SMALL EQUAL-ARM PLUS SIGNS floating inside it. Green haze must fill the oval center thinly (alpha20-40%) so an existing hero remains visible; side folds40-55%, plus signs85-100%. Transparent RGBA outside. No character, body, armor, weapons, tile, floor, rings, stars, text, checkerboard. Canvas256x256 with15% clear padding; slightly taller than wide; readable around60px hero. No animation. Subtle aurora-like veil. Several overlapping broad translucent vertical curtains of emerald and pale mint light merge into one continuous green envelope, uneven gently wavering top edge. Thin internal light folds, five crisp mint-white floating plus signs. Clean restrained fantasy game shading, no neon oversaturation.",
+      "image_size": {
+        "width": 256,
+        "height": 256
+      },
+      "no_background": true,
+      "seed": 202611285
+    },
+    "reference_images_template": [
+      {
+        "image": {
+          "base64": "<base64 bytes of reference_file>"
+        },
+        "size": {
+          "width": 256,
+          "height": 256
+        },
+        "usage_description": "Style reference only. Use the broad fantasy sprite clusters, quiet shading and clean readable silhouettes. Do not reproduce the character or weapons."
+      }
+    ]
+  }
+]
