@@ -1,5 +1,13 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: запись профиля и исходный backup — 2026-11-29
+
+[Формат](SAVE_FORMAT_CURRENT.md): envelope9, явная подготовка миграции,
+проверка исходника, неизменяемая точная копия и readback перед заменой main.
+Import/Store56/legacy hub98/deck expedition524 PASS; 2-file review APPROVE.
+Production UI ещё не включает9; пользовательский save не тронут.
+stage23-readback-validation.json. [Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-10.md).
+
 ## Баланс v0.9: отдельный профиль хаба — 2026-11-29
 
 [Контракт](BALANCE_V09.md): schema9 hub-only, чистая миграция с полным
