@@ -9,7 +9,7 @@
     {
       "path": "docs/CODEX_HANDOFF.md",
       "before_chars": 2316,
-      "after_chars": 2481,
+      "after_chars": 2488,
       "changed": true
     },
     {
@@ -30,5 +30,7 @@
   "scope": "static_art_only_no_runtime_changes",
   "preserved_constraints": "Previous handoff open acceptance, deferred art, no initiative, party cap question and frozen invariants retained; prior packet provenance archived.",
   "concurrent_unowned_changes": "PROJECT_CONTEXT and balance-related architecture/contracts/core/tests changed concurrently outside this art task; not staged or reviewed here.",
-  "concurrent_commit_preserved": "4284b92e55b86348d5ddbc7971f6963a16faf142"
+  "concurrent_commit_preserved": "4284b92e55b86348d5ddbc7971f6963a16faf142",
+  "branch_at_commit": "codex/balance-v09",
+  "art_commit": "c21850b6d9759728f174ed422827813b1a26e147"
 }
