@@ -70,6 +70,11 @@ Spatial Guard; ClassV09EffectExpiryCommand снимает их до клеток
 Фиксированный RootShot Лучницы использует ClassV09SupportCommand и общий
 BalanceV09Control.write. Явный create_missing позволяет атомарно добавить
 ControlState валидной цели; Guard фиксирует новую ссылку до callback равновесия.
+Sweep/Volley используют AttackCommand.series с копируемыми ID/клетками целей.
+ActionAttackPolicy запускает второе внутреннее попадание после полного drain,
+затем ответы фактически атакованных целей. Main/CD принадлежат первому hit;
+следующий пересчитывается по текущему состоянию. LOS Volley использует имеющуюся
+read-only проекцию второй выбранной цели, без изменения occupancy.
 
 Характеристики [V1](CHARACTER_ATTRIBUTES_V1.md) включены в H1 и поход через
 `HeroHubBattleFactory`; контракт описывает формулы и границы legacy-сценариев.

@@ -5,6 +5,21 @@ const MAX_ID: int = 9223372036854775807
 
 # Статический валидатор не удерживает состояние очереди и проверяет только DTO события.
 static func valid_draft(draft: Dictionary, context: ActionContext = null) -> bool:
+	if draft.has("series_targets") or draft.has("series_index"):
+		if draft.get("kind") != &"attacked" or typeof(draft.get("attack_definition_id")) != TYPE_STRING_NAME or not ClassV09Kit.is_series(draft.attack_definition_id): return false
+		if typeof(draft.get("series_targets")) != TYPE_ARRAY or typeof(draft.get("series_index")) != TYPE_INT: return false
+		var ids: Array = draft.series_targets
+		var index: int = draft.series_index
+		if ids.size() < 1 or ids.size() > 2 or index < 0 or index >= ids.size() or (ids.size() == 2 and ids[0] == ids[1]): return false
+		for id: Variant in ids:
+			if typeof(id) != TYPE_INT or id <= 0 or id >= MAX_ID or id == draft.get("actor_unit_id"): return false
+		if draft.get("target_unit_id") != ids[index] or draft.has("extra_attack") or draft.has("bonus_cost"): return false
+		var clean := draft.duplicate(true)
+		clean.erase("series_targets"); clean.erase("series_index")
+		if index == 1:
+			if draft.has("class_ready_turn") or typeof(draft.get("main_cost")) != TYPE_INT or draft.main_cost != 0 or typeof(draft.get("main_before")) != TYPE_INT or typeof(draft.get("main_after")) != TYPE_INT or draft.main_before < 0 or draft.main_before > 4096 or draft.main_after != draft.main_before: return false
+			clean.main_cost = 1; clean.main_before = 1; clean.main_after = 0
+		return valid_draft(clean, context)
 	if draft.get("kind") == &"class_effects_changed": return ClassV09EffectRules.valid_event(draft)
 	if draft.get("kind") == &"class_ability_used":
 		if not ItemSimulationSnapshot._shape(draft, {"kind": TYPE_STRING_NAME, "actor_unit_id": TYPE_INT, "target_unit_id": TYPE_INT, "ability_id": TYPE_STRING_NAME, "main_before": TYPE_INT, "main_after": TYPE_INT, "serial": TYPE_INT, "ready_turn": TYPE_INT}): return false

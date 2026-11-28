@@ -7,28 +7,34 @@ const THROW: StringName = &"v09_throw"
 const POISON_BLADE: StringName = &"v09_poison_blade"
 const LONG_SHOT: StringName = &"v09_long_shot"
 const PUSH_SHOT: StringName = &"v09_push_shot"
+const SWEEP: StringName = &"v09_sweep"
+const VOLLEY: StringName = &"v09_volley"
 
 static func is_attack(id: StringName) -> bool:
-	return id in [FIRE_ARROW, CRUSH, THROW, POISON_BLADE, LONG_SHOT, PUSH_SHOT]
+	return id in [FIRE_ARROW, CRUSH, THROW, POISON_BLADE, LONG_SHOT, PUSH_SHOT, SWEEP, VOLLEY]
+
+static func is_series(id: StringName) -> bool:
+	return id in [SWEEP, VOLLEY]
 
 static func has_hit_effect(id: StringName) -> bool:
 	return id in [FIRE_ARROW, POISON_BLADE]
 
 static func pushes_chain(id: StringName) -> bool:
-	return id in [CRUSH, POISON_BLADE, LONG_SHOT, PUSH_SHOT]
+	return id in [CRUSH, POISON_BLADE, LONG_SHOT, PUSH_SHOT, SWEEP]
 
 static func damage_modifier(id: StringName) -> int:
 	if id == FIRE_ARROW: return -1
-	return -2 if id in [CRUSH, THROW, LONG_SHOT, PUSH_SHOT] else 0
+	return -2 if id in [CRUSH, THROW, LONG_SHOT, PUSH_SHOT, SWEEP, VOLLEY] else 0
 
 static func reach(id: StringName, ordinary: float) -> float:
 	if id in [FIRE_ARROW, THROW]: return 3.0
-	if id in [CRUSH, POISON_BLADE]: return 1.0
+	if id in [CRUSH, POISON_BLADE, SWEEP]: return 1.0
 	return ordinary + 3.0 if id == LONG_SHOT else ordinary
 
 ## Возвращает исходное воздействие до крита/защиты; -1 сохраняет обычное I.
 static func impact_override(id: StringName, ordinary: float) -> int:
-	if id in [FIRE_ARROW, THROW]: return 0
+	if id in [FIRE_ARROW, THROW, VOLLEY]: return 0
+	if id == SWEEP: return 1
 	if id == PUSH_SHOT: return 3
 	if id != CRUSH: return -1
 	if not BalanceV09Control.whole(ordinary) or ordinary > ArmorRuntime.MAX_EXACT_HP / 2: return -2
@@ -69,9 +75,10 @@ static func clock_valid(value: Dictionary, serial: int) -> bool:
 		if ready > serial and ready - serial > ClassV09Catalog.cooldown(StringName(id)) + 1: return false
 	return true
 
-static func admission(context: ActionContext, actor: UnitState, id: StringName) -> StringName:
+static func admission(context: ActionContext, actor: UnitState, id: StringName, paid_series: bool = false) -> StringName:
+	if paid_series and not is_series(id): return &"class/invalid_series"
 	if not is_attack(id): return &""
-	return _owned_admission(context, actor, ability_id(id))
+	return _owned_admission(context, actor, ability_id(id), paid_series)
 
 static func is_support(id: StringName) -> bool:
 	return id in [&"unit.wet", &"unit.freeze", &"unit.armor_restore", &"unit.root_shot"]
@@ -107,7 +114,7 @@ static func support_admission(context: ActionContext, actor: UnitState, id: Stri
 	if registered == null or registered.to_dict() != support_definition(id).to_dict(): return &"ability/unregistered_action"
 	return &""
 
-static func _owned_admission(context: ActionContext, actor: UnitState, id: StringName) -> StringName:
+static func _owned_admission(context: ActionContext, actor: UnitState, id: StringName, already_paid: bool = false) -> StringName:
 	if context == null or context.get_state() == null or actor == null or actor.rules_version != 9 or actor.armor == null or actor.combat_perks == null: return &"class/not_owned"
 	if actor.faction not in [Faction.Type.PLAYER, Faction.Type.ENEMY]: return &"class/not_owned"
 	var perks := actor.combat_perks.to_dict()
@@ -115,5 +122,11 @@ static func _owned_admission(context: ActionContext, actor: UnitState, id: Strin
 	var clock := context.get_state().abilities
 	if clock == null or not BattleAbilityState.valid(clock.to_dict()) or not clock_valid(perks.class_v09, clock.serials[actor.faction]): return &"class/invalid_clock"
 	if clock.stage != "active" or clock.team != actor.faction or BattleAbilityState.battle_over(context.get_state()): return &"class/not_active_turn"
-	if ClassV09State.paid(perks.class_v09, id, clock.serials[actor.faction]).is_empty(): return &"class/cooldown"
+	var serial: int = clock.serials[actor.faction]
+	if already_paid:
+		var cooldown := ClassV09Catalog.cooldown(id)
+		if cooldown <= 0 or serial <= 0 or serial > ActionContext.MAX_ID - cooldown - 2: return &"class/cooldown"
+		var ready: Variant = perks.class_v09.ready_turns.get(String(id), -1)
+		if typeof(ready) != TYPE_INT or ready != serial + cooldown + 1: return &"class/cooldown"
+	elif ClassV09State.paid(perks.class_v09, id, serial).is_empty(): return &"class/cooldown"
 	return &""

@@ -125,6 +125,10 @@ func submit(command: Command, context: ActionContext) -> ActionReceipt:
 			for i in range(_deferred_item_reactions.size() - 1, -1, -1): _pending.append(_deferred_item_reactions[i])
 			_deferred_item_reactions.clear()
 		if _pending.is_empty() and receipt.status == &"APPLIED":
+			var series := _attack_policy.take_series_attack(context)
+			if series != null:
+				_pending.append({"command": series, "parent_event_seq": int(receipt._events[0]["event_seq"]), "depth": 1})
+		if _pending.is_empty() and receipt.status == &"APPLIED":
 			var extra := _attack_policy.take_equipment_attack(context)
 			if extra != null:
 				_pending.append({"command": extra, "parent_event_seq": int(receipt._events[0]["event_seq"]), "depth": 1})
@@ -173,6 +177,7 @@ func submit(command: Command, context: ActionContext) -> ActionReceipt:
 func _execute_entry(entry: Dictionary, receipt: ActionReceipt, context: ActionContext, event_capacity: int, effects_ref: BattleCardEffectState, effects_expected: Dictionary) -> void:
 	var command: Command = entry["command"]
 	var seq := context._take_command_seq()
+	_attack_policy.begin_step(command, seq)
 	var result: CommandStepResult
 	# HP-команды сами различают исчезнувшую цель и неверный payload. Остальные
 	# доверенные реализации также обязаны подтвердить дочерний payload до execute.

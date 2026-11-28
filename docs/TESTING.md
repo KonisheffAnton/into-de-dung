@@ -10,7 +10,8 @@ balance_v09_cover balance_v09_cover_runtime balance_v09_cover_geometry
 balance_v09_reactions balance_v09_temporary_move balance_v09_movement_actions
 balance_v09_fighter balance_v09_class_passives class_v09_state
 balance_v09_fire_arrow balance_v09_mage_support balance_v09_class_attacks
-class_v09_effects balance_v09_class_effects balance_v09_root_shot` одной строкой.
+class_v09_effects balance_v09_class_effects balance_v09_root_shot
+class_v09_series_rules balance_v09_class_series balance_v09_series_edges` одной строкой.
 Огненная стрела/классовые откаты: passives/fighter/movement_actions,
 status_effects/statuses, schema/restore, combat_perks_state/ability_catalog,
 counterattack/equipment_attacks и clone-worker; реальный полный бой отдельно.

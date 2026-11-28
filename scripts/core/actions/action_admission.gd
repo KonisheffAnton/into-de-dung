@@ -26,6 +26,8 @@ static func check(command: Command, context: ActionContext, max_commands: int, m
 				result.reason = &"reaction/internal_attack"
 			elif result.accepted is AttackCommand and (result.accepted as AttackCommand).is_equipment_followup():
 				result.reason = &"attack/internal_followup"
+			elif result.accepted is AttackCommand and (result.accepted as AttackCommand).is_series_followup():
+				result.reason = &"class/internal_series"
 			elif result.accepted is ReactionStopCommand:
 				result.reason = &"reaction/internal_stop"
 			elif result.accepted is AttackHitCommand:

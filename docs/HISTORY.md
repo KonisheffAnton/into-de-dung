@@ -1,5 +1,14 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: Размашистый удар и Залп — 2026-11-29
+
+[Контракт](BALANCE_V09.md): две самостоятельные атаки с main1/CD2,
+выбранные цели Volley не блокируют LOS, counter после серии. Исправлено
+общее применение Raise6 на продолжениях обычных предметных серий9.
+Import/rules22/series733/edges208/worker77/final core9428 и регрессии PASS;
+11-file critical review APPROVE.
+stage18-*-validation.json. [Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-5.md).
+
 ## Баланс v0.9: фиксированный Опутывающий выстрел — 2026-11-29
 
 [Контракт](BALANCE_V09.md): RootShot main1/CD2, корни без armor gate,

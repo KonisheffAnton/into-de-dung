@@ -12,10 +12,41 @@ var _expected_revision: int
 var _reaction: bool = false
 var _counter: bool = false
 var _extra_attack: bool = false
+var _series_targets: Array[int] = []
+var _series_cells: Array[Vector2i] = []
+var _series_followup: bool = false
+var _application_group: int = 0
 
-static func equipment_followup(actor: UnitState, target: UnitState, definition_id: StringName, revision: int) -> AttackCommand:
+static func series(actor: UnitState, targets: Array[UnitState], definition_id: StringName, revision: int) -> AttackCommand:
+	var first: UnitState = targets[0] if not targets.is_empty() else null
+	var result := AttackCommand.new(actor.id if actor != null else 0, first.id if first != null else 0, actor.cell if actor != null else Vector2i.ZERO, first.cell if first != null else Vector2i.ZERO, definition_id, revision)
+	for target: UnitState in targets:
+		result._series_targets.append(target.id if target != null else 0)
+		result._series_cells.append(target.cell if target != null else Vector2i.ZERO)
+	return result
+
+func is_series_followup() -> bool: return _series_followup
+
+func get_series_target_ids() -> Array[int]:
+	var result: Array[int] = _series_targets.duplicate()
+	if result.is_empty(): result.append(_target_unit_id)
+	return result
+
+func series_followup(context: ActionContext, target_id: int, application_group: int = 0) -> AttackCommand:
+	var next := copy_for_queue() as AttackCommand
+	var board := context.get_state().get_board()
+	next._series_followup = true
+	next._target_unit_id = target_id
+	next._expected_actor_cell = board.get_unit_by_id(_actor_unit_id).cell
+	next._expected_target_cell = board.get_unit_by_id(target_id).cell
+	next._expected_revision = context.get_revision()
+	next._application_group = application_group
+	return next
+
+static func equipment_followup(actor: UnitState, target: UnitState, definition_id: StringName, revision: int, application_group: int = 0) -> AttackCommand:
 	var result := AttackCommand.new(actor.id, target.id, actor.cell, target.cell, definition_id, revision)
 	result._extra_attack = true
+	result._application_group = application_group
 	return result
 
 func is_equipment_followup() -> bool: return _extra_attack
@@ -60,6 +91,10 @@ func copy_for_queue() -> Command:
 	result._reaction = _reaction
 	result._counter = _counter
 	result._extra_attack = _extra_attack
+	result._series_targets = _series_targets.duplicate()
+	result._series_cells = _series_cells.duplicate()
+	result._series_followup = _series_followup
+	result._application_group = _application_group
 	return result
 
 func get_actor_unit_id() -> int: return _actor_unit_id
@@ -81,7 +116,7 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var main_before := resources.get_main_left()
 	var kick := _attack_definition_id == WarriorKit.KICK
 	var v09_kick := kick and actor.rules_version == 9
-	var main_cost := 0 if _reaction or _extra_attack or kick else 1
+	var main_cost := 0 if _reaction or _extra_attack or _series_followup or kick else 1
 	var bonus_before := resources.get_bonus_left()
 	var main_after := main_before - main_cost
 	var target: UnitState = prepared["target"]
@@ -93,7 +128,7 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var warrior_after: Dictionary = {}
 	var kick_after: Dictionary = {}
 	var class_after: Dictionary = {}
-	if ClassV09Kit.is_attack(_attack_definition_id):
+	if ClassV09Kit.is_attack(_attack_definition_id) and not _series_followup:
 		class_after = actor.combat_perks.to_dict()
 		class_after.class_v09 = ClassV09State.paid(class_after.class_v09, ClassV09Kit.ability_id(_attack_definition_id), context.get_state().abilities.serials[actor.faction])
 		binding.spatial_guard = binding.spatial_guard.perks_phase(actor.id, actor.combat_perks, class_after)
@@ -120,6 +155,9 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var attack_kind: StringName = &"counterattacked" if _counter else (&"opportunity_attacked" if _reaction else &"attacked")
 	var event := {"kind": attack_kind, "actor_unit_id": actor.id, "target_unit_id": target.id, "attack_definition_id": _attack_definition_id, "actor_cell": actor.cell, "target_cell": target.cell, "main_cost": main_cost, "main_before": main_before, "main_after": main_after}
 	if _extra_attack: event["extra_attack"] = true
+	if ClassV09Kit.is_series(_attack_definition_id):
+		event["series_targets"] = get_series_target_ids()
+		event["series_index"] = 1 if _series_followup else 0
 	if v09_kick:
 		event.merge({"move_cost": 2.0, "move_before": actor.move_points_left, "move_after": actor.move_points_left - 2.0, "kick_used_serial": kick_after.kick_v09.used_serial})
 	elif kick: event.merge({"bonus_cost": 1, "bonus_before": bonus_before, "bonus_after": bonus_before - 1})
@@ -191,7 +229,7 @@ static func _reaction_event(actor: UnitState, target_id: int, mode: int) -> Dict
 		event.merge({"charge_before": 1, "charge_after": 0})
 	return event
 
-func _prepare(context: ActionContext) -> Dictionary:
+func _prepare(context: ActionContext, series_probe: bool = false) -> Dictionary:
 	var result: Dictionary = {"reason": &""}
 	if _actor_unit_id <= 0 or _actor_unit_id >= MAX_ID:
 		result["reason"] = &"attack/invalid_actor_id"; return result
@@ -217,6 +255,9 @@ func _prepare(context: ActionContext) -> Dictionary:
 		result["reason"] = &"reaction/internal_definition"; return result
 	if _extra_attack and (_reaction or equipment_attack_count(context, _actor_unit_id, _attack_definition_id) == 0):
 		result["reason"] = &"attack/equipment_perk_required"; return result
+	if (_series_followup or not _series_targets.is_empty() or not _series_cells.is_empty()) and (not ClassV09Kit.is_series(_attack_definition_id) or _reaction or _extra_attack): return {"reason": &"class/invalid_series"}
+	if _series_followup and (_series_targets.size() != 2 or _target_unit_id != _series_targets[1]): return {"reason": &"class/invalid_series"}
+	if _application_group != 0 and (not (_extra_attack or _series_followup) or _application_group < 1 or _application_group >= context._next_command_seq or context._current_root_id < 1): return {"reason": &"attack/invalid_group"}
 	var state := context.get_state()
 	var board := state.get_board()
 	var armor_profile := definition.profile == AttackRules.ARMOR_PROFILE
@@ -228,13 +269,14 @@ func _prepare(context: ActionContext) -> Dictionary:
 		result["reason"] = &"attack/missing_actor"; return result
 	if actor.id != _actor_unit_id:
 		result["reason"] = &"attack/invalid_runtime"; return result
+	if actor.rules_version == 9 and (_extra_attack or _series_followup) and _application_group == 0: return {"reason": &"attack/invalid_group"}
 	# Реакция V9 наносит только A: legacy-политика раны из определения не наследуется.
 	var bleeding_policy: StringName = &"" if actor.rules_version == 9 and _reaction else definition.bleeding_policy
 	if not actor.is_alive():
 		result["reason"] = &"attack/dead_actor"; return result
 	var warrior_reason := WarriorKit.admission(context, actor, _attack_definition_id)
 	if warrior_reason != &"": return {"reason": warrior_reason}
-	var class_reason := ClassV09Kit.admission(context, actor, _attack_definition_id)
+	var class_reason := ClassV09Kit.admission(context, actor, _attack_definition_id, _series_followup)
 	if class_reason != &"": return {"reason": class_reason}
 	var kick := _attack_definition_id == WarriorKit.KICK
 	var control_reason := ControlRules.action_reason(actor)
@@ -310,14 +352,14 @@ func _prepare(context: ActionContext) -> Dictionary:
 	if WarriorKit.is_skill(_attack_definition_id): reach = 1.0
 	if ClassV09Kit.is_attack(_attack_definition_id): reach = ClassV09Kit.reach(_attack_definition_id, reach)
 	if actor.rules_version == 9 and _reaction and not _counter: reach = minf(reach, 1.0)
-	var reach_reason := AttackReachCheck.inspect_spatial(board, actor, target, reach) if spatial else AttackReachCheck.inspect(board, actor, target, reach)
+	var reach_reason := series_reach_reason(context, actor, target, reach) if ClassV09Kit.is_series(_attack_definition_id) else (AttackReachCheck.inspect_spatial(board, actor, target, reach) if spatial else AttackReachCheck.inspect(board, actor, target, reach))
 	if reach_reason != &"":
 		result["reason"] = reach_reason; return result
 	if kick:
 		if actor.rules_version == 9:
 			if not is_finite(actor.move_points_left) or actor.move_points_left < 2.0 or actor.move_points_left > ArmorRuntime.MAX_EXACT_HP: return {"reason": &"attack/insufficient_move"}
 		elif resources.get_bonus_left() < 1: return {"reason": &"attack/insufficient_bonus"}
-	if not _reaction and not _extra_attack and not kick and resources.get_main_left() < 1:
+	if not _reaction and not _extra_attack and not _series_followup and not kick and resources.get_main_left() < 1:
 		result["reason"] = &"attack/insufficient_main"; return result
 	var strength := actor_copy.get_value(StatTypes.StatType.STRENGTH)
 	var armor := target_copy.get_value(StatTypes.StatType.ARMOR)
@@ -394,17 +436,20 @@ func _prepare(context: ActionContext) -> Dictionary:
 			result.modifiers["character_attributes"] = attribute_values.duplicate()
 			raw = CharacterAttack.components(2.0 * attribute_values.power if kick else strength, 0.0 if kick else weapon, signed_height_steps, target.guard_stance, extras, backstab_percent + sneak_percent, critical, int(piercing), 30 if cover != null else 0, surrounding_allies.size(), attribute_values, not kick)
 		var request := ArmorAttack.request(target.id, raw, DamageSource.new(&"attack", 0, actor.cell, actor.id, actor.id))
-		request.attack_group_id = context.damage_attack_group()
+		request.attack_group_id = _application_group if _application_group > 0 else context.damage_attack_group()
 		var plan := ArmorHitExecutor.prepare(request, ArmorRuntime.capture(state.get_owner(target.id)), target.vitals.get_hp(), target_copy.get_value(StatTypes.StatType.HP_MAX), context.get_rng(), ElementalRules.is_frozen(target), context)
 		if plan.get("reason", &"") != &"": result["reason"] = plan["reason"]; return result
 		request.amount = float(plan["hp_before"] - plan["hp_after"])
 		var impact_override := ClassV09Kit.impact_override(_attack_definition_id, actor_copy.get_value(StatTypes.StatType.IMPACT_POWER))
-		var binding_result := BalancePushRules.prepare_attack(context, actor, target, 1.0 if kick and actor.rules_version == 9 else strength + weapon, request.amount, resources.get_main_left() - (0 if _reaction or _extra_attack or kick else 1), true, request, critical_multiplier, _reaction, cover, definition.chain_push, _extra_attack, kick, impact_override)
+		var binding_result := BalancePushRules.prepare_attack(context, actor, target, 1.0 if kick and actor.rules_version == 9 else strength + weapon, request.amount, resources.get_main_left() - (0 if _reaction or _extra_attack or _series_followup or kick else 1), true, request, critical_multiplier, _reaction, cover, definition.chain_push, _extra_attack or _series_followup, kick, impact_override)
 		if binding_result.get("reason", &"") != &"": return binding_result
 		var binding: BalancePushRules.Binding = binding_result["binding"]
 		var touches: int = int(binding.values.get("admission_board_touches", 0)) + (1 if plan["hp_after"] == 0 else 0)
 		if board.board_version < 0 or board.board_version > MAX_ID - touches:
 			result["reason"] = &"push/board_version_exhausted"; return result
+		if ClassV09Kit.is_series(_attack_definition_id) and not series_probe:
+			var series_reason := _series_reason(context)
+			if series_reason != &"": return {"reason": series_reason}
 		result.merge({"actor": actor, "target": target, "resources": resources, "request": request, "p07_binding": binding, "bleeding_policy": bleeding_policy, "entangle_on_physical_hp": definition.entangle_on_physical_hp, "stun_on_physical_hp": definition.stun_on_physical_hp, "cover": cover})
 		return result
 	var calculation := AttackDamageCalculation.calculate(strength, weapon, armor, spatial, signed_height_steps, target.guard_stance, backstab_percent, critical_multiplier)
@@ -435,3 +480,37 @@ func _prepare(context: ActionContext) -> Dictionary:
 
 static func _valid_maximum(value: float) -> bool:
 	return is_finite(value) and value == floorf(value) and value >= 0.0 and value <= 4096.0
+
+func series_reach_reason(context: ActionContext, actor: UnitState, target: UnitState, reach: float) -> StringName:
+	var other: UnitState = null
+	if _attack_definition_id == ClassV09Kit.VOLLEY:
+		for id: int in _series_targets:
+			if id != target.id: other = context.get_state().get_board().get_unit_by_id(id)
+	# Проекция исключает только второго выбранного врага, сохраняя доску и стены.
+	return AttackReachCheck.inspect_spatial_cells(context.get_state().get_board(), actor.cell, actor.faction, target.cell, reach, other)
+
+func _series_reason(context: ActionContext) -> StringName:
+	var ids := get_series_target_ids()
+	if ids.size() < 1 or ids.size() > 2 or (ids.size() == 2 and ids[0] == ids[1]): return &"class/invalid_series"
+	if _series_targets.is_empty() != _series_cells.is_empty(): return &"class/invalid_series"
+	if not _series_targets.is_empty() and _series_cells.size() != ids.size(): return &"class/invalid_series"
+	if _target_unit_id != ids[1 if _series_followup else 0]: return &"class/invalid_series"
+	var board := context.get_state().get_board()
+	var actor := board.get_unit_by_id(_actor_unit_id)
+	for index: int in ids.size():
+		var target := board.get_unit_by_id(ids[index])
+		if target == null or not actor.is_hostile_to(target): return &"class/enemy_required"
+		if not _series_followup:
+			if not target.is_alive(): return &"attack/dead_target"
+			if not _series_cells.is_empty() and target.cell != _series_cells[index]: return &"attack/target_cell_mismatch"
+	if _attack_definition_id == ClassV09Kit.VOLLEY and ids.size() == 2:
+		var first := board.get_unit_by_id(ids[0])
+		var second := board.get_unit_by_id(ids[1])
+		# Гибель первого не отменяет второй выстрел по уже выбранной цели.
+		if first.is_alive() and second.is_alive() and absi(first.cell.x - second.cell.x) + absi(first.cell.y - second.cell.y) != 1: return &"class/targets_not_adjacent"
+	if not _series_followup and ids.size() == 2:
+		var probe := copy_for_queue() as AttackCommand
+		probe._target_unit_id = ids[1]
+		probe._expected_target_cell = board.get_unit_by_id(ids[1]).cell
+		return probe._prepare(context, true).get("reason", &"")
+	return &""
