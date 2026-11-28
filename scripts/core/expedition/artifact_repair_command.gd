@@ -22,10 +22,10 @@ func execute(context: ActionContext) -> CommandStepResult:
 	if guard == null: return CommandStepResult.faulted(&"artifact/invalid_state")
 	var view: Dictionary = guard.values.participants[unit.id].armor.duplicate(true)
 	# Печать ремонтирует только постоянный доспех: излишек не создаёт временную броню.
-	view.state.in_battle = false
-	# Умноженный объём доходит до общего распределителя, где ограничится недостачей.
-	var volume: float = float(ExpeditionCatalog.FORMATION_REPAIR) * WarriorKit.recovery_factor(unit)
-	var plan := ArmorRecovery.restore(view, volume, "artifact")
+	if unit.rules_version != 9: view.state.in_battle = false
+	# Увеличенный объём доходит до общего распределителя, где ограничится недостачей.
+	var volume: float = WarriorKit.recovery_amount(unit, float(ExpeditionCatalog.FORMATION_REPAIR))
+	var plan := BalanceV09ArmorRuntime.repair(view, volume, "artifact") if unit.rules_version == 9 else ArmorRecovery.restore(view, volume, "artifact")
 	if plan.get("reason") == &"armor/full": return CommandStepResult.skipped(&"artifact/full_armor")
 	if plan.get("reason", &"") != &"": return CommandStepResult.faulted(plan.reason)
 	var changes: Array[Dictionary] = []

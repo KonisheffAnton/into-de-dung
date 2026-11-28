@@ -32,10 +32,9 @@ func _prepare(context: ActionContext) -> Dictionary:
 	for perk: Dictionary in unit.armor.perks:
 		if perk.get("kind") == "persistent_armor" and perk.get("source") in ["*", String(_source.kind)]: persistent = true
 	var recovery_volume: Variant = _volume
-	if CombatAmount.valid(_volume) and WarriorKit.recovery_factor(unit) != 1.0:
-		# Сначала увеличиваем объём, чтобы ArmorRecovery применил общий предел нехватки.
-		recovery_volume = float(_volume) * WarriorKit.recovery_factor(unit)
-	var plan := ArmorRecovery.restore(guard.values["participants"][unit.id]["armor"], recovery_volume, String(_source.kind), persistent)
+	if CombatAmount.valid(_volume): recovery_volume = WarriorKit.recovery_amount(unit, float(_volume))
+	var repair_view: Dictionary = guard.values["participants"][unit.id]["armor"].duplicate(true)
+	var plan := BalanceV09ArmorRuntime.repair(repair_view, recovery_volume, String(_source.kind)) if unit.rules_version == 9 else ArmorRecovery.restore(repair_view, recovery_volume, String(_source.kind), persistent)
 	if plan.get("reason", &"") != &"": return plan
 	return {"reason": &"", "guard": guard, "plan": plan, "unit": unit, "cost": cost}
 

@@ -7,8 +7,8 @@ static func _stat_value(unit: UnitState, type: StatTypes.StatType) -> float:
 	return NAN if copy == null else copy.get_value(type)
 
 static func recovery_amount(unit: UnitState, amount: float) -> float:
-	# Множитель применяется к объёму до того, как источник ограничит лечение недостающими HP.
-	return amount * WarriorKit.recovery_factor(unit)
+	# Бонус применяется к объёму до того, как источник ограничит лечение недостающими HP.
+	return WarriorKit.recovery_amount(unit, amount)
 
 static func _payload(target_id: int, source: DamageSource, context: ActionContext) -> StringName:
 	if target_id <= 0 or target_id >= ItemSimulationSnapshot.MAX_ID: return &"invalid_target_id"

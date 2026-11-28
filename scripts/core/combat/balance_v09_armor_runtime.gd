@@ -26,6 +26,21 @@ static func _valid_view(view: Dictionary) -> bool:
 		if item["resistances"]["physical"] != 0 or item["resistances"]["fire"] != 0: return false
 	return true
 
+## Ремонт V9 заполняет предметы, сохраняя боевой режим и независимые слои защиты.
+static func repair(view: Dictionary, volume: Variant, source: String) -> Dictionary:
+	if not _valid_view(view) or not _whole(volume): return _failed(&"armor/overflow")
+	if source.is_empty() or volume <= 0: return _failed(&"armor/zero_restore")
+	var totals := ArmorRuntime.totals(view)
+	if totals.is_empty() or not _whole(totals.get("maximum")) or not _whole(totals.get("current")): return _failed(&"armor/overflow")
+	var missing := 0
+	for item: Dictionary in view["items"]:
+		if item["placement"] < ItemOwnerState.EQUIPMENT_BASE: continue
+		var gap := int(item["maximum"]) - int(item["remaining"])
+		if missing > ArmorRuntime.MAX_EXACT_HP - gap: return _failed(&"armor/overflow")
+		missing += gap
+	if missing == 0: return _failed(&"armor/full")
+	return ArmorRecovery.restore(view, mini(int(volume), missing), source, false, true)
+
 ## План содержит только копии DTO; caller применяет deltas через защищённые команды.
 static func plan(view: Dictionary, raw: Array[Dictionary], hp: float, hp_max: float, rng: ActionRngPort, options: Dictionary = {}) -> Dictionary:
 	if not _whole(hp) or not _whole(hp_max) or hp > hp_max or raw.is_empty() or raw.size() > 128 or not _valid_view(view): return _failed()

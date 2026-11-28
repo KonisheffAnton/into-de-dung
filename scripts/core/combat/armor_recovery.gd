@@ -2,13 +2,14 @@ extends RefCounted
 class_name ArmorRecovery
 
 ## Восстановление распределяется по недостаче, а не случайным весам расхода.
-static func restore(view: Dictionary, volume: Variant, source: String, persistent: bool = false) -> Dictionary:
+static func restore(view: Dictionary, volume: Variant, source: String, persistent: bool = false, integer_distribution: bool = false) -> Dictionary:
 	if source.is_empty() or view.is_empty(): return {"reason": &"armor/zero_restore"}
 	if typeof(volume) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(volume)): return {"reason": &"armor/overflow"}
 	var numeric_volume: float = float(volume)
 	if numeric_volume <= 0.0: return {"reason": &"armor/zero_restore"}
 	if not CombatAmount.valid(volume): return {"reason": &"armor/overflow"}
-	if view.get("state", {}).get("fractional", false): return _restore_fractional(view, numeric_volume, source, persistent)
+	# V9 сохраняет исторический capability-флаг, но распределяет целый запас целыми порциями.
+	if view.get("state", {}).get("fractional", false) and not integer_distribution: return _restore_fractional(view, numeric_volume, source, persistent)
 	if numeric_volume != floorf(numeric_volume): return {"reason": &"armor/overflow"}
 	# Целевой путь переводит множитель 1.0 обратно в int, сохраняя legacy DTO-типы.
 	var integer_volume: int = int(volume)

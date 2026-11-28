@@ -7,7 +7,10 @@ balance_v09_hit_integration balance_v09_equilibrium balance_v09_control_state
 balance_v09_spatial balance_v09_poison balance_v09_statuses
 balance_v09_protection balance_v09_protection_runtime
 balance_v09_cover balance_v09_cover_runtime balance_v09_cover_geometry
-balance_v09_reactions balance_v09_temporary_move balance_v09_movement_actions` одной строкой.
+balance_v09_reactions balance_v09_temporary_move balance_v09_movement_actions
+balance_v09_fighter` одной строкой.
+Воин дополнительно: warrior_class/armor_recovery/armor_integration/healing_item,
+expedition_artifacts, movement_actions/recovery/protection_runtime и прогнозы.
 Пинок/отход дополнительно: warrior_class/safe_retreat_integration/ally_transit,
 spatial/chain, реакции, temporary_move, schema/restore и прогнозы.
 Временное движение дополнительно: host_cards/return_effects/mage_return,
