@@ -295,7 +295,7 @@ static func from_dict(data: Variant) -> HeroHubState:
 	if data.mage_deck.is_empty():
 		if data.h1_ruleset != "": return null
 	else:
-		if not MageDeckProfile.valid(data.mage_deck) or data.h1_ruleset != ("h1-legacy-v1" if data.phase == "battle" else ""): return null
+		if not MageDeckProfile.valid(data.mage_deck) or data.mage_deck.catalog_version != MageCardCatalog.VERSION or data.h1_ruleset != ("h1-legacy-v1" if data.phase == "battle" else ""): return null
 		result.mage_deck = data.mage_deck.duplicate(true)
 		result.h1_ruleset = data.h1_ruleset
 	result.hero_catalog_version = catalog_version

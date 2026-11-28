@@ -14,6 +14,7 @@ var perk: StringName = &""
 var xp_tenths: int = 0
 var hp_current: float = 0.0
 var direct: HeroDirectProgression = null
+var random_active: StringName = &""
 
 static func create_direct(hero_id: int, hero_class: StringName, hero_name: String, seed_value: int) -> HeroProgression:
 	if hero_id < 1 or hero_id > MAX_XP_TENTHS or hero_name.is_empty() or hero_name.length() > 64 or BalanceV09Rules.class_base(hero_class).is_empty(): return null
@@ -22,8 +23,23 @@ static func create_direct(hero_id: int, hero_class: StringName, hero_name: Strin
 	hero.class_id = hero_class
 	hero.name = hero_name
 	hero.direct = HeroDirectProgression.create(seed_value)
+	# Отдельный поток не меняет предложения параметров при выборе классового приёма.
+	var ability_rng := RandomNumberGenerator.new()
+	ability_rng.seed = seed_value ^ 0x563039
+	var pool := ClassV09Catalog.random_pool(hero_class)
+	hero.random_active = pool[ability_rng.randi_range(0, pool.size() - 1)]
 	hero.hp_current = hero.max_hp()
 	return hero
+
+## Ресурс списывает транзакция профиля; здесь только новый сохранённый выбор.
+func reset_direct_improvements() -> bool:
+	if direct == null or hp_current <= 0.0 or level() <= 1 or not direct.valid_for(class_id, level()): return false
+	var replacement := HeroDirectProgression.new()
+	replacement.rng_state = direct.rng_state
+	if not replacement.ensure_offer(level()): return false
+	direct = replacement
+	hp_current = minf(hp_current, max_hp())
+	return true
 
 func combat_values() -> Dictionary:
 	return direct.values(class_id) if direct != null else {}
@@ -127,7 +143,7 @@ func reset_allocations() -> bool:
 func to_dict() -> Dictionary:
 	if direct != null:
 		return {"rules_version": BalanceV09Rules.VERSION, "id": id, "class_id": String(class_id), "name": name,
-			"xp_tenths": xp_tenths, "hp_current": hp_current, "direct": direct.to_dict()}
+			"xp_tenths": xp_tenths, "hp_current": hp_current, "direct": direct.to_dict(), "random_active": String(random_active)}
 	return {
 		"id": id,
 		"class_id": String(class_id),
@@ -195,7 +211,7 @@ static func from_dict(value: Variant) -> HeroProgression:
 	return result
 
 static func _from_direct_dict(data: Dictionary) -> HeroProgression:
-	var keys: Array[String] = ["rules_version", "id", "class_id", "name", "xp_tenths", "hp_current", "direct"]
+	var keys: Array[String] = ["rules_version", "id", "class_id", "name", "xp_tenths", "hp_current", "direct", "random_active"]
 	if data.size() != keys.size(): return null
 	for key: Variant in data:
 		if typeof(key) != TYPE_STRING or key not in keys: return null
@@ -205,6 +221,7 @@ static func _from_direct_dict(data: Dictionary) -> HeroProgression:
 	if typeof(data.class_id) != TYPE_STRING or typeof(data.name) != TYPE_STRING or typeof(data.hp_current) not in [TYPE_FLOAT, TYPE_INT]: return null
 	if data.name.is_empty() or data.name.length() > 64: return null
 	var class_key := StringName(data.class_id)
+	if typeof(data.random_active) != TYPE_STRING or not ClassV09Catalog.random_pool(class_key).has(StringName(data.random_active)): return null
 	var model := HeroDirectProgression.from_dict(data.direct, class_key, BalanceV09Rules.level_for_xp_tenths(data.xp_tenths))
 	if model == null: return null
 	var hp := float(data.hp_current)
@@ -217,6 +234,7 @@ static func _from_direct_dict(data: Dictionary) -> HeroProgression:
 	result.xp_tenths = data.xp_tenths
 	result.hp_current = hp
 	result.direct = model
+	result.random_active = StringName(data.random_active)
 	return result
 
 static func _sum(values: Array[int]) -> int:

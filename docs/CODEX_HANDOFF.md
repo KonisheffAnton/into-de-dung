@@ -1,39 +1,38 @@
-# Передача — 2026-11-29: баланс v0.9, 15 карт
+# Передача — 2026-11-29: баланс v0.9, модели миграции
 
 D:/Games/into-de-dung; codex/balance-v09; общий base87d2a199,
-base пакетаf060008b. U поручил весь баланс; цель активна.
+base пакета22dce8ff. U поручил весь баланс; цель активна.
 Решения/остаток — [BALANCE_V09](BALANCE_V09.md), там точный исходник.
 Одна особенность, школы/цены и улучшения вещей отложены.
 
-S20: mage-neutral-v09/9, 15 прежних ID без ReturnLife; V1 совместим.
-Колода9 требует Unit9 + CardEffects schema4; V1 требует Unit0/schema3.
-Независимые fire imbue слои, +2 каждый ordinary-hit после крита базы,
-expiry end s+2; уникальные source_card_id. LightStep выбранному живому
-союзнику, once/team turn, без обязательного host; общий tempmove/expiry.
-Нить3 огня без крита; прочие числа15карт по каталогу9. Helpers classless9:
-HP5/A2 или6/3, armor0/M3/B3/I1/R2, next-own-turn. Путы/Оглушение не требуют
-стихий/крови/брони; optional ControlState создаётся guarded writer.
-Production factory/profile/UI V1, пользовательский save не тронут.
+S21: direct HeroProgression сохраняет random_active из пула класса;
+отдельный RNG не меняет предложения параметров. Чистый reset сохраняет
+XP/приём, очищает выборы и даёт новое предложение из saved RNG.
+HeroV09Migration переносит ID/имя/уровень/долю XP (floor0.1XP), warrior→fighter,
+полный новый HP, L−1 новых выборов; возвращает старую запись для архива.
+MageDeckProfile schema3/catalog9 и pure migration: удалить ReturnLife,
+заполнить base10/max2 прежними defaults, сохранить ID/host/glow и журнал замен.
+Profile7 отвергает direct/catalog9. Production factory/profile/UI V1;
+пользовательский save не тронут. Runtime классов/15карт/intrinsicgear уже готов.
 
-Import/catalog75/cards542/edges290/optional372 PASS; настоящие snapshot,
-checked clone, ActionForecastWorker/live, RNG/counters/allocator parity.
-17-file review APPROVE. Models36/legacycards314/host114/return421/temp305/
-core9428 PASS; после локальных admission fixes повторены затронутые пути,
-включая legacycards314. stage20-*-validation.json в
- test_reports/demo-70e508441424494bbbb426d1f22914e4. F5/production не проверены.
+Import/hero444/deck27/direct47/rules310/legacyprogression287/hub98/deck7108
+PASS; 6-file review APPROVE. stage21-*-validation.json в
+ test_reports/demo-70e508441424494bbbb426d1f22914e4. Это модели, не миграция файла.
+Production/F5 впереди.
 
-Далее profile9/миграция/новые герои/выбор улучшений, production factory,
-экономика/respec/UI, полный бой/3policy. HeroProgression direct codec уже
-есть, профиль schema7 отвергает direct; Store принимает только hero-hub-v7.
-Нужны сохранённая случайная активка, архив старых attrs/perk, перенос уровня/
-доли XP, L−1 новых выборов и побайтный backup исходного save. Не переключать
-чтение/запись до проверенной миграции. Pending вопросов нет.
-Scout combat_map уточняет factory/UI; progression_map дал карту владельцев.
-Вне S20 незакоммиченного не ожидается.
+Далее profile9+Store exact backup+новые герои/выбор улучшений, production
+factory/UI, экономика/respec/итоги/полный бой3policy. Старый активный поход/бой
+завершать по прежним правилам; миграция при hub, expedition=null, отчёт закрыт.
+_commit пишет candidate до публикации; _pending_save повторяет тот же candidate.
+.bak сейчас временный и удаляется; нужен отдельный долговременный backup.
+MainMenu: temp=true/deck_mode=true; protected scene сохранять. Factory ещё
+не ставит Unit9/RECOVERY/ClassState/intrinsicgear/deck9. UI не имеет support/
+effect wrappers и выбора двух целей серии. Scout карты у combat_map и
+progression_map; точные пути в их сообщениях. Pending вопросов нет.
 
 Один isolated runner; без root import/push/sidebar/расписаний, арт не внедрять.
 Core/save разрешены; frozen/Q1–Q6 не трогать. D — нарушение, резерв B−D.
-Сверить status, чужое сохранять. [Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-7.md).
+Сверить status, чужое сохранять. [Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-8.md).
 Завершение: проверки, свой локальный Conventional Commit, короткий HANDOFF;
 прежний побайтно отдельно + HISTORY. В финале/при блокере предложить новый чат
 и полный промпт: HEAD, результат, docs/artifacts, остаток, ограничения, проверки

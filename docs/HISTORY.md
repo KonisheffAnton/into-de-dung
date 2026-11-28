@@ -1,5 +1,13 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: модели миграции героя и колоды — 2026-11-29
+
+[Контракт](BALANCE_V09.md): сохранённый random_active, чистый reset,
+перенос уровня/доли XP и архив старой записи, конверсия колоды без ReturnLife.
+Import/hero444/deck27/direct47/rules310/legacyprogression287/hub98/deck7108
+PASS; 6-file review APPROVE. Profile/Store/factory/UI ещё прежние.
+stage21-*-validation.json. [Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-8.md).
+
 ## Баланс v0.9: 15 карт внешнего мага — 2026-11-29
 
 [Контракт](BALANCE_V09.md): versioned каталог9, independent imbue, выбранный
