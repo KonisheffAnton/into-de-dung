@@ -216,6 +216,9 @@ func _prepare(context: ActionContext) -> Dictionary:
 		result["reason"] = &"attack/invalid_runtime"; return result
 	if not target.is_alive():
 		result["reason"] = &"attack/dead_target"; return result
+	if actor.rules_version == 9 or target.rules_version == 9:
+		if actor.rules_version != target.rules_version: return {"reason": &"balance/mixed_rules"}
+		if _reaction or kick: return {"reason": &"balance/action_pending"}
 	if not spatial and (actor.control != null or target.control != null):
 		result["reason"] = &"control/spatial_required"; return result
 	if target.control != null and (target.control.get_script() != ControlState or not ControlState.valid(target.control.to_dict())):
@@ -303,6 +306,7 @@ func _prepare(context: ActionContext) -> Dictionary:
 			result["modifiers"]["surround_percent"] = 10 * surrounding_allies.size()
 			result["modifiers"]["surround_ally_ids"] = surrounding_allies
 		var cover := MeleeThreat.cover_for(context, target)
+		if actor.rules_version == 9 and cover != null: return {"reason": &"balance/legacy_protection"}
 		var extras: Array[Dictionary] = definition.damage_components.duplicate(true)
 		if state.deck != null:
 			if not MageDeckRules.references_valid(context): return {"reason": &"deck/invalid_state"}
@@ -316,7 +320,22 @@ func _prepare(context: ActionContext) -> Dictionary:
 				var stacks := state.artifacts.stacks(actor.id, "spark")
 				if stacks > 0 and state.artifacts.effect_allowed(actor.id, "spark"): extras.append({"type":"fire","policy":"standard","numerator":ExpeditionCatalog.SPARK_DAMAGE * stacks,"denominator":1,"source":"artifact:spark","factor_num":1,"factor_den":1})
 		var raw := ArmorAttack.components(strength, weapon, signed_height_steps, target.guard_stance, extras, backstab_percent + sneak_percent, critical_multiplier, int(piercing), 30 if cover != null else 0, surrounding_allies.size())
-		if actor.armor != null and actor.armor.fractional:
+		if actor.rules_version == 9:
+			if piercing != 0.0: return {"reason": &"balance/legacy_piercing"}
+			# Пространственный пакет подключается целиком: старый сброс равновесия
+			# и формулы столкновения не допускаются в новую версию даже временно.
+			if actor_copy.get_value(StatTypes.StatType.IMPACT_POWER) != 0.0: return {"reason": &"balance/spatial_pending"}
+			var class_bonus := 0
+			if MeleeThreat.has_sneak(actor):
+				for threat_id: int in MeleeThreat.participants(context, target):
+					if threat_id != actor.id and actor.is_friendly_to(board.get_unit_by_id(threat_id)):
+						class_bonus = 2
+						break
+			var damage_type := "fire" if actor.archetype_id == &"mage" else "physical"
+			if damage_type == "fire" and strength + weapon > 0.0 and ElementalRules.burning(target): class_bonus += 2
+			raw = BalanceV09Attack.components(strength + weapon, 0, critical, damage_type, signed_height_steps, surrounding_allies.size() + class_bonus, extras)
+			result["modifiers"] = {"rules_version": 9, "critical": critical, "height_bonus": maxi(0, signed_height_steps), "surround_bonus": surrounding_allies.size(), "class_bonus": class_bonus}
+		elif actor.armor != null and actor.armor.fractional:
 			var attribute_values := CharacterAttack.values(actor_copy)
 			if attribute_values.is_empty(): result["reason"] = &"attack/invalid_stat"; return result
 			if not result.has("modifiers"): result["modifiers"] = {}

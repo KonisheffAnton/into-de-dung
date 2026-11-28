@@ -70,6 +70,17 @@ static func valid_draft(draft: Dictionary, context: ActionContext = null) -> boo
 	if draft.get("kind") in [&"trap_armed", &"trap_fired"]: return BattleHazards.valid_event(draft)
 	if draft.get("kind") in [&"attacked", &"opportunity_attacked", &"counterattacked", &"elemental_cast"] and draft.has("modifiers"):
 		if typeof(draft["modifiers"]) != TYPE_DICTIONARY: return false
+		if draft.modifiers.has("rules_version"):
+			var values: Dictionary = draft.modifiers
+			if draft.get("kind") != &"attacked" or not ItemSimulationSnapshot._shape(values, {"rules_version": TYPE_INT, "critical": TYPE_BOOL, "height_bonus": TYPE_INT, "surround_bonus": TYPE_INT, "class_bonus": TYPE_INT}): return false
+			if values.rules_version != 9 or values.height_bonus < 0 or values.height_bonus > ArmorRuntime.MAX_EXACT_HP or values.surround_bonus < 0 or values.surround_bonus > 3 or values.class_bonus not in [0, 2, 4]: return false
+			var clean := draft.duplicate(true)
+			clean.erase("modifiers")
+			if not valid_draft(clean, context): return false
+			var board := context.get_state().get_board()
+			var actor := board.get_unit_by_id(draft.actor_unit_id)
+			var target := board.get_unit_by_id(draft.target_unit_id)
+			return actor != null and target != null and actor.rules_version == 9 and target.rules_version == 9
 		if draft.modifiers.has("character_attributes"):
 			var attributes: Variant = draft.modifiers.character_attributes
 			if not ItemSimulationSnapshot._shape(attributes, {"power": TYPE_FLOAT, "mastery": TYPE_FLOAT}): return false

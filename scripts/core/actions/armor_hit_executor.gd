@@ -3,6 +3,10 @@ class_name ArmorHitExecutor
 
 static func prepare(request: DamageRequest, view: Dictionary, hp: float, maximum: float, rng: ActionRngPort, frozen: bool = false, context: ActionContext = null) -> Dictionary:
 	if request == null or request.armor_mode != &"armor" or request.source == null: return {"reason": &"armor/invalid_hit"}
+	if context != null:
+		var recipient := context.get_state().get_board().get_unit_by_id(request.target_unit_id)
+		if recipient != null and recipient.rules_version == 9:
+			return _prepare_v09(request, view, hp, maximum, rng, frozen, recipient)
 	var raw := request.armor_components
 	var thick_skin := false
 	if context != null and request.source.kind in [&"attack", &"mage"] and TroglodyteKit.owns(context.get_state().get_board().get_unit_by_id(request.target_unit_id)):
@@ -39,6 +43,17 @@ static func prepare(request: DamageRequest, view: Dictionary, hp: float, maximum
 	if thick_skin:
 		plan["thick_skin"] = {"reduction": 2, "raw_after": raw.duplicate(true)}
 		plan.raw = request.armor_components.duplicate(true)
+	return ElementalRules.shatter(plan, frozen)
+
+static func _prepare_v09(request: DamageRequest, view: Dictionary, hp: float, maximum: float, rng: ActionRngPort, frozen: bool, recipient: UnitState) -> Dictionary:
+	# Старые щиты имеют другую длительность и процентное поглощение: смешение
+	# режимов не должно незаметно переносить их формулы в новую шкалу.
+	if view.get("state", {}).has("shield") or view.get("state", {}).has("raised_shield"):
+		return {"reason": &"balance/legacy_protection"}
+	var direct := request.source.kind in [&"attack", &"mage"]
+	var reduction := 2 if direct and recipient.guard_stance else 0
+	if direct and TroglodyteKit.owns(recipient): reduction += 2
+	var plan := BalanceV09ArmorRuntime.plan(view, request.armor_components, hp, maximum, rng, {"common_reduction": reduction})
 	return ElementalRules.shatter(plan, frozen)
 
 static func execute(request: DamageRequest, guard: SpatialRules.Guard, context: ActionContext, outer_check: Callable = Callable()) -> Dictionary:

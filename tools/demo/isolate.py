@@ -353,6 +353,11 @@ def main():
             invalid = invalid or marker not in output or ", 0 failed" not in output
         if label == "hero_direct_progression":
             invalid = invalid or "HERO DIRECT PROGRESSION RESULTS:" not in output or ", 0 failed" not in output
+        if label in ("balance_v09_hit_calculation", "balance_v09_armor_runtime", "balance_v09_attack"):
+            marker = {"balance_v09_hit_calculation": "BALANCE V09 HIT RESULTS:", "balance_v09_armor_runtime": "BALANCE V09 RUNTIME RESULTS:", "balance_v09_attack": "BALANCE V09 ATTACK RESULTS:"}[label]
+            invalid = invalid or marker not in output or ", 0 failed" not in output
+        if label == "balance_v09_hit_integration":
+            invalid = invalid or "BALANCE V09 HIT INTEGRATION RESULTS:" not in output or ", 0 failed" not in output
         if label in ("hero_progression", "hero_hub", "hero_hub_ui", "hero_hub_playthrough"):
             marker = {"hero_progression": "HERO PROGRESSION RESULTS:", "hero_hub": "HERO HUB RESULTS:", "hero_hub_ui": "HERO HUB UI RESULTS:", "hero_hub_playthrough": "HERO HUB PLAYTHROUGH RESULTS:"}[label]
             invalid = invalid or marker not in output or ", 0 failed" not in output
@@ -785,6 +790,10 @@ def main():
         run("hero_progression", ["--script", "tests/test_hero_progression.gd"])
         run("balance_v09_rules", ["--script", "tests/test_balance_v09_rules.gd"])
         run("balance_v09_recovery", ["--script", "tests/test_balance_v09_recovery.gd"])
+        run("balance_v09_hit_calculation", ["--script", "tests/test_balance_v09_hit_calculation.gd"])
+        run("balance_v09_armor_runtime", ["--script", "tests/test_balance_v09_armor_runtime.gd"])
+        run("balance_v09_attack", ["--script", "tests/test_balance_v09_attack.gd"])
+        run("balance_v09_hit_integration", ["--script", "tests/test_balance_v09_hit_integration.gd"])
         run("hero_direct_progression", ["--script", "tests/test_hero_direct_progression.gd"])
         run("fractional_armor_hit", ["--script", "tests/test_fractional_armor_hit_calculation.gd"])
         run("status_contributions", ["--script", "tests/test_status_contributions.gd"])

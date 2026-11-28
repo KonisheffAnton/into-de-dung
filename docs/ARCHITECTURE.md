@@ -9,6 +9,10 @@
 в этом режиме BattleTurnRefill восстанавливает равновесие по RECOVERY и HP по
 `max(0,R−Bmax)`. Проверки после сигналов останавливают последующие записи при
 внешней мутации. Формат маркера — [текущий snapshot](BATTLE_SNAPSHOT_CURRENT.md).
+Целочисленные `BalanceV09Attack/HitCalculation/ArmorRuntime` готовят обычный
+hit-план для штатного ArmorHitExecutor; меняется расчёт, а защищённые записи
+предметов/HP и commit клона RNG остаются общими. Воздействие и старые защиты
+пока закрыты явным отказом в режиме9; границы подключения — BALANCE_V09.
 
 Характеристики [V1](CHARACTER_ATTRIBUTES_V1.md) включены в H1 и поход через
 `HeroHubBattleFactory`; контракт описывает формулы и границы legacy-сценариев.

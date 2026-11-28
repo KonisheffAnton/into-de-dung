@@ -46,6 +46,9 @@ static func prepare(context: ActionContext, target_id: int, target_cell: Vector2
 		var extras: Array[Dictionary] = [{"type": "physical" if effect == &"poison" else "fire", "policy": "standard", "source": String(spell_id), "numerator": amount, "denominator": 1, "factor_num": 1, "factor_den": 1}]
 		var raw := ArmorAttack.components(0.0, 0.0, 0, target.guard_stance, extras, 0, 2 if ElementalRules.is_frozen(target) else 1)
 		if not raw.is_empty(): raw.remove_at(0)
+		if target.rules_version == 9:
+			# Внешний маг не критует; снижение стойки принадлежит общему hit pipeline.
+			raw = [{"type": "physical" if effect == &"poison" else "fire", "policy": "standard", "source": String(spell_id), "numerator": amount, "denominator": 1}]
 		request = ArmorAttack.request(target_id, raw, source)
 		request.attack_group_id = context.damage_attack_group()
 		var plan := ArmorHitExecutor.prepare(request, guard.values["participants"][target_id]["armor"], target.vitals.get_hp(), maximum, context.get_rng(), ElementalRules.is_frozen(target), context)
