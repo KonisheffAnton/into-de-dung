@@ -361,7 +361,7 @@ def main():
             invalid = invalid or marker not in output or ", 0 failed" not in output
         if label == "ally_transit":
             invalid = invalid or "ALLY TRANSIT RESULTS:" not in output or ", 0 failed" not in output
-        if label in ("balance_recovery", "integer_balance", "compact_forecast", "reaction_bonus", "balance_v09_rules"):
+        if label in ("balance_recovery", "integer_balance", "compact_forecast", "reaction_bonus", "balance_v09_rules", "balance_v09_recovery"):
             marker = label.replace("_", " ").upper() + " RESULTS:"
             invalid = invalid or marker not in output or ", 0 failed" not in output
         if label in ("attack_modifiers", "critical_control", "control_ui"):
@@ -784,6 +784,7 @@ def main():
         run("battle_camera_ui", camera_args, headless=not args.render_check)
         run("hero_progression", ["--script", "tests/test_hero_progression.gd"])
         run("balance_v09_rules", ["--script", "tests/test_balance_v09_rules.gd"])
+        run("balance_v09_recovery", ["--script", "tests/test_balance_v09_recovery.gd"])
         run("hero_direct_progression", ["--script", "tests/test_hero_direct_progression.gd"])
         run("fractional_armor_hit", ["--script", "tests/test_fractional_armor_hit_calculation.gd"])
         run("status_contributions", ["--script", "tests/test_status_contributions.gd"])

@@ -38,6 +38,9 @@ const SNAPSHOT_SCHEMA_VERSION := 10
 ## Стабильный идентификатор (R-4). Неизменен на протяжении жизни юнита.
 var id: int = UnitId.NONE
 
+## Правила сохраняются в снимке бойца; ноль оставляет прежнюю боевую логику.
+var rules_version: int = 0
+
 ## Сторона конфликта. Заменяет ручное разделение на enemy_cells/ally_cells.
 var faction: Faction.Type = Faction.Type.NEUTRAL
 
@@ -226,7 +229,7 @@ func can_attack() -> bool:
 # --- Сериализация (R-4) ----------------------------------------------------
 
 func to_dict() -> Dictionary:
-	if not identity_valid() or action_resources != null or guard_stance or armor != null or bleeding != null or control != null or combat_perks != null or elemental != null:
+	if rules_version != 0 or not identity_valid() or action_resources != null or guard_stance or armor != null or bleeding != null or control != null or combat_perks != null or elemental != null:
 		return {}
 	return {
 		"id": id,
@@ -246,7 +249,7 @@ func to_dict() -> Dictionary:
 
 
 static func from_dict(data: Dictionary) -> UnitState:
-	if data.has("armor") or data.has("bleeding") or data.has("control") or data.has("combat_perks") or data.has("elemental"):
+	if data.has("rules_version") or data.has("armor") or data.has("bleeding") or data.has("control") or data.has("combat_perks") or data.has("elemental"):
 		return null
 	var creature_value: Variant = data.get("creature_kind", "living")
 	var archetype_value: Variant = data.get("archetype_id", "")
@@ -313,6 +316,7 @@ static func _identity_values_valid(kind: StringName, archetype: StringName) -> b
 func _validated_snapshot_components() -> Dictionary:
 	if get_script() != UnitState or stats == null or vitals == null or stats.get_script() != StatsBag or vitals.get_script() != Vitals or ai_profile != null:
 		return {}
+	if rules_version != 0 and rules_version != 9: return {}
 	if bleeding != null and (action_resources == null or armor == null):
 		return {}
 	if bleeding != null and bleeding.get_script() != BleedingState:
@@ -331,6 +335,11 @@ func _validated_snapshot_components() -> Dictionary:
 		return {}
 	if not stats.snapshot_runtime_valid():
 		return {}
+	if rules_version == 9:
+		for recovery_type: StatTypes.StatType in [StatTypes.StatType.RECOVERY, StatTypes.StatType.BALANCE_MAX, StatTypes.StatType.HP_MAX]:
+			if not stats.has_stat(recovery_type): return {}
+			var recovery_value := stats.snapshot_value_unchecked(recovery_type)
+			if not is_finite(recovery_value) or recovery_value < 0.0 or recovery_value != floorf(recovery_value): return {}
 	var vital_data := vitals.to_dict()
 	if not BalancePoints.valid(vitals.get_balance()): return {}
 	if typeof(vital_data["hp"]) != TYPE_FLOAT or typeof(vital_data["balance"]) != TYPE_FLOAT or typeof(vital_data["is_alive"]) != TYPE_BOOL or not is_finite(vital_data["hp"]) or not is_finite(vital_data["balance"]) or vital_data["hp"] < 0.0 or vital_data["balance"] < 0.0:
@@ -387,6 +396,7 @@ func _checked_snapshot_data(reference_only: bool) -> Dictionary:
 		"move_points_left": move_points_left, "has_attacked": has_attacked,
 		"stats": stats._snapshot_data_unchecked(), "guard_stance": guard_stance}
 	result.merge(components)
+	if rules_version == 9: result["rules_version"] = 9
 	return result
 
 
@@ -394,6 +404,7 @@ static func from_snapshot_dict(data: Dictionary) -> UnitState:
 	if not validate_snapshot_dict(data): return null
 	var unit := UnitState.new()
 	unit.id = data["id"]
+	unit.rules_version = data.get("rules_version", 0)
 	unit.faction = data["faction"] as Faction.Type
 	unit.creature_kind = StringName(data["creature_kind"])
 	unit.archetype_id = StringName(data["archetype_id"])
@@ -431,6 +442,9 @@ static func validate_snapshot_dict(data: Variant) -> bool:
 	var d: Dictionary = data
 	if typeof(d.get("schema_version")) != TYPE_INT or d["schema_version"] != SNAPSHOT_SCHEMA_VERSION: return false
 	var required := ["schema_version", "id", "faction", "creature_kind", "archetype_id", "cell_x", "cell_y", "height", "debug_name", "ai_profile_path", "move_points_left", "has_attacked", "stats", "vitals", "guard_stance"]
+	if d.has("rules_version"):
+		if typeof(d["rules_version"]) != TYPE_INT or d["rules_version"] != 9: return false
+		required.append("rules_version")
 	for optional_key in ["action_resources", "armor", "bleeding", "control", "combat_perks", "elemental"]:
 		if d.has(optional_key): required.append(optional_key)
 	if not _has_exact_string_keys(d, required): return false
@@ -442,6 +456,13 @@ static func validate_snapshot_dict(data: Variant) -> bool:
 	if not _identity_values_valid(StringName(d["creature_kind"]), StringName(d["archetype_id"])): return false
 	if typeof(d["guard_stance"]) != TYPE_BOOL: return false
 	if not StatsBag.validate_snapshot_dict(d["stats"]): return false
+	if d.has("rules_version"):
+		var recovery_stats := StatsBag.from_snapshot_dict(d["stats"])
+		if recovery_stats == null: return false
+		for recovery_type: StatTypes.StatType in [StatTypes.StatType.RECOVERY, StatTypes.StatType.BALANCE_MAX, StatTypes.StatType.HP_MAX]:
+			if not recovery_stats.has_stat(recovery_type): return false
+			var recovery_value := recovery_stats.snapshot_value_unchecked(recovery_type)
+			if not is_finite(recovery_value) or recovery_value < 0.0 or recovery_value != floorf(recovery_value): return false
 	if d.has("action_resources") and not ActionResources.validate_snapshot_dict(d["action_resources"], d["id"]): return false
 	if d.has("armor") and not ArmorState.valid(d["armor"]): return false
 	if d.has("bleeding") and not BleedingState.valid(d["bleeding"]): return false

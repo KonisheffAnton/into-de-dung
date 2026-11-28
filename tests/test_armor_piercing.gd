@@ -3,7 +3,7 @@ extends SceneTree
 var passed: int = 0
 var failed: int = 0
 const PIERCING: int = StatTypes.StatType.PHYSICAL_PIERCING_PERCENT
-const FIRST_INVALID_STAT_ID: int = StatTypes.StatType.MASTERY + 1
+const FIRST_INVALID_STAT_ID: int = StatTypes.StatType.RECOVERY + 1
 
 func _initialize() -> void:
 	call_deferred("_run")

@@ -91,7 +91,10 @@ func execute(context: ActionContext) -> CommandStepResult:
 
 func _needs_recovery(context: ActionContext) -> bool:
 	for id: int in _ids:
-		if context.get_state().get_board().get_unit_by_id(id).vitals.get_balance() > 0.0: return true
+		var unit := context.get_state().get_board().get_unit_by_id(id)
+		if unit.rules_version == 9:
+			if (unit.vitals.get_balance() > 0.0 and BalanceV09Recovery.amount(unit) > 0.0) or BalanceV09Recovery.hp_gain(unit) > 0.0: return true
+		elif unit.vitals.get_balance() > 0.0: return true
 	return false
 
 func _recovery_guard(context: ActionContext) -> SpatialRules.Guard:
@@ -125,26 +128,41 @@ func _recover_balance(context: ActionContext, result: CommandStepResult) -> void
 	for id: int in ids:
 		var unit: UnitState = guard.refs.participants[id].unit
 		var before: float = guard.values.participants[id].balance
-		var after := maxf(0.0, before - BALANCE_RECOVERY)
-		if after == before: continue
-		var expected := guard.balance_phase(id, after)
+		var recovery := BalanceV09Recovery.amount(unit) if unit.rules_version == 9 else BALANCE_RECOVERY
+		var after := maxf(0.0, before - recovery)
+		if after != before:
+			var expected := guard.balance_phase(id, after)
+			for row: Dictionary in expected_values.board_snapshot.board.units:
+				if int(row.id) == id: row.vitals.balance = after
+			# Уменьшение накопленного нарушения не запускает новый пробой.
+			unit.vitals.set_balance(after)
+			if not _recovery_matches(context, expected, expected_values, ids, faction, revision, counters, admission, rng, rng_before, item_refs):
+				result.status = CommandStepResult.FAULTED
+				result.reason = &"turn/invalid_recovery"
+				return
+			guard = expected
+		if unit.rules_version != 9: continue
+		var gain := BalanceV09Recovery.hp_gain(unit)
+		if gain <= 0.0: continue
+		var hp_after: float = guard.values.participants[id].hp + gain
+		var expected_hp := guard.hit_hp_phase(id, hp_after, false)
 		for row: Dictionary in expected_values.board_snapshot.board.units:
-			if int(row.id) == id: row.vitals.balance = after
-		# set_balance не проверяет пробой: восстановление не запускает толчок,
-		# даже если уменьшенный порог всё ещё ниже накопленного нарушения.
-		unit.vitals.set_balance(after)
-		if _ids != ids or _faction != faction or _revision != revision or not expected.check(context) or context.simulation_counters() != counters or SummonAdmission.values(context) != admission or context.get_rng() != rng or (rng != null and rng.to_dict() != rng_before):
+			if int(row.id) == id: row.vitals.hp = hp_after
+		# heal_checked пишет ровно рассчитанную прибавку и проверяет callback после сигнала.
+		var checkpoint := func() -> StringName:
+			return &"" if _recovery_matches(context, expected_hp, expected_values, ids, faction, revision, counters, admission, rng, rng_before, item_refs) else &"turn/invalid_recovery"
+		var mutation := unit.vitals.heal_checked(gain, checkpoint)
+		if mutation.reason != &"" or not mutation.hp_written:
 			result.status = CommandStepResult.FAULTED
 			result.reason = &"turn/invalid_recovery"
 			return
-		# Spatial guard защищает ссылки/боевые значения, но заряды и ledger обычных
-		# предметов проверяются полным снимком, ожидаемым ДО сигнала получателя.
-		var actual := ItemSimulationSnapshot.capture(context.get_state(), [])
-		if actual.code != ItemSnapshotResult.Code.OK or actual.snapshot.to_dict() != expected_values or _item_refs(context.get_state()) != item_refs:
-			result.status = CommandStepResult.FAULTED
-			result.reason = &"turn/invalid_recovery"
-			return
-		guard = expected
+		guard = expected_hp
+
+func _recovery_matches(context: ActionContext, expected: SpatialRules.Guard, values: Dictionary, ids: Array[int], faction: Faction.Type, revision: int, counters: Dictionary, admission: Dictionary, rng: ActionRngPort, rng_before: Dictionary, item_refs: Array) -> bool:
+	if _ids != ids or _faction != faction or _revision != revision or not expected.check(context) or context.simulation_counters() != counters or SummonAdmission.values(context) != admission or context.get_rng() != rng or (rng != null and rng.to_dict() != rng_before): return false
+	# Полный снимок ловит предметы и прочие значения вне узкого spatial guard.
+	var actual := ItemSimulationSnapshot.capture(context.get_state(), [])
+	return actual.code == ItemSnapshotResult.Code.OK and actual.snapshot.to_dict() == values and _item_refs(context.get_state()) == item_refs
 
 func _item_refs(state: ItemSimulationState) -> Array:
 	var result: Array = []

@@ -38,6 +38,7 @@ enum StatType {
 	ENDURANCE,
 	INTELLECT,
 	MASTERY,
+	RECOVERY,        ## Восстановление баланса и здоровья по правилам V09.
 }
 
 ## Одна проверка raw ID для runtime и снимков; float/bool не приводим к enum.
@@ -66,4 +67,5 @@ static func to_display_name(type: StatType) -> String:
 		StatType.ENDURANCE: return "Выносливость"
 		StatType.INTELLECT: return "Интеллект"
 		StatType.MASTERY: return "Мастерство"
+		StatType.RECOVERY: return "Восстановление"
 	return "Unknown"

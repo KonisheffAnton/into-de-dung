@@ -180,6 +180,9 @@ static func _find_unsupported(board_value: Dictionary) -> String:
 		var unit_version: Variant = unit.get("schema_version")
 		var unit_keys := ["schema_version", "id", "faction", "creature_kind", "archetype_id", "cell_x", "cell_y", "height", "debug_name", "ai_profile_path", "move_points_left", "has_attacked", "stats", "vitals", "guard_stance"]
 		var has_resource_shape := unit.has("action_resources")
+		if unit.has("rules_version"):
+			if typeof(unit["rules_version"]) != TYPE_INT or unit["rules_version"] != 9: continue
+			unit_keys.append("rules_version")
 		for key: String in ["action_resources", "armor", "bleeding", "control", "combat_perks", "elemental"]:
 			if unit.has(key): unit_keys.append(key)
 		if typeof(unit.get("guard_stance")) != TYPE_BOOL: continue
