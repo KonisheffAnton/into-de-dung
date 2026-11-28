@@ -25,6 +25,7 @@ static func cleared(unit_data: Dictionary) -> Dictionary:
 	if result.has("control"):
 		result["control"]["stunned_turns"] = 0
 		result["control"]["entangled_turns"] = 0
+		result["control"].erase("broken_while_entangled")
 	if result.has("armor"):
 		var armor: Dictionary = result["armor"]
 		armor.erase("shield")
@@ -73,6 +74,7 @@ static func apply(unit: UnitState) -> void:
 	if unit.control != null:
 		unit.control.stunned_turns = 0
 		unit.control.entangled_turns = 0
+		unit.control.broken_while_entangled = false
 	if unit.armor != null:
 		unit.armor.shield.clear()
 		if not unit.armor.raised_shield.is_empty():

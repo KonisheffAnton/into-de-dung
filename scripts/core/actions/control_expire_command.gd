@@ -28,7 +28,11 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var after := _before.duplicate(true)
 	after["stunned_turns"] = 0
 	after["entangled_turns"] = 0
+	after.erase("broken_while_entangled")
 	if after == _before: return CommandStepResult.applied([])
+	if _unit.rules_version == 9:
+		var guard := SpatialRules.capture_guard(context, [_unit], [_unit.cell], {})
+		return BalanceV09Control.write(_unit, after, &"turn_end", guard, context, func() -> bool: return _unit.control == _control).result
 	_control.stunned_turns = 0
 	_control.entangled_turns = 0
 	return CommandStepResult.applied([{"kind": &"control_changed", "target_unit_id": _unit.id, "before": _before.duplicate(true), "after": after, "reason": &"turn_end"}], [], [], null, true)

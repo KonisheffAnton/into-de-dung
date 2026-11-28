@@ -53,6 +53,15 @@ func _balance(context: ActionContext) -> CommandStepResult:
 	var link: Dictionary = links[_index]
 	var id: int = link.to_id
 	var guard := _binding.spatial_guard
+	var unit: UnitState = guard.refs.participants[id].unit
+	if unit.rules_version == 9:
+		var written := BalanceV09Control.impact(unit, _binding.actor.id, link.impact, guard, context, func() -> bool: return _binding.sealed())
+		var result: CommandStepResult = written.result
+		if result.status == ActionReceipt.APPLIED:
+			result.events.append({"kind": &"chain_link", "actor_unit_id": _binding.actor.id, "from_unit_id": link.from_id, "target_unit_id": id, "impulse": link.impact, "broke": link.broke})
+			var next := BalancePushRules.spatial_phase(_binding, written.guard, &"chain")
+			result.mandatory.append(PushChainCommand.new(next, &"balance", _index + 1) if _index + 1 < links.size() else PushChainCommand.new(next, &"pair", 0))
+		return result
 	var done := guard.balance_phase(id, link.balance_after)
 	var checkpoint := func(_phase: StringName) -> StringName:
 		return &"" if _binding.sealed() and done.check(context) else &"chain/invalid_binding"

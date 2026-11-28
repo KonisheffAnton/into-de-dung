@@ -142,14 +142,14 @@ func _mage_direct_guard() -> void:
 		check(hit.get("reason", &"invalid") == &"" and hit.get("hp_after", -1) == 18 and not hit.get("shattered", false), "Guard2 yields HP18 without frozen shatter")
 	session.close()
 
-func _pending_spatial() -> void:
+func _fractional_impact() -> void:
 	var session := _fixture()
-	session.units[0].stats.set_base_value(StatTypes.StatType.IMPACT_POWER, 2.0)
+	session.units[0].stats.set_base_value(StatTypes.StatType.IMPACT_POWER, 1.5)
 	var before := _snapshot(session)
 	var rng_before := session.context.get_rng().to_dict().duplicate(true)
 	var receipt := session.attack_unit(session.units[1].id)
-	check(receipt.status == ActionReceipt.REJECTED and receipt.reason == &"balance/spatial_pending", "old break and collision path cannot run under V09 marker")
-	check(_snapshot(session) == before and session.context.get_rng().to_dict() == rng_before, "pending spatial branch rejects without resource or RNG writes")
+	check(receipt.status == ActionReceipt.REJECTED and receipt.reason == &"balance/invalid_stat", "fractional impact rejects before payment")
+	check(_snapshot(session) == before and session.context.get_rng().to_dict() == rng_before, "invalid impact leaves resources and RNG untouched")
 	session.close()
 
 func _worker_parity() -> void:
@@ -201,7 +201,7 @@ func run() -> void:
 	_mixed_rules()
 	_callback_fault()
 	_mage_direct_guard()
-	_pending_spatial()
+	_fractional_impact()
 	await _worker_parity()
 	print("BALANCE V09 HIT INTEGRATION RESULTS: %d passed, %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)

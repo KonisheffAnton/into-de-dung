@@ -398,3 +398,9 @@ FAULTED, ownership, свежесть, refusal/fallback/discard/join. Подпи�
 С2026-11-22 записи трупов environment6 содержат `remains`, `fresh_turns_left`
 и `fresh_round_pending`; строгие формы и срок принадлежат [D5](ENVIRONMENT_D5.md#свежие-трупы-и-кости--2026-11-22).
 Unit9/environment5 отклоняются без миграции; формат постоянного профиля прежний.
+
+В control1 опциональный `broken_while_entangled:true` хранит срыв во время Пут.
+Поле отсутствует при false; явный false, не-bool, неизвестные ключи и true без
+`entangled_turns:1` отклоняются. Unit10 допускает этот флаг только вместе с
+`rules_version:9`. Clone/restore и spatial guards сохраняют его независимо;
+снятие Пут удаляет поле. Числовой переход — [баланс v0.9](BALANCE_V09.md).

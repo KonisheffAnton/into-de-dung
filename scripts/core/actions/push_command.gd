@@ -114,13 +114,22 @@ func _execute_spatial(context: ActionContext) -> CommandStepResult:
 			var before_control := binding.target.control.to_dict()
 			var after_control := before_control.duplicate(true)
 			after_control["entangled_turns"] = 0
-			binding.target.control.entangled_turns = 0
-			moved = moved.control_phase(target_id, after_control)
-			if not moved.check(context):
-				var fault := CommandStepResult.faulted(&"push/invalid_binding")
-				fault.events = events; fault.state_changed = true
-				return fault
-			events.append({"kind": &"control_changed", "target_unit_id": target_id, "before": before_control, "after": after_control, "reason": &"push"})
+			if binding.target.rules_version == 9:
+				var written := BalanceV09Control.write(binding.target, after_control, &"push", moved, context, func() -> bool: return binding.sealed())
+				var control_result: CommandStepResult = written.result
+				events.append_array(control_result.events)
+				if control_result.status != &"APPLIED":
+					control_result.events = events; control_result.state_changed = true
+					return control_result
+				moved = written.guard
+			else:
+				binding.target.control.entangled_turns = 0
+				moved = moved.control_phase(target_id, after_control)
+				if not moved.check(context):
+					var fault := CommandStepResult.faulted(&"push/invalid_binding")
+					fault.events = events; fault.state_changed = true
+					return fault
+				events.append({"kind": &"control_changed", "target_unit_id": target_id, "before": before_control, "after": after_control, "reason": &"push"})
 		changed = true
 		binding = BalancePushRules.spatial_phase(binding, moved, &"push_damage")
 	if outcome == PushResult.Outcome.FELL:

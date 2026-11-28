@@ -75,7 +75,7 @@ static func _advance_rng(simulation: Dictionary, plan: Dictionary) -> bool:
 
 static func _hit(binding: BalancePushRules.Binding, simulation: Dictionary, id: int, amount: ArmorFraction, source: DamageSource) -> Dictionary:
 	var request := ArmorAttack.request(id, ArmorRuntime.physical(amount, String(source.kind)), source)
-	var plan := ArmorHitExecutor.prepare(request, simulation["views"][id], simulation["hp"][id], BalancePushRules._spatial_stat(binding, id, StatTypes.StatType.HP_MAX), simulation["rng"], ElementalRules.is_frozen(binding.board.get_unit_by_id(id)))
+	var plan := ArmorHitExecutor.prepare(request, simulation["views"][id], simulation["hp"][id], BalancePushRules._spatial_stat(binding, id, StatTypes.StatType.HP_MAX), simulation["rng"], ElementalRules.is_frozen(binding.board.get_unit_by_id(id)), binding.context if binding.board.get_unit_by_id(id).rules_version == 9 else null)
 	if plan.get("reason", &"") != &"": return plan
 	if not _advance_rng(simulation, plan): return {"reason": &"armor/rng_not_cloneable"}
 	request.amount = float(plan["hp_before"] - plan["hp_after"])
@@ -85,4 +85,7 @@ static func _hit(binding: BalancePushRules.Binding, simulation: Dictionary, id: 
 
 static func _fall(binding: BalancePushRules.Binding, simulation: Dictionary, id: int, steps: int, to: Vector2i) -> Dictionary:
 	var amount := ArmorAttack.fall(BalancePushRules._spatial_stat(binding, id, StatTypes.StatType.HP_MAX), steps, false)
+	if binding.board.get_unit_by_id(id).rules_version == 9:
+		if not amount.valid: return {"reason": &"armor/overflow"}
+		amount = ArmorFraction.make(amount.floor_value())
 	return _hit(binding, simulation, id, amount, DamageSource.new(&"fall", 0, to, binding.actor.id, binding.actor.id))

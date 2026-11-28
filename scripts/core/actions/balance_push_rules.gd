@@ -363,9 +363,11 @@ static func _prepare_spatial_attack(context: ActionContext, actor: UnitState, ta
 	var impact := _stat(actor, StatTypes.StatType.IMPACT_POWER)
 	var maximum := ControlRules.balance_maximum(target, _stat(target, StatTypes.StatType.BALANCE_MAX))
 	var before := target.vitals.get_balance()
-	var multiplier := SpatialRules.height_multiplier(board.get_height_steps(actor.cell) - board.get_height_steps(target.cell))
+	var v09 := actor.rules_version == 9
+	var multiplier := 1.0 if v09 else SpatialRules.height_multiplier(board.get_height_steps(actor.cell) - board.get_height_steps(target.cell))
 	if not is_finite(impact) or impact < 0.0 or not is_finite(maximum) or not is_finite(before) or before < 0.0:
 		out["reason"] = &"balance/invalid_stat"; return out
+	if v09 and not BalanceV09Control.whole(impact): out["reason"] = &"balance/invalid_stat"; return out
 	if impact > 0.0:
 		impact *= multiplier
 		if not is_finite(impact): out["reason"] = &"balance/invalid_stat"; return out
@@ -383,6 +385,12 @@ static func _prepare_spatial_attack(context: ActionContext, actor: UnitState, ta
 	var total := before + impact if impact > 0.0 and maximum > 0.0 else before
 	if not is_finite(total): out["reason"] = &"balance/nonfinite_sum"; return out
 	var broke := impact > 0.0 and maximum > 0.0 and total >= maximum
+	var balance_after := 0.0 if broke else total
+	if v09:
+		var equilibrium := BalanceV09Control.transition(target, "impact", impact)
+		if equilibrium.reason != &"": out["reason"] = equilibrium.reason; return out
+		broke = equilibrium.broke
+		balance_after = float(equilibrium.balance_after)
 	var direction := PushResolver.compute_push_direction(actor.cell, target.cell)
 	var destination := target.cell + direction
 	var cells: Array[Vector2i] = []
@@ -408,7 +416,7 @@ static func _prepare_spatial_attack(context: ActionContext, actor: UnitState, ta
 		if resolved.outcome in [PushResult.Outcome.COLLISION, PushResult.Outcome.MOVED] and board.is_in_bounds(destination) and not board.is_lethal(destination) and board.get_height_steps(target.cell) - board.get_height_steps(destination) >= 2:
 			types[target.id].append(StatTypes.StatType.HP_MAX)
 	var chain: Dictionary = {}
-	if chain_push and armor_request != null and blocker != null:
+	if (chain_push or v09) and armor_request != null and blocker != null:
 		var gathered := PushChainRules.gather(board, actor, target, transmitted_impact)
 		if gathered.reason != &"": out["reason"] = gathered.reason; return out
 		chain = gathered.plan
@@ -434,7 +442,7 @@ static func _prepare_spatial_attack(context: ActionContext, actor: UnitState, ta
 	binding.attack_source = DamageSource.new(&"attack", 0, actor.cell, actor.id, actor.id)
 	# Продолжение серии сохраняет обычный impact, но main уже оплачен корнем.
 	binding.spatial_guard = guard.debit(actor.id, 0 if reaction or equipment_followup or kick else 1, 0.0, 1 if kick else 0).stance(actor.id, actor.guard_stance if reaction else false)
-	binding.values = {"spatial": true, "phase": &"balance", "actor_id": actor.id, "target_id": target.id, "blocker_id": blocker.id if blocker != null else 0, "raw_attack": raw_attack, "hit_amount": hit_amount, "impact": impact, "multiplier": multiplier, "balance_before": before, "balance_after": 0.0 if broke else total, "balance_max": maximum, "broke": broke, "main_after": main_after, "direction": direction, "attack_source": binding.attack_source.to_dict(), "expected_hp_before": target.vitals.get_hp()}
+	binding.values = {"spatial": true, "phase": &"balance", "actor_id": actor.id, "target_id": target.id, "blocker_id": blocker.id if blocker != null else 0, "raw_attack": raw_attack, "hit_amount": hit_amount, "impact": impact, "multiplier": multiplier, "balance_before": before, "balance_after": balance_after, "balance_max": maximum, "broke": broke, "main_after": main_after, "direction": direction, "attack_source": binding.attack_source.to_dict(), "expected_hp_before": target.vitals.get_hp()}
 	if not chain.is_empty(): binding.values["chain"] = chain
 	binding.values["actor_guard_before"] = actor.guard_stance
 	if reaction: binding.values["reaction"] = true
@@ -446,6 +454,7 @@ static func _prepare_spatial_attack(context: ActionContext, actor: UnitState, ta
 		var armor_raw := ArmorFraction.from_decimal(_stat(actor, StatTypes.StatType.STRENGTH))
 		if blocker != null:
 			armor_raw = armor_raw.add(ArmorFraction.from_decimal(_stat(actor, StatTypes.StatType.WEAPON_DAMAGE)))
+		if v09: armor_raw = ArmorFraction.make(int(impact))
 		if not armor_raw.valid: out["reason"] = &"armor/invalid_component"; return out
 		binding.values["armor_raw"] = {"numerator": maxi(0, armor_raw.numerator), "denominator": armor_raw.denominator}
 		var plan := ArmorHitExecutor.prepare(armor_request, guard.values["participants"][target.id]["armor"], target.vitals.get_hp(), _stat(target, StatTypes.StatType.HP_MAX), context.get_rng(), ElementalRules.is_frozen(target), context)

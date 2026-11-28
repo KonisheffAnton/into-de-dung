@@ -68,6 +68,9 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var field := "stunned_turns" if _effect == &"stun" else "entangled_turns"
 	after[field] = 1
 	if not ControlState.valid(after): return CommandStepResult.faulted(&"control/invalid_state")
+	if _target.rules_version == 9:
+		var applied_reason: StringName = (&"stunned" if before[field] == 0 else &"stun_refreshed") if _effect == &"stun" else (&"entangled" if before[field] == 0 else &"refreshed")
+		return BalanceV09Control.write(_target, after, applied_reason, guard, context, func() -> bool: return validate(context) == &"").result
 	guard = guard.control_phase(_target.id, after)
 	if _effect == &"stun": _control.stunned_turns = 1
 	else: _control.entangled_turns = 1

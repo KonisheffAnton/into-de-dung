@@ -338,6 +338,7 @@ static func capture_guard(context: ActionContext, units: Array[UnitState], cells
 		if stats_copy == null: return null
 		var stats_values: Dictionary = {}
 		var requested_types: Array = stat_types.get(unit.id, []).duplicate()
+		if unit.rules_version == 9 and not requested_types.has(StatTypes.StatType.BALANCE_MAX): requested_types.append(StatTypes.StatType.BALANCE_MAX)
 		var attribute_types := [StatTypes.StatType.POWER, StatTypes.StatType.DEXTERITY, StatTypes.StatType.ENDURANCE, StatTypes.StatType.INTELLECT, StatTypes.StatType.MASTERY]
 		if unit.armor != null and unit.armor.fractional:
 			# Новые коэффициенты участвуют в подготовке удара и не могут измениться в callback оплаты.

@@ -218,6 +218,7 @@ func _prepare(context: ActionContext) -> Dictionary:
 		result["reason"] = &"attack/dead_target"; return result
 	if actor.rules_version == 9 or target.rules_version == 9:
 		if actor.rules_version != target.rules_version: return {"reason": &"balance/mixed_rules"}
+		if not armor_profile: return {"reason": &"balance/armor_required"}
 		if _reaction or kick: return {"reason": &"balance/action_pending"}
 	if not spatial and (actor.control != null or target.control != null):
 		result["reason"] = &"control/spatial_required"; return result
@@ -322,9 +323,6 @@ func _prepare(context: ActionContext) -> Dictionary:
 		var raw := ArmorAttack.components(strength, weapon, signed_height_steps, target.guard_stance, extras, backstab_percent + sneak_percent, critical_multiplier, int(piercing), 30 if cover != null else 0, surrounding_allies.size())
 		if actor.rules_version == 9:
 			if piercing != 0.0: return {"reason": &"balance/legacy_piercing"}
-			# Пространственный пакет подключается целиком: старый сброс равновесия
-			# и формулы столкновения не допускаются в новую версию даже временно.
-			if actor_copy.get_value(StatTypes.StatType.IMPACT_POWER) != 0.0: return {"reason": &"balance/spatial_pending"}
 			var class_bonus := 0
 			if MeleeThreat.has_sneak(actor):
 				for threat_id: int in MeleeThreat.participants(context, target):

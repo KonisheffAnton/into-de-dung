@@ -330,7 +330,7 @@ func _validated_snapshot_components() -> Dictionary:
 	if control != null:
 		if control.get_script() != ControlState or action_resources == null: return {}
 		control_data = control.to_dict()
-		if not ControlState.valid(control_data): return {}
+		if not ControlState.valid(control_data) or (rules_version != 9 and control_data.has("broken_while_entangled")): return {}
 	if not identity_valid() or vitals._stats != stats or id < UnitId.FIRST or int(faction) < 0 or int(faction) > 2 or not is_finite(move_points_left) or move_points_left < 0.0:
 		return {}
 	if not stats.snapshot_runtime_valid():
@@ -466,7 +466,7 @@ static func validate_snapshot_dict(data: Variant) -> bool:
 	if d.has("action_resources") and not ActionResources.validate_snapshot_dict(d["action_resources"], d["id"]): return false
 	if d.has("armor") and not ArmorState.valid(d["armor"]): return false
 	if d.has("bleeding") and not BleedingState.valid(d["bleeding"]): return false
-	if d.has("control") and not ControlState.valid(d["control"]): return false
+	if d.has("control") and (not ControlState.valid(d["control"]) or (not d.has("rules_version") and d["control"].has("broken_while_entangled"))): return false
 	if d.has("combat_perks"):
 		if not CombatPerksState.valid(d["combat_perks"]): return false
 		if d["combat_perks"].get("mode") == CombatPerksState.Mode.COVER and d["combat_perks"].get("cover_target_id") == d["id"]: return false

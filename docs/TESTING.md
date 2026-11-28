@@ -1,5 +1,15 @@
 # Проверка проекта
 
+Баланс v0.9 (2026-11-28): `python tools/demo/isolate.py --check --only
+balance_v09_rules hero_direct_progression balance_v09_recovery
+balance_v09_hit_calculation balance_v09_armor_runtime balance_v09_attack
+balance_v09_hit_integration balance_v09_equilibrium balance_v09_control_state
+balance_v09_spatial` одной строкой. Для пространственного пакета дополнительно
+`integer_balance control_package push_chain push_chain_reactions
+current_schema_boundary forecast_restore_isolation spatial_guard_stats core`.
+Один isolated runner; root project не импортировать. Эти проверки не включают
+новые профили/миграцию или ручную игровую приёмку.
+
 Толчок на контакте (2026-11-25): `--render-check --only presentation_push_slide
 presentation_contact presentation_consequences presentation_environment
 presentation_ranged presentation_attack_styles battle_presentation_owned death_feedback

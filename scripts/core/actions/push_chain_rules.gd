@@ -21,9 +21,11 @@ static func gather(board: BattleBoard, actor: UnitState, target: UnitState, impa
 		return _failure(&"chain/invalid_direction")
 	if board.get_unit_by_id(actor.id) != actor or board.get_unit_by_id(target.id) != target or board.occupant_at(actor.cell) != actor or board.occupant_at(target.cell) != target:
 		return _failure(&"chain/invalid_binding")
+	var v09 := actor.rules_version == 9
+	if v09 and (target.rules_version != 9 or not BalanceV09Control.whole(impact)): return _failure(&"balance/mixed_rules")
 	var direction := PushResolver.compute_push_direction(actor.cell, target.cell)
 	if direction == Vector2i.ZERO: return _failure(&"chain/invalid_direction")
-	var effective := ArmorFraction.from_decimal(impact)
+	var effective := ArmorFraction.make(int(impact)) if v09 else ArmorFraction.from_decimal(impact)
 	if not effective.valid: return _failure(&"chain/invalid_fraction")
 	var units: Array[UnitState] = [actor, target]
 	var cells: Array[Vector2i] = []
@@ -48,6 +50,7 @@ static func gather(board: BattleBoard, actor: UnitState, target: UnitState, impa
 			return _failure(&"chain/invalid_participant")
 		if receiver.stats.get_script() != StatsBag or receiver.vitals.get_script() != Vitals or not receiver.is_alive():
 			return _failure(&"chain/invalid_participant")
+		if v09 and receiver.rules_version != 9: return _failure(&"balance/mixed_rules")
 		var snapshot := StatsBag.from_snapshot_dict(receiver.stats.to_snapshot_dict())
 		if snapshot == null or not snapshot.has_stat(StatTypes.StatType.BALANCE_MAX) or not snapshot.has_stat(StatTypes.StatType.HP_MAX) or not snapshot.has_stat(StatTypes.StatType.ARMOR):
 			return _failure(&"chain/missing_stat")
@@ -56,7 +59,7 @@ static func gather(board: BattleBoard, actor: UnitState, target: UnitState, impa
 		var hp := receiver.vitals.get_hp()
 		if not is_finite(maximum) or not is_finite(before) or before < 0.0 or not is_finite(hp) or hp <= 0.0 or not is_finite(snapshot.get_value(StatTypes.StatType.HP_MAX)) or not is_finite(snapshot.get_value(StatTypes.StatType.ARMOR)):
 			return _failure(&"chain/invalid_stat")
-		var force := effective.multiply(ArmorFraction.make(3, 4))
+		var force := ArmorFraction.make(maxi(0, effective.numerator - 1)) if v09 else effective.multiply(ArmorFraction.make(3, 4))
 		if not force.valid: return _failure(&"chain/fraction_overflow")
 		var next_effective := force.add(ArmorFraction.make(-BalancePoints.GUARD_REDUCTION)) if receiver.guard_stance else force
 		if not next_effective.valid: return _failure(&"chain/fraction_overflow")
@@ -69,6 +72,11 @@ static func gather(board: BattleBoard, actor: UnitState, target: UnitState, impa
 			if not is_finite(total): return _failure(&"chain/nonfinite_sum")
 		var broke := impulse > 0.0 and maximum > 0.0 and total >= maximum
 		var after := 0.0 if broke else total
+		if v09:
+			var equilibrium := BalanceV09Control.transition(receiver, "impact", impulse)
+			if equilibrium.reason != &"": return _failure(equilibrium.reason)
+			broke = equilibrium.broke
+			after = float(equilibrium.balance_after)
 		links.append({"from_id": current.id, "to_id": receiver.id, "from_cell": current.cell, "to_cell": receiver.cell, "force": {"numerator": force.numerator, "denominator": force.denominator}, "impact": impulse, "balance_before": before, "balance_after": after, "balance_max": maximum, "broke": broke})
 		units.append(receiver)
 		visited[receiver.id] = true

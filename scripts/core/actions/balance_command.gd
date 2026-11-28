@@ -41,6 +41,12 @@ func execute(context: ActionContext) -> CommandStepResult:
 func _execute_spatial(context: ActionContext) -> CommandStepResult:
 	var target_id: int = _binding.values["target_id"]
 	var actor_id: int = _binding.values["actor_id"]
+	if _binding.target.rules_version == 9:
+		var written := BalanceV09Control.impact(_binding.target, actor_id, _binding.values.impact, _binding.spatial_guard, context, func() -> bool: return _binding.sealed())
+		var result: CommandStepResult = written.result
+		if result.status == &"APPLIED" and written.broke:
+			result.mandatory.append(PushCommand.new(BalancePushRules.spatial_phase(_binding, written.guard, &"push")))
+		return result
 	var done := _binding.spatial_guard.balance_phase(target_id, _binding.values["balance_after"])
 	var checkpoint := func(_stage: StringName) -> StringName:
 		return &"" if _binding.sealed() and done.check(context) else &"balance/invalid_binding"

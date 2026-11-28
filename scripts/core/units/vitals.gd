@@ -149,7 +149,8 @@ func apply_hit_hp(after: float, checkpoint: Callable) -> SpatialMutation:
 	return receipt
 
 
-func add_spatial_impact(amount: float, checkpoint: Callable, maximum_multiplier: int = 1) -> SpatialMutation:
+func add_spatial_impact(amount: float, checkpoint: Callable, maximum_multiplier: int = 1, balance_v09: bool = false) -> SpatialMutation:
+	if balance_v09: return _add_spatial_impact_v09(amount, checkpoint, maximum_multiplier)
 	var receipt := _spatial_receipt()
 	if maximum_multiplier not in [1, 2] or not checkpoint.is_valid() or not is_finite(amount) or amount < 0.0 or not is_finite(_hp) or _hp < 0.0 or not is_finite(_balance) or _balance < 0.0 or _stats == null or _stats.get_script() != StatsBag:
 		receipt.reason = &"spatial/invalid_mutation"
@@ -186,6 +187,58 @@ func add_spatial_impact(amount: float, checkpoint: Callable, maximum_multiplier:
 		receipt.broken_emitted = true
 		balance_broken.emit()
 	receipt.reason = checkpoint.call(&"balance_done")
+	return receipt
+
+
+## Новая ветвь не меняет кэш живого StatsBag и сохраняет границу сигнала.
+func _add_spatial_impact_v09(amount: float, checkpoint: Callable, maximum_multiplier: int) -> SpatialMutation:
+	var receipt := _spatial_receipt()
+	if maximum_multiplier not in [1, 2] or not checkpoint.is_valid() or not is_finite(amount) or amount < 0.0 or amount > ArmorRuntime.MAX_EXACT_HP or amount != floorf(amount) or not is_finite(_hp) or _hp < 0.0 or not is_finite(_balance) or _balance < 0.0 or _balance > ArmorRuntime.MAX_EXACT_HP or _balance != floorf(_balance) or _stats == null or _stats.get_script() != StatsBag:
+		receipt.reason = &"spatial/invalid_mutation"
+		return receipt
+	var stats_copy := StatsBag.from_snapshot_dict(_stats.to_snapshot_dict())
+	if stats_copy == null or not stats_copy.has_stat(StatTypes.StatType.BALANCE_MAX):
+		receipt.reason = &"spatial/invalid_mutation"
+		return receipt
+	var base_max := stats_copy.get_value(StatTypes.StatType.BALANCE_MAX)
+	if not is_finite(base_max) or base_max < 0.0 or base_max > ArmorRuntime.MAX_EXACT_HP or base_max != floorf(base_max):
+		receipt.reason = &"spatial/invalid_mutation"
+		return receipt
+	var plan := BalanceV09Equilibrium.transition(int(base_max), int(_balance), maximum_multiplier == 2, false, "impact", int(amount))
+	if plan.get("reason", &"spatial/invalid_mutation") != &"":
+		receipt.reason = &"spatial/invalid_mutation"
+		return receipt
+	receipt.balance_max = float(plan["effective_max_before"])
+	receipt.impact = amount
+	if amount == 0.0 or receipt.balance_max == 0.0 or not receipt.alive_before:
+		receipt.reason = checkpoint.call(&"balance_done")
+		return receipt
+	receipt.broke = plan["broke"]
+	receipt.balance_after = float(plan["balance_after"])
+	_balance = receipt.balance_after
+	receipt.balance_written = true
+	if receipt.balance_before != receipt.balance_after:
+		balance_changed.emit(receipt.balance_before, receipt.balance_after)
+	receipt.reason = checkpoint.call(&"balance_written")
+	if receipt.reason != &"": return receipt
+	if receipt.broke:
+		receipt.broken_emitted = true
+		balance_broken.emit()
+	receipt.reason = checkpoint.call(&"balance_done")
+	return receipt
+
+
+## Команда Пут проверяет максимум и историю до вызова; здесь защищена запись D.
+func write_balance_checked(value: float, checkpoint: Callable) -> SpatialMutation:
+	var receipt := _spatial_receipt()
+	if not checkpoint.is_valid() or not is_finite(value) or value < 0.0 or value > ArmorRuntime.MAX_EXACT_HP or value != floorf(value) or not is_finite(_balance) or _balance < 0.0 or _balance > ArmorRuntime.MAX_EXACT_HP or _balance != floorf(_balance):
+		receipt.reason = &"spatial/invalid_mutation"
+		return receipt
+	_balance = value
+	receipt.balance_after = value
+	receipt.balance_written = true
+	if receipt.balance_before != value: balance_changed.emit(receipt.balance_before, value)
+	receipt.reason = checkpoint.call(&"balance_written")
 	return receipt
 
 

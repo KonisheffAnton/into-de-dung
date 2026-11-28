@@ -66,7 +66,17 @@ static func valid_draft(draft: Dictionary, context: ActionContext = null) -> boo
 	if draft.get("kind") == &"corpse_consumed": return CannibalizeCommand.valid_draft(draft)
 	if draft.get("kind") == &"corpse_raised": return RaiseCorpseCommand.valid_draft(draft)
 	if draft.get("kind") == &"bleeding_changed": return _valid_bleeding_draft(draft)
-	if draft.get("kind") == &"control_changed": return _valid_control_draft(draft)
+	if draft.get("kind") in [&"balance_changed", &"balance_broken"] and draft.has("rules_version"): return BalanceV09Control.valid_balance_event(draft)
+	if draft.get("kind") == &"control_changed":
+		if draft.has("balance_v09"):
+			if not BalanceV09Control.valid_control_delta(draft): return false
+			var clean := draft.duplicate(true)
+			clean.erase("balance_v09")
+			return _valid_control_draft(clean)
+		# История срыва принадлежит только новому переходу с явной арифметикой D.
+		for key: String in ["before", "after"]:
+			if typeof(draft.get(key)) == TYPE_DICTIONARY and draft[key].has("broken_while_entangled"): return false
+		return _valid_control_draft(draft)
 	if draft.get("kind") in [&"trap_armed", &"trap_fired"]: return BattleHazards.valid_event(draft)
 	if draft.get("kind") in [&"attacked", &"opportunity_attacked", &"counterattacked", &"elemental_cast"] and draft.has("modifiers"):
 		if typeof(draft["modifiers"]) != TYPE_DICTIONARY: return false
@@ -251,6 +261,8 @@ static func _valid_control_draft(draft: Dictionary) -> bool:
 	if draft["target_unit_id"] <= 0 or draft["target_unit_id"] >= MAX_ID or not ControlState.valid(draft["before"]) or not ControlState.valid(draft["after"]): return false
 	var before: Dictionary = draft["before"]
 	var after: Dictionary = draft["after"]
+	if after.get("broken_while_entangled", false) and (not before.get("broken_while_entangled", false) or before["entangled_turns"] == 0): return false
+	if after["entangled_turns"] == 1 and before["entangled_turns"] == 1 and after.get("broken_while_entangled", false) != before.get("broken_while_entangled", false): return false
 	if draft["reason"] == &"push": return before["entangled_turns"] == 1 and after["entangled_turns"] == 0 and before["stunned_turns"] == after["stunned_turns"]
 	if draft["reason"] == &"turn_end": return before != after and after["stunned_turns"] == 0 and after["entangled_turns"] == 0
 	if draft["reason"] in [&"entangled", &"refreshed"]:

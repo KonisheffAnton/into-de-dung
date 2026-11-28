@@ -10,6 +10,10 @@ static func prepare(target: UnitState, effect: StringName, source: DamageSource,
 		if ControlRules.immune_to(target, effect): return {"reason": &"control/stun_immune" if effect == &"stun" else &"control/entangle_immune"}
 		var after := target.control.to_dict()
 		after["stunned_turns" if effect == &"stun" else "entangled_turns"] = 1
+		if target.rules_version == 9:
+			var plan := BalanceV09Control.transition(target, "root" if after.entangled_turns == 1 else "unroot")
+			if plan.reason != &"": return plan
+			after = BalanceV09Control.control_after(after, plan)
 		return {"reason": &"", "after": after}
 	if effect != &"bleeding": return {"reason": &"mage/unknown_spell"}
 	if target.bleeding.immune: return {"reason": &"bleeding/immune"}
@@ -33,6 +37,10 @@ static func apply(target: UnitState, effect: StringName, after: Dictionary, guar
 	var result := CommandStepResult.applied([], [], [], null, true)
 	if effect in [&"stun", &"entangle"]:
 		var before := target.control.to_dict()
+		if target.rules_version == 9:
+			var field := "stunned_turns" if effect == &"stun" else "entangled_turns"
+			var reason: StringName = (&"stunned" if before[field] == 0 else &"stun_refreshed") if effect == &"stun" else (&"entangled" if before[field] == 0 else &"refreshed")
+			return BalanceV09Control.write(target, after, reason, guard, context, seal_check).result
 		guard = guard.control_phase(target.id, after)
 		target.control.stunned_turns = after.stunned_turns
 		target.control.entangled_turns = after.entangled_turns
