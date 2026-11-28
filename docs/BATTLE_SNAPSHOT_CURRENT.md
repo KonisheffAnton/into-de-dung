@@ -111,6 +111,15 @@ Snapshot/clone/Spatial Guard сохраняют независимый DTO; refi
 armor_restore из ClassV09Kit. Их личные откаты остаются в class_v09,
 а внешняя мана и ledger не изменяются. Новых обязательных полей снимка нет.
 
+Optional Unit9.class_effects_v09 — непустой Array[Dictionary], максимум4096.
+Каждая запись имеет точные kind:String (blind/fortify), caster_id:int1..<MAX_ID,
+team:int0/1, expires_turn:int2..<MAX_ID. Повторы допустимы. Пустое явное поле,
+legacy Unit и посторонние ключи/типы отклоняются. Полный envelope требует
+ability clock и expires_turn=serials[team]+1, источник rules9/той же стороны
+с классом rogue для blind или shieldbearer для fortify; погибший допустим.
+Отсутствие поля остаётся прежним состоянием. Clone/guard копируют массив
+глубоко; expiry удаляет нужные записи до увеличения serial и клеток.
+
 В режиме9 optional `status_order:Array[String]` хранит уникальные активные
 burning/bleeding/acid/poison в порядке последнего наложения. Пустое поле не
 пишется и отклоняется; отсутствие допустимо только без активных состояний.

@@ -76,6 +76,22 @@ static func admission(context: ActionContext, actor: UnitState, id: StringName) 
 static func is_support(id: StringName) -> bool:
 	return id in [&"unit.wet", &"unit.freeze", &"unit.armor_restore"]
 
+static func is_effect(id: StringName) -> bool:
+	return id in [&"unit.blind", &"unit.fortify"]
+
+static func effect_definition(id: StringName) -> AbilityDefinition:
+	if not is_effect(id): return null
+	var value := AbilityDefinition.new()
+	value.ability_id = id; value.cooldown_turns = ClassV09Catalog.cooldown(id)
+	return value
+
+static func effect_admission(context: ActionContext, actor: UnitState, id: StringName) -> StringName:
+	if not is_effect(id): return &"class/unknown_ability"
+	var reason := _owned_admission(context, actor, id)
+	if reason != &"": return reason
+	var registered := context.get_state().abilities.definition(id)
+	return &"" if registered != null and registered.to_dict() == effect_definition(id).to_dict() else &"ability/unregistered_action"
+
 static func support_definition(id: StringName) -> AbilityDefinition:
 	if not is_support(id): return null
 	var value := AbilityDefinition.new()

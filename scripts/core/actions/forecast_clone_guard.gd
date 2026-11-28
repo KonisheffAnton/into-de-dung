@@ -13,7 +13,7 @@ static func is_safe(roots: Array, board: BattleBoard = null) -> bool:
 		BattleArtifactState, BattleDeckState, BattleCardEffectState, CombatEnvironmentState,
 		DamageSource, AttackCommand, UseHealingItemCommand, UseSummoningItemCommand, MoveCommand,
 		RaiseCorpseCommand, GuardCommand, RaiseShieldsCommand, RestoreArmorCommand,
-		CollapsePhaseCommand, ElementalCastCommand, ClassV09SupportCommand, MageCastCommand, PlayMageCardCommand,
+		CollapsePhaseCommand, ElementalCastCommand, ClassV09SupportCommand, ClassV09EffectCommand, MageCastCommand, PlayMageCardCommand,
 		MageDeckChangeCommand, ConfirmMageMulliganCommand
 	]
 	var pending: Array = roots.duplicate()

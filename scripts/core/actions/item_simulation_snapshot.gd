@@ -269,6 +269,7 @@ static func _board_structure(envelope: Dictionary) -> String:
 		if unit.has("rules_version"): unit_fields["rules_version"] = TYPE_INT
 		if unit.has("temporary_move_left"): unit_fields["temporary_move_left"] = TYPE_FLOAT
 		if unit.has("has_moved"): unit_fields["has_moved"] = TYPE_BOOL
+		if unit.has("class_effects_v09"): unit_fields["class_effects_v09"] = TYPE_ARRAY
 		if unit.has("status_order"): unit_fields["status_order"] = TYPE_ARRAY
 		for key: String in ["action_resources", "armor", "bleeding", "control", "combat_perks", "elemental"]:
 			if unit.has(key): unit_fields[key] = TYPE_DICTIONARY
@@ -770,6 +771,11 @@ static func _validate(data: Dictionary, captured_board: SimulationSnapshot = nul
 		unit_map[unit["id"]] = unit
 	for unit: Dictionary in units:
 		if unit.get("armor", {}).has("protection_v09") and not data.has("abilities"): return "ability/protection_capability"
+		if unit.has("class_effects_v09"):
+			if not data.has("abilities") or not ClassV09Effects.clock_valid(unit.class_effects_v09, data.abilities.serials): return "ability/effect_serial"
+			for effect: Dictionary in unit.class_effects_v09:
+				var caster: Dictionary = unit_map.get(effect.caster_id, {})
+				if caster.get("rules_version") != 9 or caster.get("faction") != effect.team or caster.get("archetype_id") != ("rogue" if effect.kind == "blind" else "shieldbearer"): return "ability/effect_source"
 		if unit.get("combat_perks", {}).has("cover_v09") and not data.has("abilities"): return "ability/cover_capability"
 		if unit.get("combat_perks", {}).has("class_v09"):
 			if not data.has("abilities"): return "ability/class_capability"

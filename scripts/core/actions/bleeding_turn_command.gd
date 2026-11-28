@@ -14,6 +14,8 @@ func validate(context: ActionContext) -> StringName:
 	if context == null or context.get_state() == null or context.get_revision() != _revision: return &"bleeding/stale_turn"
 	if _faction not in [Faction.Type.PLAYER, Faction.Type.ENEMY]: return &"bleeding/invalid_team"
 	for unit: UnitState in context.get_state().get_board().get_all_units():
+		if not unit.class_effects_v09.is_empty():
+			if not ClassV09EffectRules.valid_runtime(context.get_state(), unit) or not BalanceV09ProtectionExpiryCommand.clock_valid(context.get_state(), _faction): return &"class/invalid_expiry"
 		if unit.bleeding != null and (unit.armor == null or not BleedingState.valid(unit.bleeding.to_dict())): return &"bleeding/invalid_state"
 		if unit.faction == _faction and unit.rules_version == 9 and unit.armor != null and not unit.armor.protection_v09.is_empty():
 			if not BalanceV09ProtectionExpiryCommand.clock_valid(context.get_state(), _faction): return &"balance/invalid_protection_clock"
@@ -29,6 +31,8 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var children: Array[Command] = []
 	# Все истекающие защиты команды сняты до ловушек, клеток и тиков.
 	for unit: UnitState in units:
+		if not unit.class_effects_v09.is_empty():
+			children.append(ClassV09EffectExpiryCommand.new(unit, _faction, context.get_state().abilities.serials[_faction] + 1))
 		if unit.faction == _faction and BalanceV09CoverRules.owns(unit):
 			children.append(BalanceV09CoverExpiryCommand.new(unit, context.get_state().abilities.serials[_faction] + 1))
 		if unit.faction == _faction and unit.rules_version == 9 and unit.armor != null and not unit.armor.protection_v09.is_empty():

@@ -69,6 +69,7 @@ static func reaction_ready(context: ActionContext, unit: UnitState, mode: int) -
 
 static func reaction_ready_state(state: ItemSimulationState, unit: UnitState, mode: int) -> bool:
 	if unit == null or unit.combat_perks == null: return false
+	if unit.rules_version == 9 and ClassV09Effects.blinded(unit.class_effects_v09): return false
 	var passive_opportunist: bool = mode == CombatPerksState.Mode.OPPORTUNIST and has_passive_opportunist(unit)
 	var owned: bool = has_counterattack(unit) if mode == CombatPerksState.Mode.COUNTERATTACK else has_tank(unit)
 	if mode == CombatPerksState.Mode.COVER or mode == CombatPerksState.Mode.COUNTERATTACK: passive_opportunist = false

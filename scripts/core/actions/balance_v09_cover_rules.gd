@@ -48,6 +48,7 @@ static func activate(context: ActionContext, actor: UnitState, target: UnitState
 
 static func eligible(context: ActionContext, tank: UnitState, target: UnitState) -> bool:
 	if not active(tank) or not tank.is_alive() or target == null or target.rules_version != 9 or tank.combat_perks.cover_v09.target_id != target.id: return false
+	if ClassV09Effects.blinded(tank.class_effects_v09): return false
 	if ControlRules.action_reason(tank) != &"" or context.get_state().is_summon_pending(tank.id): return false
 	if not is_finite(tank.move_points_left) or tank.move_points_left < 2.0 or tank.move_points_left > ArmorRuntime.MAX_EXACT_HP: return false
 	var clock := context.get_state().abilities

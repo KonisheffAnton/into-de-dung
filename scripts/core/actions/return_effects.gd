@@ -7,6 +7,7 @@ static func cleared(unit_data: Dictionary) -> Dictionary:
 	var result: Dictionary = unit_data.duplicate(true)
 	result["guard_stance"] = false
 	result.erase("status_order")
+	result.erase("class_effects_v09")
 	result["move_points_left"] -= float(result.get("temporary_move_left", 0.0))
 	result.erase("temporary_move_left")
 	if result.has("elemental"):
@@ -63,6 +64,7 @@ static func apply(unit: UnitState) -> void:
 	if clean.is_empty(): return
 	unit.guard_stance = clean["guard_stance"]
 	unit.status_order.clear()
+	unit.class_effects_v09.clear()
 	unit.move_points_left = clean["move_points_left"]
 	unit.temporary_move_left = 0.0
 	if unit.elemental != null:

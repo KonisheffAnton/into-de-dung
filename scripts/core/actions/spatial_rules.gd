@@ -134,6 +134,7 @@ class Guard extends RefCounted:
 			if vitals._hp != v["hp"] or vitals._is_alive != v["alive"] or vitals._balance != v["balance"] or unit.move_points_left != v["move"] or unit.temporary_move_left != v["temporary_move"]: return false
 			if unit.guard_stance != v["guard_stance"] or unit.creature_kind != v["creature_kind"] or unit.archetype_id != v["archetype_id"] or unit.rules_version != v["rules_version"] or unit.status_order != v["status_order"]: return false
 			if unit.has_moved != v["has_moved"]: return false
+			if unit.class_effects_v09 != v["class_effects_v09"] or not ClassV09EffectRules.valid_runtime(state, unit): return false
 			if unit.bleeding != r["bleeding"]: return false
 			if unit.bleeding != null and unit.bleeding.to_dict() != v["bleeding"]: return false
 			if unit.elemental != r["elemental"]: return false
@@ -207,6 +208,12 @@ class Guard extends RefCounted:
 	func stance(id: int, active: bool) -> Guard:
 		var result := copy()
 		result.values["participants"][id]["guard_stance"] = active
+		result.seal()
+		return result
+
+	func class_effects_phase(id: int, value: Array) -> Guard:
+		var result := copy()
+		result.values["participants"][id]["class_effects_v09"] = value.duplicate(true)
 		result.seal()
 		return result
 
@@ -394,6 +401,8 @@ static func capture_guard(context: ActionContext, units: Array[UnitState], cells
 		guard.values["participants"][unit.id]["rules_version"] = unit.rules_version
 		guard.values["participants"][unit.id]["temporary_move"] = unit.temporary_move_left
 		guard.values["participants"][unit.id]["has_moved"] = unit.has_moved
+		if not ClassV09EffectRules.valid_runtime(state, unit): return null
+		guard.values["participants"][unit.id]["class_effects_v09"] = unit.class_effects_v09.duplicate(true)
 		guard.values["participants"][unit.id]["status_order"] = unit.status_order.duplicate()
 		guard.refs["participants"][unit.id]["bleeding"] = unit.bleeding
 		guard.values["participants"][unit.id]["bleeding"] = unit.bleeding.to_dict() if unit.bleeding != null else {}

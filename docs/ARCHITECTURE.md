@@ -62,6 +62,11 @@ range3, личный CD0/2/2, без внешней маны. Общий ArmorRe
 AttackCommand: Kit задаёт reach/base modifier/исходное воздействие до крита.
 PoisonBlade пишет два стака силы1 через внутренний ClassV09HitEffectCommand
 только по HP-части прямого попадания, до финальной контратаки каскада.
+ClassV09Effects хранит целевые Blind/Fortify слои в Unit9 отдельно от личных
+откатов. ClassV09EffectCommand/Rules проверяют выбор и записывают слои через
+Spatial Guard; ClassV09EffectExpiryCommand снимает их до клеток на следующем
+ходу источника. Blind проверяется обоими путями реакций, Fortify — первичным
+воздействием и получателями цепи. DTO/clock/источники проверяются снимком.
 
 Характеристики [V1](CHARACTER_ATTRIBUTES_V1.md) включены в H1 и поход через
 `HeroHubBattleFactory`; контракт описывает формулы и границы legacy-сценариев.

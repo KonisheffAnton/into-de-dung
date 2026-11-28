@@ -390,6 +390,7 @@ static func _prepare_spatial_attack(context: ActionContext, actor: UnitState, ta
 		if not is_finite(impact): out["reason"] = &"balance/invalid_stat"; return out
 	if reaction: impact = 0.0
 	# Сила цепного столкновения сохраняет точность урона; в равновесие пишутся только очки.
+	if v09: impact = maxf(0.0, impact - ClassV09Effects.impact_reduction(target.class_effects_v09))
 	var transmitted_impact := impact
 	impact = BalancePoints.whole(impact)
 	var total := before + impact if impact > 0.0 and maximum > 0.0 else before

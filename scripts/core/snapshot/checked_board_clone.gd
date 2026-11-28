@@ -35,6 +35,7 @@ static func copy_unit_unchecked(source: UnitState) -> UnitState:
 	unit.temporary_move_left = source.temporary_move_left
 	unit.has_attacked = source.has_attacked
 	unit.has_moved = source.has_moved
+	unit.class_effects_v09.assign(source.class_effects_v09.duplicate(true))
 	unit.guard_stance = source.guard_stance
 	unit.stats = StatsBag.new()
 	for key: int in source.stats._stats:

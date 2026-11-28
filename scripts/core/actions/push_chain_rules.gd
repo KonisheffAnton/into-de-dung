@@ -62,6 +62,7 @@ static func gather(board: BattleBoard, actor: UnitState, target: UnitState, impa
 		var force := ArmorFraction.make(maxi(0, effective.numerator - 1)) if v09 else effective.multiply(ArmorFraction.make(3, 4))
 		if not force.valid: return _failure(&"chain/fraction_overflow")
 		var next_effective := force.add(ArmorFraction.make(-BalancePoints.GUARD_REDUCTION)) if receiver.guard_stance else force
+		if v09: next_effective = next_effective.add(ArmorFraction.make(-ClassV09Effects.impact_reduction(receiver.class_effects_v09)))
 		if not next_effective.valid: return _failure(&"chain/fraction_overflow")
 		if next_effective.numerator < 0: next_effective = ArmorFraction.make(0)
 		var impulse := BalancePoints.whole(_value(next_effective))

@@ -41,6 +41,8 @@ var id: int = UnitId.NONE
 ## Правила сохраняются в снимке бойца; ноль оставляет прежнюю боевую логику.
 var rules_version: int = 0
 var status_order: Array[String] = []
+var class_effects_v09: Array[Dictionary] = []
+signal class_effects_changed
 
 ## Сторона конфликта. Заменяет ручное разделение на enemy_cells/ally_cells.
 var faction: Faction.Type = Faction.Type.NEUTRAL
@@ -243,7 +245,7 @@ func can_attack() -> bool:
 # --- Сериализация (R-4) ----------------------------------------------------
 
 func to_dict() -> Dictionary:
-	if rules_version != 0 or has_moved or temporary_move_left != 0.0 or not status_order.is_empty() or not identity_valid() or action_resources != null or guard_stance or armor != null or bleeding != null or control != null or combat_perks != null or elemental != null:
+	if rules_version != 0 or has_moved or not class_effects_v09.is_empty() or temporary_move_left != 0.0 or not status_order.is_empty() or not identity_valid() or action_resources != null or guard_stance or armor != null or bleeding != null or control != null or combat_perks != null or elemental != null:
 		return {}
 	return {
 		"id": id,
@@ -263,7 +265,7 @@ func to_dict() -> Dictionary:
 
 
 static func from_dict(data: Dictionary) -> UnitState:
-	if data.has("rules_version") or data.has("has_moved") or data.has("temporary_move_left") or data.has("status_order") or data.has("armor") or data.has("bleeding") or data.has("control") or data.has("combat_perks") or data.has("elemental"):
+	if data.has("rules_version") or data.has("has_moved") or data.has("class_effects_v09") or data.has("temporary_move_left") or data.has("status_order") or data.has("armor") or data.has("bleeding") or data.has("control") or data.has("combat_perks") or data.has("elemental"):
 		return null
 	var creature_value: Variant = data.get("creature_kind", "living")
 	var archetype_value: Variant = data.get("archetype_id", "")
@@ -332,6 +334,7 @@ func _validated_snapshot_components() -> Dictionary:
 		return {}
 	if rules_version != 0 and rules_version != 9: return {}
 	if has_moved and rules_version != 9: return {}
+	if not ClassV09Effects.valid(class_effects_v09) or (not class_effects_v09.is_empty() and (rules_version != 9 or faction not in [Faction.Type.PLAYER, Faction.Type.ENEMY])): return {}
 	if not valid_temporary_move(rules_version, move_points_left, temporary_move_left): return {}
 	if bleeding != null and (action_resources == null or armor == null):
 		return {}
@@ -425,6 +428,7 @@ func _checked_snapshot_data(reference_only: bool) -> Dictionary:
 	if rules_version == 9: result["rules_version"] = 9
 	if temporary_move_left > 0.0: result["temporary_move_left"] = temporary_move_left
 	if has_moved: result["has_moved"] = true
+	if not class_effects_v09.is_empty(): result["class_effects_v09"] = class_effects_v09.duplicate(true)
 	return result
 
 
@@ -443,6 +447,7 @@ static func from_snapshot_dict(data: Dictionary) -> UnitState:
 	unit.move_points_left = data["move_points_left"]
 	unit.temporary_move_left = data.get("temporary_move_left", 0.0)
 	unit.has_moved = data.get("has_moved", false)
+	unit.class_effects_v09.assign(data.get("class_effects_v09", []).duplicate(true))
 	unit.has_attacked = data["has_attacked"]
 	unit.stats = StatsBag.from_snapshot_dict(data["stats"])
 	unit.vitals = Vitals.from_dict(data["vitals"], unit.stats)
@@ -482,6 +487,9 @@ static func validate_snapshot_dict(data: Variant) -> bool:
 	if d.has("has_moved"):
 		if not d.has("rules_version") or typeof(d["has_moved"]) != TYPE_BOOL or not d["has_moved"]: return false
 		required.append("has_moved")
+	if d.has("class_effects_v09"):
+		if not d.has("rules_version") or d.get("faction") not in [0, 1] or not ClassV09Effects.valid(d["class_effects_v09"]) or d["class_effects_v09"].is_empty(): return false
+		required.append("class_effects_v09")
 	if d.has("status_order"):
 		if not d.has("rules_version") or not BalanceV09StatusOrder.valid(d["status_order"]) or d["status_order"].is_empty(): return false
 		required.append("status_order")

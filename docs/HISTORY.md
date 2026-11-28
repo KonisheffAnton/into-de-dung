@@ -1,5 +1,12 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: Ослепление и Укрепление позиции — 2026-11-29
+
+[Контракт](BALANCE_V09.md): class target layers, три gate реакций, снижение
+воздействия и expiry до клеток. Import/model51/effects448/worker119/core9428
+и регрессии PASS; critical27-file review APPROVE. stage16-*-validation.json.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-3.md).
+
 ## Баланс v0.9: пять одиночных атакующих активок — 2026-11-29
 
 [Контракт](BALANCE_V09.md): Crush/Throw/PoisonBlade/Long/PushShot, main/CD,
