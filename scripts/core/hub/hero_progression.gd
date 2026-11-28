@@ -3,6 +3,7 @@ class_name HeroProgression
 
 const MAX_XP_TENTHS: int = 1000000000
 const ATTRIBUTE_COUNT: int = 5
+const MAX_DIRECT_XP_TENTHS: int = 9223372036854775807
 
 var id: int = 0
 var class_id: StringName = &""
@@ -12,8 +13,34 @@ var allocated: Array[int] = []
 var perk: StringName = &""
 var xp_tenths: int = 0
 var hp_current: float = 0.0
+var direct: HeroDirectProgression = null
+
+static func create_direct(hero_id: int, hero_class: StringName, hero_name: String, seed_value: int) -> HeroProgression:
+	if hero_id < 1 or hero_id > MAX_XP_TENTHS or hero_name.is_empty() or hero_name.length() > 64 or BalanceV09Rules.class_base(hero_class).is_empty(): return null
+	var hero := HeroProgression.new()
+	hero.id = hero_id
+	hero.class_id = hero_class
+	hero.name = hero_name
+	hero.direct = HeroDirectProgression.create(seed_value)
+	hero.hp_current = hero.max_hp()
+	return hero
+
+func combat_values() -> Dictionary:
+	return direct.values(class_id) if direct != null else {}
+
+func current_offer() -> Array[StringName]:
+	return direct.pending_offer.duplicate() if direct != null else []
+
+func choose_improvement(parameter: StringName, expected_choices: int) -> bool:
+	if direct == null or hp_current <= 0.0 or expected_choices != direct.choices.size(): return false
+	var delta := direct.choose(class_id, parameter, level())
+	if delta <= 0: return false
+	# Рост максимума не является лечением и не получает бонус классовой пассивки.
+	if parameter == &"hp": hp_current = minf(max_hp(), hp_current + float(delta))
+	return true
 
 func level() -> int:
+	if direct != null: return BalanceV09Rules.level_for_xp_tenths(xp_tenths)
 	var remaining := xp_tenths
 	var result := 1
 	while remaining >= result * 1000:
@@ -23,9 +50,12 @@ func level() -> int:
 	return result
 
 func available_points() -> int:
+	if direct != null: return level() - 1 - direct.choices.size()
 	return level() - 1 - _sum(allocated)
 
 func attributes() -> Array[int]:
+	# Прямая модель не публикует отменённые пять атрибутов как действующие бонусы.
+	if direct != null: return []
 	var result: Array[int] = []
 	for index: int in ATTRIBUTE_COUNT:
 		result.append(base_attributes[index] + allocated[index])
@@ -34,31 +64,44 @@ func attributes() -> Array[int]:
 	return result
 
 func max_hp() -> float:
+	if direct != null: return float(combat_values()["hp"])
 	var values := attributes()
 	return CharacterAttributeRules.max_hp(float(values[2])) + (4.0 if perk == &"hardy" else 0.0)
 
 func balance_max() -> int:
+	if direct != null: return int(combat_values()["balance"])
 	var values := attributes()
 	return int(CharacterAttributeRules.balance_max(float(values[2]))) + (2 if perk == &"steady" else 0)
 
 func move_max() -> float:
+	if direct != null: return float(combat_values()["movement"])
 	var values := attributes()
 	return CharacterAttributeRules.move_max(float(values[1])) + (1.0 if perk == &"fleet" else 0.0)
 
 func physical_resistance() -> float:
+	if direct != null: return 0.0
 	# Лимит применяется к ветви попадания после перков, а не к самому вкладу.
 	return CharacterAttributeRules.resistance_contribution(float(attributes()[1]))
 
 func fire_resistance() -> float:
+	if direct != null: return 0.0
 	return CharacterAttributeRules.resistance_contribution(float(attributes()[3]))
 
 func award_experience_tenths(amount: int) -> bool:
+	if direct != null:
+		if amount < 0 or xp_tenths < 0 or xp_tenths > MAX_DIRECT_XP_TENTHS - amount: return false
+		var candidate := HeroDirectProgression.from_dict(direct.to_dict(), class_id, level())
+		if candidate == null or not candidate.ensure_offer(BalanceV09Rules.level_for_xp_tenths(xp_tenths + amount)): return false
+		xp_tenths += amount
+		direct = candidate
+		return true
 	if amount < 0 or xp_tenths > MAX_XP_TENTHS - amount:
 		return false
 	xp_tenths += amount
 	return true
 
 func apply_allocation(delta: Array[int]) -> bool:
+	if direct != null: return false
 	if delta.size() != ATTRIBUTE_COUNT or hp_current <= 0.0:
 		return false
 	var budget := available_points()
@@ -74,6 +117,7 @@ func apply_allocation(delta: Array[int]) -> bool:
 	return true
 
 func reset_allocations() -> bool:
+	if direct != null: return false
 	if _sum(allocated) <= 0 or hp_current <= 0.0:
 		return false
 	allocated = [0, 0, 0, 0, 0]
@@ -81,6 +125,9 @@ func reset_allocations() -> bool:
 	return true
 
 func to_dict() -> Dictionary:
+	if direct != null:
+		return {"rules_version": BalanceV09Rules.VERSION, "id": id, "class_id": String(class_id), "name": name,
+			"xp_tenths": xp_tenths, "hp_current": hp_current, "direct": direct.to_dict()}
 	return {
 		"id": id,
 		"class_id": String(class_id),
@@ -96,6 +143,7 @@ static func from_dict(value: Variant) -> HeroProgression:
 	if typeof(value) != TYPE_DICTIONARY:
 		return null
 	var data: Dictionary = value
+	if data.has("rules_version"): return _from_direct_dict(data)
 	if data.size() != 8:
 		return null
 	var allowed: Array[String] = ["id", "class_id", "name", "base_attributes", "allocated", "perk", "xp_tenths", "hp_current"]
@@ -144,6 +192,31 @@ static func from_dict(value: Variant) -> HeroProgression:
 	result.hp_current = parsed_hp
 	if _sum(alloc) > result.level() - 1 or parsed_hp <= 0.0 or parsed_hp > result.max_hp():
 		return null
+	return result
+
+static func _from_direct_dict(data: Dictionary) -> HeroProgression:
+	var keys: Array[String] = ["rules_version", "id", "class_id", "name", "xp_tenths", "hp_current", "direct"]
+	if data.size() != keys.size(): return null
+	for key: Variant in data:
+		if typeof(key) != TYPE_STRING or key not in keys: return null
+	for key: String in ["rules_version", "id", "xp_tenths"]:
+		if typeof(data[key]) != TYPE_INT: return null
+	if data.rules_version != BalanceV09Rules.VERSION or data.id < 1 or data.id > MAX_XP_TENTHS or data.xp_tenths < 0: return null
+	if typeof(data.class_id) != TYPE_STRING or typeof(data.name) != TYPE_STRING or typeof(data.hp_current) not in [TYPE_FLOAT, TYPE_INT]: return null
+	if data.name.is_empty() or data.name.length() > 64: return null
+	var class_key := StringName(data.class_id)
+	var model := HeroDirectProgression.from_dict(data.direct, class_key, BalanceV09Rules.level_for_xp_tenths(data.xp_tenths))
+	if model == null: return null
+	var hp := float(data.hp_current)
+	var values := model.values(class_key)
+	if not is_finite(hp) or hp <= 0.0 or hp != floorf(hp) or hp > float(values["hp"]): return null
+	var result := HeroProgression.new()
+	result.id = data.id
+	result.class_id = class_key
+	result.name = data.name
+	result.xp_tenths = data.xp_tenths
+	result.hp_current = hp
+	result.direct = model
 	return result
 
 static func _sum(values: Array[int]) -> int:

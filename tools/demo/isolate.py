@@ -351,6 +351,8 @@ def main():
         if label in ("passive_opportunist", "raised_shield", "raise_shields", "shieldbearer_profile", "shieldbearer_ui", "warrior_class", "warrior_recovery", "warrior_visuals", "shieldbearer_palette", "character_skins", "character_skins_hub", "mage_archer_skins", "character_coverage", "class_showcase", "class_showcase_ui", "sick_hobgoblin", "tamed_troglodyte_visual", "unit_creature_identity", "tamed_troglodyte", "fresh_corpses", "fresh_remains_visual", "remains_hover_badge"):
             marker = label.replace("_", " ").upper() + " RESULTS:"
             invalid = invalid or marker not in output or ", 0 failed" not in output
+        if label == "hero_direct_progression":
+            invalid = invalid or "HERO DIRECT PROGRESSION RESULTS:" not in output or ", 0 failed" not in output
         if label in ("hero_progression", "hero_hub", "hero_hub_ui", "hero_hub_playthrough"):
             marker = {"hero_progression": "HERO PROGRESSION RESULTS:", "hero_hub": "HERO HUB RESULTS:", "hero_hub_ui": "HERO HUB UI RESULTS:", "hero_hub_playthrough": "HERO HUB PLAYTHROUGH RESULTS:"}[label]
             invalid = invalid or marker not in output or ", 0 failed" not in output
@@ -359,7 +361,7 @@ def main():
             invalid = invalid or marker not in output or ", 0 failed" not in output
         if label == "ally_transit":
             invalid = invalid or "ALLY TRANSIT RESULTS:" not in output or ", 0 failed" not in output
-        if label in ("balance_recovery", "integer_balance", "compact_forecast", "reaction_bonus"):
+        if label in ("balance_recovery", "integer_balance", "compact_forecast", "reaction_bonus", "balance_v09_rules"):
             marker = label.replace("_", " ").upper() + " RESULTS:"
             invalid = invalid or marker not in output or ", 0 failed" not in output
         if label in ("attack_modifiers", "critical_control", "control_ui"):
@@ -781,6 +783,8 @@ def main():
             camera_args += ["--", "--captures=" + str(camera_captures)]
         run("battle_camera_ui", camera_args, headless=not args.render_check)
         run("hero_progression", ["--script", "tests/test_hero_progression.gd"])
+        run("balance_v09_rules", ["--script", "tests/test_balance_v09_rules.gd"])
+        run("hero_direct_progression", ["--script", "tests/test_hero_direct_progression.gd"])
         run("fractional_armor_hit", ["--script", "tests/test_fractional_armor_hit_calculation.gd"])
         run("status_contributions", ["--script", "tests/test_status_contributions.gd"])
         run("character_attributes_v1", ["--script", "tests/test_character_attributes_v1.gd"])

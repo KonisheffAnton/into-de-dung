@@ -302,13 +302,13 @@ static func from_dict(data: Variant) -> HeroHubState:
 	var ids: Dictionary = {}
 	for row: Variant in data.heroes:
 		var hero := HeroProgression.from_dict(row)
-		if hero == null or not HeroCatalog.class_ids(catalog_version).has(hero.class_id) or ids.has(hero.id) or hero.id >= data.next_id: return null
+		if hero == null or hero.direct != null or not HeroCatalog.class_ids(catalog_version).has(hero.class_id) or ids.has(hero.id) or hero.id >= data.next_id: return null
 		ids[hero.id] = true
 		result.heroes[hero.id] = hero
 	var classes: Dictionary = {}
 	for row: Variant in data.candidates:
 		var hero := HeroProgression.from_dict(row)
-		if hero == null or not HeroCatalog.class_ids(catalog_version).has(hero.class_id) or ids.has(hero.id) or hero.id >= data.next_id or hero.xp_tenths != 0 or hero.hp_current != hero.max_hp() or classes.has(hero.class_id): return null
+		if hero == null or hero.direct != null or not HeroCatalog.class_ids(catalog_version).has(hero.class_id) or ids.has(hero.id) or hero.id >= data.next_id or hero.xp_tenths != 0 or hero.hp_current != hero.max_hp() or classes.has(hero.class_id): return null
 		ids[hero.id] = true; classes[hero.class_id] = true
 		result.candidates.append(hero)
 	for id: Variant in data.party:
