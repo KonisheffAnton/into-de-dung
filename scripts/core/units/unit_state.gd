@@ -40,6 +40,7 @@ var id: int = UnitId.NONE
 
 ## Правила сохраняются в снимке бойца; ноль оставляет прежнюю боевую логику.
 var rules_version: int = 0
+var status_order: Array[String] = []
 
 ## Сторона конфликта. Заменяет ручное разделение на enemy_cells/ally_cells.
 var faction: Faction.Type = Faction.Type.NEUTRAL
@@ -229,7 +230,7 @@ func can_attack() -> bool:
 # --- Сериализация (R-4) ----------------------------------------------------
 
 func to_dict() -> Dictionary:
-	if rules_version != 0 or not identity_valid() or action_resources != null or guard_stance or armor != null or bleeding != null or control != null or combat_perks != null or elemental != null:
+	if rules_version != 0 or not status_order.is_empty() or not identity_valid() or action_resources != null or guard_stance or armor != null or bleeding != null or control != null or combat_perks != null or elemental != null:
 		return {}
 	return {
 		"id": id,
@@ -249,7 +250,7 @@ func to_dict() -> Dictionary:
 
 
 static func from_dict(data: Dictionary) -> UnitState:
-	if data.has("rules_version") or data.has("armor") or data.has("bleeding") or data.has("control") or data.has("combat_perks") or data.has("elemental"):
+	if data.has("rules_version") or data.has("status_order") or data.has("armor") or data.has("bleeding") or data.has("control") or data.has("combat_perks") or data.has("elemental"):
 		return null
 	var creature_value: Variant = data.get("creature_kind", "living")
 	var archetype_value: Variant = data.get("archetype_id", "")
@@ -373,7 +374,13 @@ func _validated_snapshot_components() -> Dictionary:
 			var hp_stat := stats._stats[StatTypes.StatType.HP_MAX] as Stat
 			maximum = hp_stat.snapshot_value_unchecked()
 		if not _armor_hp_values_valid(vital_data["hp"], maximum, armor.fractional): return {}
+	if rules_version == 9:
+		if not BalanceV09StatusOrder.matches(status_order, elemental_data, bleeding_data): return {}
+		if elemental_data.get("poison_stacks", 0) > 0 and not elemental_data.has("poison_queue"): return {}
+	if rules_version != 9 and elemental_data.has("poison_queue"): return {}
+	if rules_version != 9 and not status_order.is_empty(): return {}
 	var components := {"vitals": vital_data}
+	if not status_order.is_empty(): components["status_order"] = status_order.duplicate()
 	if action_resources != null: components["action_resources"] = action_resources.to_snapshot_dict()
 	if armor != null: components["armor"] = armor_data
 	if bleeding != null: components["bleeding"] = bleeding_data
@@ -405,6 +412,7 @@ static func from_snapshot_dict(data: Dictionary) -> UnitState:
 	var unit := UnitState.new()
 	unit.id = data["id"]
 	unit.rules_version = data.get("rules_version", 0)
+	unit.status_order.assign(data.get("status_order", []))
 	unit.faction = data["faction"] as Faction.Type
 	unit.creature_kind = StringName(data["creature_kind"])
 	unit.archetype_id = StringName(data["archetype_id"])
@@ -445,6 +453,9 @@ static func validate_snapshot_dict(data: Variant) -> bool:
 	if d.has("rules_version"):
 		if typeof(d["rules_version"]) != TYPE_INT or d["rules_version"] != 9: return false
 		required.append("rules_version")
+	if d.has("status_order"):
+		if not d.has("rules_version") or not BalanceV09StatusOrder.valid(d["status_order"]) or d["status_order"].is_empty(): return false
+		required.append("status_order")
 	for optional_key in ["action_resources", "armor", "bleeding", "control", "combat_perks", "elemental"]:
 		if d.has(optional_key): required.append(optional_key)
 	if not _has_exact_string_keys(d, required): return false
@@ -471,6 +482,9 @@ static func validate_snapshot_dict(data: Variant) -> bool:
 		if not CombatPerksState.valid(d["combat_perks"]): return false
 		if d["combat_perks"].get("mode") == CombatPerksState.Mode.COVER and d["combat_perks"].get("cover_target_id") == d["id"]: return false
 	if d.has("elemental") and not ElementalState.valid(d["elemental"]): return false
+	if d.has("rules_version") and not BalanceV09StatusOrder.matches(d.get("status_order", []), d.get("elemental", {}), d.get("bleeding", {})): return false
+	if d.get("elemental", {}).has("poison_queue") and not d.has("rules_version"): return false
+	if d.has("rules_version") and d.get("elemental", {}).get("poison_stacks", 0) > 0 and not d.get("elemental", {}).has("poison_queue"): return false
 	if (d.get("bleeding", {}).has("contributions") or d.get("elemental", {}).has("burning_contributions")) and not d.get("armor", {}).get("fractional", false): return false
 	var has_actions: bool = d.has("action_resources")
 	if (d["guard_stance"] or d.has("armor") or d.has("control") or d.has("combat_perks")) and not has_actions: return false

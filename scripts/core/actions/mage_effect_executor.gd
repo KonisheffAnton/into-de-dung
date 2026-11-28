@@ -56,7 +56,7 @@ static func prepare(context: ActionContext, target_id: int, target_cell: Vector2
 		if plan["hp_after"] == 0 and board.board_version >= ActionContext.MAX_ID: return {"reason": &"push/board_version_exhausted"}
 		# Допуск берётся только из прямого hit до лечения; летальный hit не создаёт статус.
 		if effect == &"poison" and float(plan.total_damage) > 0.0 and plan.hp_after > 0:
-			status_plan = ElementalRules.transition(target.elemental.to_dict(), &"poison", 1, source.to_dict())
+			status_plan = ElementalRules.transition_for(target, &"poison", 1, source.to_dict(), false, 10.0, 1, 2 if target.rules_version == 9 else 1)
 			if status_plan.get("reason", &"") != &"": return status_plan
 	elif effect == &"fire_imbue":
 		if state.card_effects == null or card_instance_id <= 0: return {"reason": &"mage/invalid_runtime"}

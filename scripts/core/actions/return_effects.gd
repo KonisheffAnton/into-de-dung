@@ -6,10 +6,12 @@ static func cleared(unit_data: Dictionary) -> Dictionary:
 	if not UnitState.validate_snapshot_dict(unit_data): return {}
 	var result: Dictionary = unit_data.duplicate(true)
 	result["guard_stance"] = false
+	result.erase("status_order")
 	if result.has("elemental"):
 		var elemental: Dictionary = result["elemental"]
 		for key: String in ["burning_stacks", "burning_ticks", "poison_stacks", "poison_ticks", "wet_turns", "frozen_turns", "acid_ticks"]:
 			elemental[key] = 0
+		elemental.erase("poison_queue")
 		for key: String in ["burning_source", "poison_source"]:
 			elemental[key] = {}
 		if elemental.has("burning_contributions"):
@@ -52,6 +54,7 @@ static func apply(unit: UnitState) -> void:
 	var clean: Dictionary = cleared(unit.to_snapshot_dict())
 	if clean.is_empty(): return
 	unit.guard_stance = clean["guard_stance"]
+	unit.status_order.clear()
 	if unit.elemental != null:
 		var elemental: Dictionary = clean["elemental"]
 		unit.elemental.burning_stacks = elemental["burning_stacks"]
@@ -60,6 +63,7 @@ static func apply(unit: UnitState) -> void:
 		unit.elemental.poison_stacks = elemental["poison_stacks"]
 		unit.elemental.poison_ticks = elemental["poison_ticks"]
 		unit.elemental.poison_source.clear()
+		unit.elemental.poison_queue.clear()
 		unit.elemental.wet_turns = elemental["wet_turns"]
 		unit.elemental.frozen_turns = elemental["frozen_turns"]
 		unit.elemental.acid_ticks = elemental["acid_ticks"]

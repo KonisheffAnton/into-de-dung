@@ -42,7 +42,7 @@ func _prepare(context: ActionContext) -> Dictionary:
 	if _tick and not _standing and int(before.get("acid_ticks", 0)) == 0:
 		return {"reason": &"", "skip": &"status/inactive"}
 	var effect: StringName = &"acid_apply" if not _tick or _standing else &"acid_tick"
-	var transition := ElementalRules.transition(before, effect, 1, {})
+	var transition := ElementalRules.transition_for(_unit, effect, 1, {})
 	if transition.get("reason", &"") != &"": return transition
 	var guard := SpatialRules.capture_guard(context, [_unit], [_unit.cell], {})
 	if guard == null: return {"reason": &"acid/invalid_runtime"}
@@ -78,7 +78,8 @@ func execute(context: ActionContext) -> CommandStepResult:
 		return step
 	var fractional: bool = original_armor["state"].get("fractional", false)
 	# Дробный запас списывается без int-приведения, legacy продолжает выдавать целые значения.
-	var remaining: Variant = minf(float(ARMOR_DAMAGE), float(totals["current"])) if fractional else mini(ARMOR_DAMAGE, int(totals["current"]))
+	var damage := 3 if unit.rules_version == 9 else ARMOR_DAMAGE
+	var remaining: Variant = minf(float(damage), float(totals["current"])) if fractional else mini(damage, int(totals["current"]))
 	if remaining <= 0: return step
 	var changed_grants: Array[Dictionary] = []
 	var changed_items: Array[Dictionary] = []

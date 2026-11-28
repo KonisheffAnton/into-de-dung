@@ -11,6 +11,7 @@ var poison_stacks: int = 0
 var poison_ticks: int = 0
 var poison_source: Dictionary = {}
 var poison_contributions: Array[Dictionary] = []
+var poison_queue: Array[Dictionary] = []
 var wet_turns: int = 0
 var frozen_turns: int = 0
 var freeze_immune: bool = false
@@ -37,6 +38,7 @@ func to_dict() -> Dictionary:
 	if authored:
 		result["burning_contributions"] = burning_contributions.duplicate(true)
 		result["poison_contributions"] = poison_contributions.duplicate(true)
+	if not poison_queue.is_empty(): result["poison_queue"] = poison_queue.duplicate(true)
 	return result
 
 static func valid(data: Variant) -> bool:
@@ -49,6 +51,7 @@ static func valid(data: Variant) -> bool:
 	var expected_keys: Array[String] = schema_one_keys.duplicate()
 	if value.has("burning_contributions"):
 		expected_keys.append_array(["burning_contributions", "poison_contributions"])
+	if value.has("poison_queue"): expected_keys.append("poison_queue")
 	if not _has_exact_keys(value, expected_keys):
 		return false
 	for key: String in ["schema_version", "burning_stacks", "burning_ticks", "wet_turns", "frozen_turns"]:
@@ -61,6 +64,10 @@ static func valid(data: Variant) -> bool:
 		if not value["poison_source"].is_empty(): return false
 	elif not valid_effect_source(value["poison_source"]): return false
 	if value.has("poison_contributions") and not StatusContributions.valid(value["poison_contributions"], value["poison_stacks"]): return false
+	if value.has("poison_queue"):
+		if value.has("poison_contributions") or not BalanceV09Poison.valid(value["poison_queue"]) or value["poison_queue"].is_empty(): return false
+		if value["poison_stacks"] != value["poison_queue"].size() or value["poison_ticks"] != value["poison_queue"].size(): return false
+		if value["poison_source"] != value["poison_queue"][-1]["source"]: return false
 	if typeof(value["freeze_immune"]) != TYPE_BOOL or typeof(value["burning_source"]) != TYPE_DICTIONARY:
 		return false
 	if typeof(value["acid_ticks"]) != TYPE_INT: return false
@@ -93,6 +100,7 @@ static func from_dict(data: Dictionary) -> ElementalState:
 	result.poison_stacks = data["poison_stacks"]
 	result.poison_ticks = data["poison_ticks"]
 	result.poison_source = _copy_source(data["poison_source"])
+	result.poison_queue.assign(data.get("poison_queue", []).duplicate(true))
 	result.wet_turns = data["wet_turns"]
 	result.frozen_turns = data["frozen_turns"]
 	result.freeze_immune = data["freeze_immune"]

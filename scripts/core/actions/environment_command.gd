@@ -75,7 +75,7 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var source := DamageSource.new(&"cell", _fire["id"], _cell)
 	if _fire.get("effect", "") == "burning":
 		if not ElementalRules.valid_unit(_target): return CommandStepResult.faulted(&"status/capability_required")
-		var change := ElementalRules.transition(_target.elemental.to_dict(), &"burning", 1, source.to_dict())
+		var change := ElementalRules.transition_for(_target, &"burning", 1, source.to_dict())
 		if change["reason"] != &"": return CommandStepResult.faulted(change["reason"])
 		return ElementalRules.write(_target, change["after"], guard, context, &"burning")["result"]
 	var raw: Array[Dictionary] = [{"type": "physical" if _fire.get("effect", "") == "bleeding" else "fire", "policy": "standard", "source": "fire_cell", "numerator": _fire["damage"], "denominator": 1}]

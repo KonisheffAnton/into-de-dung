@@ -4,7 +4,10 @@
 balance_v09_rules hero_direct_progression balance_v09_recovery
 balance_v09_hit_calculation balance_v09_armor_runtime balance_v09_attack
 balance_v09_hit_integration balance_v09_equilibrium balance_v09_control_state
-balance_v09_spatial` одной строкой. Для пространственного пакета дополнительно
+balance_v09_spatial balance_v09_poison balance_v09_statuses` одной строкой.
+Для состояний дополнительно status_models/status_snapshots/status_effects,
+status_contributions, acid/poison/hazards/bleeding и worker/restore suites.
+Для пространственного пакета дополнительно
 `integer_balance control_package push_chain push_chain_reactions
 current_schema_boundary forecast_restore_isolation spatial_guard_stats core`.
 Один isolated runner; root project не импортировать. Эти проверки не включают

@@ -5,6 +5,8 @@ const MAX_ID: int = 9223372036854775807
 
 # Статический валидатор не удерживает состояние очереди и проверяет только DTO события.
 static func valid_draft(draft: Dictionary, context: ActionContext = null) -> bool:
+	if draft.get("kind") in [&"elemental_changed", &"bleeding_changed"] and (draft.has("rules_version") or draft.has("status_order_before") or draft.has("status_order_after")):
+		return _valid_v09_status_draft(draft)
 	if draft.has("warrior_ready_turn"):
 		if draft.get("kind") != &"attacked" or draft.get("attack_definition_id") != WarriorKit.CLEAVE or typeof(draft.warrior_ready_turn) != TYPE_INT or draft.warrior_ready_turn < 3 or draft.warrior_ready_turn >= MAX_ID: return false
 		var clean := draft.duplicate(true)
@@ -299,6 +301,7 @@ static func _valid_elemental_draft(draft: Dictionary) -> bool:
 	if draft["actor_unit_id"] < 0 or draft["actor_unit_id"] >= MAX_ID or draft["target_unit_id"] < 1 or draft["target_unit_id"] >= MAX_ID: return false
 	var before: Dictionary = draft["before"]
 	var after: Dictionary = draft["after"]
+	if before.has("poison_queue") or after.has("poison_queue"): return false
 	if not ElementalState.valid(before) or not ElementalState.valid(after) or before == after or before["freeze_immune"] != after["freeze_immune"]: return false
 	var ticks := 1
 	if draft["reason"] == &"freeze" and after["frozen_turns"] > before["frozen_turns"]: ticks = after["frozen_turns"] - before["frozen_turns"]
@@ -317,6 +320,36 @@ static func _valid_elemental_draft(draft: Dictionary) -> bool:
 		if after.poison_contributions[-1].source != source or expected.get("reason", &"") != &"": return false
 		expected.after.poison_contributions[-1] = after.poison_contributions[-1].duplicate(true)
 	return expected.get("reason", &"") == &"" and expected.get("after") == after
+
+static func _valid_v09_status_draft(draft: Dictionary) -> bool:
+	var shape := {"kind": TYPE_STRING_NAME, "actor_unit_id": TYPE_INT, "target_unit_id": TYPE_INT, "reason": TYPE_STRING_NAME, "before": TYPE_DICTIONARY, "after": TYPE_DICTIONARY, "rules_version": TYPE_INT, "status_order_before": TYPE_ARRAY, "status_order_after": TYPE_ARRAY}
+	if not ItemSimulationSnapshot._shape(draft, shape) or draft.rules_version != 9: return false
+	if draft.actor_unit_id < 0 or draft.actor_unit_id >= MAX_ID or draft.target_unit_id <= 0 or draft.target_unit_id >= MAX_ID: return false
+	if not BalanceV09StatusOrder.valid(draft.status_order_before) or not BalanceV09StatusOrder.valid(draft.status_order_after): return false
+	var before: Dictionary = draft.before
+	var after: Dictionary = draft.after
+	if draft.kind == &"bleeding_changed":
+		if not BleedingState.valid(before) or not BleedingState.valid(after): return false
+		if not BalanceV09StatusOrder.valid_values({}, before) or not BalanceV09StatusOrder.valid_values({}, after): return false
+		var clean := draft.duplicate(true)
+		for key: String in ["rules_version", "status_order_before", "status_order_after"]: clean.erase(key)
+		if not _valid_bleeding_draft(clean): return false
+		if (before.ticks_left > 0) != draft.status_order_before.has("bleeding") or (after.ticks_left > 0) != draft.status_order_after.has("bleeding"): return false
+		return draft.status_order_after == BalanceV09StatusOrder.bleeding(draft.status_order_before, after, draft.reason)
+	if not ElementalState.valid(before) or not ElementalState.valid(after) or before == after: return false
+	for pair: Array in [["burning", "burning_stacks"], ["acid", "acid_ticks"], ["poison", "poison_stacks"]]:
+		if (before[pair[1]] > 0) != draft.status_order_before.has(pair[0]) or (after[pair[1]] > 0) != draft.status_order_after.has(pair[0]): return false
+	var ticks: int = after.frozen_turns - before.frozen_turns if draft.reason == &"freeze" and after.frozen_turns > before.frozen_turns else 1
+	var source: Dictionary = after.burning_source if after.burning_stacks > 0 else DamageSource.new(&"cell", 1, Vector2i.ZERO).to_dict()
+	var strength := 1
+	var count := 1
+	if draft.reason == &"poison":
+		if not after.has("poison_queue"): return false
+		source = after.poison_source
+		strength = after.poison_queue[-1].numerator
+		count = after.poison_stacks - before.poison_stacks
+	var expected := BalanceV09Elemental.transition(before, draft.reason, ticks, source, true, strength, count)
+	return expected.reason == &"" and expected.after == after and draft.status_order_after == BalanceV09StatusOrder.elemental(draft.status_order_before, after, draft.reason)
 
 static func _valid_armor_draft(draft: Dictionary) -> bool:
 	var fields := {"kind": TYPE_STRING_NAME, "actor_unit_id": TYPE_INT, "target_unit_id": TYPE_INT, "source": TYPE_DICTIONARY}

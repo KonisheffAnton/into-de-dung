@@ -1,5 +1,14 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: порядок состояний и яд — 2026-11-28
+
+[Контракт](BALANCE_V09.md): FIFO стаков, очередь тиков, целые burn/bleed/acid,
+freeze preflight, snapshot/guard и сериализуемый callback prefix. Production V1.
+Новые poison40/statuses134 и пространственная/HP регрессия PASS; финальное
+ревью APPROVE. Core и legacy область/хеши — stage05-*-validation.json в
+ test_reports/demo-70e508441424494bbbb426d1f22914e4; границы описаны в контракте.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261128-6.md).
+
 ## Баланс v0.9: срыв, история Пут и цепь — 2026-11-28
 
 [Контракт](BALANCE_V09.md): половина обычного резерва после срыва, guarded

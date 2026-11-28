@@ -74,6 +74,17 @@ Plain Unit codec этот режим отклоняет. Чтение снимк
 Это допуск нового восстановления в очереди; production factory ещё не
 переключена. Правила перехода и оставшийся объём — [BALANCE_V09](BALANCE_V09.md).
 
+В режиме9 optional `status_order:Array[String]` хранит уникальные активные
+burning/bleeding/acid/poison в порядке последнего наложения. Пустое поле не
+пишется и отклоняется; отсутствие допустимо только без активных состояний.
+Elemental4 содержит optional непустую `poison_queue` с целочисленными записями
+`source/numerator/denominator=1`; сила положительна, сумма ≤MAX_EXACT_HP,
+не более4096 записей. `poison_stacks` и `poison_ticks` равны длине очереди,
+`poison_source` — источнику последней записи. Эти поля запрещены без режима9.
+Старые authored contributions запрещены в9; burn/bleed stacks ограничены
+MAX_EXACT_HP/2 для безопасного удвоения. Порядок/очередь копируются независимо,
+Spatial Guard закрепляет оба; status events несут rules_version и order before/after.
+
 ### Общие проверки
 
 Точные runtime-типы, stats/vitals ownership, action owner, диапазоны и связи

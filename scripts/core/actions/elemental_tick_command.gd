@@ -21,10 +21,11 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var before := _unit.elemental.to_dict()
 	var prefix := "poison" if _poison else "burning"
 	if not _expire and before[prefix + "_stacks"] == 0: return CommandStepResult.skipped(&"status/inactive")
+	if _unit.rules_version == 9 and not _expire: return _execute_v09_tick(context, before)
 	var guard := SpatialRules.capture_guard(context, [_unit], [_unit.cell], {_unit.id: [StatTypes.StatType.HP_MAX]})
 	if guard == null: return CommandStepResult.faulted(&"status/invalid_tick")
 	var effect: StringName = &"turn_end" if _expire else &"poison_tick" if _poison else &"burn_tick"
-	var planned := ElementalRules.transition(before, effect, 1, {})
+	var planned := ElementalRules.transition_for(_unit, effect, 1, {})
 	var request: DamageRequest
 	var actor := 0
 	if not _expire:
@@ -50,4 +51,31 @@ func execute(context: ActionContext) -> CommandStepResult:
 	result.events.append_array(hit.events)
 	result.state_changed = result.state_changed or hit.state_changed
 	result.status = hit.status; result.reason = hit.reason
+	return result
+
+func _execute_v09_tick(context: ActionContext, before: Dictionary) -> CommandStepResult:
+	var effect: StringName = &"poison_tick" if _poison else &"burn_tick"
+	var planned := ElementalRules.transition_for(_unit, effect, 1, {})
+	if planned.reason != &"": return CommandStepResult.faulted(planned.reason)
+	var previous: Dictionary = before.poison_source if _poison else before.burning_source
+	var damage: int = before.burning_stacks * 2
+	if _poison:
+		var tick := BalanceV09Poison.tick(before.get("poison_queue", []))
+		if tick.reason != &"": return CommandStepResult.faulted(tick.reason)
+		damage = tick.damage
+		previous = tick.source
+	var source := DamageSource.new(&"status_snapshot" if _poison else &"status", 0, _unit.cell, previous.instigator_unit_id, previous.credit_unit_id)
+	var guard := SpatialRules.capture_guard(context, [_unit], [_unit.cell], {_unit.id: [StatTypes.StatType.HP_MAX]})
+	if guard == null: return CommandStepResult.faulted(&"status/invalid_tick")
+	var raw: Array[Dictionary] = [{"type": "physical" if _poison else "fire", "policy": "hp_only_unresisted" if _poison else "standard", "source": "poison" if _poison else "burning", "numerator": damage, "denominator": 1}]
+	var request := ArmorAttack.request(_unit.id, raw, source)
+	# Сначала завершено повреждение (включая смерть), затем расходуется тик/стак.
+	var hit := ArmorHitExecutor.execute(request, guard, context)
+	var result: CommandStepResult = hit.result
+	if result.status != &"APPLIED": return result
+	var written := ElementalRules.write(_unit, planned.after, hit.guard, context, effect, source.instigator_unit_id)
+	var expiry: CommandStepResult = written.result
+	result.events.append_array(expiry.events)
+	result.state_changed = result.state_changed or expiry.state_changed
+	result.status = expiry.status; result.reason = expiry.reason
 	return result

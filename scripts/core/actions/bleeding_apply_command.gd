@@ -54,6 +54,7 @@ func execute(context: ActionContext) -> CommandStepResult:
 	if _target.bleeding.immune: return CommandStepResult.skipped(&"bleeding/immune")
 	if _target.bleeding.stacked and ElementalRules.burning(_target): return CommandStepResult.skipped(&"bleeding/burning")
 	if not _eligible: return CommandStepResult.skipped(&"bleeding/hp_gate")
+	if _target.rules_version == 9 and _target.bleeding.stacks >= ArmorRuntime.MAX_EXACT_HP / 2: return CommandStepResult.faulted(&"bleeding/damage_exhausted")
 	# Не допускаем переполнения и сохраняем уже исполненный hit без изменения статуса.
 	if (_target.bleeding.stacked and _target.bleeding.stacks == BleedingState.MAX_STACKS) or (not _target.bleeding.stacked and _target.bleeding.ticks_left > BleedingState.MAX_TICKS - BleedingState.DURATION):
 		return CommandStepResult.faulted(&"bleeding/duration_exhausted")
@@ -74,6 +75,11 @@ func execute(context: ActionContext) -> CommandStepResult:
 		if contribution.is_empty() or after.contributions.size() >= StatusContributions.MAX_RECORDS: return CommandStepResult.faulted(&"status/contribution_limit")
 		after.contributions.append(contribution)
 	if not BleedingState.valid(after): return CommandStepResult.faulted(&"bleeding/invalid_source")
+	var order_before := _target.status_order.duplicate()
+	if _target.rules_version == 9:
+		var order_after := BalanceV09StatusOrder.bleeding(order_before, after, &"applied")
+		guard = guard.status_order_phase(_target.id, order_after)
+		_target.status_order.assign(order_after)
 	guard = guard.bleeding_phase(_target.id, after)
 	state.ticks_left = after["ticks_left"]
 	state.source = _source.to_dict()
@@ -81,6 +87,7 @@ func execute(context: ActionContext) -> CommandStepResult:
 	if state.stacked: state.stacks = after["stacks"]
 	if state.authored: state.contributions.assign(after.contributions.duplicate(true))
 	var event := {"kind": &"bleeding_changed", "actor_unit_id": _source.instigator_unit_id, "target_unit_id": _target.id, "reason": &"applied" if before["ticks_left"] == 0 else &"refreshed", "before": before, "after": after}
+	if _target.rules_version == 9: BalanceV09StatusOrder.annotate(event, order_before, _target.status_order)
 	var result := CommandStepResult.applied([event], [], [], null, true)
 	if not guard.check(context) or validate(context) != &"":
 		result.status = &"FAULTED"; result.reason = &"bleeding/checkpoint"

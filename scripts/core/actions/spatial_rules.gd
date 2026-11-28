@@ -132,7 +132,7 @@ class Guard extends RefCounted:
 			if state.get_inventory(id) != r["inventory"] or state.get_equipment(id) != r["equipment"]: return false
 			if unit.cell != v["cell"] or unit.height != v["height"] or board.get_height_steps(unit.cell) != v["height_steps"]: return false
 			if vitals._hp != v["hp"] or vitals._is_alive != v["alive"] or vitals._balance != v["balance"] or unit.move_points_left != v["move"]: return false
-			if unit.guard_stance != v["guard_stance"] or unit.creature_kind != v["creature_kind"] or unit.archetype_id != v["archetype_id"] or unit.rules_version != v["rules_version"]: return false
+			if unit.guard_stance != v["guard_stance"] or unit.creature_kind != v["creature_kind"] or unit.archetype_id != v["archetype_id"] or unit.rules_version != v["rules_version"] or unit.status_order != v["status_order"]: return false
 			if unit.bleeding != r["bleeding"]: return false
 			if unit.bleeding != null and unit.bleeding.to_dict() != v["bleeding"]: return false
 			if unit.elemental != r["elemental"]: return false
@@ -258,6 +258,12 @@ class Guard extends RefCounted:
 		result.seal()
 		return result
 
+	func status_order_phase(id: int, after: Array) -> Guard:
+		var result := copy()
+		result.values["participants"][id]["status_order"] = after.duplicate()
+		result.seal()
+		return result
+
 	func control_phase(id: int, after: Dictionary) -> Guard:
 		var result := copy()
 		result.values["participants"][id]["control"] = after.duplicate(true)
@@ -363,6 +369,7 @@ static func capture_guard(context: ActionContext, units: Array[UnitState], cells
 		guard.values["participants"][unit.id]["creature_kind"] = unit.creature_kind
 		guard.values["participants"][unit.id]["archetype_id"] = unit.archetype_id
 		guard.values["participants"][unit.id]["rules_version"] = unit.rules_version
+		guard.values["participants"][unit.id]["status_order"] = unit.status_order.duplicate()
 		guard.refs["participants"][unit.id]["bleeding"] = unit.bleeding
 		guard.values["participants"][unit.id]["bleeding"] = unit.bleeding.to_dict() if unit.bleeding != null else {}
 		if unit.bleeding != null and (unit.bleeding.get_script() != BleedingState or not BleedingState.valid(unit.bleeding.to_dict())): return null
@@ -376,6 +383,9 @@ static func capture_guard(context: ActionContext, units: Array[UnitState], cells
 		if unit.combat_perks != null and guard.values["participants"][unit.id]["combat_perks"].is_empty(): return null
 		guard.values["participants"][unit.id]["control"] = unit.control.to_dict() if unit.control != null else {}
 		if unit.control != null and (unit.control.get_script() != ControlState or not ControlState.valid(unit.control.to_dict())): return null
+		if unit.rules_version == 9:
+			if not BalanceV09StatusOrder.matches(unit.status_order, guard.values["participants"][unit.id]["elemental"], guard.values["participants"][unit.id]["bleeding"]): return null
+		elif not unit.status_order.is_empty(): return null
 		if unit.armor != null:
 			var armor_view := ArmorRuntime.capture(owner)
 			if armor_view.is_empty() or ArmorRuntime.totals(armor_view).is_empty() or context.get_rng() == null: return null

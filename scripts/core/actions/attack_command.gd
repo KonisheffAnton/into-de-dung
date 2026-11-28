@@ -317,7 +317,7 @@ func _prepare(context: ActionContext) -> Dictionary:
 			if not BattleArtifactRules.references_valid(context): return {"reason": &"artifact/invalid_state"}
 			if not _reaction and state.artifacts.ordinary(actor.id, _attack_definition_id):
 				result["artifact_values"] = state.artifacts.to_dict()
-				result["artifact_freeze_gate"] = ElementalRules.freeze_gate(ArmorRuntime.capture(state.get_owner(target.id)))
+				result["artifact_freeze_gate"] = ElementalRules.freeze_gate(ArmorRuntime.capture(state.get_owner(target.id)), target.rules_version == 9)
 				var stacks := state.artifacts.stacks(actor.id, "spark")
 				if stacks > 0 and state.artifacts.effect_allowed(actor.id, "spark"): extras.append({"type":"fire","policy":"standard","numerator":ExpeditionCatalog.SPARK_DAMAGE * stacks,"denominator":1,"source":"artifact:spark","factor_num":1,"factor_den":1})
 		var raw := ArmorAttack.components(strength, weapon, signed_height_steps, target.guard_stance, extras, backstab_percent + sneak_percent, critical_multiplier, int(piercing), 30 if cover != null else 0, surrounding_allies.size())

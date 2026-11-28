@@ -23,6 +23,12 @@ func _prepare(context: ActionContext) -> Dictionary:
 	var actor := board.get_unit_by_id(_actor_id)
 	var target := board.get_unit_by_id(_target_id)
 	if not ElementalRules.valid_unit(actor) or not ElementalRules.valid_unit(target) or actor.armor == null or target.armor == null: return {"reason": &"status/capability_required"}
+	if actor.rules_version == 9 or target.rules_version == 9:
+		if actor.rules_version != target.rules_version: return {"reason": &"balance/mixed_rules"}
+		# Старый огненный cast считает raw по V1; новую классовую активку
+		# подключаем отдельно, не оплачивая несовместимую формулу.
+		if _effect == &"burning": return {"reason": &"balance/legacy_ability"}
+		if _effect == &"freeze" and _ticks != 1: return {"reason": &"status/invalid_duration"}
 	if not actor.is_alive() or not target.is_alive(): return {"reason": &"status/dead_target"}
 	if context.get_state().is_summon_pending(actor.id): return {"reason": &"summon/pending"}
 	var reason := ControlRules.action_reason(actor)
@@ -38,6 +44,7 @@ func _prepare(context: ActionContext) -> Dictionary:
 	if guard == null: return {"reason": &"status/invalid_runtime"}
 	var source := DamageSource.new(&"attack", 0, actor.cell, actor.id, actor.id)
 	var view: Dictionary = guard.values["participants"][target.id]["armor"]
+	if target.rules_version == 9 and _effect == &"freeze" and not ElementalRules.freeze_gate(view, true): return {"reason": &"status/armor_gate"}
 	var request: DamageRequest
 	var eligible := true
 	var surrounding_allies: Array[int] = []
@@ -63,7 +70,7 @@ func _prepare(context: ActionContext) -> Dictionary:
 			if row["type"] == &"fire" and row["hp_damage"] > 0: eligible = true
 		# Мёртвую цель уже не меняем; overflow её статуса не запрещает летальный hit.
 		if plan["hp_after"] == 0: eligible = false
-	var transition := ElementalRules.transition(target.elemental.to_dict(), _effect, _ticks, source.to_dict(), ElementalRules.freeze_gate(view), StatusContributions.intelligence(actor)) if eligible else {"reason": &"", "after": target.elemental.to_dict()}
+	var transition := ElementalRules.transition_for(target, _effect, _ticks, source.to_dict(), ElementalRules.freeze_gate(view, target.rules_version == 9), StatusContributions.intelligence(actor)) if eligible else {"reason": &"", "after": target.elemental.to_dict()}
 	if transition["reason"] != &"": return transition
 	return {"reason": &"", "actor": actor, "target": target, "guard": guard, "source": source, "request": request, "after": transition["after"], "eligible": eligible, "surrounding_allies": surrounding_allies, "attribute_values": attribute_values}
 

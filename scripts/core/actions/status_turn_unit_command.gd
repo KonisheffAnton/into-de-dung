@@ -16,6 +16,7 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var reason := validate(context)
 	if reason != &"": return CommandStepResult.faulted(reason)
 	if not _unit.is_alive(): return CommandStepResult.skipped(&"status/dead_target")
+	if _unit.rules_version == 9: return CommandStepResult.applied([], [BalanceV09StatusTurnCommand.new(_unit)])
 	var children: Array[Command] = []
 	if _stage == 0:
 		var environment := context.get_state().environment
