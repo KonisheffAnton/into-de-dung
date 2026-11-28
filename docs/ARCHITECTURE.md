@@ -58,6 +58,10 @@ ClassV09HitEffectCommand накладывает burn только после о�
 ClassV09SupportCommand исполняет выбранные Wet/Freeze/ArmorRestore: main1,
 range3, личный CD0/2/2, без внешней маны. Общий ArmorRepairExecutor пишет
 план ремонта с проверкой guard после каждого сигнала; план/цену задаёт caller.
+Одиночные Crush/Throw/PoisonBlade/LongShot/PushShot также идут через
+AttackCommand: Kit задаёт reach/base modifier/исходное воздействие до крита.
+PoisonBlade пишет два стака силы1 через внутренний ClassV09HitEffectCommand
+только по HP-части прямого попадания, до финальной контратаки каскада.
 
 Характеристики [V1](CHARACTER_ATTRIBUTES_V1.md) включены в H1 и поход через
 `HeroHubBattleFactory`; контракт описывает формулы и границы legacy-сценариев.

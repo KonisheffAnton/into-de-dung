@@ -2,9 +2,37 @@ extends RefCounted
 class_name ClassV09Kit
 
 const FIRE_ARROW: StringName = &"v09_fire_arrow"
+const CRUSH: StringName = &"v09_crush"
+const THROW: StringName = &"v09_throw"
+const POISON_BLADE: StringName = &"v09_poison_blade"
+const LONG_SHOT: StringName = &"v09_long_shot"
+const PUSH_SHOT: StringName = &"v09_push_shot"
 
 static func is_attack(id: StringName) -> bool:
-	return id == FIRE_ARROW
+	return id in [FIRE_ARROW, CRUSH, THROW, POISON_BLADE, LONG_SHOT, PUSH_SHOT]
+
+static func has_hit_effect(id: StringName) -> bool:
+	return id in [FIRE_ARROW, POISON_BLADE]
+
+static func pushes_chain(id: StringName) -> bool:
+	return id in [CRUSH, POISON_BLADE, LONG_SHOT, PUSH_SHOT]
+
+static func damage_modifier(id: StringName) -> int:
+	if id == FIRE_ARROW: return -1
+	return -2 if id in [CRUSH, THROW, LONG_SHOT, PUSH_SHOT] else 0
+
+static func reach(id: StringName, ordinary: float) -> float:
+	if id in [FIRE_ARROW, THROW]: return 3.0
+	if id in [CRUSH, POISON_BLADE]: return 1.0
+	return ordinary + 3.0 if id == LONG_SHOT else ordinary
+
+## Возвращает исходное воздействие до крита/защиты; -1 сохраняет обычное I.
+static func impact_override(id: StringName, ordinary: float) -> int:
+	if id in [FIRE_ARROW, THROW]: return 0
+	if id == PUSH_SHOT: return 3
+	if id != CRUSH: return -1
+	if not BalanceV09Control.whole(ordinary) or ordinary > ArmorRuntime.MAX_EXACT_HP / 2: return -2
+	return int(ordinary) * 2
 
 static func ability_id(id: StringName) -> StringName:
 	return StringName("attack:" + String(id))
@@ -15,11 +43,12 @@ static func definition(id: StringName) -> AttackDefinition:
 	value.id = id
 	value.profile = AttackRules.ARMOR_PROFILE
 	value.critical_on_control = true
+	value.chain_push = pushes_chain(id)
 	value.cooldown_turns = ClassV09Catalog.cooldown(ability_id(id))
 	return value
 
 static func valid_definition(value: AttackDefinition) -> bool:
-	return value != null and is_attack(value.id) and value.profile == AttackRules.ARMOR_PROFILE and value.damage_components.is_empty() and value.bleeding_policy == &"" and value.backstab_bonus_percent == 0 and value.critical_on_control and not value.entangle_on_physical_hp and not value.stun_on_physical_hp and not value.sneak_attack_enabled and not value.reaction_strike and not value.chain_push and value.cooldown_turns == ClassV09Catalog.cooldown(ability_id(value.id))
+	return value != null and is_attack(value.id) and value.profile == AttackRules.ARMOR_PROFILE and value.damage_components.is_empty() and value.bleeding_policy == &"" and value.backstab_bonus_percent == 0 and value.critical_on_control and not value.entangle_on_physical_hp and not value.stun_on_physical_hp and not value.sneak_attack_enabled and not value.reaction_strike and value.chain_push == pushes_chain(value.id) and value.cooldown_turns == ClassV09Catalog.cooldown(ability_id(value.id))
 
 ## Выбранный старый приём и его capability не должны давать две случайные активки.
 static func perks_valid(class_id: StringName, perks: Dictionary) -> bool:

@@ -131,7 +131,7 @@ func execute(context: ActionContext) -> CommandStepResult:
 	hit.bind_entangle(prepared.get("entangle_on_physical_hp", false))
 	hit.bind_stun(prepared.get("stun_on_physical_hp", false))
 	hit.bind_artifacts(prepared.get("artifact_values", {}), prepared.get("artifact_freeze_gate", false))
-	hit.bind_class_effect(ClassV09Kit.is_attack(_attack_definition_id))
+	hit.bind_class_effect(ClassV09Kit.has_hit_effect(_attack_definition_id))
 	if main_cost > 0 and not resources.try_spend_main(main_cost):
 		return CommandStepResult.faulted(&"attack/invalid_runtime")
 	if v09_kick:
@@ -246,7 +246,7 @@ func _prepare(context: ActionContext) -> Dictionary:
 		result["reason"] = &"attack/invalid_runtime"; return result
 	if not target.is_alive():
 		result["reason"] = &"attack/dead_target"; return result
-	if ClassV09Kit.is_attack(_attack_definition_id) and not ElementalRules.valid_unit(target): return {"reason": &"class/invalid_target"}
+	if ClassV09Kit.has_hit_effect(_attack_definition_id) and not ElementalRules.valid_unit(target): return {"reason": &"class/invalid_target"}
 	if actor.rules_version == 9 or target.rules_version == 9:
 		if actor.rules_version != target.rules_version: return {"reason": &"balance/mixed_rules"}
 		if not armor_profile: return {"reason": &"balance/armor_required"}
@@ -308,7 +308,7 @@ func _prepare(context: ActionContext) -> Dictionary:
 		result["reason"] = &"attack/invalid_stat"; return result
 	var reach := actor_copy.get_value(StatTypes.StatType.ATTACK_RANGE)
 	if WarriorKit.is_skill(_attack_definition_id): reach = 1.0
-	if _attack_definition_id == ClassV09Kit.FIRE_ARROW: reach = 3.0
+	if ClassV09Kit.is_attack(_attack_definition_id): reach = ClassV09Kit.reach(_attack_definition_id, reach)
 	if actor.rules_version == 9 and _reaction and not _counter: reach = minf(reach, 1.0)
 	var reach_reason := AttackReachCheck.inspect_spatial(board, actor, target, reach) if spatial else AttackReachCheck.inspect(board, actor, target, reach)
 	if reach_reason != &"":
@@ -360,7 +360,7 @@ func _prepare(context: ActionContext) -> Dictionary:
 		if actor.rules_version == 9:
 			if piercing != 0.0: return {"reason": &"balance/legacy_piercing"}
 			var class_bonus := 0
-			var base_modifier := -1 if _attack_definition_id == ClassV09Kit.FIRE_ARROW else 0
+			var base_modifier := ClassV09Kit.damage_modifier(_attack_definition_id)
 			if actor.archetype_id == &"rogue":
 				for threat_id: int in MeleeThreat.participants(context, target):
 					if threat_id != actor.id and actor.is_friendly_to(board.get_unit_by_id(threat_id)):
@@ -398,7 +398,8 @@ func _prepare(context: ActionContext) -> Dictionary:
 		var plan := ArmorHitExecutor.prepare(request, ArmorRuntime.capture(state.get_owner(target.id)), target.vitals.get_hp(), target_copy.get_value(StatTypes.StatType.HP_MAX), context.get_rng(), ElementalRules.is_frozen(target), context)
 		if plan.get("reason", &"") != &"": result["reason"] = plan["reason"]; return result
 		request.amount = float(plan["hp_before"] - plan["hp_after"])
-		var binding_result := BalancePushRules.prepare_attack(context, actor, target, 1.0 if kick and actor.rules_version == 9 else strength + weapon, request.amount, resources.get_main_left() - (0 if _reaction or _extra_attack or kick else 1), true, request, critical_multiplier, _reaction, cover, definition.chain_push, _extra_attack, kick, 0 if _attack_definition_id == ClassV09Kit.FIRE_ARROW else -1)
+		var impact_override := ClassV09Kit.impact_override(_attack_definition_id, actor_copy.get_value(StatTypes.StatType.IMPACT_POWER))
+		var binding_result := BalancePushRules.prepare_attack(context, actor, target, 1.0 if kick and actor.rules_version == 9 else strength + weapon, request.amount, resources.get_main_left() - (0 if _reaction or _extra_attack or kick else 1), true, request, critical_multiplier, _reaction, cover, definition.chain_push, _extra_attack, kick, impact_override)
 		if binding_result.get("reason", &"") != &"": return binding_result
 		var binding: BalancePushRules.Binding = binding_result["binding"]
 		var touches: int = int(binding.values.get("admission_board_touches", 0)) + (1 if plan["hp_after"] == 0 else 0)
