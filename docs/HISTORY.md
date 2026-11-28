@@ -5,6 +5,7 @@
 [Контракт](BALANCE_V09.md): Crush/Throw/PoisonBlade/Long/PushShot, main/CD,
 цепь и direct-HP яд. Import/attacks766/worker83/core9428 и регрессии PASS;
 critical6-file review APPROVE. stage15-reviewed/regression-validation.json.
+Архив передачи защищён от нормализации переводов строк Git отдельным правилом.
 [Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-2.md).
 
 ## Баланс v0.9: выбранные умения Мага — 2026-11-29
