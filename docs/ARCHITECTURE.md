@@ -14,6 +14,8 @@ legacy-профиля; HeroV09Gear проверяет неотъемлемые �
 Store поддерживает отдельный envelope9 и явную read-only подготовку миграции;
 до замены7→9 проверяет исходник и закрепляет точную долговременную копию.
 Production factory/UI пока используют прежний V1; полного перехода нет.
+ExpeditionRulesRegistry/Generator уже различают plan4/V1 и plan9/V09:
+граф/боевые seeds общие, manifest/награды выбираются по явному каталогу.
 `UnitState.rules_version=9` проходит полные снимки и spatial guards; только
 в этом режиме BattleTurnRefill восстанавливает равновесие по RECOVERY и HP по
 `max(0,R−Bmax)`. Проверки после сигналов останавливают последующие записи при

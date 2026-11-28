@@ -40,8 +40,9 @@ static func _decode(bytes: PackedByteArray) -> Dictionary:
 	if expedition is Dictionary:
 		var plan: Variant = expedition.get("plan")
 		if plan is Dictionary and typeof(expedition.get("ruleset_id")) == TYPE_STRING and typeof(plan.get("opening")) == TYPE_BOOL:
-			var deck: bool = expedition.ruleset_id == ExpeditionRulesRegistry.DECK
-			if not ExpeditionRulesRegistry.matches_content(plan.get("content"),deck,plan.opening):
+			var deck: bool = expedition.ruleset_id in [ExpeditionRulesRegistry.DECK, ExpeditionRulesRegistry.DECK_V09]
+			var catalog_version: int = 9 if expedition.ruleset_id == ExpeditionRulesRegistry.DECK_V09 else 1
+			if not ExpeditionRulesRegistry.matches_content(plan.get("content"),deck,plan.opening,catalog_version):
 				return {"run":null,"error":"Сохранённый поход использует другую версию или параметры каталога. Файл сохранён без изменений."}
 	var run := HeroHubState.from_dict(decoded)
 	return {"run":run, "error":"" if run != null else "Сохранение не соответствует правилам хаба. Файл сохранён без изменений.","migrated":false}

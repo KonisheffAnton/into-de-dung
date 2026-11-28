@@ -1,5 +1,13 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: versioned план похода — 2026-11-29
+
+[Контракт](BALANCE_V09.md): plan9/content9/DECK_V09, пятнадцать карт наград,
+прежняя геометрия и боевые seeds; V1 по умолчанию сохранён.
+Import/plan598/generator1055/Store56/deck expedition524 PASS; 4-file review
+APPROVE. Run/profile/production-подключение ещё впереди.
+stage24-plan-validation.json. [Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-11.md).
+
 ## Баланс v0.9: запись профиля и исходный backup — 2026-11-29
 
 [Формат](SAVE_FORMAT_CURRENT.md): envelope9, явная подготовка миграции,

@@ -51,7 +51,8 @@ static func generate(seed_value: int) -> Dictionary:
 static func valid(data: Variant) -> bool:
 	if not data is Dictionary: return false
 	if typeof(data.get("ruleset_id")) != TYPE_STRING or typeof(data.get("opening")) != TYPE_BOOL: return false
-	var deck: bool = data.ruleset_id == ExpeditionRulesRegistry.DECK
+	var deck: bool = data.ruleset_id in [ExpeditionRulesRegistry.DECK, ExpeditionRulesRegistry.DECK_V09]
+	var deck_v09: bool = data.ruleset_id == ExpeditionRulesRegistry.DECK_V09
 	if not deck and data.ruleset_id != ExpeditionRulesRegistry.LEGACY: return false
 	var opening: bool = data.opening
 	if opening and not deck: return false
@@ -60,8 +61,8 @@ static func valid(data: Variant) -> bool:
 	if not _has_exact_keys(data, keys):
 		return false
 	var plan: Dictionary = data
-	if not ExpeditionRulesRegistry.matches_content(plan["content"],deck,opening): return false
-	if not _is_plain_int(plan["schema"]) or plan["schema"] != 4 or not _is_plain_int(plan["seed"]):
+	if not ExpeditionRulesRegistry.matches_content(plan["content"],deck,opening,9 if deck_v09 else 1): return false
+	if not _is_plain_int(plan["schema"]) or plan["schema"] != (9 if deck_v09 else 4) or not _is_plain_int(plan["seed"]):
 		return false
 	if not plan["nodes"] is Array or not plan["start"] is Array:
 		return false
@@ -97,7 +98,7 @@ static func valid(data: Variant) -> bool:
 			for reward: Variant in node["reward"]:
 				if not reward is String or unique_rewards.has(reward):
 					return false
-				if (MageCardCatalog.get_card(reward) == null if deck else not ARTIFACT_IDS.has(reward)): return false
+				if (MageCardCatalog.get_card(reward, 9 if deck_v09 else 1) == null if deck else not ARTIFACT_IDS.has(reward)): return false
 				unique_rewards[reward] = true
 		elif not node["reward"].is_empty():
 			return false

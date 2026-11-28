@@ -878,3 +878,18 @@ Import/Store56/legacy hub98/deck expedition524 PASS; 2-file review APPROVE
 повреждённом backup/tmp, изменившемся исходнике и повтор того же кандидата.
 stage23-readback-validation.json в прежнем isolated report. Реальный файл
 пользователя и одновременная запись нескольких процессов не проверялись.
+
+### План похода с каталогом9
+
+ExpeditionRulesRegistry имеет отдельный u14-deck-v09, plan.schema9 и manifest
+u14-deck-content-v09/version9. Он хранит механические определения всех15 карт;
+ReturnLife отсутствует и в manifest, и в тройках наград каждого боевого узла.
+Прежние граф, модификаторы, комнаты/встречи, opening и семена боёв сохраняются;
+поток выбора награды воспроизводим, выбирает три разных ID каталога9.
+Default API остаётся V1; смешанные schema/ruleset/content/reward отклоняются.
+Store выбирает соответствующий manifest при предварительной проверке файла.
+Run/checkpoint/report9 и production-переходы ещё не подключены.
+
+Import/plan598/generator1055/Store56/deck expedition524 PASS; 4-file review
+APPROVE. stage24-plan-validation.json в прежнем isolated report. Проверка
+плана не является запуском нового похода или ручной игровой приёмкой.
