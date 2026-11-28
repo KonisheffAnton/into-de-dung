@@ -9,9 +9,10 @@ const LONG_SHOT: StringName = &"v09_long_shot"
 const PUSH_SHOT: StringName = &"v09_push_shot"
 const SWEEP: StringName = &"v09_sweep"
 const VOLLEY: StringName = &"v09_volley"
+const SHIELD_BASH: StringName = &"v09_shield_bash"
 
 static func is_attack(id: StringName) -> bool:
-	return id in [FIRE_ARROW, CRUSH, THROW, POISON_BLADE, LONG_SHOT, PUSH_SHOT, SWEEP, VOLLEY]
+	return id in [FIRE_ARROW, CRUSH, THROW, POISON_BLADE, LONG_SHOT, PUSH_SHOT, SWEEP, VOLLEY, SHIELD_BASH]
 
 static func is_series(id: StringName) -> bool:
 	return id in [SWEEP, VOLLEY]
@@ -20,7 +21,7 @@ static func has_hit_effect(id: StringName) -> bool:
 	return id in [FIRE_ARROW, POISON_BLADE]
 
 static func pushes_chain(id: StringName) -> bool:
-	return id in [CRUSH, POISON_BLADE, LONG_SHOT, PUSH_SHOT, SWEEP]
+	return id in [CRUSH, POISON_BLADE, LONG_SHOT, PUSH_SHOT, SWEEP, SHIELD_BASH]
 
 static func damage_modifier(id: StringName) -> int:
 	if id == FIRE_ARROW: return -1
@@ -28,14 +29,14 @@ static func damage_modifier(id: StringName) -> int:
 
 static func reach(id: StringName, ordinary: float) -> float:
 	if id in [FIRE_ARROW, THROW]: return 3.0
-	if id in [CRUSH, POISON_BLADE, SWEEP]: return 1.0
+	if id in [CRUSH, POISON_BLADE, SWEEP, SHIELD_BASH]: return 1.0
 	return ordinary + 3.0 if id == LONG_SHOT else ordinary
 
 ## Возвращает исходное воздействие до крита/защиты; -1 сохраняет обычное I.
 static func impact_override(id: StringName, ordinary: float) -> int:
 	if id in [FIRE_ARROW, THROW, VOLLEY]: return 0
 	if id == SWEEP: return 1
-	if id == PUSH_SHOT: return 3
+	if id in [PUSH_SHOT, SHIELD_BASH]: return 3
 	if id != CRUSH: return -1
 	if not BalanceV09Control.whole(ordinary) or ordinary > ArmorRuntime.MAX_EXACT_HP / 2: return -2
 	return int(ordinary) * 2

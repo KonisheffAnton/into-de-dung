@@ -278,6 +278,12 @@ func _prepare(context: ActionContext, series_probe: bool = false) -> Dictionary:
 	if warrior_reason != &"": return {"reason": warrior_reason}
 	var class_reason := ClassV09Kit.admission(context, actor, _attack_definition_id, _series_followup)
 	if class_reason != &"": return {"reason": class_reason}
+	var shield_base := -1
+	if _attack_definition_id == ClassV09Kit.SHIELD_BASH:
+		var shield := ClassV09EquipmentRuntime.shield(state.get_owner(actor.id))
+		if shield.reason != &"": return shield
+		if shield.remaining == 0: return {"reason": &"class/shield_broken"}
+		shield_base = int(shield.maximum)
 	var kick := _attack_definition_id == WarriorKit.KICK
 	var control_reason := ControlRules.action_reason(actor)
 	if control_reason != &"": result["reason"] = control_reason; return result
@@ -411,7 +417,7 @@ func _prepare(context: ActionContext, series_probe: bool = false) -> Dictionary:
 			var damage_type := "fire" if actor.archetype_id == &"mage" else "physical"
 			var ability_catalog: Dictionary = state.abilities.to_dict() if state.abilities != null else {"catalog": []}
 			if actor.archetype_id == &"archer" and not actor.has_moved and String(_attack_definition_id) == MageDeckRules.default_attack_id(actor.id, ability_catalog): class_bonus = 1
-			raw = BalanceV09Attack.components(strength + weapon, base_modifier, critical, damage_type, signed_height_steps, surrounding_allies.size() + class_bonus, extras)
+			raw = BalanceV09Attack.components(float(shield_base) if shield_base >= 0 else strength + weapon, base_modifier, critical, damage_type, signed_height_steps, surrounding_allies.size() + class_bonus, extras)
 			if actor.archetype_id == &"mage" and ElementalRules.burning(target):
 				# Один резонанс на положительную огненную часть попадания до защит.
 				# Добавка стихии тоже может дать её при нулевой базовой Атаке.

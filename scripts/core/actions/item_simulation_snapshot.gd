@@ -308,6 +308,7 @@ static func _definition_value(definition: ItemDef) -> Dictionary:
 
 
 static func _definition_error(definition: ItemDef, path: String) -> String:
+	if definition != null and ClassV09Equipment.is_intrinsic(definition.id) and not ClassV09Equipment.valid_definition(definition): return path + "/intrinsic"
 	if definition != null and not ItemDef.valid_equipment_perks(definition.equipment_perks): return path + "/equipment_perks"
 	if definition != null and definition.cooldown_turns != 0: return "UNSUPPORTED:" + path + "/cooldown"
 	if definition != null:
@@ -883,6 +884,10 @@ static func _owner_graph(owner: Dictionary, unit: Dictionary, catalogue: Diction
 	var definitions: Dictionary = {}
 	for definition: Dictionary in owner["definitions"]:
 		var id: String = definition["id"]
+		if ClassV09Equipment.is_intrinsic(StringName(id)):
+			var info := ClassV09Equipment.parse(StringName(id))
+			if info.is_empty() or unit.get("rules_version") != 9 or unit.get("archetype_id") != String(info.class_id): return "definitions/intrinsic_owner"
+			if definition != _definition_value(ClassV09Equipment.definition(info.class_id, info.slot)): return "definitions/intrinsic"
 		if unit.has("armor"):
 			var heal: float = definition.get("use_heal_amount", 0.0)
 			if heal != floorf(heal) or heal > ArmorRuntime.MAX_EXACT_HP: return "armor/fractional_heal"
@@ -896,6 +901,7 @@ static func _owner_graph(owner: Dictionary, unit: Dictionary, catalogue: Diction
 		catalogue[id] = definition
 	var item_ids: Dictionary = {}
 	var effect_ids: Dictionary = {}
+	var intrinsic_ids: Dictionary = {}
 	var slots: Dictionary = {}
 	var inventory: Dictionary = {}
 	var sources := _modifiers(unit)
@@ -910,7 +916,13 @@ static func _owner_graph(owner: Dictionary, unit: Dictionary, catalogue: Diction
 		if not definitions.has(item["definition_id"]): return path + "definition"
 		var definition: Dictionary = definitions[item["definition_id"]]
 		var placement: int = item["placement"]
-		if placement not in [0, 1, 100, 101, 102] or item["active"] != (placement != 0): return path + "placement"
+		var valid_placement: bool = placement in [0, 1, 100, 101, 102] or (unit.get("rules_version") == 9 and placement in [103, 104, 105])
+		if not valid_placement or item["active"] != (placement != 0): return path + "placement"
+		if ClassV09Equipment.is_intrinsic(StringName(item["definition_id"])):
+			if intrinsic_ids.has(item["definition_id"]): return path + "intrinsic_duplicate"
+			intrinsic_ids[item["definition_id"]] = true
+			if placement != 0 and placement != ItemOwnerState.EQUIPMENT_BASE + ClassV09Equipment.parse(StringName(item["definition_id"])).slot: return path + "intrinsic_placement"
+		elif placement > ItemOwnerState.EQUIPMENT_BASE + EquipmentState.EquipSlot.TRINKET: return path + "intrinsic_placement"
 		if owner["closed"] and placement != 0: return path + "closed"
 		if placement == 1:
 			if owner["inventory_lifecycle"] != 1: return path + "inventory_lifecycle"

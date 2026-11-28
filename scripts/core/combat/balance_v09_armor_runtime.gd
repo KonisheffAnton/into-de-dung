@@ -77,7 +77,12 @@ static func plan(view: Dictionary, raw: Array[Dictionary], hp: float, hp_max: fl
 			candidates.append(item)
 		if candidates.is_empty(): return _failed()
 		var chosen: Dictionary = candidates[0]
-		if candidates.size() > 1:
+		# В закреплённом наборе щит принимает обычный урон раньше доспеха.
+		for candidate: Dictionary in candidates:
+			if candidate["placement"] == ItemOwnerState.EQUIPMENT_BASE + EquipmentState.EquipSlot.SHIELD:
+				chosen = candidate
+				break
+		if candidates.size() > 1 and chosen["placement"] != ItemOwnerState.EQUIPMENT_BASE + EquipmentState.EquipSlot.SHIELD:
 			if rng_copy == null:
 				if rng == null: return _failed(&"armor/rng_missing")
 				rng_copy = rng.clone()

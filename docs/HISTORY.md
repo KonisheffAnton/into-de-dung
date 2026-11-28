@@ -1,5 +1,13 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: неотъемлемые предметы и Удар щитом — 2026-11-29
+
+[Контракт](BALANCE_V09.md): class gear, append-only slots, locks/codec,
+shield-first, Bash от максимума настоящего щита. Import/catalog113/gear451/
+edges179 PASS; 13-file review APPROVE. Core9428 и регрессии до локального
+shield-reader fix PASS; затронутые пути повторены. stage19-*-validation.json.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-6.md).
+
 ## Баланс v0.9: Размашистый удар и Залп — 2026-11-29
 
 [Контракт](BALANCE_V09.md): две самостоятельные атаки с main1/CD2,

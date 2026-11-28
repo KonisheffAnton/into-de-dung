@@ -75,6 +75,11 @@ ActionAttackPolicy запускает второе внутреннее попа
 затем ответы фактически атакованных целей. Main/CD принадлежат первому hit;
 следующий пересчитывается по текущему состоянию. LOS Volley использует имеющуюся
 read-only проекцию второй выбранной цели, без изменения occupancy.
+ClassV09Equipment владеет canonical intrinsic ID/определениями; Runtime.populate
+собирает набор вне боя. Новые slots добавлены после прежних enum; owner/codec
+и ArmorRuntime guard проверяют класс/размещение/определения. Публичное снятие
+запрещено, teardown разрешён. Shield-first расход относится только к rules9;
+Bash берёт базу из максимума надетого щита через тот же AttackCommand.
 
 Характеристики [V1](CHARACTER_ATTRIBUTES_V1.md) включены в H1 и поход через
 `HeroHubBattleFactory`; контракт описывает формулы и границы legacy-сценариев.

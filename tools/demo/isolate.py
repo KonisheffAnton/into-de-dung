@@ -398,6 +398,8 @@ def main():
             invalid = invalid or "BALANCE V09 ROOT SHOT RESULTS:" not in output or ", 0 failed" not in output
         if label in ("class_v09_series_rules", "balance_v09_class_series", "balance_v09_series_edges"):
             invalid = invalid or label.replace("_", " ").upper() + " RESULTS:" not in output or ", 0 failed" not in output
+        if label in ("class_v09_equipment", "balance_v09_equipment", "balance_v09_equipment_edges"):
+            invalid = invalid or label.replace("_", " ").upper() + " RESULTS:" not in output or ", 0 failed" not in output
         if label in ("hero_progression", "hero_hub", "hero_hub_ui", "hero_hub_playthrough"):
             marker = {"hero_progression": "HERO PROGRESSION RESULTS:", "hero_hub": "HERO HUB RESULTS:", "hero_hub_ui": "HERO HUB UI RESULTS:", "hero_hub_playthrough": "HERO HUB PLAYTHROUGH RESULTS:"}[label]
             invalid = invalid or marker not in output or ", 0 failed" not in output
@@ -859,6 +861,9 @@ def main():
         run("class_v09_series_rules", ["--script", "tests/test_class_v09_series_rules.gd"])
         run("balance_v09_class_series", ["--script", "tests/test_balance_v09_class_series.gd"])
         run("balance_v09_series_edges", ["--script", "tests/test_balance_v09_series_edges.gd"])
+        run("class_v09_equipment", ["--script", "tests/test_class_v09_equipment.gd"])
+        run("balance_v09_equipment", ["--script", "tests/test_balance_v09_equipment.gd"])
+        run("balance_v09_equipment_edges", ["--script", "tests/test_balance_v09_equipment_edges.gd"])
         run("hero_direct_progression", ["--script", "tests/test_hero_direct_progression.gd"])
         run("fractional_armor_hit", ["--script", "tests/test_fractional_armor_hit_calculation.gd"])
         run("status_contributions", ["--script", "tests/test_status_contributions.gd"])

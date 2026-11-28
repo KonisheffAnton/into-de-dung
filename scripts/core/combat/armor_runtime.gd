@@ -22,6 +22,10 @@ static func capture(owner: ItemOwnerState) -> Dictionary:
 		keys[key] = true
 		var placement: int = owner._placements.get(id, -1)
 		if item._placement != placement or item._active != (placement != 0): return {}
+		if ClassV09Equipment.is_intrinsic(item._definition_id):
+			var intrinsic := ClassV09Equipment.parse(item._definition_id)
+			if intrinsic.is_empty() or definition.id != item._definition_id or not ClassV09Equipment.valid_definition(definition) or owner._owner.rules_version != 9 or intrinsic.class_id != owner._owner.archetype_id: return {}
+			if placement != 0 and placement != ItemOwnerState.EQUIPMENT_BASE + intrinsic.slot: return {}
 		items.append({"origin_owner": item.armor_origin_owner, "origin_item": item.armor_origin_item, "item_id": id, "definition_id": String(item._definition_id), "maximum": definition.armor_max, "remaining": item.armor_remaining, "resistances": definition.armor_resistances.duplicate(true), "placement": placement, "active": item._active})
 	items.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["origin_owner"] < b["origin_owner"] or (a["origin_owner"] == b["origin_owner"] and a["origin_item"] < b["origin_item"]))
 	return {"state": state.to_dict(), "items": items}

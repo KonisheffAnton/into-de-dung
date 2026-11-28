@@ -68,10 +68,20 @@ func _is_registered_item(item: ItemInstance) -> bool:
 	return _items.has(item_id) and _items[item_id] == item
 
 func _is_valid_equipment_placement(placement: int) -> bool:
-	return placement >= EQUIPMENT_BASE and placement <= EQUIPMENT_BASE + 2
+	var last := EquipmentState.EquipSlot.BOOTS if _owner != null and _owner.rules_version == 9 else EquipmentState.EquipSlot.TRINKET
+	return placement >= EQUIPMENT_BASE and placement <= EQUIPMENT_BASE + last
+
+func _placement_allowed(definition: ItemDef, placement: int) -> bool:
+	if definition == null: return false
+	if ClassV09Equipment.is_intrinsic(definition.id):
+		var info := ClassV09Equipment.parse(definition.id)
+		return _owner != null and _owner.rules_version == 9 and ClassV09Equipment.valid_definition(definition) and not info.is_empty() and info.class_id == _owner.archetype_id and placement == EQUIPMENT_BASE + info.slot
+	# Новые слоты введены для закреплённого набора, не для свободного обмена вещами.
+	return placement <= EQUIPMENT_BASE + EquipmentState.EquipSlot.TRINKET
 
 func _can_place(item: ItemInstance, placement: int) -> bool:
 	if not _is_registered_item(item) or (placement != INVENTORY_PLACEMENT and not _is_valid_equipment_placement(placement)): return false
+	if not _placement_allowed(item.get_definition(), placement): return false
 	var item_id := item.get_item_instance_id()
 	if _placements[item_id] == placement: return true
 	if not _can_activate_detached(item): return false
@@ -100,6 +110,7 @@ func _prospective_sources_available(definition: ItemDef) -> bool:
 func _legacy_create_and_place_while_guard(definition: ItemDef, placement: int) -> ItemInstance:
 	if not _guard or not _prospective_sources_available(definition): return null
 	if placement != INVENTORY_PLACEMENT and not _is_valid_equipment_placement(placement): return null
+	if not _placement_allowed(definition, placement): return null
 	if _is_valid_equipment_placement(placement) and get_item_at(placement) != null: return null
 	var item := _create_item_unplaced(definition)
 	if item == null or not _place_while_guard(item, placement): return null
@@ -166,6 +177,11 @@ func _create_item_unplaced(definition: ItemDef) -> ItemInstance:
 func _validate_definition(definition: ItemDef) -> bool:
 	if _owner == null or _owner.id <= 0 or _owner.stats == null or _owner.vitals == null: return false
 	if definition == null or definition.id == &"" or _next_item_id >= MAX_ID: return false
+	if ClassV09Equipment.is_intrinsic(definition.id):
+		if not ClassV09Equipment.valid_definition(definition) or _owner.rules_version != 9: return false
+		if ClassV09Equipment.parse(definition.id).class_id != _owner.archetype_id: return false
+		for existing: ItemInstance in _items.values():
+			if existing.get_definition_id() == definition.id: return false
 	if definition.use_summon and definition.get_script() != ItemDef and definition.get_script() != Item: return false
 	if not definition.summon_definition_valid(): return false
 	if not ItemDef.valid_equipment_perks(definition.equipment_perks): return false
