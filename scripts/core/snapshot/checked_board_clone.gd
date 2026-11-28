@@ -32,6 +32,7 @@ static func copy_unit_unchecked(source: UnitState) -> UnitState:
 	unit.creature_kind = source.creature_kind
 	unit.archetype_id = source.archetype_id
 	unit.move_points_left = source.move_points_left
+	unit.temporary_move_left = source.temporary_move_left
 	unit.has_attacked = source.has_attacked
 	unit.guard_stance = source.guard_stance
 	unit.stats = StatsBag.new()

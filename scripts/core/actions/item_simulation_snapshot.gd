@@ -267,6 +267,7 @@ static func _board_structure(envelope: Dictionary) -> String:
 		var unit_fields := {"schema_version": TYPE_INT, "id": TYPE_INT, "faction": TYPE_INT, "cell_x": TYPE_INT, "cell_y": TYPE_INT, "height": TYPE_INT, "debug_name": TYPE_STRING, "creature_kind": TYPE_STRING, "archetype_id": TYPE_STRING, "ai_profile_path": TYPE_STRING, "move_points_left": TYPE_FLOAT, "has_attacked": TYPE_BOOL, "stats": TYPE_DICTIONARY, "vitals": TYPE_DICTIONARY, "guard_stance": TYPE_BOOL}
 		if typeof(unit) != TYPE_DICTIONARY: return "board/unit/schema"
 		if unit.has("rules_version"): unit_fields["rules_version"] = TYPE_INT
+		if unit.has("temporary_move_left"): unit_fields["temporary_move_left"] = TYPE_FLOAT
 		if unit.has("status_order"): unit_fields["status_order"] = TYPE_ARRAY
 		for key: String in ["action_resources", "armor", "bleeding", "control", "combat_perks", "elemental"]:
 			if unit.has(key): unit_fields[key] = TYPE_DICTIONARY
@@ -769,6 +770,8 @@ static func _validate(data: Dictionary, captured_board: SimulationSnapshot = nul
 	for unit: Dictionary in units:
 		if unit.get("armor", {}).has("protection_v09") and not data.has("abilities"): return "ability/protection_capability"
 		if unit.get("combat_perks", {}).has("cover_v09") and not data.has("abilities"): return "ability/cover_capability"
+		if unit.has("temporary_move_left") and not data.has("abilities"): return "ability/temporary_move_capability"
+		if unit.has("temporary_move_left") and (data.abilities.team != unit.faction or data.abilities.stage not in ["active", "closing", "terminal"]): return "ability/temporary_move_expired"
 		if not data.has("deck"):
 			var status_sources: Array = [unit.get("bleeding",{}).get("source",{}),unit.get("elemental",{}).get("burning_source",{}),unit.get("elemental",{}).get("poison_source",{})]
 			for records: Array in [unit.get("bleeding", {}).get("contributions", []), unit.get("elemental", {}).get("burning_contributions", []), unit.get("elemental", {}).get("poison_contributions", []), unit.get("elemental", {}).get("poison_queue", [])]:

@@ -38,8 +38,13 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var expiry_units: Array[UnitState] = []
 	if operation == &"end" and team == Faction.Type.PLAYER and state.card_effects != null and state.card_effects.light_step_serial == serial and serial > 0:
 		expiry_host = state.get_board().get_unit_by_id(state.card_effects.host_unit_id)
-		if expiry_host != null and expiry_host.is_alive(): expiry_units.append(expiry_host)
-	var guard := SpatialRules.capture_guard(context, expiry_units, [], {})
+		if expiry_host != null and expiry_host.rules_version != 9 and expiry_host.is_alive(): expiry_units.append(expiry_host)
+	if operation == &"end":
+		# Остаток принадлежит получившему его телу, даже после смены носителя или смерти.
+		for unit: UnitState in state.get_board().get_all_units():
+			if unit.rules_version == 9 and unit.faction == team: expiry_units.append(unit)
+		expiry_units.sort_custom(func(a: UnitState, b: UnitState) -> bool: return a.id < b.id)
+	var guard := SpatialRules.capture_guard(context, expiry_units, [], {}, true)
 	if guard == null: return CommandStepResult.faulted(&"ability/invalid_runtime")
 	guard = guard.ability_phase(after)
 	var events: Array[Dictionary] = []
@@ -50,10 +55,10 @@ func execute(context: ActionContext) -> CommandStepResult:
 		guard = guard.deck_phase(deck_after,effects_after)
 		if deck_after != state.deck.to_dict(): events.append(MageDeckChangeCommand.changed(state.deck.to_dict(),deck_after,"draw"))
 		state.card_effects.apply_values(effects_after); state.deck.apply_values(deck_after)
-	if not expiry_units.is_empty():
-		var spent := minf(2.0, expiry_host.move_points_left)
-		guard = guard.debit(expiry_host.id, 0, spent)
-		expiry_host.move_points_left -= spent
+	for unit: UnitState in expiry_units:
+		var spent := unit.temporary_move_left if unit.rules_version == 9 else minf(2.0, unit.move_points_left)
+		guard = guard.debit(unit.id, 0, spent)
+		unit.spend_move_points(spent)
 	context.get_state().abilities.apply_values(after)
 	if not guard.check(context): return CommandStepResult.faulted(&"ability/checkpoint")
 	return CommandStepResult.applied(events, [], [], null, true)

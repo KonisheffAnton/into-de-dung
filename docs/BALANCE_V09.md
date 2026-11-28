@@ -63,7 +63,7 @@
 | Версия, профиль, миграция, сохранённые предложения | HeroHubState/Store, snapshot codecs | Маркер Unit9 готов; профиль/миграция впереди |
 | Урон, пробивание, крит, защиты | BalanceV09HitCalculation/ArmorRuntime/Attack, ArmorHitExecutor | Целые попадания/цепь, Raise Shields, Прикрытие, слои щита и атакующие реакции подключены в9 |
 | Восстановление, срыв, история Пут | BattleTurnRefill, Vitals, ControlState | Восстановление, половина резерва после срыва и история Пут подключены в режиме9 |
-| Движение/реакции/Пинок/отход | ActionResources, CombatPerks, команды | Прикрытие и атакующие реакции платят move2; временное движение/Пинок/отход впереди |
+| Движение/реакции/Пинок/отход | ActionResources, CombatPerks, команды | Прикрытие и атакующие реакции платят move2; временное движение подключено; Пинок/отход впереди |
 | Серии, толчки/стены/смерти | AttackCommand, PushChainRules/Command | Цепь/стены подключены в9; новые серии и итог боя впереди |
 | Очередь состояний, яд, независимые слои | ElementalState, BleedingState, CardEffects | Порядок тиков/яд и слои щита подключены в9; слои огня впереди |
 | Классовые пассивки/активки, 15 карт | Class kits, MageCardCatalog/Rules | Не реализовано |
@@ -315,3 +315,29 @@ forced/safe, counter без crit/impact, оба старых bleed policy + extr
 legacy reactions424/counter242/bonus106/safe133/cover138/worker58/identity18/
 freshness69. Первый тестовый parse отказался из-за int вместо StringName;
 исправлен. Core/full/GPU/F5 не повторялись. Production catalog/UI впереди.
+
+
+### Временное движение в режиме9
+
+Лёгкий шаг добавляет2 к общему move_points_left и помечает эти2 как
+временное подмножество temporary_move_left. Любой расход, включая Прикрытие
+и атакующую реакцию во время собственного хода, сначала уменьшает подмножество.
+End вычитает только его оставшуюся часть; обычное движение сохраняется для
+последующих реакций. Пример: обычное4+временное2, потрачено2 — остаётся4;
+потрачено1 — перед end остаётся5, после end4. Повтор карты в тот же serial
+отклоняется прежним once-per-turn правилом. Смена носителя/смерть не передаёт
+бонус другому телу и не отменяет его истечение. Refill и ReturnEffects очищают
+временную часть. Граница terminal может сохранять исторический остаток
+законченного боя; дальнейших игровых команд там нет.
+
+Optional DTO/clock gate описаны в BATTLE_SNAPSHOT_CURRENT. Spatial Guard
+проверяет total/subset; debit и откат неудачной записи позиции сохраняют их
+согласованность. Checked clone и snapshot restore переносят оба значения.
+Import/temporary305/0 и core9428/0 — PASS; независимое ревью APPROVE.
+Регрессия: host_cards114/return_effects24/mage_return421/schema593/restore2112,
+guard15/cover138/reactions388/реальный clone-worker65. Проверены настоящая карта,
+маршруты0/1/2/3, once gate, snapshot/clone/live, malformed DTO и часы,
+перевязка/смерть носителя, terminal и мутация только subset через HP callback.
+Хеши — stage09-reviewed/regression/core-validation.json в прежнем отчёте.
+Первоначальная JSON-конфигурация core была исправлена до запуска Godot;
+ошибок тестов пакета не было. Full/GPU/F5 не выполнялись; factory/UI впереди.

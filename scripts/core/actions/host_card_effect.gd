@@ -22,6 +22,7 @@ static func prepare(context: ActionContext, target_id: int, effect: StringName, 
 		if target_id != host.id: return {"reason": &"host_card/host_only"}
 		if state.card_effects.light_step_serial == state.abilities.serials[0]: return {"reason": &"host_card/already_used"}
 		if host.is_alive() and not is_finite(host.move_points_left + 2.0): return {"reason": &"host_card/movement_overflow"}
+		if host.rules_version == 9 and (host.move_points_left > ArmorRuntime.MAX_EXACT_HP - 2.0 or host.temporary_move_left != 0.0): return {"reason": &"host_card/movement_overflow"}
 		effects_after = effects_after.duplicate(true)
 		effects_after.light_step_serial = state.abilities.serials[0]
 	else:
@@ -57,6 +58,9 @@ static func apply(context: ActionContext, plan: Dictionary, guard: SpatialRules.
 		if not plan.host_movement: return result
 		var host := context.get_state().get_board().get_unit_by_id(plan.host_id)
 		var expected := guard.debit(host.id, 0, -2.0)
+		if host.rules_version == 9:
+			expected = guard.temporary_movement_phase(host.id, host.move_points_left + 2.0, 2.0)
+			host.temporary_move_left = 2.0
 		host.move_points_left += 2.0
 		if not expected.check(context) or not seal_check.call():
 			result.status = &"FAULTED"; result.reason = &"host_card/checkpoint"

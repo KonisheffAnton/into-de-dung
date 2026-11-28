@@ -131,7 +131,7 @@ class Guard extends RefCounted:
 			if [owner._inventory_registered, owner._inventory_retired, owner._equipment_registered, owner._equipment_retired] != v["lifecycle"]: return false
 			if state.get_inventory(id) != r["inventory"] or state.get_equipment(id) != r["equipment"]: return false
 			if unit.cell != v["cell"] or unit.height != v["height"] or board.get_height_steps(unit.cell) != v["height_steps"]: return false
-			if vitals._hp != v["hp"] or vitals._is_alive != v["alive"] or vitals._balance != v["balance"] or unit.move_points_left != v["move"]: return false
+			if vitals._hp != v["hp"] or vitals._is_alive != v["alive"] or vitals._balance != v["balance"] or unit.move_points_left != v["move"] or unit.temporary_move_left != v["temporary_move"]: return false
 			if unit.guard_stance != v["guard_stance"] or unit.creature_kind != v["creature_kind"] or unit.archetype_id != v["archetype_id"] or unit.rules_version != v["rules_version"] or unit.status_order != v["status_order"]: return false
 			if unit.bleeding != r["bleeding"]: return false
 			if unit.bleeding != null and unit.bleeding.to_dict() != v["bleeding"]: return false
@@ -184,6 +184,14 @@ class Guard extends RefCounted:
 		result.values["participants"][id]["main"] -= main_cost
 		result.values["participants"][id]["bonus"] -= bonus_cost
 		result.values["participants"][id]["move"] -= move_cost
+		if move_cost > 0.0: result.values["participants"][id]["temporary_move"] = maxf(0.0, float(result.values["participants"][id]["temporary_move"]) - move_cost)
+		result.seal()
+		return result
+
+	func temporary_movement_phase(id: int, total: float, temporary: float) -> Guard:
+		var result := copy()
+		result.values["participants"][id]["move"] = total
+		result.values["participants"][id]["temporary_move"] = temporary
 		result.seal()
 		return result
 
@@ -332,6 +340,7 @@ static func capture_guard(context: ActionContext, units: Array[UnitState], cells
 		var resources := unit.action_resources
 		if stats == null or stats.get_script() != StatsBag or vitals == null or vitals.get_script() != Vitals or vitals._stats != stats: return null
 		if (not vitals._is_alive and not allow_dead) or not is_finite(vitals._hp) or vitals._hp < 0.0 or not is_finite(vitals._balance) or vitals._balance < 0.0 or not is_finite(unit.move_points_left) or unit.move_points_left < 0.0: return null
+		if not UnitState.valid_temporary_move(unit.rules_version, unit.move_points_left, unit.temporary_move_left): return null
 		if resources != null and (resources.get_script() != ActionResources or resources.validate(unit.id) != &""): return null
 		var owner := state.get_owner(unit.id)
 		if owner == null or owner._owner != unit or state._owners.count(owner) != 1: return null
@@ -380,6 +389,7 @@ static func capture_guard(context: ActionContext, units: Array[UnitState], cells
 		guard.values["participants"][unit.id]["creature_kind"] = unit.creature_kind
 		guard.values["participants"][unit.id]["archetype_id"] = unit.archetype_id
 		guard.values["participants"][unit.id]["rules_version"] = unit.rules_version
+		guard.values["participants"][unit.id]["temporary_move"] = unit.temporary_move_left
 		guard.values["participants"][unit.id]["status_order"] = unit.status_order.duplicate()
 		guard.refs["participants"][unit.id]["bleeding"] = unit.bleeding
 		guard.values["participants"][unit.id]["bleeding"] = unit.bleeding.to_dict() if unit.bleeding != null else {}

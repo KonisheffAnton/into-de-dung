@@ -308,6 +308,7 @@ func _execute_spatial_edge(context: ActionContext, board: BattleBoard, actor: Un
 	if board.board_version > MAX_ID - required: return CommandStepResult.faulted(&"move/board_version_exhausted")
 	var before := actor.move_points_left
 	var cost := check.get_total_cost()
+	var temporary_before := actor.temporary_move_left
 	var after := before - cost
 	var id := actor.id
 	var main_cost := 1 if _movement_kind == &"safe_retreat" and _continuation_index == 1 else 0
@@ -324,6 +325,7 @@ func _execute_spatial_edge(context: ActionContext, board: BattleBoard, actor: Un
 		# Неуспешная запись позиции отменяет обе оплаты локально.
 		if main_cost > 0: actor.action_resources._main_left = main_before
 		actor.move_points_left = before
+		actor.temporary_move_left = temporary_before
 		actor.guard_stance = stance_before
 		return CommandStepResult.faulted(&"move/board_move_failed")
 	var event := {"kind": &"moved", "actor_unit_id": id, "target_unit_id": id, "from_cell": from, "to_cell": to, "movement_kind": _movement_kind, "move_cost": cost, "move_before": before, "move_after": after}

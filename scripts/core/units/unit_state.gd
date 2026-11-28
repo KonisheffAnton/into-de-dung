@@ -77,6 +77,8 @@ var ai_profile: AIBehaviorProfile = null
 ## Нужен для правила из DECISIONS.md: move -> attack -> остаток хода снова
 ## доступен (Поток A).
 var move_points_left: float = 0.0
+## Временный остаток входит в move_points_left, поэтому путь не считает его дважды.
+var temporary_move_left: float = 0.0
 
 ## Юнит уже атаковал в этом ходу (атака — одно действие за ход, движение —
 ## по очкам). Сбрасывается в begin_turn().
@@ -205,16 +207,23 @@ func try_refill_turn_resources() -> StringName:
 	var bonus_max := int(bonus_value)
 	action_resources._set_for_refill(main_max, bonus_max)
 	move_points_left = move
+	temporary_move_left = 0.0
 	has_attacked = false
 	return &""
 
 
 func refill_move_points() -> void:
 	move_points_left = get_stat(StatTypes.StatType.MOVE_RANGE)
+	temporary_move_left = 0.0
 
 
 func spend_move_points(amount: float) -> void:
+	if rules_version == 9 and amount > 0.0: temporary_move_left = maxf(0.0, temporary_move_left - amount)
 	move_points_left = maxf(0.0, move_points_left - amount)
+
+
+static func valid_temporary_move(mode: int, total: float, temporary: float) -> bool:
+	return is_finite(temporary) and temporary >= 0.0 and temporary <= 2.0 and temporary <= total and (mode == 9 or temporary == 0.0)
 
 
 func can_move() -> bool:
@@ -230,7 +239,7 @@ func can_attack() -> bool:
 # --- Сериализация (R-4) ----------------------------------------------------
 
 func to_dict() -> Dictionary:
-	if rules_version != 0 or not status_order.is_empty() or not identity_valid() or action_resources != null or guard_stance or armor != null or bleeding != null or control != null or combat_perks != null or elemental != null:
+	if rules_version != 0 or temporary_move_left != 0.0 or not status_order.is_empty() or not identity_valid() or action_resources != null or guard_stance or armor != null or bleeding != null or control != null or combat_perks != null or elemental != null:
 		return {}
 	return {
 		"id": id,
@@ -250,7 +259,7 @@ func to_dict() -> Dictionary:
 
 
 static func from_dict(data: Dictionary) -> UnitState:
-	if data.has("rules_version") or data.has("status_order") or data.has("armor") or data.has("bleeding") or data.has("control") or data.has("combat_perks") or data.has("elemental"):
+	if data.has("rules_version") or data.has("temporary_move_left") or data.has("status_order") or data.has("armor") or data.has("bleeding") or data.has("control") or data.has("combat_perks") or data.has("elemental"):
 		return null
 	var creature_value: Variant = data.get("creature_kind", "living")
 	var archetype_value: Variant = data.get("archetype_id", "")
@@ -318,6 +327,7 @@ func _validated_snapshot_components() -> Dictionary:
 	if get_script() != UnitState or stats == null or vitals == null or stats.get_script() != StatsBag or vitals.get_script() != Vitals or ai_profile != null:
 		return {}
 	if rules_version != 0 and rules_version != 9: return {}
+	if not valid_temporary_move(rules_version, move_points_left, temporary_move_left): return {}
 	if bleeding != null and (action_resources == null or armor == null):
 		return {}
 	if bleeding != null and bleeding.get_script() != BleedingState:
@@ -406,6 +416,7 @@ func _checked_snapshot_data(reference_only: bool) -> Dictionary:
 		"stats": stats._snapshot_data_unchecked(), "guard_stance": guard_stance}
 	result.merge(components)
 	if rules_version == 9: result["rules_version"] = 9
+	if temporary_move_left > 0.0: result["temporary_move_left"] = temporary_move_left
 	return result
 
 
@@ -422,6 +433,7 @@ static func from_snapshot_dict(data: Dictionary) -> UnitState:
 	unit.height = data["height"]
 	unit.debug_name = data["debug_name"]
 	unit.move_points_left = data["move_points_left"]
+	unit.temporary_move_left = data.get("temporary_move_left", 0.0)
 	unit.has_attacked = data["has_attacked"]
 	unit.stats = StatsBag.from_snapshot_dict(data["stats"])
 	unit.vitals = Vitals.from_dict(data["vitals"], unit.stats)
@@ -455,6 +467,9 @@ static func validate_snapshot_dict(data: Variant) -> bool:
 	if d.has("rules_version"):
 		if typeof(d["rules_version"]) != TYPE_INT or d["rules_version"] != 9: return false
 		required.append("rules_version")
+	if d.has("temporary_move_left"):
+		if not d.has("rules_version") or typeof(d["temporary_move_left"]) != TYPE_FLOAT or d["temporary_move_left"] <= 0.0: return false
+		required.append("temporary_move_left")
 	if d.has("status_order"):
 		if not d.has("rules_version") or not BalanceV09StatusOrder.valid(d["status_order"]) or d["status_order"].is_empty(): return false
 		required.append("status_order")
@@ -465,6 +480,7 @@ static func validate_snapshot_dict(data: Variant) -> bool:
 		if typeof(d[key]) != TYPE_INT: return false
 	if d["id"] < UnitId.FIRST or d["faction"] < 0 or d["faction"] > 2 or d["cell_x"] < -2147483648 or d["cell_x"] > 2147483647 or d["cell_y"] < -2147483648 or d["cell_y"] > 2147483647: return false
 	if typeof(d["debug_name"]) != TYPE_STRING or typeof(d["ai_profile_path"]) != TYPE_STRING or not d["ai_profile_path"].is_empty() or typeof(d["move_points_left"]) != TYPE_FLOAT or not is_finite(d["move_points_left"]) or d["move_points_left"] < 0.0 or typeof(d["has_attacked"]) != TYPE_BOOL: return false
+	if not valid_temporary_move(d.get("rules_version", 0), d["move_points_left"], d.get("temporary_move_left", 0.0)): return false
 	if typeof(d["creature_kind"]) != TYPE_STRING or typeof(d["archetype_id"]) != TYPE_STRING: return false
 	if not _identity_values_valid(StringName(d["creature_kind"]), StringName(d["archetype_id"])): return false
 	if typeof(d["guard_stance"]) != TYPE_BOOL: return false
