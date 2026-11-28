@@ -138,7 +138,18 @@ static func admission_touches(binding: BalancePushRules.Binding, context: Action
 	if links.is_empty(): return failed
 	var guard := binding.spatial_guard
 	var simulation: Dictionary = {"views": {}, "hp": {}, "rng": context.get_rng()}
-	for id: int in guard.values["participants"]:
+	# Наблюдатели Прикрытия входят в guard, но не в множество получателей цепи.
+	var damage_ids: Array[int] = [binding.actor.id, binding.target.id]
+	for row: Variant in links:
+		if typeof(row) != TYPE_DICTIONARY: return failed
+		for key: String in ["from_id", "to_id"]:
+			if typeof(row.get(key)) != TYPE_INT: return failed
+			if not damage_ids.has(row[key]): damage_ids.append(row[key])
+	if bool(plan.get("may_push", false)):
+		if typeof(plan.get("end_id")) != TYPE_INT: return failed
+		if not damage_ids.has(plan.end_id): damage_ids.append(plan.end_id)
+	for id: int in damage_ids:
+		if not guard.values["participants"].has(id): return failed
 		var participant: Dictionary = guard.values["participants"][id]
 		if not participant.has("armor") or not participant.has("hp"): return {"reason": &"chain/armor_required", "board_touches": 0}
 		simulation["views"][id] = participant["armor"].duplicate(true)

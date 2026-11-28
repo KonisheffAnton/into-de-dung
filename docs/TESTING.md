@@ -5,7 +5,10 @@ balance_v09_rules hero_direct_progression balance_v09_recovery
 balance_v09_hit_calculation balance_v09_armor_runtime balance_v09_attack
 balance_v09_hit_integration balance_v09_equilibrium balance_v09_control_state
 balance_v09_spatial balance_v09_poison balance_v09_statuses
-balance_v09_protection balance_v09_protection_runtime` одной строкой.
+balance_v09_protection balance_v09_protection_runtime
+balance_v09_cover balance_v09_cover_runtime balance_v09_cover_geometry` одной строкой.
+Прикрытие дополнительно: core_reactions/counterattack, spatial/statuses,
+snapshot/restore и проверки прогнозов; графический набор отдельно от headless.
 Защиты дополнительно проверяются legacy raised_shield_state/raise_shields/spell_shield,
 armor_battle/armor_snapshot, schema/restore и workers/core.
 Для состояний дополнительно status_models/status_snapshots/status_effects,

@@ -56,6 +56,8 @@ static func _prepare_v09(request: DamageRequest, view: Dictionary, hp: float, ma
 	var reduction := 2 if direct and recipient.guard_stance else 0
 	if direct and TroglodyteKit.owns(recipient): reduction += 2
 	var options := {"common_reduction": reduction}
+	# Сохраняем триггер Прикрытия от атаки; внешний маг и тики его не вызывают.
+	if request.source.kind == &"attack": options["cover_ids"] = BalanceV09CoverRules.candidates(context, recipient)
 	if typeof(armor_value.get("protection_v09", {})) != TYPE_DICTIONARY: return {"reason": &"balance/invalid_protection"}
 	var protection: Dictionary = armor_value.get("protection_v09", {}).duplicate(true)
 	var root_id := context._current_root_id if context._current_root_id > 0 else context._next_root_id
@@ -73,6 +75,7 @@ static func _prepare_v09(request: DamageRequest, view: Dictionary, hp: float, ma
 			raised_parameters = {"root_id": root_id, "group_id": request.attack_group_id, "positive_raw": positive, "spent": 0}
 	var plan := BalanceV09ArmorRuntime.plan(view, request.armor_components, hp, maximum, rng, options)
 	if plan.reason != &"": return plan
+	if not plan.calculation.covers.is_empty(): plan["protection_covers"] = plan.calculation.covers.duplicate(true)
 	if not protection.is_empty():
 		if not raised_parameters.is_empty():
 			raised_parameters.spent = plan.calculation.raised_absorbed
@@ -118,9 +121,13 @@ static func execute(request: DamageRequest, guard: SpatialRules.Guard, context: 
 		return out
 	# Бюджет применения и слои имеют отдельные фазы; Прикрытие включается
 	# между ними и не сможет потратить нижележащий щит при отказе оплаты.
-	for pair: Array in [["protection_raised", &"raised_hit"], ["protection_layers", &"shield_hit"]]:
+	for pair: Array in [["protection_raised", &"raised_hit"], ["protection_covers", &"cover_hit"], ["protection_layers", &"shield_hit"]]:
 		if not plan.has(pair[0]): continue
-		var written_protection := BalanceV09ProtectionWriter.write(unit, pair[1], plan[pair[0]], current[0], context, pinned_source.instigator_unit_id, binding_check)
+		var written_protection: Dictionary
+		if pair[1] == &"cover_hit":
+			written_protection = BalanceV09CoverRules.spend(context, unit, plan[pair[0]], current[0], binding_check)
+		else:
+			written_protection = BalanceV09ProtectionWriter.write(unit, pair[1], plan[pair[0]], current[0], context, pinned_source.instigator_unit_id, binding_check)
 		var protection_step: CommandStepResult = written_protection.result
 		current[0] = written_protection.guard
 		step.events.append_array(protection_step.events)

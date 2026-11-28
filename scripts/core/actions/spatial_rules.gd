@@ -281,6 +281,17 @@ static func capture_guard(context: ActionContext, units: Array[UnitState], cells
 	var state := context._state
 	var board := state._board
 	if board == null or board.get_script() != BattleBoard or board.board_version < 0: return null
+	# Прикрытие добавляет плательщиков к любому прямому hit. Фиксируем всех
+	# активных защитников заранее, включая временно неподходящих: callback
+	# щита не должен незаметно изменить следующего плательщика или его дальность.
+	if units.any(func(unit: UnitState) -> bool: return unit != null and unit.rules_version == 9):
+		units = units.duplicate()
+		stat_types = stat_types.duplicate(true)
+		for tank: UnitState in board.get_all_units():
+			if not tank.is_alive() or not BalanceV09CoverRules.active(tank): continue
+			if not units.has(tank): units.append(tank)
+			if not stat_types.has(tank.id): stat_types[tank.id] = []
+			if not stat_types[tank.id].has(StatTypes.StatType.ATTACK_RANGE): stat_types[tank.id].append(StatTypes.StatType.ATTACK_RANGE)
 	var guard := Guard.new()
 	guard.refs = {"context": context, "state": state, "board": board, "owners": state._owners.duplicate(), "inventories": state._inventories.duplicate(), "equipment": state._equipment.duplicate(), "attachments": [], "participants": {}}
 	guard.values = {"board_origin_version": board.board_version, "expected_board_version": board.board_version, "width": board.width, "height": board.height, "geometry": {}, "participants": {}}
@@ -381,6 +392,8 @@ static func capture_guard(context: ActionContext, units: Array[UnitState], cells
 		guard.refs["participants"][unit.id]["perk_definition"] = unit.combat_perks.definition if unit.combat_perks != null else null
 		guard.values["participants"][unit.id]["combat_perks"] = unit.combat_perks.to_dict() if unit.combat_perks != null else {}
 		if unit.combat_perks != null and guard.values["participants"][unit.id]["combat_perks"].is_empty(): return null
+		if unit.combat_perks != null and not unit.combat_perks.cover_v09.is_empty():
+			if not BalanceV09CoverRules.owns(unit) or unit.combat_perks.cover_v09.target_id == unit.id or unit.combat_perks.mode == CombatPerksState.Mode.COVER: return null
 		guard.values["participants"][unit.id]["control"] = unit.control.to_dict() if unit.control != null else {}
 		if unit.control != null and (unit.control.get_script() != ControlState or not ControlState.valid(unit.control.to_dict())): return null
 		if unit.rules_version == 9:

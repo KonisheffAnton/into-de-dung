@@ -768,6 +768,7 @@ static func _validate(data: Dictionary, captured_board: SimulationSnapshot = nul
 		unit_map[unit["id"]] = unit
 	for unit: Dictionary in units:
 		if unit.get("armor", {}).has("protection_v09") and not data.has("abilities"): return "ability/protection_capability"
+		if unit.get("combat_perks", {}).has("cover_v09") and not data.has("abilities"): return "ability/cover_capability"
 		if not data.has("deck"):
 			var status_sources: Array = [unit.get("bleeding",{}).get("source",{}),unit.get("elemental",{}).get("burning_source",{}),unit.get("elemental",{}).get("poison_source",{})]
 			for records: Array in [unit.get("bleeding", {}).get("contributions", []), unit.get("elemental", {}).get("burning_contributions", []), unit.get("elemental", {}).get("poison_contributions", []), unit.get("elemental", {}).get("poison_queue", [])]:

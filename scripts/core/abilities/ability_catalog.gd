@@ -92,6 +92,8 @@ static func for_command(command: Command, context: ActionContext) -> AbilityDefi
 	elif command is GuardCommand:
 		var mode := (command as GuardCommand)._mode
 		id = &"guard:opportunist" if mode == CombatPerksState.Mode.OPPORTUNIST else &"guard:cover" if mode == CombatPerksState.Mode.COVER else &"guard:counterattack" if mode == CombatPerksState.Mode.COUNTERATTACK else &"guard:default"
+		var actor := context.get_state().get_board().get_unit_by_id(command._actor_id)
+		if mode == CombatPerksState.Mode.COVER and actor != null and actor.rules_version == 9: id = &"unit.cover"
 	elif command is RaiseShieldsCommand: id = &"unit.raise_shields"
 	elif command is RestoreArmorCommand: id = &"restore_armor"
 	elif command is CannibalizeCommand: id = &"troglodyte.cannibalize"

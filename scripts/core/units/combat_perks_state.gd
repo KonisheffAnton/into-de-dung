@@ -14,6 +14,8 @@ var movement_stopped: bool = false
 var uses_bonus_actions: bool = false
 ## Пустое значение сохраняет прежние наборы классов; cooldown принадлежит конкретному бойцу.
 var warrior: Dictionary = {}
+## Непустой DTO выдаётся только владельцу случайной активки нового баланса.
+var cover_v09: Dictionary = {}
 
 func to_dict() -> Dictionary:
 	if get_script() != CombatPerksState or definition == null or definition.get_script() != CombatPerksDefinition: return {}
@@ -24,6 +26,7 @@ func to_dict() -> Dictionary:
 			"burning_bypass_hp_gate": definition.burning_bypass_hp_gate, "passive_opportunist": definition.passive_opportunist},
 		"mode": mode, "cover_target_id": cover_target_id, "reaction_left": reaction_left, "movement_stopped": movement_stopped}
 	if not warrior.is_empty(): value["warrior"] = warrior.duplicate(true)
+	if not cover_v09.is_empty(): value["cover_v09"] = cover_v09.duplicate(true)
 	return value if valid(value) else {}
 
 static func valid(value: Variant) -> bool:
@@ -34,6 +37,9 @@ static func valid(value: Variant) -> bool:
 	if value.has("warrior"):
 		shape["warrior"] = TYPE_DICTIONARY
 		if not WarriorKit.valid(value.warrior) or not value.get("uses_bonus_actions", false): return false
+	if value.has("cover_v09"):
+		shape["cover_v09"] = TYPE_DICTIONARY
+		if not BalanceV09Cover.valid(value.cover_v09): return false
 	if not ItemSimulationSnapshot._shape(value, shape): return false
 	if value.schema_version != 7: return false
 	if not ItemSimulationSnapshot._shape(value.definition, {"sneak_attack": TYPE_BOOL, "tank_reactions": TYPE_BOOL,
@@ -66,6 +72,7 @@ static func from_dict(value: Dictionary) -> CombatPerksState:
 	result.definition.passive_opportunist = perks.passive_opportunist
 	result.uses_bonus_actions = value.uses_bonus_actions
 	result.warrior = value.get("warrior", {}).duplicate(true)
+	result.cover_v09 = value.get("cover_v09", {}).duplicate(true)
 	result.mode = value.mode
 	result.cover_target_id = value.cover_target_id
 	result.reaction_left = value.reaction_left

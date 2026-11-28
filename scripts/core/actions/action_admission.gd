@@ -36,7 +36,7 @@ static func check(command: Command, context: ActionContext, max_commands: int, m
 				result.reason = &"move/internal_fall"
 			elif result.accepted is ArmorEndBattleCommand:
 				result.reason = &"armor/internal_expiry"
-			elif result.accepted is BalanceV09ProtectionExpiryCommand:
+			elif result.accepted is BalanceV09ProtectionExpiryCommand or result.accepted is BalanceV09CoverExpiryCommand:
 				result.reason = &"armor/internal_expiry"
 			elif result.accepted is BleedingApplyCommand or result.accepted is BleedingTickCommand or result.accepted is BleedingMovementCommand or result.accepted is ElementalTickCommand or result.accepted is StatusTurnUnitCommand or result.accepted is BalanceV09StatusTurnCommand:
 				result.reason = &"bleeding/internal_command"

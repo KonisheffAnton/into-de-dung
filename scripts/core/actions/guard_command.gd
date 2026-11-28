@@ -33,6 +33,8 @@ func validate(context: ActionContext) -> StringName:
 	if rules == null or rules.validate() != &"" or not rules.allows(_actor_id): return &"guard/not_admitted"
 	if actor.action_resources == null or actor.action_resources.validate(actor.id) != &"": return &"guard/invalid_runtime"
 	if _mode not in [-1, CombatPerksState.Mode.OPPORTUNIST, CombatPerksState.Mode.COVER, CombatPerksState.Mode.COUNTERATTACK]: return &"perks/invalid_mode"
+	if actor.rules_version == 9 and _mode == CombatPerksState.Mode.COVER:
+		return BalanceV09CoverRules.activation_reason(context, actor, board.get_unit_by_id(_cover_id))
 	if _mode == CombatPerksState.Mode.COVER:
 		if not MeleeThreat.has_tank(actor): return &"perks/not_owned"
 		if not MeleeThreat.cover_eligible(context, actor, board.get_unit_by_id(_cover_id)): return &"perks/invalid_cover_target"
@@ -49,6 +51,8 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var reason := validate(context)
 	if reason != &"": return CommandStepResult.faulted(reason)
 	var actor := context.get_state().get_board().get_unit_by_id(_actor_id)
+	if actor.rules_version == 9 and _mode == CombatPerksState.Mode.COVER:
+		return BalanceV09CoverRules.activate(context, actor, context.get_state().get_board().get_unit_by_id(_cover_id))
 	var before := actor.action_resources.get_main_left()
 	if not actor.action_resources.try_spend_main(1): return CommandStepResult.faulted(&"guard/invalid_runtime")
 	actor.guard_stance = true

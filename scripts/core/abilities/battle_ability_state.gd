@@ -110,6 +110,7 @@ static func valid(value: Variant) -> bool:
 		if deck and id.begins_with("mage."): return false
 		if fixed.has(id): continue
 		if id == "unit.raise_shields" and ids[id].to_dict() == RaiseShieldsCommand.definition().to_dict(): continue
+		if id == "unit.cover" and ids[id].to_dict() == BalanceV09CoverRules.definition().to_dict(): continue
 		if not deck and (AbilityDefinition.TEST_EFFECTS.has(StringName(id)) or AbilityDefinition.TEST_SUPPORT_EFFECTS.has(StringName(id))): continue
 		# Ссылки предметов сверяет envelope; ссылки атак — контекст с AttackRules.
 		if id.begins_with("attack:") and id.length() > 7: continue

@@ -9,7 +9,11 @@ static func prepare_push(binding: BalancePushRules.Binding, context: ActionConte
 	var to: Vector2i = from + Vector2i(binding.values["direction"])
 	var resolved := PushResolver.resolve_push_steps(binding.board, binding.target, from, binding.values["direction"], 1)
 	var simulation := {"views": {}, "hp": {}, "rng": context.get_rng()}
-	for id: int in binding.spatial_guard.values["participants"]:
+	# Guard также наблюдает защитников, которые не участвуют в столкновении.
+	var damage_ids: Array[int] = [binding.actor.id, binding.target.id]
+	if binding.blocker != null and not damage_ids.has(binding.blocker.id): damage_ids.append(binding.blocker.id)
+	for id: int in damage_ids:
+		if not binding.spatial_guard.values["participants"].has(id): return BalancePushRules._push_failure(&"armor/capability_required")
 		var participant: Dictionary = binding.spatial_guard.values["participants"][id]
 		if not participant.has("armor"): return BalancePushRules._push_failure(&"armor/capability_required")
 		simulation["views"][id] = participant["armor"].duplicate(true)

@@ -17,6 +17,8 @@ func validate(context: ActionContext) -> StringName:
 		if unit.bleeding != null and (unit.armor == null or not BleedingState.valid(unit.bleeding.to_dict())): return &"bleeding/invalid_state"
 		if unit.faction == _faction and unit.rules_version == 9 and unit.armor != null and not unit.armor.protection_v09.is_empty():
 			if not BalanceV09ProtectionExpiryCommand.clock_valid(context.get_state(), _faction): return &"balance/invalid_protection_clock"
+		if unit.faction == _faction and BalanceV09CoverRules.owns(unit):
+			if not BalanceV09ProtectionExpiryCommand.clock_valid(context.get_state(), _faction): return &"cover/invalid_clock"
 	return &""
 
 func execute(context: ActionContext) -> CommandStepResult:
@@ -27,6 +29,8 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var children: Array[Command] = []
 	# Все истекающие защиты команды сняты до ловушек, клеток и тиков.
 	for unit: UnitState in units:
+		if unit.faction == _faction and BalanceV09CoverRules.owns(unit):
+			children.append(BalanceV09CoverExpiryCommand.new(unit, context.get_state().abilities.serials[_faction] + 1))
 		if unit.faction == _faction and unit.rules_version == 9 and unit.armor != null and not unit.armor.protection_v09.is_empty():
 			children.append(BalanceV09ProtectionExpiryCommand.new(unit, context.get_state().abilities.serials[_faction] + 1))
 	if context.get_state().environment != null and not context.get_state().environment.hazards.is_empty(): children.append(HazardTurnCommand.new(_faction))

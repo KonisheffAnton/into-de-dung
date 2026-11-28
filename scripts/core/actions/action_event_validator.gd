@@ -5,6 +5,7 @@ const MAX_ID: int = 9223372036854775807
 
 # Статический валидатор не удерживает состояние очереди и проверяет только DTO события.
 static func valid_draft(draft: Dictionary, context: ActionContext = null) -> bool:
+	if draft.get("kind") in [&"cover_v09_changed", &"cover_v09_used"]: return BalanceV09CoverRules.valid_event(draft)
 	if draft.get("kind") == &"protection_v09_changed": return BalanceV09ProtectionWriter.valid_event(draft)
 	if draft.get("kind") == &"raise_shields_v09":
 		if not ItemSimulationSnapshot._shape(draft, {"kind": TYPE_STRING_NAME, "actor_unit_id": TYPE_INT, "target_unit_id": TYPE_INT, "main_before": TYPE_INT, "main_after": TYPE_INT, "serial": TYPE_INT}): return false

@@ -49,6 +49,9 @@ static func cleared(unit_data: Dictionary) -> Dictionary:
 		perks["cover_target_id"] = 0
 		perks["reaction_left"] = 0
 		perks["movement_stopped"] = false
+		if perks.has("cover_v09"):
+			perks.cover_v09.target_id = 0
+			perks.cover_v09.expires_turn = 0
 	return result if UnitState.validate_snapshot_dict(result) else {}
 
 ## Обновляем поля на месте, чтобы доска и экипировка продолжали видеть те же runtime-объекты.
@@ -99,3 +102,4 @@ static func apply(unit: UnitState) -> void:
 		unit.combat_perks.cover_target_id = 0
 		unit.combat_perks.reaction_left = 0
 		unit.combat_perks.movement_stopped = false
+		unit.combat_perks.cover_v09 = clean.combat_perks.get("cover_v09", {}).duplicate(true)

@@ -429,3 +429,14 @@ Unit9/environment5 отклоняются без миграции; формат 
 `entangled_turns:1` отклоняются. Unit10 допускает этот флаг только вместе с
 `rules_version:9`. Clone/restore и spatial guards сохраняют его независимо;
 снятие Пут удаляет поле. Числовой переход — [баланс v0.9](BALANCE_V09.md).
+
+CombatPerks7 допускает опциональный непустой `cover_v09` с точными полями
+`schema_version:1`, `target_id`, `expires_turn`, `ready_turn` (все int).
+Неактивное состояние имеет target/expiry0; ready0 либо>=3. Активное требует
+target>0, expiry>=2, ready=expiry+1. Сроки ограничены MAX_EXACT_HP, target —
+обычной границей UnitId. Unit10 разрешает его только rules9/shieldbearer,
+без legacy mode=COVER и без ссылки на самого себя. Полный envelope требует
+abilities clock; выбранная цель может уже погибнуть, геометрия проверяется
+при срабатывании. Отсутствие DTO означает отсутствие случайной активки.
+Копирование сохраняет выбор и cooldown независимо от guard_stance; возврат
+очищает target/expiry, сохраняя cooldown. Профиль сохранений этим не меняется.

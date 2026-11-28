@@ -220,7 +220,7 @@ func _execute_entry(entry: Dictionary, receipt: ActionReceipt, context: ActionCo
 		_fault(receipt, context, result.reason)
 		return
 	if not result.combat_perk_changes.is_empty():
-		if command.get_script() not in [AttackCommand, GuardCommand, BattleTurnRefill, PlayMageCardCommand, DeathEffectsCommand, RaiseCorpseCommand]:
+		if command.get_script() not in [AttackCommand, GuardCommand, BattleTurnRefill, PlayMageCardCommand, DeathEffectsCommand, RaiseCorpseCommand, BalanceV09CoverExpiryCommand]:
 			_fault(receipt, context, &"perks/invalid_delta")
 			return
 		if _perk_guard == null:
@@ -350,6 +350,10 @@ static func _reserved_event_capacity(command: Command, context: ActionContext) -
 		var environment := command as EnvironmentCommand
 		if environment._target != null and not environment._death: ids.append(environment._target.id)
 	var capacity := _event_capacity(command)
+	var direct_hit: bool = command is DamageCommand and command.request != null and command.request.source != null and command.request.source.kind in [&"attack", &"mage"]
+	if direct_hit or command is ElementalCastCommand or command is MageCastCommand or command is PlayMageCardCommand:
+		for tank: UnitState in context.get_state().get_board().get_all_units():
+			if BalanceV09CoverRules.active(tank): capacity += 1
 	if command is PlayMageCardCommand and context.get_state().deck != null:
 		if context.get_state().deck.card(command.card_instance_id).get("type_id") == "card.binding_thread": capacity = 32
 	for id: int in ids:
