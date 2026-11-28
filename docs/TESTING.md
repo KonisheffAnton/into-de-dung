@@ -6,7 +6,10 @@ balance_v09_hit_calculation balance_v09_armor_runtime balance_v09_attack
 balance_v09_hit_integration balance_v09_equilibrium balance_v09_control_state
 balance_v09_spatial balance_v09_poison balance_v09_statuses
 balance_v09_protection balance_v09_protection_runtime
-balance_v09_cover balance_v09_cover_runtime balance_v09_cover_geometry` одной строкой.
+balance_v09_cover balance_v09_cover_runtime balance_v09_cover_geometry
+balance_v09_reactions` одной строкой.
+Реакции дополнительно: core_reactions/counterattack/reaction_bonus,
+safe_retreat_integration, cover_runtime и проверки прогнозов.
 Прикрытие дополнительно: core_reactions/counterattack, spatial/statuses,
 snapshot/restore и проверки прогнозов; графический набор отдельно от headless.
 Защиты дополнительно проверяются legacy raised_shield_state/raise_shields/spell_shield,

@@ -23,6 +23,8 @@ static func copy_unit_unchecked(source: UnitState) -> UnitState:
 	# Прямое копирование сохраняет семантику benchmark без промежуточного DTO юнита.
 	var unit := UnitState.new()
 	unit.id = source.id
+	unit.rules_version = source.rules_version
+	unit.status_order.assign(source.status_order)
 	unit.faction = source.faction
 	unit.cell = source.cell
 	unit.height = source.height

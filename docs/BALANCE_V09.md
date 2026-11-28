@@ -61,9 +61,9 @@
 |---|---|---|
 | Прямые параметры, пять эталонов, XP/цены | BalanceV09Rules, HeroProgression, HeroDirectProgression | Модель готова; подключение к игре впереди |
 | Версия, профиль, миграция, сохранённые предложения | HeroHubState/Store, snapshot codecs | Маркер Unit9 готов; профиль/миграция впереди |
-| Урон, пробивание, крит, защиты | BalanceV09HitCalculation/ArmorRuntime/Attack, ArmorHitExecutor | Целые попадания/цепь, Raise Shields, Прикрытие и слои щита подключены в9; атакующие реакции впереди |
+| Урон, пробивание, крит, защиты | BalanceV09HitCalculation/ArmorRuntime/Attack, ArmorHitExecutor | Целые попадания/цепь, Raise Shields, Прикрытие, слои щита и атакующие реакции подключены в9 |
 | Восстановление, срыв, история Пут | BattleTurnRefill, Vitals, ControlState | Восстановление, половина резерва после срыва и история Пут подключены в режиме9 |
-| Движение/реакции/Пинок/отход | ActionResources, CombatPerks, команды | Прикрытие платит move2; остальные новые оплаты впереди |
+| Движение/реакции/Пинок/отход | ActionResources, CombatPerks, команды | Прикрытие и атакующие реакции платят move2; временное движение/Пинок/отход впереди |
 | Серии, толчки/стены/смерти | AttackCommand, PushChainRules/Command | Цепь/стены подключены в9; новые серии и итог боя впереди |
 | Очередь состояний, яд, независимые слои | ElementalState, BleedingState, CardEffects | Порядок тиков/яд и слои щита подключены в9; слои огня впереди |
 | Классовые пассивки/активки, 15 карт | Class kits, MageCardCatalog/Rules | Не реализовано |
@@ -284,3 +284,34 @@ counter242/schema593/restore2112/worker313/freshness69/core9428. Первый im
 выявил вывод bool, первый runtime — недобавленный допуск unit.cover в двух
 каталогах; исправлены до указанных результатов. Production factory/UI и
 атакующие реакции с новой оплатой впереди; Full/GPU/F5 не выполнены.
+
+
+### Атакующие реакции в режиме9
+
+MeleeThreat оценивает число оставшихся оплат как floor(move/2), не читая
+legacy bonus/charge. AttackCommand списывает move2 перед реакционным hit,
+main не меняется; событие reaction_v09_used хранит точные before/after.
+Общего лимита за раунд нет. Перехват проверяет выход из ортогонального
+соседства с допустимой ближней геометрией даже при дальности оружия больше1;
+останавливает добровольный маршрут до оплаты/записи клетки. Forced move и
+Safe Retreat его не вызывают. Собственная атака/движение не снимают пассивку.
+
+Реакционный raw — один физический A, без критического множителя, высоты,
+окружения, классовых/стихийных добавок, воздействия и legacy-политики раны.
+Прикрытие защищает такой hit и оплачивается из того же остатка движения.
+Существующий механизм counter сохраняет один ответ после полного drain серии
+и запрет цепочки атакующих реакций; новый классовый counter этим не выдаётся.
+Старые правила оплаты сохранены для режима0. Новая цена Safe Retreat впереди.
+CheckedBoardClone теперь переносит marker9 и независимый status_order;
+до исправления opt-in прогноз мог терять режим/порядок состояний.
+
+Import и reactions388/0 — PASS, независимое ревью revised-пакета APPROVE.
+Сравниваются snapshot forecast, реальный checked clone и live; покрыты
+move0/1/2/4, повторные перехваты, shared Cover budget, range3/соседство,
+forced/safe, counter без crit/impact, оба старых bleed policy + extra fire,
+цель без bleeding и nonempty status_order. Отчёт stage08-reviewed-validation.json
+в прежнем test_reports/demo-70e508441424494bbbb426d1f22914e4.
+До локального bleed fix stage08-regression-validation.json подтвердил
+legacy reactions424/counter242/bonus106/safe133/cover138/worker58/identity18/
+freshness69. Первый тестовый parse отказался из-за int вместо StringName;
+исправлен. Core/full/GPU/F5 не повторялись. Production catalog/UI впереди.

@@ -5,6 +5,9 @@ const MAX_ID: int = 9223372036854775807
 
 # Статический валидатор не удерживает состояние очереди и проверяет только DTO события.
 static func valid_draft(draft: Dictionary, context: ActionContext = null) -> bool:
+	if draft.get("kind") == &"reaction_v09_used":
+		if not ItemSimulationSnapshot._shape(draft, {"kind": TYPE_STRING_NAME, "actor_unit_id": TYPE_INT, "target_unit_id": TYPE_INT, "mode": TYPE_INT, "move_before": TYPE_FLOAT, "move_after": TYPE_FLOAT}): return false
+		return draft.actor_unit_id > 0 and draft.actor_unit_id < MAX_ID and draft.target_unit_id > 0 and draft.target_unit_id < MAX_ID and draft.actor_unit_id != draft.target_unit_id and draft.mode in [CombatPerksState.Mode.OPPORTUNIST, CombatPerksState.Mode.COUNTERATTACK] and is_finite(draft.move_before) and draft.move_before >= 2.0 and draft.move_before <= ArmorRuntime.MAX_EXACT_HP and draft.move_after == draft.move_before - 2.0
 	if draft.get("kind") in [&"cover_v09_changed", &"cover_v09_used"]: return BalanceV09CoverRules.valid_event(draft)
 	if draft.get("kind") == &"protection_v09_changed": return BalanceV09ProtectionWriter.valid_event(draft)
 	if draft.get("kind") == &"raise_shields_v09":
@@ -89,8 +92,9 @@ static func valid_draft(draft: Dictionary, context: ActionContext = null) -> boo
 		if typeof(draft["modifiers"]) != TYPE_DICTIONARY: return false
 		if draft.modifiers.has("rules_version"):
 			var values: Dictionary = draft.modifiers
-			if draft.get("kind") != &"attacked" or not ItemSimulationSnapshot._shape(values, {"rules_version": TYPE_INT, "critical": TYPE_BOOL, "height_bonus": TYPE_INT, "surround_bonus": TYPE_INT, "class_bonus": TYPE_INT}): return false
+			if draft.get("kind") not in [&"attacked", &"opportunity_attacked", &"counterattacked"] or not ItemSimulationSnapshot._shape(values, {"rules_version": TYPE_INT, "critical": TYPE_BOOL, "height_bonus": TYPE_INT, "surround_bonus": TYPE_INT, "class_bonus": TYPE_INT}): return false
 			if values.rules_version != 9 or values.height_bonus < 0 or values.height_bonus > ArmorRuntime.MAX_EXACT_HP or values.surround_bonus < 0 or values.surround_bonus > 3 or values.class_bonus not in [0, 2, 4]: return false
+			if draft.kind != &"attacked" and (values.critical or values.height_bonus != 0 or values.surround_bonus != 0 or values.class_bonus != 0): return false
 			var clean := draft.duplicate(true)
 			clean.erase("modifiers")
 			if not valid_draft(clean, context): return false

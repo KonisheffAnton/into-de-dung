@@ -16,9 +16,12 @@ static func has_passive_opportunist(unit: UnitState) -> bool:
 static func has_reactions(unit: UnitState) -> bool:
 	return has_tank(unit) or has_counterattack(unit) or has_passive_opportunist(unit)
 
-## Старые снимки сохраняют прежнюю оплату; новые бои читают только дополнительное действие.
+## V9 оплачивает каждую реакцию движением; старые снимки сохраняют прежний ресурс.
 static func reaction_points(unit: UnitState) -> int:
 	if not has_reactions(unit): return 0
+	if unit.rules_version == 9:
+		if not is_finite(unit.move_points_left) or unit.move_points_left < 2.0 or unit.move_points_left > ArmorRuntime.MAX_EXACT_HP: return 0
+		return int(floorf(unit.move_points_left / 2.0))
 	if not unit.combat_perks.uses_bonus_actions: return unit.combat_perks.reaction_left
 	var resources := unit.action_resources
 	if resources == null or resources.get_script() != ActionResources or resources.validate(unit.id) != &"": return 0
@@ -100,6 +103,8 @@ static func departure_from(context: ActionContext, mover: UnitState, origin: Vec
 		var rules := context.get_attack_rules()
 		if rules == null or not rules.allows(unit.id, mover.id): continue
 		var reach := ActionHpExecutor._stat_value(unit, StatTypes.StatType.ATTACK_RANGE)
+		# Перехват V9 следит за выходом из соседства, даже при дальнобойном оружии.
+		if unit.rules_version == 9: reach = minf(reach, 1.0)
 		if AttackReachCheck.inspect_spatial_cells(board, unit.cell, unit.faction, origin, reach, mover, origin) != &"": continue
 		if AttackReachCheck.inspect_spatial_cells(board, unit.cell, unit.faction, endpoint, reach, mover, origin) == &"": continue
 		if result == null or unit.id < result.id: result = unit

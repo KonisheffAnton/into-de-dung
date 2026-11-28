@@ -377,6 +377,8 @@ opt-in пакете каталог использует `duplicate_deep(DEEP_DUP
 probe делегирует этому же builder. Capture DTO сохраняется для snapshot_before
 и fallback; успешный допуск не переиспользуется, кеша между запросами нет.
 Сборка клона оплачивается главным потоком; это отдельная граница замера.
+Для режима9 ручной copier сохраняет rules_version и копирует status_order
+без общей ссылки. Они не заменяются legacy defaults в opt-in пути.
 
 `ActionForecastWorker.start` синхронно переносит Prepared в собственный пакет,
 помечая исходный consumed и забирая ссылки. Повторный start/run отвергается до

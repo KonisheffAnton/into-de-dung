@@ -144,6 +144,7 @@ func execute(context: ActionContext) -> CommandStepResult:
 	return result
 
 static func _reaction_payment_phase(guard: SpatialRules.Guard, unit: UnitState) -> SpatialRules.Guard:
+	if unit.rules_version == 9: return guard.debit(unit.id, 0, 2.0)
 	if unit.combat_perks.uses_bonus_actions: return guard.debit(unit.id, 0, 0.0, 1)
 	var value := unit.combat_perks.to_dict()
 	value["reaction_left"] = 0
@@ -151,12 +152,16 @@ static func _reaction_payment_phase(guard: SpatialRules.Guard, unit: UnitState) 
 
 static func _spend_reaction(unit: UnitState) -> void:
 	# Полная подготовка уже проверила оба плательщика; до hit нет callbacks.
-	if unit.combat_perks.uses_bonus_actions:
+	if unit.rules_version == 9:
+		unit.spend_move_points(2.0)
+	elif unit.combat_perks.uses_bonus_actions:
 		unit.action_resources.try_spend_bonus(1)
 	else:
 		unit.combat_perks.reaction_left = 0
 
 static func _reaction_event(actor: UnitState, target_id: int, mode: int) -> Dictionary:
+	if actor.rules_version == 9:
+		return {"kind": &"reaction_v09_used", "actor_unit_id": actor.id, "target_unit_id": target_id, "mode": mode, "move_before": actor.move_points_left, "move_after": actor.move_points_left - 2.0}
 	var event := {"kind": &"reaction_used", "actor_unit_id": actor.id, "target_unit_id": target_id, "mode": mode}
 	if actor.combat_perks.uses_bonus_actions:
 		var before := actor.action_resources.get_bonus_left()
@@ -202,6 +207,8 @@ func _prepare(context: ActionContext) -> Dictionary:
 		result["reason"] = &"attack/missing_actor"; return result
 	if actor.id != _actor_unit_id:
 		result["reason"] = &"attack/invalid_runtime"; return result
+	# Реакция V9 наносит только A: legacy-политика раны из определения не наследуется.
+	var bleeding_policy: StringName = &"" if actor.rules_version == 9 and _reaction else definition.bleeding_policy
 	if not actor.is_alive():
 		result["reason"] = &"attack/dead_actor"; return result
 	var warrior_reason := WarriorKit.admission(context, actor, _attack_definition_id)
@@ -219,7 +226,7 @@ func _prepare(context: ActionContext) -> Dictionary:
 	if actor.rules_version == 9 or target.rules_version == 9:
 		if actor.rules_version != target.rules_version: return {"reason": &"balance/mixed_rules"}
 		if not armor_profile: return {"reason": &"balance/armor_required"}
-		if _reaction or kick: return {"reason": &"balance/action_pending"}
+		if kick: return {"reason": &"balance/action_pending"}
 	if not spatial and (actor.control != null or target.control != null):
 		result["reason"] = &"control/spatial_required"; return result
 	if target.control != null and (target.control.get_script() != ControlState or not ControlState.valid(target.control.to_dict())):
@@ -230,7 +237,7 @@ func _prepare(context: ActionContext) -> Dictionary:
 		result["reason"] = &"control/capability_required"; return result
 	if armor_profile and (actor.armor == null or target.armor == null):
 		result["reason"] = &"armor/capability_required"; return result
-	if definition.bleeding_policy != &"" and (target.bleeding == null or not BleedingState.valid(target.bleeding.to_dict())):
+	if bleeding_policy != &"" and (target.bleeding == null or not BleedingState.valid(target.bleeding.to_dict())):
 		result["reason"] = &"bleeding/capability_required"; return result
 	if not armor_profile and (actor.armor != null or target.armor != null):
 		result["reason"] = &"armor/legacy_unsupported"; return result
@@ -278,6 +285,7 @@ func _prepare(context: ActionContext) -> Dictionary:
 		result["reason"] = &"attack/invalid_stat"; return result
 	var reach := actor_copy.get_value(StatTypes.StatType.ATTACK_RANGE)
 	if WarriorKit.is_skill(_attack_definition_id): reach = 1.0
+	if actor.rules_version == 9 and _reaction and not _counter: reach = minf(reach, 1.0)
 	var reach_reason := AttackReachCheck.inspect_spatial(board, actor, target, reach) if spatial else AttackReachCheck.inspect(board, actor, target, reach)
 	if reach_reason != &"":
 		result["reason"] = reach_reason; return result
@@ -294,6 +302,7 @@ func _prepare(context: ActionContext) -> Dictionary:
 	if definition.sneak_attack_enabled and MeleeThreat.has_sneak(actor): threats = MeleeThreat.participants(context, target)
 	var sneak_percent := 50 if threats.size() >= 2 and threats.has(actor.id) else 0
 	var critical: bool = (definition.critical_on_control and ControlRules.critical_target(target)) or ElementalRules.is_frozen(target)
+	if actor.rules_version == 9 and _reaction: critical = false
 	var critical_multiplier: int = 2 if critical else 1
 	if definition.backstab_bonus_percent > 0 or definition.critical_on_control or definition.sneak_attack_enabled or ElementalRules.is_frozen(target):
 		result["modifiers"] = {"backstab_percent": backstab_percent, "critical": critical}
@@ -333,6 +342,11 @@ func _prepare(context: ActionContext) -> Dictionary:
 			if damage_type == "fire" and strength + weapon > 0.0 and ElementalRules.burning(target): class_bonus += 2
 			raw = BalanceV09Attack.components(strength + weapon, 0, critical, damage_type, signed_height_steps, surrounding_allies.size() + class_bonus, extras)
 			result["modifiers"] = {"rules_version": 9, "critical": critical, "height_bonus": maxi(0, signed_height_steps), "surround_bonus": surrounding_allies.size(), "class_bonus": class_bonus}
+			if _reaction:
+				# Реакционный перехват — один физический A, без отдельного усиленного
+				# применения, позиционных добавок и воздействия. Main остаётся нетронутым.
+				raw = BalanceV09Attack.components(strength + weapon, 0, false, "physical", 0, 0, [])
+				result["modifiers"] = {"rules_version": 9, "critical": false, "height_bonus": 0, "surround_bonus": 0, "class_bonus": 0}
 		elif actor.armor != null and actor.armor.fractional:
 			var attribute_values := CharacterAttack.values(actor_copy)
 			if attribute_values.is_empty(): result["reason"] = &"attack/invalid_stat"; return result
@@ -350,7 +364,7 @@ func _prepare(context: ActionContext) -> Dictionary:
 		var touches: int = int(binding.values.get("admission_board_touches", 0)) + (1 if plan["hp_after"] == 0 else 0)
 		if board.board_version < 0 or board.board_version > MAX_ID - touches:
 			result["reason"] = &"push/board_version_exhausted"; return result
-		result.merge({"actor": actor, "target": target, "resources": resources, "request": request, "p07_binding": binding, "bleeding_policy": definition.bleeding_policy, "entangle_on_physical_hp": definition.entangle_on_physical_hp, "stun_on_physical_hp": definition.stun_on_physical_hp, "cover": cover})
+		result.merge({"actor": actor, "target": target, "resources": resources, "request": request, "p07_binding": binding, "bleeding_policy": bleeding_policy, "entangle_on_physical_hp": definition.entangle_on_physical_hp, "stun_on_physical_hp": definition.stun_on_physical_hp, "cover": cover})
 		return result
 	var calculation := AttackDamageCalculation.calculate(strength, weapon, armor, spatial, signed_height_steps, target.guard_stance, backstab_percent, critical_multiplier)
 	if calculation.reason != &"":
