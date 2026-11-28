@@ -80,6 +80,12 @@ ClassV09Equipment владеет canonical intrinsic ID/определениям
 и ArmorRuntime guard проверяют класс/размещение/определения. Публичное снятие
 запрещено, teardown разрешён. Shield-first расход относится только к rules9;
 Bash берёт базу из максимума надетого щита через тот же AttackCommand.
+MageCardCatalog/Definition сохраняют V1 и добавляют явный каталог9 из15 карт.
+BattleDeckState задаёт режим внешнего мага; CardEffectState schema4 хранит
+независимые слои огня, а MageDeckRules проверяет общую версию участников.
+PlayMageCardCommand выбирает цену/эффект по версии колоды; прогноз исполняет
+тот же путь. MageSummonEffect создаёт classless Unit9 до проекции полного
+графа. HostCardEffect даёт Лёгкий шаг выбранному живому союзнику в9.
 
 Характеристики [V1](CHARACTER_ATTRIBUTES_V1.md) включены в H1 и поход через
 `HeroHubBattleFactory`; контракт описывает формулы и границы legacy-сценариев.

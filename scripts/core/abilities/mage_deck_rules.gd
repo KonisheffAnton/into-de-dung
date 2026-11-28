@@ -25,6 +25,7 @@ static func live_valid(state: ItemSimulationState) -> bool:
 		var reference := unit.to_reference_dict()
 		if reference.is_empty(): return false
 		reference["creature_kind"] = String(unit.creature_kind)
+		reference["rules_version"] = unit.rules_version
 		units.append(reference)
 	return _references(state.deck,state.card_effects,state.abilities.to_dict(),units,state.get_summons())
 
@@ -51,6 +52,11 @@ static func default_attack_id(unit_id: int, ability: Dictionary) -> String:
 	return "demo_strike"
 
 static func _references(deck: BattleDeckState, effects: BattleCardEffectState, ability: Dictionary, units: Array, summons: Array) -> bool:
+	# Версия колоды задаёт правила внешнего мага даже у карты без живой цели.
+	var v09: bool = deck.catalog_version == 9
+	if effects.rules_version != (9 if v09 else 0): return false
+	for unit: Dictionary in units:
+		if unit.get("rules_version", 0) != (9 if v09 else 0): return false
 	# Прямая core-команда может закончить бой ещё до подтверждения руки.
 	# Терминальный снимок сохраняет исходную колоду без добора и mulligan.
 	if not deck.mulligan_done and ability.stage not in ["setup", "terminal"]: return false
@@ -81,7 +87,7 @@ static func _references(deck: BattleDeckState, effects: BattleCardEffectState, a
 		if not by_id.has(effect.unit_id): return false
 		var unit: Dictionary = by_id[effect.unit_id]
 		var card := deck.card(effect.source_card_id)
-		var corpse_buff: bool = unit.id == effects.host_unit_id and not unit.vitals.is_alive
+		var corpse_buff: bool = not v09 and unit.id == effects.host_unit_id and not unit.vitals.is_alive
 		if unit.faction != Faction.Type.PLAYER or (not unit.vitals.is_alive and not corpse_buff) or pending.has(unit.id): return false
 		if card.get("type_id") != "card.fire_imbue" or not deck.spent_ids.has(effect.source_card_id): return false
 		if effect.applied_team_serial > ability.serials[unit.faction]: return false
@@ -97,11 +103,15 @@ static func references_valid(context: ActionContext) -> bool:
 	return true
 
 static func ordinary_bonus(state: ItemSimulationState, unit_id: int, attack_id: StringName) -> bool:
-	if state.card_effects == null: return false
+	return ordinary_bonus_amount(state, unit_id, attack_id) > 0
+
+static func ordinary_bonus_amount(state: ItemSimulationState, unit_id: int, attack_id: StringName) -> int:
+	if state.card_effects == null: return 0
 	var ordinary := false
 	for binding: Dictionary in state.card_effects.ordinary_attacks:
 		if binding.unit_id == unit_id and binding.attack_id == String(attack_id): ordinary = true
-	if not ordinary: return false
+	if not ordinary: return 0
+	var result: int = 0
 	for effect: Dictionary in state.card_effects.fire_imbues:
-		if effect.unit_id == unit_id: return true
-	return false
+		if effect.unit_id == unit_id: result += 2
+	return result

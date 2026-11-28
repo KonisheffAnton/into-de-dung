@@ -9,9 +9,12 @@ static func host_dead(state: ItemSimulationState) -> bool:
 static func prepare(context: ActionContext, target_id: int, effect: StringName, source: DamageSource, paid: Dictionary, effects_after: Dictionary) -> Dictionary:
 	var state := context.get_state()
 	var board := state.get_board()
-	var host := board.get_unit_by_id(state.card_effects.host_unit_id)
+	var v09: bool = state.deck != null and state.deck.catalog_version == 9
+	var selected_step: bool = v09 and effect == &"light_step"
+	var host := board.get_unit_by_id(target_id if selected_step else state.card_effects.host_unit_id)
 	if host == null or host.faction != Faction.Type.PLAYER: return {"reason": &"host_card/no_host"}
-	var anchor := HostBinding.anchor(state)
+	if selected_step and (not host.is_alive() or state.is_summon_pending(host.id) or board.occupant_at(host.cell) != host): return {"reason": &"mage/invalid_target"}
+	var anchor: Dictionary = {"kind":"living", "cell":host.cell, "height":board.get_height_steps(host.cell)} if selected_step else HostBinding.anchor(state)
 	if anchor.is_empty(): return {"reason":&"host_card/no_host"}
 	var target := board.get_unit_by_id(target_id)
 	var participants: Array[UnitState] = [host]
@@ -44,6 +47,9 @@ static func prepare(context: ActionContext, target_id: int, effect: StringName, 
 		var extras: Array[Dictionary] = [{"type":"fire","policy":"standard","source":"card.binding_thread","numerator":4,"denominator":1,"factor_num":1,"factor_den":1}]
 		var raw := ArmorAttack.components(0.0, 0.0, 0, enemy.guard_stance, extras, 0, 2 if ElementalRules.is_frozen(enemy) else 1)
 		raw.remove_at(0)
+		if v09:
+			# Это заклинание внешнего мага: крит отсутствует, стойку считает hit pipeline.
+			raw = [{"type":"fire","policy":"standard","source":"card.binding_thread","numerator":3,"denominator":1}]
 		var request := ArmorAttack.request(id, raw, source)
 		request.attack_group_id = context.damage_attack_group()
 		var hit := ArmorHitExecutor.prepare(request, guard.values.participants[id].armor, enemy.vitals.get_hp(), ActionHpExecutor._stat_value(enemy, StatTypes.StatType.HP_MAX), context.get_rng(), ElementalRules.is_frozen(enemy), context)

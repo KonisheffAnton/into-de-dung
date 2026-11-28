@@ -325,7 +325,7 @@ func _mage_card_capability_valid() -> bool:
 
 func _mage_card_reason_in_open_window(id: int) -> StringName:
 	if not state.deck.hand_ids.has(id): return &"mage_card/not_in_hand"
-	var definition := MageCardCatalog.get_card(String(state.deck.card(id).get("type_id", "")))
+	var definition := MageCardCatalog.get_card(String(state.deck.card(id).get("type_id", "")), state.deck.catalog_version)
 	if definition == null: return &"mage_card/unknown_type"
 	return &"mage_card/insufficient_mana" if state.abilities.mana < definition.mana_cost else &""
 

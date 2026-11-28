@@ -1,5 +1,14 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: 15 карт внешнего мага — 2026-11-29
+
+[Контракт](BALANCE_V09.md): versioned каталог9, independent imbue, выбранный
+LightStep, новые helpers, строгий режим графа и optional control admission.
+Import/catalog75/cards542/edges290/optional372 PASS; 17-file review APPROVE.
+Legacy models36/cards314/host114/return421/temp305/core9428 PASS; после
+локальных admission fixes затронутые пути повторены. stage20-*-validation.json.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-7.md).
+
 ## Баланс v0.9: неотъемлемые предметы и Удар щитом — 2026-11-29
 
 [Контракт](BALANCE_V09.md): class gear, append-only slots, locks/codec,

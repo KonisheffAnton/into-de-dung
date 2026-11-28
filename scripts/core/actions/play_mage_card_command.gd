@@ -32,7 +32,7 @@ func _prepare(context: ActionContext) -> Dictionary:
 	if ability == null or ability.ruleset_id != "u14-deck-v1" or not ability.mage_allowed or ability.team != Faction.Type.PLAYER or ability.stage != "active": return {"reason": &"mage_card/window_closed"}
 	if card_instance_id <= 0 or card_instance_id >= ActionContext.MAX_ID or not state.deck.hand_ids.has(card_instance_id): return {"reason": &"mage_card/not_in_hand"}
 	var card_value := state.deck.card(card_instance_id)
-	var definition := MageCardCatalog.get_card(String(card_value.get("type_id", "")))
+	var definition := MageCardCatalog.get_card(String(card_value.get("type_id", "")), state.deck.catalog_version)
 	if definition == null or definition.validate() != &"": return {"reason": &"mage_card/unknown_type"}
 	if ability.mana < definition.mana_cost: return {"reason": &"mage_card/insufficient_mana"}
 	var teams: Array[bool] = [false, false]
@@ -53,6 +53,7 @@ func _prepare(context: ActionContext) -> Dictionary:
 	var plan := MageEffectExecutor.prepare(context, target_id, target_cell, StringName(definition.effect), amount, hits, source, paid, StringName(definition.id), card_instance_id, deck_after, effects_after)
 	if plan.get("reason", &"") != &"": return plan
 	if not plan.get("effects_after", {}).is_empty(): effects_after = plan.effects_after
+	if BattleCardEffectState.from_dict(effects_after) == null: return {"reason": &"mage_card/invalid_effects"}
 	var capacity: int = 32 if definition.effect == "binding_thread" else 8
 	if context._next_event_seq > ActionContext.MAX_ID - capacity: return {"reason": &"sequence_exhausted"}
 	plan["card_type_id"] = definition.id
@@ -79,6 +80,7 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var played := {"kind": &"mage_card_played", "type_id": String(plan.card_type_id), "card_instance_id": card_instance_id,
 		"actor_unit_id": 0, "target_unit_id": target_id, "target_cell": target_cell, "source": source.to_dict(),
 		"mana_before": mana_before, "mana_after": ability.mana}
+	if deck.catalog_version == 9: played["catalog_version"] = 9
 	var result := CommandStepResult.applied([played, MageDeckChangeCommand.changed(deck_before, plan.deck_after, "play")], [], [], null, true)
 	if not guard.check(context) or [card_instance_id, target_id, target_cell, revision] != seal:
 		result.status = &"FAULTED"; result.reason = &"mage_card/checkpoint"; return result
@@ -88,10 +90,13 @@ func execute(context: ActionContext) -> CommandStepResult:
 	return result
 
 static func valid_draft(draft: Dictionary) -> bool:
-	if not ItemSimulationSnapshot._shape(draft, {"kind": TYPE_STRING_NAME, "type_id": TYPE_STRING, "card_instance_id": TYPE_INT,
+	var fields := {"kind": TYPE_STRING_NAME, "type_id": TYPE_STRING, "card_instance_id": TYPE_INT,
 		"actor_unit_id": TYPE_INT, "target_unit_id": TYPE_INT, "target_cell": TYPE_VECTOR2I, "source": TYPE_DICTIONARY,
-		"mana_before": TYPE_INT, "mana_after": TYPE_INT}): return false
-	var definition := MageCardCatalog.get_card(draft.type_id)
+		"mana_before": TYPE_INT, "mana_after": TYPE_INT}
+	if draft.has("catalog_version"): fields["catalog_version"] = TYPE_INT
+	if not ItemSimulationSnapshot._shape(draft, fields): return false
+	if draft.has("catalog_version") and draft.catalog_version != 9: return false
+	var definition := MageCardCatalog.get_card(draft.type_id, draft.get("catalog_version", 1))
 	if draft.kind != &"mage_card_played" or definition == null or draft.actor_unit_id != 0 or draft.card_instance_id <= 0 or draft.card_instance_id >= ActionContext.MAX_ID: return false
 	if draft.target_unit_id < 0 or draft.target_unit_id >= ActionContext.MAX_ID: return false
 	if definition.target_policy in ["valid_cell", "corpse_cell"]:

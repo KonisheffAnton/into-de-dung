@@ -395,8 +395,9 @@ func _prepare(context: ActionContext, series_probe: bool = false) -> Dictionary:
 		var extras: Array[Dictionary] = definition.damage_components.duplicate(true)
 		if state.deck != null:
 			if not MageDeckRules.references_valid(context): return {"reason": &"deck/invalid_state"}
-			if not _reaction and MageDeckRules.ordinary_bonus(state,actor.id,_attack_definition_id):
-				extras.append({"type":"fire","policy":"standard","numerator":2,"denominator":1,"source":"card:fire_imbue","factor_num":1,"factor_den":1})
+			var imbue_bonus: int = MageDeckRules.ordinary_bonus_amount(state, actor.id, _attack_definition_id) if not _reaction else 0
+			if imbue_bonus > 0:
+				extras.append({"type":"fire","policy":"standard","numerator":imbue_bonus,"denominator":1,"source":"card:fire_imbue","factor_num":1,"factor_den":1})
 		if state.artifacts != null:
 			if not BattleArtifactRules.references_valid(context): return {"reason": &"artifact/invalid_state"}
 			if not _reaction and state.artifacts.ordinary(actor.id, _attack_definition_id):

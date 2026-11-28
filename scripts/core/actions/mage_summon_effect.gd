@@ -47,8 +47,23 @@ static func _prepare(context: ActionContext, owner_id: int, cell: Vector2i, spel
 		return {"reason": &"summon/id_exhausted"}
 	var admission := SummonAdmission.extend(context.get_move_rules(), context.get_attack_rules(), id, owner_id, false) if owned else SummonAdmission.extend_team(context.get_move_rules(), context.get_attack_rules(), id, board, false)
 	if admission.is_empty(): return {"reason": &"summon/invalid_admission"}
-	var helper := UseSummoningItemCommand.make_helper(id, owner.faction, cell, owner.debug_name if owned else "Верховный маг")
+	var v09: bool = not owned and state.deck != null and state.deck.catalog_version == 9
+	var definition: SummonDefinition = null
+	if v09:
+		definition = SummonDefinition.new()
+		definition.hp_max = 5.0 if corpse_id > 0 else 6.0
+		definition.strength = 2.0 if corpse_id > 0 else 3.0
+		definition.weapon_damage = 0.0
+		definition.impact_power = 1.0
+		definition.balance_max = 3.0
+		definition.move_range = 3.0
+		definition.bonus_actions_max = 0.0
+	var helper := UseSummoningItemCommand.make_helper(id, owner.faction, cell, owner.debug_name if owned else "Верховный маг", definition)
 	if helper == null: return {"reason": &"environment/invalid_helper_name"}
+	if v09:
+		helper.rules_version = 9
+		helper.stats.set_base_value(StatTypes.StatType.RECOVERY, 2.0)
+		helper.control = ControlState.new()
 	if corpse_id > 0: helper.creature_kind = &"undead"
 	helper.armor = ArmorState.new(); helper.armor.in_battle = true
 	# Опора передаёт только формат боя, а не характеристики или силу внешнего мага.

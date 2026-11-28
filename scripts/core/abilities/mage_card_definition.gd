@@ -26,6 +26,23 @@ const MECHANICS: Dictionary = {
 	"card.light_step": ["light_step", {"movement": 2}, "host_unit", 1],
 	"card.binding_thread": ["binding_thread", {"damage": 4}, "host_link_ally", 2],
 }
+const MECHANICS_V09: Dictionary = {
+	"card.fire": ["mage.fire", {"damage": 4}, "enemy_unit", 2],
+	"card.heal": ["mage.test_heal", {"amount": 5}, "wounded_ally", 2],
+	"card.shield": ["mage.shield", {"amount": 5, "hits": 0}, "ally_unit", 2],
+	"card.summon": ["mage.test_summon", {}, "valid_cell", 4],
+	"card.raise": ["mage.test_raise", {}, "corpse_cell", 3],
+	"card.burning": ["burning", {}, "living_unit", 1],
+	"card.wet": ["wet", {}, "living_unit", 1],
+	"card.freeze": ["freeze", {}, "living_unit", 3],
+	"card.stun": ["stun", {}, "living_unit", 5],
+	"card.roots": ["entangle", {}, "living_unit", 4],
+	"card.bleeding": ["bleeding", {}, "living_unit", 3],
+	"card.fire_imbue": ["fire_imbue", {"bonus": 2, "duration": 2}, "ally_unit", 3],
+	"card.poison": ["poison", {"damage": 3}, "enemy_unit", 2],
+	"card.light_step": ["light_step", {"movement": 2}, "ally_unit", 1],
+	"card.binding_thread": ["binding_thread", {"damage": 3}, "host_link_ally", 2],
+}
 
 @export var id: String = ""
 @export var version: int = 1
@@ -43,8 +60,10 @@ func source_id() -> int:
 
 func validate() -> StringName:
 	if get_script() != MageCardDefinition or not MECHANICS.has(id): return &"mage_card/unknown_id"
-	var expected: Array = MECHANICS[id]
-	if version != 1 or cooldown_turns != 0: return &"mage_card/invalid_version_or_cooldown"
+	if version not in [1, 9] or cooldown_turns != 0: return &"mage_card/invalid_version_or_cooldown"
+	var mechanics: Dictionary = MECHANICS if version == 1 else MECHANICS_V09
+	if not mechanics.has(id): return &"mage_card/unknown_id"
+	var expected: Array = mechanics[id]
 	if effect != expected[0] or mana_cost != expected[3] or target_policy != expected[2]: return &"mage_card/invalid_mechanics"
 	if parameters != expected[1]: return &"mage_card/invalid_parameters"
 	for key: Variant in parameters:

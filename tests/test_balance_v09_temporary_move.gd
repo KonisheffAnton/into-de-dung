@@ -27,6 +27,13 @@ func _fixture_v09() -> BattleCoreReactionsSession:
 		unit.armor.perks.clear()
 		unit.armor.shield.clear()
 		unit.armor.raised_shield.clear()
+	# Полный каталог9 теперь задаёт режим карт; прежний смешанный стенд не нужен.
+	var cards: Array = []
+	for card: MageCardDefinition in MageCardCatalog.all(9):
+		cards.append({"id": cards.size() + 1, "type_id": card.id, "origin": "base" if cards.size() < 10 else "found"})
+	session.state.deck = BattleDeckState.create(cards, 88, 9)
+	session.state.deck.mulligan_done = true
+	session.state.card_effects.rules_version = 9
 	check(not snapshot(session).is_empty(), "v09 deck fixture captures")
 	return session
 

@@ -33,12 +33,12 @@ func apply_values(value: Dictionary) -> bool:
 	return true
 
 func valid() -> bool:
-	if catalog_id != MageCardCatalog.CATALOG_ID or catalog_version != MageCardCatalog.VERSION or draw_rng == null or draw_rng.get_script() != CombatRng: return false
+	if not MageCardCatalog.valid_catalog(catalog_id, catalog_version) or draw_rng == null or draw_rng.get_script() != CombatRng: return false
 	if cards.size() >= MAX_ID or replaced_serial < 0 or replaced_serial >= MAX_ID: return false
 	var by_id: Dictionary = {}; var previous: int = 0
 	for item: Dictionary in cards:
 		if not ItemSimulationSnapshot._shape(item,{"id":TYPE_INT,"type_id":TYPE_STRING,"origin":TYPE_STRING}): return false
-		if item.id <= previous or item.id >= MAX_ID or MageCardCatalog.get_card(item.type_id) == null or item.origin not in ["base","found"]: return false
+		if item.id <= previous or item.id >= MAX_ID or MageCardCatalog.get_card(item.type_id, catalog_version) == null or item.origin not in ["base","found"]: return false
 		by_id[item.id]=item; previous=item.id
 	var seen: Dictionary = {}
 	for zone: Array in [draw_ids,hand_ids,spent_ids]:
@@ -77,8 +77,10 @@ static func from_dict(value: Variant) -> BattleDeckState:
 	result.mulligan_done=value.mulligan_done; result.replaced_serial=value.replaced_serial
 	return result if result.valid() else null
 
-static func create(card_values: Array, seed: int) -> BattleDeckState:
+static func create(card_values: Array, seed: int, version: int = 1) -> BattleDeckState:
 	var result := BattleDeckState.new(); result.draw_rng=CombatRng.new(seed)
+	result.catalog_id = MageCardCatalog.catalog_id_for_version(version)
+	result.catalog_version = version
 	for value: Variant in card_values:
 		if typeof(value) != TYPE_DICTIONARY or not ItemSimulationSnapshot._shape(value,{"id":TYPE_INT,"type_id":TYPE_STRING,"origin":TYPE_STRING}): return null
 		result.cards.append(value.duplicate(true))
