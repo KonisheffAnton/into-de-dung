@@ -26,7 +26,8 @@ func _prepare(context: ActionContext) -> Dictionary:
 	if actor == null or target == null or not actor.is_alive() or not target.is_alive(): return {"reason": &"class/dead_target"}
 	var reason := ClassV09Kit.support_admission(context, actor, _ability_id)
 	if reason != &"": return {"reason": reason}
-	if target.rules_version != 9 or target.armor == null: return {"reason": &"class/invalid_target"}
+	var root_shot := _ability_id == &"unit.root_shot"
+	if target.rules_version != 9 or (target.armor == null and not root_shot): return {"reason": &"class/invalid_target"}
 	if state.is_summon_pending(actor.id): return {"reason": &"summon/pending"}
 	reason = ControlRules.action_reason(actor)
 	if reason != &"": return {"reason": reason}
@@ -34,19 +35,36 @@ func _prepare(context: ActionContext) -> Dictionary:
 	if rules == null or rules.validate() != &"" or not rules.allows(actor.id): return {"reason": &"class/not_admitted"}
 	if actor.action_resources == null or actor.action_resources.get_main_left() < 1: return {"reason": &"class/insufficient_main"}
 	if _ability_id == &"unit.armor_restore" and not actor.is_friendly_to(target): return {"reason": &"class/friendly_required"}
+	var reach := 3.0
+	if root_shot:
+		if not actor.is_hostile_to(target): return {"reason": &"class/enemy_required"}
+		if actor.stats == null: return {"reason": &"class/invalid_runtime"}
+		var stats := StatsBag.from_snapshot_dict(actor.stats.to_snapshot_dict())
+		if stats == null or not stats.has_stat(StatTypes.StatType.ATTACK_RANGE): return {"reason": &"class/invalid_runtime"}
+		reach = stats.get_value(StatTypes.StatType.ATTACK_RANGE)
 	if actor != target:
-		reason = AttackReachCheck.inspect_spatial_cells(board, actor.cell, actor.faction, target.cell, 3.0)
+		reason = AttackReachCheck.inspect_spatial_cells(board, actor.cell, actor.faction, target.cell, reach)
 		if reason != &"": return {"reason": reason}
 	var participants: Array[UnitState] = [actor]
 	if actor != target: participants.append(target)
-	var guard := SpatialRules.capture_guard(context, participants, [actor.cell, target.cell], {})
+	var stat_types: Dictionary = {}
+	# Дальность выстрела зависит от stat; callback не должен подменить вход admission.
+	if root_shot: stat_types[actor.id] = [StatTypes.StatType.ATTACK_RANGE]
+	var guard := SpatialRules.capture_guard(context, participants, [actor.cell, target.cell], stat_types)
 	if guard == null: return {"reason": &"class/invalid_runtime"}
 	var source := DamageSource.new(&"attack", 0, actor.cell, actor.id, actor.id)
-	var view: Dictionary = guard.values.participants[target.id].armor
+	var view: Dictionary = guard.values.participants[target.id].get("armor", {})
 	var plan: Dictionary
 	var effect: StringName = &"wet" if _ability_id == &"unit.wet" else &"freeze"
 	if _ability_id == &"unit.armor_restore":
 		plan = BalanceV09ArmorRuntime.repair(view, WarriorKit.recovery_amount(target, 5.0), "attack")
+	elif root_shot:
+		if ControlRules.immune_to(target, &"entangle"): return {"reason": &"control/entangle_immune"}
+		plan = BalanceV09Control.transition(target, "root")
+		if plan.reason != &"": return plan
+		var before := target.control.to_dict() if target.control != null else ControlState.new().to_dict()
+		plan["after"] = BalanceV09Control.control_after(before, plan)
+		effect = &"entangle"
 	else:
 		if not ElementalRules.valid_unit(target): return {"reason": &"status/invalid_state"}
 		var freeze_allowed := ElementalRules.freeze_gate(view, true)
@@ -82,6 +100,10 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var applied: CommandStepResult
 	if _ability_id == &"unit.armor_restore":
 		applied = ArmorRepairExecutor.apply(context, target, prepared.plan, guard, prepared.source, func() -> bool: return _values() == seal)
+	elif _ability_id == &"unit.root_shot":
+		var reason: StringName = &"refreshed" if target.control != null and target.control.entangled_turns > 0 else &"entangled"
+		var seal_check := func() -> bool: return _values() == seal
+		applied = BalanceV09Control.write(target, prepared.plan.after, reason, guard, context, seal_check, true).result
 	else:
 		applied = ElementalRules.write(target, prepared.plan.after, guard, context, prepared.effect, actor.id, func() -> bool: return _values() == seal).result
 	result.events.append_array(applied.events)

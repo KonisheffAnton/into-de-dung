@@ -16,7 +16,7 @@ static func defaults() -> Array[AbilityDefinition]:
 static func build(attack_rules: AttackRules, item_definitions: Dictionary, include_test_spells: bool = false, include_class_v09: bool = false) -> Array[AbilityDefinition]:
 	var result := defaults()
 	if include_class_v09:
-		for id: StringName in [&"unit.wet", &"unit.freeze", &"unit.armor_restore"]:
+		for id: StringName in [&"unit.wet", &"unit.freeze", &"unit.armor_restore", &"unit.root_shot"]:
 			result.append(ClassV09Kit.support_definition(id))
 		for id: StringName in [&"unit.blind", &"unit.fortify"]:
 			result.append(ClassV09Kit.effect_definition(id))

@@ -281,8 +281,9 @@ class Guard extends RefCounted:
 		result.seal()
 		return result
 
-	func control_phase(id: int, after: Dictionary) -> Guard:
+	func control_phase(id: int, after: Dictionary, created: ControlState = null) -> Guard:
 		var result := copy()
+		if created != null: result.refs["participants"][id]["control"] = created
 		result.values["participants"][id]["control"] = after.duplicate(true)
 		result.seal()
 		return result

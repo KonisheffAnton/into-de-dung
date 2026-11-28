@@ -1,36 +1,35 @@
-# Передача — 2026-11-29: баланс v0.9, Ослепление и Укрепление
+# Передача — 2026-11-29: баланс v0.9, Опутывающий выстрел
 
 D:/Games/into-de-dung; codex/balance-v09; общий base87d2a199,
-base пакета88d6d183. U поручил весь баланс; цель активна.
+base пакета59192e2d. U поручил весь баланс; цель активна.
 Решения/остаток — [BALANCE_V09](BALANCE_V09.md), там точный исходник.
 Одна особенность, школы/цены и улучшения вещей отложены.
 
-Unit9.class_effects_v09 хранит независимые Blind/Fortify слои с caster/team/
-expires_turn; точный DTO/clock/source, clone/guard. Выбранные активки main1/CD2:
-Blind соседнийвраг блокирует Opportunity/counter/Cover; Fortify self+4союзника,
-−2I/слой послеcrit/Guard и на receiver цепи, collisionraw не уменьшается.
-Expiry идёт по следующему ходу casterteam до клеток во всех целях, включаяdead.
-Writer сохраняет завершённые события до callback; ReturnEffects очищает слои.
+RootShot Лучницы: фиксированное main1/CD2, обычная дальность/видимость,
+вражеская цель, entangle1 без HP/I/мана/armor gate. Optional ControlState
+создаётся атомарно с контролем/D; guard наблюдает новую ссылку и дальность.
+ClassV09SupportCommand использует общий writer; clone/worker/live совпадают.
 Production factory/profile V1, пользовательский save не тронут.
 
-Import/model51/effects448/actual clone-worker119 PASS; critical27-file review APPROVE.
-reactions388/cover138/geometry171/protection152/spatial192/chain636/counter242/
-return24/temp305/schema593/restore2112/live_snapshot41/core9428 PASS;
-MageSupport528/Attacks766 PASS. stage16-initial/reviewed/regression-validation.json
-в test_reports/demo-70e508441424494bbbb426d1f22914e4. Initial fixtures исправлены:
-лишний сосед давалsurround, set_hp0не означаетсмерть. Full/GPU/F5, бой4096слоёв,
-позднийFortify callback и удалениеисточника callback отдельно не проверены.
+Import/RootShot348/actual clone-worker138/critical96 PASS; 9-file review APPROVE.
+MageSupport528/control_state18/ClassEffects448/control219/entangle42/status74/
+return24/schema593/restore2112/core9428 PASS до локального guard fix;
+затронутый путь повторён. Review выявил range-callback, regression воспроизведён
+до fix. Legacy wall fixture B10→STRENGTH6 по U2026-10-25, baseline также падал.
+Отчёты stage17-*-validation.json в
+ test_reports/demo-70e508441424494bbbb426d1f22914e4. F5/full-battle не проверены.
 
-После коммита начать RootShot Лучницы: main1/CD2, normalrange, entangle1,
-безHP/I/armor gate. Scout combat_map нашёл BalanceV09Control.write и
-MageStatusEffect, но они требуют existing ControlState; продумать поддержку
-валидной цели без optional control до реализации. Control_changed не содержит
-actor; class_ability_used уже сохраняет автора. Далее серии/щит, 15карт,
-профиль/миграция/экономика/UI, полный бой. Незакоммиченного вне S16 не ожидается.
+Далее Sweep/Volley: main1/CD2, до2 различных целей, полный каскад каждого hit,
+текущие статы/геометрия/crit, без погони, counter после серии. U29-11 разрешил
+только выбранным целям Volley не блокировать друг другу LOS; прочие преграды
+сохраняются. Scout combat_map указал AttackCommand/ActionAttackPolicy/Reach.
+Затем настоящий щит/Bash, 15карт, профиль/миграция/экономика/UI, полный бой.
+Pending async: распределение armor14 на щит6+доспех8 и порядок расхода;
+ответ нужен для предметного щита, не мешает сериям. Вне S17 изменений не ожидается.
 
 Один isolated runner; без root import/push/sidebar/расписаний, арт не внедрять.
 Core/save разрешено менять; frozen/Q1–Q6 не трогать. D — нарушение, резерв B−D.
-Сверить status, чужое сохранять. [Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-3.md).
+Сверить status, чужое сохранять. [Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-4.md).
 Завершение: проверки, свой локальный Conventional Commit, короткий HANDOFF;
 прежний побайтно отдельно + HISTORY. В финале/при блокере предложить новый чат
 и полный промпт: HEAD, результат, docs/artifacts, остаток, ограничения, проверки

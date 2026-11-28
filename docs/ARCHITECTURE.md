@@ -67,6 +67,9 @@ ClassV09Effects хранит целевые Blind/Fortify слои в Unit9 от
 Spatial Guard; ClassV09EffectExpiryCommand снимает их до клеток на следующем
 ходу источника. Blind проверяется обоими путями реакций, Fortify — первичным
 воздействием и получателями цепи. DTO/clock/источники проверяются снимком.
+Фиксированный RootShot Лучницы использует ClassV09SupportCommand и общий
+BalanceV09Control.write. Явный create_missing позволяет атомарно добавить
+ControlState валидной цели; Guard фиксирует новую ссылку до callback равновесия.
 
 Характеристики [V1](CHARACTER_ATTRIBUTES_V1.md) включены в H1 и поход через
 `HeroHubBattleFactory`; контракт описывает формулы и границы legacy-сценариев.

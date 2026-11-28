@@ -1,5 +1,13 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: фиксированный Опутывающий выстрел — 2026-11-29
+
+[Контракт](BALANCE_V09.md): RootShot main1/CD2, корни без armor gate,
+создание optional control, guard дальности. Import/RootShot348/worker138/
+critical96 PASS; 9-file review APPROVE. Core9428 и регрессии до локального
+guard fix PASS; исправленный путь повторён. stage17-*-validation.json.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-4.md).
+
 ## Баланс v0.9: Ослепление и Укрепление позиции — 2026-11-29
 
 [Контракт](BALANCE_V09.md): class target layers, три gate реакций, снижение

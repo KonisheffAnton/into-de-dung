@@ -89,6 +89,7 @@ func class_worker_parity(ability_id: StringName) -> void:
 	var class_id: StringName = &"mage"
 	if ability_id == &"unit.blind": class_id = &"rogue"
 	elif ability_id == &"unit.fortify": class_id = &"shieldbearer"
+	elif ability_id == &"unit.root_shot": class_id = &"archer"
 	var label := "class " + String(ability_id)
 	var s := BattleArmorSession.new()
 	for y: int in s.board.height:
@@ -124,7 +125,12 @@ func class_worker_parity(ability_id: StringName) -> void:
 	actor.archetype_id = class_id
 	actor.has_moved = false
 	actor.action_resources._set_for_refill(1, 0)
-	actor.combat_perks.class_v09 = ClassV09State.make(class_id, ability_id)
+	var selected: StringName = &"attack:v09_long_shot" if ability_id == &"unit.root_shot" else ability_id
+	actor.combat_perks.class_v09 = ClassV09State.make(class_id, selected)
+	if ability_id == &"unit.root_shot":
+		actor.stats.set_base_value(StatTypes.StatType.IMPACT_POWER, 5.0)
+		target.control = null
+		target.vitals.set_balance(2.0)
 	var old_rules := s.context.get_attack_rules()
 	var definitions: Array[AttackDefinition] = old_rules.get_definitions()
 	definitions[0].damage_components.clear()
@@ -141,9 +147,10 @@ func class_worker_parity(ability_id: StringName) -> void:
 	clock.mage_allowed = true
 	s.state.abilities = clock
 	var command: Command
-	if ability_id == &"unit.wet": command = ClassV09SupportCommand.new(actor.id, target.id, ability_id, s.context.get_revision())
+	if ability_id in [&"unit.wet", &"unit.root_shot"]: command = ClassV09SupportCommand.new(actor.id, target.id, ability_id, s.context.get_revision())
 	else: command = ClassV09EffectCommand.new(actor.id, actor.id if ability_id == &"unit.fortify" else target.id, ability_id, s.context.get_revision())
 	var before := snapshot(s)
+	var mana_before: int = clock.mana
 	check(not before.is_empty() and ClassV09State.valid_for(class_id, actor.combat_perks.class_v09) and BattleAbilityState.valid(clock.to_dict()), label + " worker fixture is a valid rules9 snapshot")
 	var counters := s.context.simulation_counters()
 	var rng := s.context.get_rng().to_dict().duplicate(true)
@@ -170,6 +177,9 @@ func class_worker_parity(ability_id: StringName) -> void:
 		check(target.elemental.wet_turns == 3 and actor.action_resources.get_main_left() == 0 and actor.combat_perks.class_v09.ready_turns == {"attack:v09_fire_arrow": 0}, label + " live state writes Wet and main with CD0")
 	elif ability_id == &"unit.blind":
 		check(ClassV09Effects.blinded(target.class_effects_v09) and target.class_effects_v09.size() == 1 and actor.action_resources.get_main_left() == 0 and actor.combat_perks.class_v09.ready_turns == {"unit.blind": 4}, label + " live state writes Blind and main with CD2")
+	elif ability_id == &"unit.root_shot":
+		check(target.control != null and target.control.entangled_turns == 1 and target.vitals.get_balance() == 4.0 and target.vitals.get_hp() == 50.0 and clock.mana == mana_before, label + " creates target ControlState and roots D2 to D4 without HP, attack impact or mana")
+		check(actor.action_resources.get_main_left() == 0 and actor.combat_perks.class_v09.ready_turns == {"attack:v09_long_shot": 0, "unit.root_shot": 4}, label + " owns fixed Archer Root Shot, pays main and CD2")
 	else:
 		check(ClassV09Effects.impact_reduction(actor.class_effects_v09) == 2 and actor.class_effects_v09.size() == 1 and target.class_effects_v09.is_empty() and actor.action_resources.get_main_left() == 0 and actor.combat_perks.class_v09.ready_turns == {"unit.fortify": 4}, label + " live state writes Fortify and main with CD2")
 	worker.close()
@@ -177,7 +187,7 @@ func class_worker_parity(ability_id: StringName) -> void:
 
 func run() -> void:
 	for kind: String in ["guard", "opportunity", "cover", "heal", "summon", "raise", "armor"]: await parity(kind)
-	for ability_id: StringName in [&"unit.wet", &"unit.blind", &"unit.fortify"]: await class_worker_parity(ability_id)
+	for ability_id: StringName in [&"unit.wet", &"unit.blind", &"unit.fortify", &"unit.root_shot"]: await class_worker_parity(ability_id)
 	var s := PlayerTurnFixture.create()
 	s.selected_unit().vitals.set_hp(10.0)
 	check(s.healing_hint_reason() == s.healing_reason() and s.summoning_hint_reason() == s.summoning_reason() and s.raise_hint_cells() == s.raise_cells(), "valid hints match strict checks")

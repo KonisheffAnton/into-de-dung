@@ -251,7 +251,8 @@ func _test_contract_edges() -> void:
 	var wall_receipt := wall._queue.submit(AttackCommand.new(wall_actor.id, wall_target.id, wall_actor.cell, wall_target.cell, &"demo_strike", wall.context.get_revision()), wall.context)
 	check(wall_receipt.status == ActionReceipt.APPLIED and wall_target.control.entangled_turns == 1 and wall_target.cell == Vector2i(4, 4), "wall does not clear roots")
 	var collisions: Array = wall_receipt.get_events().filter(func(event: Dictionary) -> bool: return event.get("kind") == &"hit_resolved" and event["source"]["kind"] == &"collision")
-	check(collisions.size() == 1 and collisions[0]["hit"]["rows"][0]["D"] == 10, "wall collision uses original B10 without rear/critical")
+	# U 2026-10-25: одиночный упор использует STRENGTH, без урона оружия.
+	check(collisions.size() == 1 and collisions[0]["hit"]["rows"][0]["D"] == 6, "wall collision uses strength6 without weapon/rear/critical")
 	wall.close()
 	var resistant := BattleControlSession.new()
 	var resistant_actor := resistant.units[2]

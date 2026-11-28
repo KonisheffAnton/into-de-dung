@@ -74,7 +74,7 @@ static func admission(context: ActionContext, actor: UnitState, id: StringName) 
 	return _owned_admission(context, actor, ability_id(id))
 
 static func is_support(id: StringName) -> bool:
-	return id in [&"unit.wet", &"unit.freeze", &"unit.armor_restore"]
+	return id in [&"unit.wet", &"unit.freeze", &"unit.armor_restore", &"unit.root_shot"]
 
 static func is_effect(id: StringName) -> bool:
 	return id in [&"unit.blind", &"unit.fortify"]

@@ -56,16 +56,20 @@ static func impact(unit: UnitState, actor_id: int, amount: float, guard: Spatial
 
 ## Снятие/наложение меняет D и контроль до единственного callback. Событие хранит
 ## собственную запись, даже если подписчик затем повредил живое состояние.
-static func write(unit: UnitState, requested: Dictionary, reason: StringName, guard: SpatialRules.Guard, context: ActionContext, seal_check: Callable) -> Dictionary:
+static func write(unit: UnitState, requested: Dictionary, reason: StringName, guard: SpatialRules.Guard, context: ActionContext, seal_check: Callable, create_missing: bool = false) -> Dictionary:
 	var failed := {"result": CommandStepResult.faulted(&"control/invalid_state"), "guard": guard}
-	if guard == null or unit == null or unit.control == null or not guard.check(context) or not seal_check.call(): return failed
-	var before := unit.control.to_dict()
+	if guard == null or unit == null or (unit.control == null and not create_missing) or not guard.check(context) or not seal_check.call(): return failed
+	var created: ControlState = ControlState.new() if unit.control == null else null
+	var before := unit.control.to_dict() if unit.control != null else created.to_dict()
 	var operation := "root" if requested.get("entangled_turns", 0) == 1 else "unroot"
 	var plan := transition(unit, operation)
 	if plan.reason != &"": return failed
 	var after := control_after(requested, plan)
 	if not ControlState.valid(after): return failed
-	var done := guard.control_phase(unit.id, after).balance_phase(unit.id, float(plan.balance_after))
+	var done := guard.control_phase(unit.id, after, created).balance_phase(unit.id, float(plan.balance_after))
+	# Отсутствующий optional компонент означает обычное состояние без контроля.
+	# Новая ссылка и статус фиксируются guard до сигнала изменения равновесия.
+	if created != null: unit.control = created
 	unit.control.stunned_turns = after.stunned_turns
 	unit.control.entangled_turns = after.entangled_turns
 	unit.control.broken_while_entangled = after.get("broken_while_entangled", false)
