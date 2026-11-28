@@ -364,6 +364,9 @@ def main():
         if label in ("balance_v09_poison", "balance_v09_statuses"):
             marker = "BALANCE V09 POISON RESULTS:" if label == "balance_v09_poison" else "BALANCE V09 STATUSES RESULTS:"
             invalid = invalid or marker not in output or ", 0 failed" not in output
+        if label in ("balance_v09_protection", "balance_v09_protection_runtime"):
+            marker = "BALANCE V09 PROTECTION:" if label == "balance_v09_protection" else "BALANCE V09 PROTECTION RUNTIME:"
+            invalid = invalid or marker not in output or ", 0 failed" not in output
         if label in ("hero_progression", "hero_hub", "hero_hub_ui", "hero_hub_playthrough"):
             marker = {"hero_progression": "HERO PROGRESSION RESULTS:", "hero_hub": "HERO HUB RESULTS:", "hero_hub_ui": "HERO HUB UI RESULTS:", "hero_hub_playthrough": "HERO HUB PLAYTHROUGH RESULTS:"}[label]
             invalid = invalid or marker not in output or ", 0 failed" not in output
@@ -805,6 +808,8 @@ def main():
         run("balance_v09_spatial", ["--script", "tests/test_balance_v09_spatial.gd"])
         run("balance_v09_poison", ["--script", "tests/test_balance_v09_poison.gd"])
         run("balance_v09_statuses", ["--script", "tests/test_balance_v09_statuses.gd"])
+        run("balance_v09_protection", ["--script", "tests/test_balance_v09_protection.gd"])
+        run("balance_v09_protection_runtime", ["--script", "tests/test_balance_v09_protection_runtime.gd"])
         run("hero_direct_progression", ["--script", "tests/test_hero_direct_progression.gd"])
         run("fractional_armor_hit", ["--script", "tests/test_fractional_armor_hit_calculation.gd"])
         run("status_contributions", ["--script", "tests/test_status_contributions.gd"])

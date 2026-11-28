@@ -354,6 +354,7 @@ func _validated_snapshot_components() -> Dictionary:
 		if armor.get_script() != ArmorState or action_resources == null: return {}
 		armor_data = armor.to_dict()
 		if not ArmorState.valid(armor_data): return {}
+		if rules_version != 9 and armor_data.has("protection_v09"): return {}
 		if bleeding != null:
 			bleeding_data = bleeding.to_dict()
 			if not BleedingState.valid(bleeding_data): return {}
@@ -476,6 +477,7 @@ static func validate_snapshot_dict(data: Variant) -> bool:
 			if not is_finite(recovery_value) or recovery_value < 0.0 or recovery_value != floorf(recovery_value): return false
 	if d.has("action_resources") and not ActionResources.validate_snapshot_dict(d["action_resources"], d["id"]): return false
 	if d.has("armor") and not ArmorState.valid(d["armor"]): return false
+	if not d.has("rules_version") and d.get("armor", {}).has("protection_v09"): return false
 	if d.has("bleeding") and not BleedingState.valid(d["bleeding"]): return false
 	if d.has("control") and (not ControlState.valid(d["control"]) or (not d.has("rules_version") and d["control"].has("broken_while_entangled"))): return false
 	if d.has("combat_perks"):

@@ -342,6 +342,10 @@ static func _reserved_event_capacity(command: Command, context: ActionContext) -
 	elif command is ElementalTickCommand:
 		var tick := command as ElementalTickCommand
 		if tick._unit != null and not tick._expire: ids.append(tick._unit.id)
+	elif command is BleedingTickCommand:
+		if command._target != null: ids.append(command._target.id)
+	elif command is BleedingMovementCommand:
+		if command._unit != null: ids.append(command._unit.id)
 	elif command is EnvironmentCommand:
 		var environment := command as EnvironmentCommand
 		if environment._target != null and not environment._death: ids.append(environment._target.id)
@@ -352,10 +356,12 @@ static func _reserved_event_capacity(command: Command, context: ActionContext) -
 		var unit := context.get_state().get_board().get_unit_by_id(id)
 		if unit != null and unit.armor != null and not unit.armor.shield.is_empty(): capacity += 1
 		if unit != null and unit.armor != null and not unit.armor.raised_shield.is_empty(): capacity += 1
+		if unit != null and unit.armor != null and not unit.armor.protection_v09.is_empty(): capacity += 2
 	# Корневые заклинания исполняют прямой hit внутри собственного шага.
 	if command is ElementalCastCommand or command is MageCastCommand or command is PlayMageCardCommand:
 		for unit: UnitState in context.get_state().get_board().get_all_units():
 			if unit.armor != null and not unit.armor.raised_shield.is_empty(): capacity += 1
+			if unit.armor != null and not unit.armor.protection_v09.is_empty(): capacity += 2
 	return capacity
 
 static func _event_capacity(command: Command) -> int:

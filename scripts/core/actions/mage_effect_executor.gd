@@ -39,8 +39,16 @@ static func prepare(context: ActionContext, target_id: int, target_cell: Vector2
 		if target.vitals.get_hp() >= maximum or ActionHpExecutor.validate_heal(target_id, float(amount), source, context) != &"": return {"reason": &"mage/full_hp"}
 	elif effect == &"mage.shield":
 		if not target.armor.in_battle: return {"reason": &"mage/invalid_runtime"}
-		status_plan = {"shield_after": SpellShield.make(spell_id, amount, shield_hits)}
-		if status_plan.shield_after.is_empty(): return {"reason": &"mage/invalid_runtime"}
+		if target.rules_version == 9:
+			if state.abilities == null or not target.armor.shield.is_empty() or not target.armor.raised_shield.is_empty(): return {"reason": &"balance/legacy_protection"}
+			var parameters := {"serial": state.abilities.serials[target.faction]}
+			# В новой шкале один слой всегда имеет5; прежний лимит hits отменён.
+			var added := BalanceV09ProtectionWriter.transition(target.armor.protection_v09, &"shield_apply", parameters)
+			if added.reason != &"": return added
+			status_plan = {"protection_parameters": parameters}
+		else:
+			status_plan = {"shield_after": SpellShield.make(spell_id, amount, shield_hits)}
+			if status_plan.shield_after.is_empty(): return {"reason": &"mage/invalid_runtime"}
 	elif effect in [&"mage.fire", &"poison"]:
 		if effect == &"poison" and not ElementalRules.valid_unit(target): return {"reason": &"status/invalid_state"}
 		var extras: Array[Dictionary] = [{"type": "physical" if effect == &"poison" else "fire", "policy": "standard", "source": String(spell_id), "numerator": amount, "denominator": 1, "factor_num": 1, "factor_den": 1}]
@@ -88,6 +96,10 @@ static func apply(context: ActionContext, plan: Dictionary, guard: SpatialRules.
 			var written := ElementalRules.write(target, plan.status_plan.after, hit.guard, context, &"poison", 0, seal_check)
 			var status_result: CommandStepResult = written.result
 			result.events.append_array(status_result.events); result.status = status_result.status; result.reason = status_result.reason
+	elif plan.status_plan.has("protection_parameters"):
+		var written := BalanceV09ProtectionWriter.write(target, &"shield_apply", plan.status_plan.protection_parameters, guard, context, source.instigator_unit_id, seal_check)
+		result.events.append_array(written.result.events)
+		result.status = written.result.status; result.reason = written.result.reason
 	elif plan.status_plan.has("shield_after"):
 		var before_shield := target.armor.shield.duplicate(true)
 		var after_shield: Dictionary = plan.status_plan.shield_after

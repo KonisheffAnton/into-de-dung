@@ -31,6 +31,9 @@ static func cleared(unit_data: Dictionary) -> Dictionary:
 	if result.has("armor"):
 		var armor: Dictionary = result["armor"]
 		armor.erase("shield")
+		if armor.has("protection_v09"):
+			armor.protection_v09.shield_layers = []
+			armor.protection_v09.raised.merge({"active": false, "remaining": 0, "blocked_root": 0, "blocked_group": 0}, true)
 		if armor.has("raised_shield"):
 			var raised: Dictionary = armor["raised_shield"]
 			raised["active"] = false
@@ -81,6 +84,7 @@ static func apply(unit: UnitState) -> void:
 		unit.control.broken_while_entangled = false
 	if unit.armor != null:
 		unit.armor.shield.clear()
+		unit.armor.protection_v09 = clean.armor.get("protection_v09", {}).duplicate(true)
 		if not unit.armor.raised_shield.is_empty():
 			unit.armor.raised_shield["active"] = false
 			unit.armor.raised_shield["blocked_root"] = 0

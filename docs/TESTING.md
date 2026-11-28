@@ -4,7 +4,10 @@
 balance_v09_rules hero_direct_progression balance_v09_recovery
 balance_v09_hit_calculation balance_v09_armor_runtime balance_v09_attack
 balance_v09_hit_integration balance_v09_equilibrium balance_v09_control_state
-balance_v09_spatial balance_v09_poison balance_v09_statuses` одной строкой.
+balance_v09_spatial balance_v09_poison balance_v09_statuses
+balance_v09_protection balance_v09_protection_runtime` одной строкой.
+Защиты дополнительно проверяются legacy raised_shield_state/raise_shields/spell_shield,
+armor_battle/armor_snapshot, schema/restore и workers/core.
 Для состояний дополнительно status_models/status_snapshots/status_effects,
 status_contributions, acid/poison/hazards/bleeding и worker/restore suites.
 Для пространственного пакета дополнительно

@@ -12,6 +12,7 @@ var battle_id: int = 1
 var in_battle: bool = true
 var shield: Dictionary = {}
 var raised_shield: Dictionary = {}
+var protection_v09: Dictionary = {}
 var fractional: bool = false
 
 func to_dict() -> Dictionary:
@@ -19,6 +20,7 @@ func to_dict() -> Dictionary:
 	if fractional: result["fractional"] = true
 	RaisedShield.write_state(result, raised_shield)
 	SpellShield.write_state(result, shield)
+	if not protection_v09.is_empty(): result["protection_v09"] = protection_v09.duplicate(true)
 	return result
 
 static func from_dict(data: Dictionary) -> ArmorState:
@@ -32,6 +34,7 @@ static func from_dict(data: Dictionary) -> ArmorState:
 	result.in_battle = data["in_battle"]
 	result.shield = data.get("shield", {}).duplicate(true)
 	result.raised_shield = data.get("raised_shield", {}).duplicate(true)
+	result.protection_v09 = data.get("protection_v09", {}).duplicate(true)
 	result.fractional = data.get("fractional", false)
 	return result
 
@@ -42,13 +45,15 @@ static func valid(data: Variant) -> bool:
 	if data.has("fractional"):
 		shape["fractional"] = TYPE_BOOL
 		if data.fractional != true: return false
-	for key: String in ["shield", "raised_shield"]:
+	for key: String in ["shield", "raised_shield", "protection_v09"]:
 		if data.has(key): shape[key] = TYPE_DICTIONARY
 	if not ItemSimulationSnapshot._shape(data, shape): return false
 	if data.schema_version != 4 or data.next_grant_id < 1 or data.next_grant_id >= ActionContext.MAX_ID or data.battle_id < 1: return false
 	if data.has("shield") and (not data.in_battle or not SpellShield.valid(data.shield)): return false
 	if data.has("shield") and not data.get("fractional", false) and typeof(data.shield.hp) != TYPE_INT: return false
 	if data.has("raised_shield") and not RaisedShield.valid(data.raised_shield): return false
+	if data.has("protection_v09"):
+		if not data.in_battle or data.has("shield") or data.has("raised_shield") or not BalanceV09Protection.valid(data.protection_v09): return false
 	if not valid_resistances(data["natural"]) or data["perks"].size() > 4096 or data["grants"].size() > 4096: return false
 	var ids: Dictionary = {}
 	for perk: Variant in data["perks"]:

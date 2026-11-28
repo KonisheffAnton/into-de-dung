@@ -387,6 +387,7 @@ static func capture_guard(context: ActionContext, units: Array[UnitState], cells
 			if not BalanceV09StatusOrder.matches(unit.status_order, guard.values["participants"][unit.id]["elemental"], guard.values["participants"][unit.id]["bleeding"]): return null
 		elif not unit.status_order.is_empty(): return null
 		if unit.armor != null:
+			if unit.rules_version != 9 and not unit.armor.protection_v09.is_empty(): return null
 			var armor_view := ArmorRuntime.capture(owner)
 			if armor_view.is_empty() or ArmorRuntime.totals(armor_view).is_empty() or context.get_rng() == null: return null
 			guard.refs["participants"][unit.id]["armor_refs"] = ArmorRuntime.references(owner)

@@ -1,5 +1,14 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: слои магического щита и Поднять щиты — 2026-11-28
+
+[Контракт](BALANCE_V09.md): отдельные слои5, бюджет6 на применение/серию,
+expiry до клетки, guarded-prefix и полный snapshot/Thread. Production V1.
+Новые suites77/152 PASS; независимое ревью APPROVE. Legacy/core область и
+хеши — stage06-*-validation.json в test_reports/demo-70e508441424494bbbb426d1f22914e4.
+UI headless mismatch не считается GPU-проверкой; ограничения в контракте.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261128-7.md).
+
 ## Баланс v0.9: порядок состояний и яд — 2026-11-28
 
 [Контракт](BALANCE_V09.md): FIFO стаков, очередь тиков, целые burn/bleed/acid,

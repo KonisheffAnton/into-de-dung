@@ -6,7 +6,7 @@ static func prepare(request: DamageRequest, view: Dictionary, hp: float, maximum
 	if context != null:
 		var recipient := context.get_state().get_board().get_unit_by_id(request.target_unit_id)
 		if recipient != null and recipient.rules_version == 9:
-			return _prepare_v09(request, view, hp, maximum, rng, frozen, recipient)
+			return _prepare_v09(request, view, hp, maximum, rng, frozen, recipient, context)
 	var raw := request.armor_components
 	var thick_skin := false
 	if context != null and request.source.kind in [&"attack", &"mage"] and TroglodyteKit.owns(context.get_state().get_board().get_unit_by_id(request.target_unit_id)):
@@ -45,15 +45,46 @@ static func prepare(request: DamageRequest, view: Dictionary, hp: float, maximum
 		plan.raw = request.armor_components.duplicate(true)
 	return ElementalRules.shatter(plan, frozen)
 
-static func _prepare_v09(request: DamageRequest, view: Dictionary, hp: float, maximum: float, rng: ActionRngPort, frozen: bool, recipient: UnitState) -> Dictionary:
+static func _prepare_v09(request: DamageRequest, view: Dictionary, hp: float, maximum: float, rng: ActionRngPort, frozen: bool, recipient: UnitState, context: ActionContext) -> Dictionary:
 	# Старые щиты имеют другую длительность и процентное поглощение: смешение
 	# режимов не должно незаметно переносить их формулы в новую шкалу.
-	if view.get("state", {}).has("shield") or view.get("state", {}).has("raised_shield"):
+	var armor_value: Variant = view.get("state")
+	if typeof(armor_value) != TYPE_DICTIONARY: return {"reason": &"armor/invalid_hit"}
+	if armor_value.has("shield") or armor_value.has("raised_shield"):
 		return {"reason": &"balance/legacy_protection"}
 	var direct := request.source.kind in [&"attack", &"mage"]
 	var reduction := 2 if direct and recipient.guard_stance else 0
 	if direct and TroglodyteKit.owns(recipient): reduction += 2
-	var plan := BalanceV09ArmorRuntime.plan(view, request.armor_components, hp, maximum, rng, {"common_reduction": reduction})
+	var options := {"common_reduction": reduction}
+	if typeof(armor_value.get("protection_v09", {})) != TYPE_DICTIONARY: return {"reason": &"balance/invalid_protection"}
+	var protection: Dictionary = armor_value.get("protection_v09", {}).duplicate(true)
+	var root_id := context._current_root_id if context._current_root_id > 0 else context._next_root_id
+	var raised_parameters: Dictionary = {}
+	if not protection.is_empty():
+		if not BalanceV09Protection.valid(protection): return {"reason": &"balance/invalid_protection"}
+		options["shield_layers"] = protection.shield_layers.duplicate(true)
+		if direct and request.attack_group_id > 0:
+			var positive := false
+			for component: Dictionary in request.armor_components:
+				if typeof(component.get("numerator")) == TYPE_INT and component.numerator > 0: positive = true
+			var budget := BalanceV09Protection.hit_budget(protection, root_id, request.attack_group_id, positive)
+			if budget.reason != &"": return budget
+			options["raised_remaining"] = budget.budget
+			raised_parameters = {"root_id": root_id, "group_id": request.attack_group_id, "positive_raw": positive, "spent": 0}
+	var plan := BalanceV09ArmorRuntime.plan(view, request.armor_components, hp, maximum, rng, options)
+	if plan.reason != &"": return plan
+	if not protection.is_empty():
+		if not raised_parameters.is_empty():
+			raised_parameters.spent = plan.calculation.raised_absorbed
+			var raised := BalanceV09ProtectionWriter.transition(protection, &"raised_hit", raised_parameters)
+			if raised.reason != &"": return raised
+			if raised.after != protection: plan["protection_raised"] = raised_parameters.duplicate(true)
+			protection = raised.after
+		var layer_parameters := {"layers": plan.calculation.shields_after.duplicate(true)}
+		var shielded := BalanceV09ProtectionWriter.transition(protection, &"shield_hit", layer_parameters)
+		if shielded.reason != &"": return shielded
+		if shielded.after != protection: plan["protection_layers"] = layer_parameters
+		plan.after.state["protection_v09"] = shielded.after.duplicate(true)
 	return ElementalRules.shatter(plan, frozen)
 
 static func execute(request: DamageRequest, guard: SpatialRules.Guard, context: ActionContext, outer_check: Callable = Callable()) -> Dictionary:
@@ -77,12 +108,27 @@ static func execute(request: DamageRequest, guard: SpatialRules.Guard, context: 
 	var rng := context.get_rng()
 	var root_id := context._current_root_id
 	var current: Array[SpatialRules.Guard] = [guard.copy()]
+	var binding_check := func() -> bool:
+		return context._current_root_id == root_id and BalancePushRules._same_request(request, seal) and (not outer_check.is_valid() or bool(outer_check.call()))
 	var check := func() -> bool:
-		return context._current_root_id == root_id and BalancePushRules._same_request(request, seal) and current[0].check(context) and (not outer_check.is_valid() or bool(outer_check.call()))
+		return binding_check.call() and current[0].check(context)
 	if not check.call(): return out
 	if plan["hp_after"] == 0 and context.get_state().get_board().board_version >= ActionContext.MAX_ID:
 		step.reason = &"push/board_version_exhausted"
 		return out
+	# Бюджет применения и слои имеют отдельные фазы; Прикрытие включается
+	# между ними и не сможет потратить нижележащий щит при отказе оплаты.
+	for pair: Array in [["protection_raised", &"raised_hit"], ["protection_layers", &"shield_hit"]]:
+		if not plan.has(pair[0]): continue
+		var written_protection := BalanceV09ProtectionWriter.write(unit, pair[1], plan[pair[0]], current[0], context, pinned_source.instigator_unit_id, binding_check)
+		var protection_step: CommandStepResult = written_protection.result
+		current[0] = written_protection.guard
+		step.events.append_array(protection_step.events)
+		step.state_changed = step.state_changed or protection_step.state_changed
+		out.guard = current[0]
+		if protection_step.status != &"APPLIED":
+			step.reason = protection_step.reason
+			return out
 	if plan.has("raised_shield") and plan.raised_shield.before != plan.raised_shield.after:
 		var next_view: Dictionary = current[0].values["participants"][id]["armor"].duplicate(true)
 		RaisedShield.write_state(next_view.state, plan.raised_shield.after)

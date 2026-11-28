@@ -85,6 +85,20 @@ Elemental4 содержит optional непустую `poison_queue` с цело
 MAX_EXACT_HP/2 для безопасного удвоения. Порядок/очередь копируются независимо,
 Spatial Guard закрепляет оба; status events несут rules_version и order before/after.
 
+В режиме9 Armor4 допускает optional `protection_v09` с вложенной схемой1:
+`next_layer_id`, `shield_layers`, `raised`. Пустое поле, legacy shield/raised_shield
+вместе с ним, либо защита вне in_battle отклоняются. Поле запрещено без Unit9.
+Каждый слой имеет id/order, остаток1–5 и expires_turn; нулевые слои удаляются.
+ID возрастают и меньше next_layer_id. Raised хранит active, remaining0–6,
+ready_turn и пару blocked_root/blocked_group; нулевой ready допускается только
+до первого применения, иначе минимум3. Все поля целые в точных границах модели.
+Guard закрепляет общий armor DTO; новые protection events проверяются по своему
+самодостаточному переходу, независимо от последующих мутаций live-состояния.
+Полный item snapshot с protection_v09 требует abilities с командным календарём.
+Для poison_queue проверяются card-capability всех записей, включая старые;
+исторический автор attack может уже отсутствовать на доске, как у прежних
+authored contributions. Последний poison_source не заменяет обход всей очереди.
+
 ### Общие проверки
 
 Точные runtime-типы, stats/vitals ownership, action owner, диапазоны и связи

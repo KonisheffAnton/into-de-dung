@@ -55,11 +55,13 @@ func execute(context: ActionContext) -> CommandStepResult:
 			unit["armor"]["grants"] = remaining.duplicate(true)
 			unit["armor"]["in_battle"] = false
 			SpellShield.write_state(unit["armor"], {})
+			unit["armor"].erase("protection_v09")
 			if unit["armor"].has("raised_shield"): RaisedShield.write_state(unit["armor"], RaisedShield.expired(unit["armor"].raised_shield))
 	var step := CommandStepResult.faulted(&"armor/invalid_expiry")
 	armor.grants = remaining
 	armor.in_battle = false
 	armor.shield = {}
+	armor.protection_v09 = {}
 	if not armor.raised_shield.is_empty(): armor.raised_shield = RaisedShield.expired(armor.raised_shield)
 	step.state_changed = true
 	if not changes.is_empty():
