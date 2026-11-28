@@ -34,6 +34,7 @@ static func copy_unit_unchecked(source: UnitState) -> UnitState:
 	unit.move_points_left = source.move_points_left
 	unit.temporary_move_left = source.temporary_move_left
 	unit.has_attacked = source.has_attacked
+	unit.has_moved = source.has_moved
 	unit.guard_stance = source.guard_stance
 	unit.stats = StatsBag.new()
 	for key: int in source.stats._stats:

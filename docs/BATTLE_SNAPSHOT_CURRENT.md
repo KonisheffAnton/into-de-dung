@@ -83,6 +83,14 @@ Full item snapshot требует часы своей команды в active/c
 очищают его. Guard проверяет total и subset, положительный debit тратит subset
 первым. Checked clone и restore сохраняют оба значения.
 
+Optional `has_moved:true` в Unit10 хранит фактическое смещение после последнего
+своего refill. Поле разрешено только в rules9, отсутствие означает false;
+явный false, int и legacy-маркер отклоняются. Board ставит его после успешного
+смещения, включая push; не ставит при отказе, той же клетке или расходе move
+без перемещения. Refill очищает, ReturnEffects сохраняет историю хода.
+Snapshot/checked clone и Spatial Guard переносят значение; moved-фаза ожидает
+новое true до сигнала доски. Для бонуса Лучницы используется именно этот факт.
+
 Optional CombatPerks7.kick_v09 хранит ровно `used_serial:int` (0 — ещё не
 использован); непустой DTO выдаёт случайный Пинок. Нужны Unit rules9,
 archetype fighter и фракция player/enemy. Полный снимок требует часы и serial

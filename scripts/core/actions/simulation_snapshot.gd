@@ -184,6 +184,7 @@ static func _find_unsupported(board_value: Dictionary) -> String:
 			if typeof(unit["rules_version"]) != TYPE_INT or unit["rules_version"] != 9: continue
 			unit_keys.append("rules_version")
 		if unit.has("status_order"): unit_keys.append("status_order")
+		if unit.has("has_moved"): unit_keys.append("has_moved")
 		for key: String in ["action_resources", "armor", "bleeding", "control", "combat_perks", "elemental"]:
 			if unit.has(key): unit_keys.append(key)
 		if typeof(unit.get("guard_stance")) != TYPE_BOOL: continue

@@ -1,5 +1,12 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: классовые добавки и перемещение — 2026-11-28
+
+[Контракт](BALANCE_V09.md): Rogue/Archer/Mage, actual movement history,
+снимки/guards/clone. Import/passives552/core9428 и адресные регрессии PASS;
+independent15-file review APPROVE. stage12-reviewed-validation.json.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261128-13.md).
+
 ## Баланс v0.9: Выносливость и Рассекающий удар — 2026-11-28
 
 [Контракт](BALANCE_V09.md): плоское +1 обычного восстановления, целый ремонт

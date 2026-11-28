@@ -249,6 +249,7 @@ func _chain() -> void:
 	var mixed_receiver := mixed.units[3]
 	check(mixed.board.move_unit(mixed_receiver, Vector2i(5, 3)), "mixed receiver placed")
 	mixed_receiver.rules_version = 0
+	mixed_receiver.has_moved = false
 	mixed.units[0].stats.set_base_value(StatTypes.StatType.IMPACT_POWER, 4.0)
 	mixed.units[1].vitals.set_balance(1.0)
 	var before := _snapshot(mixed)

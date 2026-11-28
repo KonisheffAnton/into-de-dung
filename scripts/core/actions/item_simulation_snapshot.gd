@@ -268,6 +268,7 @@ static func _board_structure(envelope: Dictionary) -> String:
 		if typeof(unit) != TYPE_DICTIONARY: return "board/unit/schema"
 		if unit.has("rules_version"): unit_fields["rules_version"] = TYPE_INT
 		if unit.has("temporary_move_left"): unit_fields["temporary_move_left"] = TYPE_FLOAT
+		if unit.has("has_moved"): unit_fields["has_moved"] = TYPE_BOOL
 		if unit.has("status_order"): unit_fields["status_order"] = TYPE_ARRAY
 		for key: String in ["action_resources", "armor", "bleeding", "control", "combat_perks", "elemental"]:
 			if unit.has(key): unit_fields[key] = TYPE_DICTIONARY

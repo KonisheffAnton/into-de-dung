@@ -267,6 +267,7 @@ func move_unit(unit: UnitState, to_cell: Vector2i) -> bool:
 
 	unit.cell = to_cell
 	unit.height = get_height(to_cell)
+	if unit.rules_version == 9: unit.has_moved = true
 
 	_touch()
 	unit_position_changed.emit(unit, from_cell, to_cell)

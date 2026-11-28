@@ -346,14 +346,23 @@ func _prepare(context: ActionContext) -> Dictionary:
 		if actor.rules_version == 9:
 			if piercing != 0.0: return {"reason": &"balance/legacy_piercing"}
 			var class_bonus := 0
-			if MeleeThreat.has_sneak(actor):
+			if actor.archetype_id == &"rogue":
 				for threat_id: int in MeleeThreat.participants(context, target):
 					if threat_id != actor.id and actor.is_friendly_to(board.get_unit_by_id(threat_id)):
 						class_bonus = 2
 						break
 			var damage_type := "fire" if actor.archetype_id == &"mage" else "physical"
-			if damage_type == "fire" and strength + weapon > 0.0 and ElementalRules.burning(target): class_bonus += 2
+			var ability_catalog: Dictionary = state.abilities.to_dict() if state.abilities != null else {"catalog": []}
+			if actor.archetype_id == &"archer" and not actor.has_moved and String(_attack_definition_id) == MageDeckRules.default_attack_id(actor.id, ability_catalog): class_bonus = 1
 			raw = BalanceV09Attack.components(strength + weapon, 0, critical, damage_type, signed_height_steps, surrounding_allies.size() + class_bonus, extras)
+			if actor.archetype_id == &"mage" and ElementalRules.burning(target):
+				# Один резонанс на положительную огненную часть попадания до защит.
+				# Добавка стихии тоже может дать её при нулевой базовой Атаке.
+				for component: Dictionary in raw:
+					if component["type"] == "fire" and component["numerator"] > 0:
+						class_bonus = 2
+						break
+				if class_bonus > 0: raw = BalanceV09Attack.components(strength + weapon, 0, critical, damage_type, signed_height_steps, surrounding_allies.size() + class_bonus, extras)
 			result["modifiers"] = {"rules_version": 9, "critical": critical, "height_bonus": maxi(0, signed_height_steps), "surround_bonus": surrounding_allies.size(), "class_bonus": class_bonus}
 			if _reaction:
 				# Реакционный перехват — один физический A, без отдельного усиленного

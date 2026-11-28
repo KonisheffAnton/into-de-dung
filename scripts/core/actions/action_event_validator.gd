@@ -107,7 +107,7 @@ static func valid_draft(draft: Dictionary, context: ActionContext = null) -> boo
 		if draft.modifiers.has("rules_version"):
 			var values: Dictionary = draft.modifiers
 			if draft.get("kind") not in [&"attacked", &"opportunity_attacked", &"counterattacked"] or not ItemSimulationSnapshot._shape(values, {"rules_version": TYPE_INT, "critical": TYPE_BOOL, "height_bonus": TYPE_INT, "surround_bonus": TYPE_INT, "class_bonus": TYPE_INT}): return false
-			if values.rules_version != 9 or values.height_bonus < 0 or values.height_bonus > ArmorRuntime.MAX_EXACT_HP or values.surround_bonus < 0 or values.surround_bonus > 3 or values.class_bonus not in [0, 2, 4]: return false
+			if values.rules_version != 9 or values.height_bonus < 0 or values.height_bonus > ArmorRuntime.MAX_EXACT_HP or values.surround_bonus < 0 or values.surround_bonus > 3 or values.class_bonus not in [0, 1, 2]: return false
 			if draft.kind != &"attacked" and (values.critical or values.height_bonus != 0 or values.surround_bonus != 0 or values.class_bonus != 0): return false
 			var clean := draft.duplicate(true)
 			clean.erase("modifiers")

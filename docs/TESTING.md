@@ -8,7 +8,9 @@ balance_v09_spatial balance_v09_poison balance_v09_statuses
 balance_v09_protection balance_v09_protection_runtime
 balance_v09_cover balance_v09_cover_runtime balance_v09_cover_geometry
 balance_v09_reactions balance_v09_temporary_move balance_v09_movement_actions
-balance_v09_fighter` одной строкой.
+balance_v09_fighter balance_v09_class_passives` одной строкой.
+Классовые пассивки дополнительно: spatial/movement_actions/temporary_move/reactions,
+schema/restore/clone-worker, legacy move/ally_transit/push_chain и core.
 Воин дополнительно: warrior_class/armor_recovery/armor_integration/healing_item,
 expedition_artifacts, movement_actions/recovery/protection_runtime и прогнозы.
 Пинок/отход дополнительно: warrior_class/safe_retreat_integration/ally_transit,

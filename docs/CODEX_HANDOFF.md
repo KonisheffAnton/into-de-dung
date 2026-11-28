@@ -1,38 +1,38 @@
-# Передача — 2026-11-28: баланс v0.9, Выносливость Воина
+# Передача — 2026-11-28: баланс v0.9, классовые пассивки
 
 D:/Games/into-de-dung; codex/balance-v09; общий base87d2a199,
-base пакета72140613. U поручил весь баланс; цель остаётся активной.
+base пакета8fea4c29. U поручил весь баланс; цель активна.
 Решения/остаток — [BALANCE_V09](BALANCE_V09.md), там точный исходник.
-Особенности (одна при найме), школы/цены и улучшения вещей отложены.
+Одна особенность, школы/цены и улучшения вещей отложены.
 
-Готовы модели прогрессии/цен и ранее перечисленные в контракте боевые пакеты.
-Новый пакет: Fighter +1 положительного обычного лечения/ремонта до cap;
-естественное R и щиты не усиливаются. Ремонт предметов целочисленный даже
-при legacy fractional=true, не создаёт grants и сохраняет protection DTO.
-Cleave main1/CD1 использует physical_hp для bleed, крит x2 для A и I.
-Production factory/profile ещё V1, пользовательские сохранения не тронуты.
+Новый пакет: Rogue+2 при другой ортогональной союзной угрозе по классу;
+Archer+1 для ordinary ID до фактического смещения; Mage+2 один раз при
+положительной огненной части и preexisting burn, включая extras при A0.
+Crit не умножает добавки, реакции/Пинок их не получают. has_moved ставит
+Board до position_changed, собственный refill очищает, расход move не ставит.
+Snapshot/clone/Spatial Guard сохраняют; ReturnEffects сохраняет историю.
+Production factory/profile ещё V1; пользовательские сохранения не тронуты.
 
-Import/fighter348/core9428 PASS, revised11-file независимое ревью APPROVE.
-Регрессии repair31/fractional75/armor263/artifacts345 PASS после integer fix;
-warrior67/healing112/actions431/recovery49/protection152 до него PASS.
-Хеши/область — stage11-reviewed/revised-validation.json в
- test_reports/demo-70e508441424494bbbb426d1f22914e4, подробности в контракте.
-Первый отказ — ошибочное ожидание I4 вместо критического I8 в тесте.
-Ревью выявило дробный ремонт, добавлена проверка2предметов и next-hit.
-Отдельные artifact/callback V9 сценарии и Full/GPU/F5 не выполнены.
+Import/class_passives552/core9428 PASS, independent15-file review APPROVE.
+Регрессия spatial192/temp305/reactions388/schema593/restore2112/guard15/
+move547/transit36/chain636/clone-worker65 PASS. Хеши/логи:
+ test_reports/demo-70e508441424494bbbb426d1f22914e4/stage12-reviewed-validation.json.
+Initial отказы исправлены в фикстурах: legacy marker и mutation копии правил.
+Не проверены callback position_changed, полный бой с защитами, Full/GPU/F5.
 
-Уже начат следующий независимый пакет S12: has_moved у Unit9, board writer,
-snapshot/clone/guard и классовые бонусы Rogue/Archer/Mage; он НЕ проверен
-этим коммитом. Coder v09_recovery владеет только новым class_passives test.
-Проверить текущий status, завершить import/регрессию/независимое ревью.
-Далее остальные активки/серии, 15карт, профиль/миграция/экономика/UI,
-полный бой/три политики. Важное уточнение исходника I§7: Mage fixed FireArrow,
-случайные Wet/Freeze/ArmorRestore. Старое краткое резюме путало их местами.
+Следующий S13 уже поручен coder v09_recovery: только NEW class_v09_catalog.gd,
+class_v09_state.gd и test_class_v09_state.gd — pure выбранная активка и личные
+откаты. Эти WIP-файлы не входят в завершённый пакет. Root интегрирует реальную
+Огненную стрелу; каталог сам по себе не означает доступную способность.
+Mage fixed FireArrow, random Wet/Freeze/ArmorRestore (исходник I§7).
+Counter сейчас поддерживает только root AttackCommand; actor cooldown
+нельзя оплатить через mage ledger. Scout combat_map знает integrationpoints.
+Остаток: остальные активки/серии, 15карт, профиль/миграция/экономика/UI,
+полный бой/три политики. Сверить status; чужие изменения сохранять.
 
 Один isolated runner; без root import/push/sidebar/расписаний, арт не внедрять.
-Core/save разрешено менять для всей цели; frozen/Q1–Q6 не трогать.
-Чужие изменения сохранять; D — нарушение, резерв B−D.
-[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261128-12.md).
+Core/save разрешено менять; frozen/Q1–Q6 не трогать. D — нарушение, резерв B−D.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261128-13.md).
 Завершение: проверки, свой локальный Conventional Commit, короткий HANDOFF;
 прежний побайтно отдельно + HISTORY. В финале/при блокере предложить новый чат
 и полный промпт: HEAD, результат, docs/artifacts, остаток, ограничения, проверки
