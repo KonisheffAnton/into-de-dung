@@ -1,5 +1,13 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: отдельный профиль хаба — 2026-11-29
+
+[Контракт](BALANCE_V09.md): schema9 hub-only, чистая миграция с полным
+source_profile, постоянные классовые наборы, найм/резерв/обновление/respec.
+Import/profile93/gear90/operations79 и legacy hub98/party80/migration444/direct47
+PASS; 6-file review APPROVE. Store/factory/UI ещё не подключены.
+stage22-*-validation.json. [Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-9.md).
+
 ## Баланс v0.9: модели миграции героя и колоды — 2026-11-29
 
 [Контракт](BALANCE_V09.md): сохранённый random_active, чистый reset,

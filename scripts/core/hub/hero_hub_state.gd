@@ -8,6 +8,11 @@ const VICTORY_XP: int = 100
 const VICTORY_GOLD: int = 40
 const MAX_ITEMS: int = 2048
 const SCHEMA_VERSION: int = 7
+const V09_SCHEMA_VERSION: int = 9
+var rules_version: int = 0
+var reserve_capacity: int = BalanceV09Rules.INITIAL_RESERVE_CAPACITY
+var memory_shards: int = 0
+var migration_v09: Dictionary = {}
 var heroes: Dictionary = {}
 var party: Array[int] = []
 var candidates: Array[HeroProgression] = []
@@ -29,11 +34,11 @@ var h1_ruleset: String = ""
 var hero_catalog_version: int = 1
 
 func enable_mage_deck() -> void:
-	if mage_deck.is_empty(): mage_deck = MageDeckProfile.initial()
+	if mage_deck.is_empty(): mage_deck = MageDeckProfile.initial(9 if rules_version == 9 else 1)
 	h1_ruleset = "h1-legacy-v1" if phase == "battle" else ""
 
 func set_mage_base(types: Array) -> bool:
-	if phase != "hub" or mage_deck.is_empty() or not MageCardCatalog.valid_base(types): return false
+	if phase != "hub" or mage_deck.is_empty() or not MageCardCatalog.valid_base(types, 9 if rules_version == 9 else 1): return false
 	var sorted: Array = types.duplicate(); sorted.sort()
 	mage_deck.base_types = sorted
 	return true
@@ -70,8 +75,10 @@ func restore_hub_armor() -> bool:
 	var changed := false
 	# Восстанавливаем только сохранившиеся вещи после расчёта потерь, включая склад и резерв.
 	for item: Dictionary in items.values():
-		if HeroGearCatalog.slot(String(item.definition)) != "armor": continue
-		var maximum := HeroGearCatalog.definition(String(item.definition)).armor_max
+		if rules_version != 9 and item_slot(String(item.definition)) != "armor": continue
+		var definition := item_definition(String(item.definition))
+		if definition == null: return false
+		var maximum := definition.armor_max
 		if float(item.remaining) != float(maximum):
 			item.remaining = maximum
 			changed = true
@@ -99,7 +106,13 @@ static func create(seed_value: int = 73191, catalog_version: int = 1) -> HeroHub
 	result._refresh_candidates()
 	return result
 
+static func create_v09(seed_value: int = 73191) -> HeroHubState:
+	return HeroHubV09Profile.create(seed_value)
+
 func _refresh_candidates() -> void:
+	if rules_version == 9:
+		HeroHubV09Profile.refresh_candidates(self, false)
+		return
 	var rng := RandomNumberGenerator.new()
 	rng.state = rng_state
 	candidates.clear()
@@ -115,6 +128,7 @@ func _starter_gear(hero: HeroProgression) -> void:
 		next_item_id += 1
 
 func hire(index: int) -> bool:
+	if rules_version == 9: return HeroHubV09Profile.hire(self, index)
 	if phase != "hub" or heroes.size() >= MAX_ROSTER or index < 0 or index >= candidates.size() or items.size() + 2 > MAX_ITEMS or next_id >= 1000000000: return false
 	var hero := candidates[index]
 	heroes[hero.id] = hero
@@ -127,8 +141,15 @@ func hire(index: int) -> bool:
 	candidates[index] = replacement
 	return true
 
+func refresh_candidates() -> bool:
+	return rules_version == 9 and HeroHubV09Profile.refresh_candidates(self, true)
+
+func buy_reserve_slot() -> bool:
+	return rules_version == 9 and HeroHubV09Profile.buy_reserve_slot(self)
+
 func toggle_party(id: int) -> bool:
 	if phase != "hub" or not heroes.has(id): return false
+	if rules_version == 9 and party.has(id) and heroes.size() - party.size() >= reserve_capacity: return false
 	if party.has(id): party.erase(id)
 	elif party.size() < MAX_PARTY: party.append(id)
 	else: return false
@@ -168,7 +189,16 @@ func allocate(id: int, delta: Array[int]) -> bool:
 	if phase != "hub" or not heroes.has(id): return false
 	return (heroes[id] as HeroProgression).apply_allocation(delta)
 
+func choose_improvement(id: int, parameter: StringName, expected_choices: int) -> bool:
+	if rules_version != 9 or phase != "hub" or not heroes.has(id): return false
+	return (heroes[id] as HeroProgression).choose_improvement(parameter, expected_choices)
+
 func respec(id: int) -> bool:
+	if rules_version == 9:
+		if phase != "hub" or memory_shards < 1 or not heroes.has(id): return false
+		if not (heroes[id] as HeroProgression).reset_direct_improvements(): return false
+		memory_shards -= 1
+		return true
 	if phase != "hub" or gold < RESPEC_PRICE or not heroes.has(id): return false
 	if not (heroes[id] as HeroProgression).reset_allocations(): return false
 	gold -= RESPEC_PRICE
@@ -176,10 +206,20 @@ func respec(id: int) -> bool:
 
 func equipped(id: int, slot_name: String) -> Dictionary:
 	for item: Dictionary in items.values():
-		if item.hero_id == id and HeroGearCatalog.slot(item.definition) == slot_name: return item
+		if item.hero_id == id and item_slot(item.definition) == slot_name: return item
 	return {}
 
+func item_definition(definition_id: String) -> ItemDef:
+	if rules_version != 9: return HeroGearCatalog.definition(definition_id)
+	var parsed := ClassV09Equipment.parse(StringName(definition_id))
+	return ClassV09Equipment.definition(parsed.class_id, parsed.slot) if not parsed.is_empty() else null
+
+func item_slot(definition_id: String) -> String:
+	if rules_version != 9: return HeroGearCatalog.slot(definition_id)
+	return definition_id.get_slice(":", 2) if not ClassV09Equipment.parse(StringName(definition_id)).is_empty() else ""
+
 func equip(item_id: int, hero_id: int) -> bool:
+	if rules_version == 9: return false
 	if phase != "hub" or not items.has(item_id) or not heroes.has(hero_id): return false
 	var item: Dictionary = items[item_id]
 	var hero: HeroProgression = heroes[hero_id]
@@ -190,11 +230,13 @@ func equip(item_id: int, hero_id: int) -> bool:
 	return true
 
 func unequip(item_id: int) -> bool:
+	if rules_version == 9: return false
 	if phase != "hub" or not items.has(item_id): return false
 	items[item_id].hero_id = 0
 	return true
 
 func discard_item(item_id: int) -> bool:
+	if rules_version == 9: return false
 	if phase != "hub" or not items.has(item_id) or int(items[item_id].hero_id) != 0:
 		return false
 	# Освобождение склада явно выбирает игрок; автоматической потери добычи нет.
@@ -202,6 +244,7 @@ func discard_item(item_id: int) -> bool:
 	return true
 
 func start_battle() -> bool:
+	if rules_version == 9: return false
 	if phase != "hub" or party.is_empty() or party.size() > MAX_PARTY or run_serial >= 1000000000: return false
 	for id: int in party:
 		if not heroes.has(id): return false
@@ -222,6 +265,7 @@ func battle_items() -> Array[int]:
 	return result
 
 func finish_battle(serial: int, victory: bool, hp: Dictionary, gear: Dictionary) -> bool:
+	if rules_version == 9: return false
 	if phase != "battle" or serial != run_serial or hp.size() != party.size() or gear.size() != battle_items().size(): return false
 	var living: int = 0
 	for id: Variant in hp:
@@ -279,9 +323,17 @@ func to_dict() -> Dictionary:
 	for hero: HeroProgression in candidates: candidate_rows.append(hero.to_dict())
 	ids = items.keys(); ids.sort()
 	for id: int in ids: item_rows.append(items[id].duplicate(true))
-	return {"schema":SCHEMA_VERSION, "heroes":hero_rows, "party":party.duplicate(), "candidates":candidate_rows, "items":item_rows, "phase":phase, "gold":gold, "next_id":next_id, "next_item_id":next_item_id, "run_serial":run_serial, "rng_state":rng_state, "last_result":last_result,"essence":essence,"expedition_rng_state":expedition_rng_state,"expedition":expedition.to_dict() if expedition != null else {},"achievements":achievements.to_dict(),"battle_report":battle_report.duplicate(true),"hero_catalog_version":hero_catalog_version,"mage_deck":mage_deck.duplicate(true),"h1_ruleset":h1_ruleset}
+	var result := {"schema":SCHEMA_VERSION, "heroes":hero_rows, "party":party.duplicate(), "candidates":candidate_rows, "items":item_rows, "phase":phase, "gold":gold, "next_id":next_id, "next_item_id":next_item_id, "run_serial":run_serial, "rng_state":rng_state, "last_result":last_result,"essence":essence,"expedition_rng_state":expedition_rng_state,"expedition":expedition.to_dict() if expedition != null else {},"achievements":achievements.to_dict(),"battle_report":battle_report.duplicate(true),"hero_catalog_version":hero_catalog_version,"mage_deck":mage_deck.duplicate(true),"h1_ruleset":h1_ruleset}
+	if rules_version == 9:
+		result.schema = V09_SCHEMA_VERSION
+		result["reserve_capacity"] = reserve_capacity
+		result["memory_shards"] = memory_shards
+		result["migration_v09"] = migration_v09.duplicate(true)
+	return result
 
 static func from_dict(data: Variant) -> HeroHubState:
+	if typeof(data) == TYPE_DICTIONARY and typeof(data.get("schema")) == TYPE_INT and data.schema == V09_SCHEMA_VERSION:
+		return HeroHubV09Profile.from_dict(data)
 	# Единая обязательная форма исключает частичное восстановление игровых контрольных точек.
 	if typeof(data) != TYPE_DICTIONARY or typeof(data.get("schema")) != TYPE_INT or data.schema != SCHEMA_VERSION: return null
 	var shape := {"schema":TYPE_INT,"heroes":TYPE_ARRAY,"party":TYPE_ARRAY,"candidates":TYPE_ARRAY,"items":TYPE_ARRAY,"phase":TYPE_STRING,"gold":TYPE_INT,"next_id":TYPE_INT,"next_item_id":TYPE_INT,"run_serial":TYPE_INT,"rng_state":TYPE_INT,"last_result":TYPE_STRING,"essence":TYPE_INT,"expedition_rng_state":TYPE_INT,"expedition":TYPE_DICTIONARY,"achievements":TYPE_DICTIONARY,"battle_report":TYPE_DICTIONARY,"mage_deck":TYPE_DICTIONARY,"h1_ruleset":TYPE_STRING,"hero_catalog_version":TYPE_INT}
