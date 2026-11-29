@@ -19,6 +19,8 @@ func _prepare(context: ActionContext) -> Dictionary:
 	if context.get_revision() != _expected_revision: return {"reason": &"armor/stale_revision"}
 	var unit := context.get_state().get_board().get_unit_by_id(_target_id)
 	if unit == null or not unit.is_alive() or unit.armor == null or unit.action_resources == null: return {"reason": &"armor/capability_required"}
+	# Классовый ремонт проверяет выбранный приём и его откат отдельной командой.
+	if unit.rules_version == 9 and unit.combat_perks != null and not unit.combat_perks.class_v09.is_empty(): return {"reason": &"balance/legacy_ability"}
 	var control_reason := ControlRules.action_reason(unit)
 	if control_reason != &"": return {"reason": control_reason}
 	var rules := context.get_move_rules()

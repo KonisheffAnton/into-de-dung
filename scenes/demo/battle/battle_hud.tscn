@@ -163,6 +163,12 @@ layout_mode = 2
 text = "Завершить ход · Enter"
 focus_mode = 0
 
+[node name="HealingItem" parent="Margin/Column/Content/Left/Toolbar" instance=ExtResource("button")]
+visible = false
+layout_mode = 2
+text = "Флакон"
+focus_mode = 0
+
 [node name="Combination" parent="Margin/Column/Content/Left/Toolbar" instance=ExtResource("button")]
 layout_mode = 2
 text = "Сочетания ядра"

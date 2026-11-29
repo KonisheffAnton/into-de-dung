@@ -10,6 +10,14 @@ static func build(
 ) -> Array[Dictionary]:
 	# Runtime читается синхронно только под guard вызывающего _refresh; ссылки не удерживаются, кэша нет.
 	var descriptors: Array[Dictionary] = []
+	if session is BattleCoreReactionsSession and session.selected_unit() != null and session.selected_unit().rules_version == 9:
+		for id: StringName in BattleV09Actions.ids(session.selected_unit()):
+			var reason := (session as BattleCoreReactionsSession).class_action_reason(id)
+			# Узкая постоянная колонка сохраняет полное название на двух строках.
+			descriptors.append({"action_id": id, "label": BattleV09Actions.label(id).replace(" ", "\n"), "cost": BattleV09Actions.cost(id),
+				"disabled": locked or reason != &"", "tooltip": BattleV09Actions.label(id) + " · " + BattleV09Actions.cost(id)
+				+ ("\n" + String(reason_text.call(reason)) if reason != &"" else "")})
+		return descriptors
 	if session is BattleCoreReactionsSession and WarriorKit.enabled(session.selected_unit()):
 		for id: StringName in [WarriorKit.CLEAVE, WarriorKit.KICK]:
 			var reason := (session as BattleCoreReactionsSession).warrior_reason(id)

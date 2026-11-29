@@ -96,7 +96,7 @@ func _after_refresh() -> void:
 		_instructions.text = "Бой завершён. Хаб сохранит состояние отряда и потери."
 	else:
 		_subtitle.text = "Настоящий тактический бой · ход: %s" % ("отряда" if _battle.can_player_act() else "противника")
-		_instructions.text = ""
+		if session.state.deck == null or session.state.deck.catalog_version != 9: _instructions.text = ""
 	_instructions.visible = not _instructions.text.is_empty()
 	_published_subtitle = _subtitle.text
 	_published_instructions = _instructions.text

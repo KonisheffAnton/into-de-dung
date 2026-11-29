@@ -93,7 +93,7 @@ static func refresh_deck(
 		if slot >= deck.hand_ids.size(): continue
 		var id: int = deck.hand_ids[slot]
 		var card := deck.card(id)
-		var definition := MageCardCatalog.get_card(String(card.get("type_id", "")))
+		var definition := MageCardCatalog.get_card(String(card.get("type_id", "")), mage_session.state.deck.catalog_version)
 		if definition == null: continue
 		shown.append(button)
 		button.toggle_mode = setup and mage_session.mage_deployment_confirmed and not deck.mulligan_done

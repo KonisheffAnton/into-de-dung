@@ -19,6 +19,7 @@ var card_buttons: Array[Button] = []
 var card_replace_button: Button
 var card_confirm_button: Button
 var move_button: Button
+var healing_button: Button
 var attack_button: Button
 var end_turn_button: Button
 var board_view: BattleDemoBoard
@@ -42,6 +43,10 @@ static func bind(hud: Control, handlers: Dictionary[StringName, Callable], deck_
 	var title := column.get_node("Title") as HBoxContainer
 	var left := column.get_node("Content/Left") as VBoxContainer
 	var toolbar := left.get_node("Toolbar") as HBoxContainer
+	binding.healing_button = toolbar.get_node("HealingItem") as Button
+	binding.healing_button.pressed.connect(handlers[&"action_bar_requested"].bind(&"healing_item"))
+	binding.healing_button.mouse_entered.connect(handlers[&"action_bar_hovered"].bind(&"healing_item"))
+	binding.healing_button.mouse_exited.connect(handlers[&"action_bar_hover_left"].bind(&"healing_item"))
 	var side := hud.get_node("BattleDiagnostics/Scroll/Side") as VBoxContainer
 	var phase := column.get_node("Phase") as HBoxContainer
 	var mage := column.get_node("MageBar") as BattleMageBar

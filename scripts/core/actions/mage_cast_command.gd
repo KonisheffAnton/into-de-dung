@@ -15,6 +15,7 @@ func validate(context: ActionContext) -> StringName: return _prepare(context).ge
 func _prepare(context: ActionContext) -> Dictionary:
 	if context == null or context.is_faulted() or context.get_state() == null or revision != context.get_revision() or revision < 0 or revision >= ActionContext.MAX_ID - 1: return {"reason": &"mage/invalid_context"}
 	var state := context.get_state()
+	if state.deck != null and state.deck.catalog_version == 9: return {"reason": &"balance/legacy_ability"}
 	var ability := state.abilities
 	if ability == null or ability.get_script() != BattleAbilityState or not BattleAbilityState.valid(ability.to_dict()): return {"reason": &"mage/capability_required"}
 	if not ability.mage_allowed or ability.team != Faction.Type.PLAYER or ability.stage != "active": return {"reason": &"mage/window_closed"}

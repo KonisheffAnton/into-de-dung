@@ -5,6 +5,12 @@ static func format_event(event: Dictionary, names: Dictionary[int, String], core
 	var actor := _name_for(names, int(event.get("actor_unit_id", 0)))
 	var target := _name_for(names, int(event.get("target_unit_id", 0)))
 	match StringName(event.get("kind", &"")):
+		&"class_ability_used":
+			return "%s: %s → %s; основные действия %d → %d." % [actor, BattleV09Actions.label(StringName(event.ability_id)), target, event.main_before, event.main_after]
+		&"class_effects_changed":
+			if event.reason == &"expired": return "%s: срок классового эффекта истёк." % target
+			var effect: Dictionary = event.after[-1]
+			return "%s: %s до следующего хода команды источника." % [target, "ослепление" if effect.kind == "blind" else "укрепление позиции (воздействие −2)"]
 		&"bleeding_changed":
 			var ticks: int = event["after"]["ticks_left"]
 			if event["reason"] == &"burned": return "%s: кровотечение снято горением." % target
@@ -219,6 +225,7 @@ static func cell_name(cell: Vector2i) -> String:
 	return String.chr(65 + cell.x) + str(cell.y + 1)
 
 static func elemental_effect_label(effect: StringName) -> String:
+	if ClassV09Kit.is_support(effect) or ClassV09Kit.is_effect(effect): return BattleV09Actions.label(effect)
 	match effect:
 		&"mage.test_burning": return "Поджог"
 		&"mage.test_wet": return "Вода"

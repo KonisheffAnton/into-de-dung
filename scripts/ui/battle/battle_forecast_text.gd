@@ -42,6 +42,18 @@ static func control_skip_text(reason: StringName) -> String:
 
 static func reason_text(reason: StringName, tactical_mode: bool) -> String:
 	match reason:
+		&"class/not_owned", &"balance/legacy_ability": return "У бойца нет этой способности."
+		&"class/cooldown", &"cover/cooldown": return "Способность ещё восстанавливается."
+		&"class/insufficient_main": return "Нужно 1 основное действие."
+		&"class/not_active_turn", &"cover/wrong_turn": return "Дождитесь хода своей команды."
+		&"class/shield_broken": return "Щит разрушен; сначала восстановите его прочность."
+		&"class/shield_required": return "Для этого приёма нужен щит."
+		&"class/self_required": return "Выберите самого бойца."
+		&"class/enemy_required": return "Выберите противника."
+		&"class/friendly_required": return "Выберите союзника."
+		&"class/invalid_target", &"class/dead_target", &"cover/invalid_target": return "Нет подходящей цели."
+		&"class/invalid_series": return "Выберите одну или две разные цели рядом друг с другом."
+		&"warrior/already_used": return "Пинок уже использован в этом ходу."
 		&"warrior/cooldown": return "Рассекающий удар восстанавливается: следующий свой ход нужно пропустить."
 		&"attack/insufficient_bonus": return "Нет дополнительного действия."
 		&"warrior/capability_required": return "Способность доступна только Воину."
@@ -440,6 +452,9 @@ static func elemental(
 	event_lines: PackedStringArray, tactical_mode: bool
 ) -> String:
 	var text := "[font_size=16][color=#f7c97d]%s → %s · дальность 3[/color][/font_size]\n" % [BattleEventText.elemental_effect_label(effect), target_name]
+	if effect in [&"unit.blind", &"unit.fortify", &"unit.root_shot"]:
+		var reach_text: String = {&"unit.blind": "соседний враг", &"unit.fortify": "себя и соседних союзников", &"unit.root_shot": "дальность обычного выстрела"}[effect]
+		text = "[font_size=16]%s → %s · %s[/font_size]\n" % [BattleEventText.elemental_effect_label(effect), target_name, reach_text]
 	if AbilityDefinition.mage_source_id(effect) > 0:
 		text = "[font_size=16]%s → %s · вся доска[/font_size]\n" % [BattleEventText.elemental_effect_label(effect), target_name]
 		if AbilityDefinition.is_cell_spell(effect):

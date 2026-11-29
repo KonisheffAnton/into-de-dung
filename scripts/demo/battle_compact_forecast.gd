@@ -14,6 +14,8 @@ static func build(title: String, status: StringName, reason_text: String, units:
 		if not raw is Dictionary: continue
 		var event: Dictionary = raw
 		match StringName(event.get("kind", &"")):
+			&"class_effects_changed":
+				_include(included, int(event.get("target_unit_id", -1)))
 			&"chain_link":
 				_include(included, int(event.get("from_unit_id", -1)))
 				_include(included, int(event.get("target_unit_id", -1)))
@@ -62,6 +64,10 @@ static func _unit_line(id: int, row: Dictionary, names: Dictionary, events: Arra
 	var parts: Array[String] = []
 	var old: Dictionary = before
 	var now: Dictionary = after
+	var class_effect := _target_event(events, &"class_effects_changed", id)
+	if not class_effect.is_empty():
+		if class_effect.reason == &"expired": parts.append("срок классового эффекта истечёт")
+		elif not class_effect.after.is_empty(): parts.append("ослепление" if class_effect.after[-1].kind == "blind" else "укрепление: воздействие −2")
 	if primary or old.get("hp") != now.get("hp"): _pair(parts, "ОЗ", old, now, "hp")
 	var old_shield: Dictionary = old.get("armor_state", {}).get("shield", {})
 	var new_shield: Dictionary = now.get("armor_state", {}).get("shield", {})

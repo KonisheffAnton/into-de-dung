@@ -60,6 +60,8 @@ static func publish(demo: BattleDemo) -> void:
 	elif demo._attack_forecast_pending or demo._forecast != null:
 		attack = true
 		title = {&"entangle": "Опутывающий удар", &"rune": "Кровавая руна", &"stun": "Оглушающий удар"}.get(demo._attack_forecast_variant, "Атака")
+		var raw_id := StringName(String(demo._attack_forecast_variant).get_slice(":", 0))
+		if ClassV09Kit.is_attack(raw_id) or WarriorKit.is_skill(raw_id): title = BattleV09Actions.label(ClassV09Kit.ability_id(raw_id))
 		value = demo._forecast
 		pending = demo._attack_forecast_pending
 		primary = demo._forecast_target_id
@@ -93,7 +95,8 @@ static func publish(demo: BattleDemo) -> void:
 		if not stop_positions.is_empty(): title += " · " + stop_positions
 	var model := BattleCompactForecast.build(title, status, demo._reason_text(reason), units, events, primary, names, pending)
 	if demo._action_forecast_kind == &"raise_shields" and value is GuardForecast and status == ActionReceipt.APPLIED:
-		model.text += "\nПервая атака: −90% урона · откат 1"
+		var actor := demo.session.board.get_unit_by_id(demo._guard_forecast_actor)
+		model.text += "\nПервая атака: поглощает до 6 урона · откат 1" if actor != null and actor.rules_version == 9 else "\nПервая атака: −90% урона · откат 1"
 	if value is TurnForecast and status == ActionReceipt.APPLIED:
 		var phases := {BattleTacticalSession.Phase.ENEMY_TURN: "Ход противника", BattleTacticalSession.Phase.VICTORY: "Победа", BattleTacticalSession.Phase.DEFEAT: "Поражение", BattleTacticalSession.Phase.MUTUAL_DESTRUCTION: "Обе команды погибли"}
 		model.text += "\n" + String(phases.get(value.phase_after, "Переход завершён"))

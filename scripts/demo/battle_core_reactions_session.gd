@@ -3,6 +3,7 @@ class_name BattleCoreReactionsSession
 
 var stun_selected: bool = false
 var warrior_selected: StringName = &""
+var series_targets: Array[int] = []
 var elemental_selected: StringName = &""
 ## Сессионная проекция классов не хранит ссылки на постоянных героев хаба.
 var actor_loadouts: Dictionary = {}
@@ -14,6 +15,11 @@ var mage_deployment_confirmed: bool = false
 
 func visible_action_descriptors(available: Array[Dictionary]) -> Array[Dictionary]:
 	var actor := selected_unit()
+	if actor != null and actor.rules_version == 9:
+		var selected: Array[Dictionary] = []
+		for descriptor: Dictionary in available:
+			if BattleV09Actions.ids(actor).has(StringName(descriptor.get("action_id", &""))): selected.append(descriptor)
+		return selected
 	var desired: Array = [&"entangling_strike", &"safe_retreat"]
 	if MeleeThreat.has_tank(actor): desired = [&"opportunity_guard", &"stunning_strike"]
 	elif actor != null and actor.armor != null and not actor.armor.raised_shield.is_empty(): desired = [&"raise_shields"]
@@ -34,6 +40,9 @@ func visible_action_descriptors(available: Array[Dictionary]) -> Array[Dictionar
 
 func allows_loadout_action(action: StringName) -> bool:
 	var actor := selected_unit()
+	if actor != null and actor.rules_version == 9:
+		if action in [&"blood_rune", &"entangling_strike", &"stunning_strike", &"elemental", &"restore_armor"]: return false
+		if ClassV09Catalog.class_of(action) != &"": return BattleV09Actions.ids(actor).has(action)
 	if state != null and state.deck != null and actor != null and state.is_summon(actor.id) and actor.creature_kind == &"undead":
 		return action not in [&"blood_rune",&"entangling_strike",&"elemental",&"restore_armor"]
 	if not actor_loadouts.has(selected_id): return true
@@ -56,7 +65,36 @@ func warrior_reason(id: StringName) -> StringName:
 	if id == WarriorKit.KICK: return &"" if actor.action_resources.get_bonus_left() > 0 else &"attack/insufficient_bonus"
 	return &"" if actor.action_resources.get_main_left() > 0 else &"attack/insufficient_main"
 
+func class_action_reason(id: StringName) -> StringName:
+	if not can_player_act(): return &"battle/input_locked"
+	var actor := selected_unit()
+	if not BattleV09Actions.ids(actor).has(id): return &"class/not_owned"
+	if id == &"safe_retreat": return retreat_reason()
+	if id == &"unit.raise_shields": return raise_shields_reason()
+	if id == &"unit.cover":
+		var targets := cover_targets()
+		if targets.is_empty(): return &"cover/invalid_target"
+		return reaction_reason(CombatPerksState.Mode.COVER, targets[0])
+	var reason := ControlRules.action_reason(actor)
+	if reason != &"": return reason
+	if actor.action_resources == null: return &"class/invalid_runtime"
+	var raw_id := StringName(String(id).trim_prefix("attack:"))
+	if WarriorKit.is_skill(raw_id): reason = WarriorKit.admission(context, actor, raw_id)
+	elif ClassV09Kit.is_attack(raw_id): reason = ClassV09Kit.admission(context, actor, raw_id)
+	elif ClassV09Kit.is_support(id): reason = ClassV09Kit.support_admission(context, actor, id)
+	elif ClassV09Kit.is_effect(id): reason = ClassV09Kit.effect_admission(context, actor, id)
+	else: return &"class/unknown_ability"
+	if reason != &"": return reason
+	if raw_id == WarriorKit.KICK: return &"" if actor.move_points_left >= 2.0 else &"move/insufficient_move"
+	if actor.action_resources.get_main_left() < 1: return &"class/insufficient_main"
+	if raw_id == ClassV09Kit.SHIELD_BASH:
+		var shield := ClassV09EquipmentRuntime.shield(state.get_owner(actor.id))
+		if shield.reason != &"": return shield.reason
+		if shield.remaining <= 0: return &"class/shield_broken"
+	return &""
+
 func cast_reason(effect: StringName) -> StringName:
+	if ClassV09Kit.is_support(effect) or ClassV09Kit.is_effect(effect): return class_action_reason(effect)
 	if AbilityDefinition.mage_source_id(effect) > 0: return mage_reason(effect)
 	if not allows_loadout_action(&"elemental"): return &"status/capability_required"
 	if not can_player_act(): return &"battle/input_locked"
@@ -67,12 +105,28 @@ func cast_reason(effect: StringName) -> StringName:
 	return &"" if actor.action_resources != null and actor.action_resources.get_main_left() >= 1 else &"status/insufficient_main"
 
 func cast_unit(id: int) -> ActionReceipt:
+	if ClassV09Kit.is_support(elemental_selected) or ClassV09Kit.is_effect(elemental_selected):
+		var reason := class_action_reason(elemental_selected)
+		if reason != &"": return _reject(reason)
+		if elemental_selected == &"unit.fortify" and id != selected_id: return _reject(&"class/self_required")
+		var targets: Array[int] = []
+		if elemental_selected != &"unit.fortify": targets.append(id)
+		var command := BattleV09Actions.command(context, selected_id, elemental_selected, targets)
+		return _submit(command) if command != null else _reject(&"class/invalid_target")
 	if AbilityDefinition.mage_source_id(elemental_selected) > 0: return cast_mage_spell(elemental_selected, id)
 	var reason := cast_reason(elemental_selected)
 	if reason != &"": return _reject(reason)
 	return _submit(ElementalCastCommand.new(selected_id, id, elemental_selected, context.get_revision()))
 
 func prepare_cast_forecast(id: int) -> ForecastSimulation.Prepared:
+	if ClassV09Kit.is_support(elemental_selected) or ClassV09Kit.is_effect(elemental_selected):
+		var reason := class_action_reason(elemental_selected)
+		if reason != &"": return ForecastSimulation.Prepared.rejected(reason)
+		if elemental_selected == &"unit.fortify" and id != selected_id: return ForecastSimulation.Prepared.rejected(&"class/self_required")
+		var targets: Array[int] = []
+		if elemental_selected != &"unit.fortify": targets.append(id)
+		var command := BattleV09Actions.command(context, selected_id, elemental_selected, targets)
+		return prepare_action_forecast(command) if command != null else ForecastSimulation.Prepared.rejected(&"class/invalid_target")
 	if AbilityDefinition.mage_source_id(elemental_selected) > 0: return prepare_mage_forecast(elemental_selected, id)
 	var reason := cast_reason(elemental_selected)
 	if reason != &"": return ForecastSimulation.Prepared.rejected(reason)
@@ -90,6 +144,9 @@ func retreat_reason() -> StringName:
 	var reason := ControlRules.action_reason(actor, true)
 	if reason != &"": return reason
 	if actor.action_resources == null: return &"move/invalid_runtime"
+	if actor.rules_version == 9:
+		if not BattleV09Actions.ids(actor).has(&"safe_retreat"): return &"class/not_owned"
+		return &"" if actor.move_points_left >= 3.0 else &"move/insufficient_move"
 	if actor.action_resources.get_main_left() < 1: return &"move/insufficient_main"
 	if actor.move_points_left < 1.0: return &"move/insufficient_move"
 	return &""
@@ -113,6 +170,11 @@ func prepare_retreat_forecast(cell: Vector2i) -> ForecastSimulation.Prepared:
 
 func _command_for(id: int) -> AttackCommand:
 	var actor := selected_unit()
+	if actor != null and actor.rules_version == 9 and warrior_selected != &"":
+		var targets: Array[int] = []
+		if ClassV09Kit.is_series(warrior_selected): targets.assign(series_targets)
+		if not targets.has(id): targets.append(id)
+		return BattleV09Actions.command(context, actor.id, ClassV09Kit.ability_id(warrior_selected), targets) as AttackCommand
 	if state.deck != null and actor != null and state.is_summon(actor.id) and actor.creature_kind == &"undead":
 		var ordinary := super._command_for(id)
 		if ordinary == null or rune_selected or entangle_selected or stun_selected: return null
@@ -147,6 +209,7 @@ func reset() -> void:
 		unit.bleeding.stacked = true
 	stun_selected = false
 	warrior_selected = &""
+	series_targets.clear()
 	elemental_selected = &""
 	for index: int in [0, 1, 2, 3, 4, 5]:
 		var perks := CombatPerksState.new()

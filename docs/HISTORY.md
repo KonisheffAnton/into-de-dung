@@ -1,5 +1,15 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: классовые действия на экране боя — 2026-11-29
+
+[Контракт](BALANCE_V09.md): canonical mapper, два классовых слота, серия1–2,
+Support/Effect forecast/live, отдельный общий флакон, закрытые legacy-входы.
+Import/actions206/session137/UI55/render57 PASS; fighter348/protection152/
+mageCD113/armorRecovery31/panels89/deckUI129/execution313/preparation33/
+actionClone138 PASS; 17-file review APPROVE. Два PNG осмотрены, длинные
+названия исправлены после первого render. F5/ИИ/исходы/хаб9 впереди.
+stage27-*-validation.json. [Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-14.md).
+
 ## Баланс v0.9: сборка настоящего боя — 2026-11-29
 
 [Контракт](BALANCE_V09.md): direct stats, intrinsic-наборы, сохранённые активки,

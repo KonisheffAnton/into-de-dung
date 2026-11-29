@@ -23,6 +23,7 @@ var _stats: Label
 var _hint: Label
 var _log: RichTextLabel
 var _move_button: Button
+var _healing_button: Button
 var _attack_button: Button
 var _action_bar: BattleActionBar
 var _status: Label
@@ -442,6 +443,7 @@ func _complete_live(method: StringName, result: Variant, target_attempt: bool) -
 			_disable_action_buttons(_action_bar)
 			_disable_action_buttons(_mage_row)
 			_move_button.disabled = true
+			if _healing_button != null: _healing_button.disabled = true
 			_attack_button.disabled = true
 			_end_turn_button.disabled = true
 			_environment_button.disabled = true
@@ -813,6 +815,7 @@ func _build_authored_hud() -> void:
 	_card_replace_button = binding.card_replace_button
 	_card_confirm_button = binding.card_confirm_button
 	_move_button = binding.move_button
+	_healing_button = binding.healing_button
 	_attack_button = binding.attack_button
 	_end_turn_button = binding.end_turn_button
 	board_view = binding.board_view
@@ -929,6 +932,7 @@ func _clear_action_mode() -> void:
 	if session is BattleCoreCombinationSession: (session as BattleCoreCombinationSession).entangle_selected = false
 	if session is BattleCoreReactionsSession: (session as BattleCoreReactionsSession).stun_selected = false
 	if session is BattleCoreReactionsSession: (session as BattleCoreReactionsSession).warrior_selected = &""
+	if session is BattleCoreReactionsSession: (session as BattleCoreReactionsSession).series_targets.clear()
 	if session is BattleCoreReactionsSession: (session as BattleCoreReactionsSession).elemental_selected = &""
 	summoning_mode = false
 	raising_mode = false
@@ -955,6 +959,10 @@ func _action_bar_requested(action_id: StringName) -> void:
 	if _defer_forecast_intent(&"_action_bar_requested", [action_id]): return
 	if is_execution_pending(): return
 	if not tactical_mode or (_battle != null and not _battle.can_player_act()): return
+	if session is BattleCoreReactionsSession and session.selected_unit() != null and session.selected_unit().rules_version == 9:
+		if action_id not in [&"attack", &"guard", &"healing_item"]:
+			_choose_class_action(action_id)
+			return
 	match action_id:
 		&"entangling_strike":
 			set_attack_mode(true)
@@ -995,6 +1003,26 @@ func _action_bar_requested(action_id: StringName) -> void:
 			if session is BattleArmorSession:
 				_clear_action_mode()
 				_execute_live(&"restore_selected_armor")
+
+func _choose_class_action(id: StringName) -> void:
+	var reaction_session := session as BattleCoreReactionsSession
+	if reaction_session == null: return
+	var reason := reaction_session.class_action_reason(id)
+	if reason != &"":
+		_status.text = _reason_text(reason)
+		return
+	match id:
+		&"unit.raise_shields":
+			_clear_action_mode()
+			_execute_live(&"raise_shields")
+		&"unit.cover": _choose_reaction_guard(CombatPerksState.Mode.COVER)
+		&"safe_retreat": _choose_retreat()
+		_:
+			if String(id).begins_with("attack:"):
+				set_attack_mode(true)
+				reaction_session.warrior_selected = StringName(String(id).trim_prefix("attack:"))
+				_refresh()
+			else: _choose_elemental(id)
 
 func _use_healing_item() -> void:
 	if _defer_forecast_intent(&"_use_healing_item", []): return
@@ -1055,6 +1083,7 @@ func inspect_enemy(id: int) -> void:
 	attack_mode = false
 	if session is BattleCoreReactionsSession: (session as BattleCoreReactionsSession).stun_selected = false
 	if session is BattleCoreReactionsSession: (session as BattleCoreReactionsSession).warrior_selected = &""
+	if session is BattleCoreReactionsSession: (session as BattleCoreReactionsSession).series_targets.clear()
 	_clear_forecast()
 	inspected_id = UnitId.NONE if inspected_id == id else id
 	_cover_guard_mode = false
@@ -1081,7 +1110,7 @@ func handle_cell(cell: Vector2i) -> void:
 	var occupant := session.board.occupant_at(cell)
 	if _card_selected_id > 0 and session is BattleCoreReactionsSession and session.state.deck != null:
 		var card := session.state.deck.card(_card_selected_id)
-		var definition := MageCardCatalog.get_card(String(card.get("type_id", "")))
+		var definition := MageCardCatalog.get_card(String(card.get("type_id", "")), session.state.deck.catalog_version)
 		var cell_card: bool = definition != null and definition.target_policy in ["valid_cell", "corpse_cell"]
 		var target_id: int = _card_target_id(definition, cell)
 		if not cell_card and target_id <= 0:
@@ -1124,6 +1153,18 @@ func handle_cell(cell: Vector2i) -> void:
 		if _battle != null and occupant.is_alive() and occupant.faction == Faction.Type.PLAYER:
 			select_character(occupant.id)
 			return
+		if session is BattleCoreReactionsSession and ClassV09Kit.is_series((session as BattleCoreReactionsSession).warrior_selected):
+			var reaction_session := session as BattleCoreReactionsSession
+			if reaction_session.series_targets.is_empty():
+				var candidate := reaction_session._command_for(occupant.id)
+				var reason: StringName = candidate.validate(session.context) if candidate != null else &"class/invalid_target"
+				if reason != &"":
+					_status.text = _reason_text(reason)
+					return
+				reaction_session.series_targets.append(occupant.id)
+				_clear_forecast()
+				_refresh()
+				return
 		_execute_live(&"attack_unit", [occupant.id], true)
 	elif occupant != null:
 		if _battle != null and occupant.faction == Faction.Type.ENEMY:
@@ -1396,6 +1437,14 @@ func _begin_refresh(staged: bool = false) -> void:
 		if AbilityDefinition.mage_source_id((session as BattleCoreReactionsSession).elemental_selected) > 0: _instructions.text = "Маг: выберите цель на доске · отдельная мана · Esc — отмена"
 		if AbilityDefinition.is_cell_spell((session as BattleCoreReactionsSession).elemental_selected): _instructions.text = "Маг: свободная клетка рядом с любым союзником%s · 1 мана · Esc — отмена" % (" с телом" if (session as BattleCoreReactionsSession).elemental_selected == &"mage.test_raise" else "")
 	var locked := _battle != null and not _battle.can_player_act()
+	if _healing_button != null:
+		_healing_button.visible = session.state.deck != null and session.state.deck.catalog_version == 9
+		if _healing_button.visible:
+			var heal_reason := _battle.healing_hint_reason() if _battle != null else &"battle/input_locked"
+			var flask := _battle.healing_item() if _battle != null else null
+			_healing_button.disabled = locked or heal_reason != &""
+			_healing_button.text = "Флакон · %d" % flask.get_charges_left() if flask != null else "Флакон · 0"
+			_healing_button.tooltip_text = "Лечение из походного флакона · 1 основное" + ("\n" + _reason_text(heal_reason) if heal_reason != &"" else "")
 	_move_button.disabled = locked
 	if session.selected_unit() != null and ControlRules.action_reason(session.selected_unit(), true) != &"": _move_button.disabled = true
 	_attack_button.disabled = locked
@@ -1558,6 +1607,29 @@ func _finish_refresh(followup: Dictionary) -> void:
 	if refresh_environment and _can_forecast_environment(): _request_environment_forecast()
 	_render_forecast_panel()
 	_displayed_unit_hovered(_display_inspection_id)
+	if session is BattleCoreReactionsSession and not _is_deploying() and session.selected_unit() != null and session.selected_unit().rules_version == 9:
+		var reaction_session := session as BattleCoreReactionsSession
+		_instructions.text = "1 / A: атака · 2: защита · 3–4: классовые приёмы · M: движение · Enter: конец хода"
+		if reaction_session.warrior_selected != &"":
+			var id := ClassV09Kit.ability_id(reaction_session.warrior_selected)
+			_instructions.text = "%s · %s · выберите врага · Esc — отмена" % [BattleV09Actions.label(id), BattleV09Actions.cost(id)]
+			if ClassV09Kit.is_series(reaction_session.warrior_selected):
+				_instructions.text = "%s: выберите первую цель, затем вторую; повторный щелчок первой — удар по одной · Esc — отмена" % BattleV09Actions.label(id)
+				if not reaction_session.series_targets.is_empty(): _instructions.text = "Первая цель: %s. Выберите вторую или повторно первую для удара по одной · Esc — отмена" % _name_for(reaction_session.series_targets[0])
+		elif reaction_session.elemental_selected != &"":
+			var target_hint := "выберите цель"
+			match reaction_session.elemental_selected:
+				&"unit.fortify": target_hint = "выберите самого бойца; эффект также получат соседние союзники"
+				&"unit.blind": target_hint = "выберите соседнего врага"
+				&"unit.root_shot": target_hint = "выберите врага в дальности обычного выстрела"
+				&"unit.armor_restore": target_hint = "выберите союзника в пределах трёх клеток"
+				_: target_hint = "выберите цель в пределах трёх клеток"
+			_instructions.text = "%s: %s · %s · Esc — отмена" % [BattleV09Actions.label(reaction_session.elemental_selected), target_hint, BattleV09Actions.cost(reaction_session.elemental_selected)]
+		elif retreat_mode: _instructions.text = "Безопасный отход: 2 движения + стоимость пути · реакции не срабатывают · Esc — отмена"
+		elif _cover_guard_mode: _instructions.text = "Прикрытие: выберите соседнего союзника · 1 основное · Esc — отмена"
+		if reaction_session.warrior_selected == WarriorKit.KICK: _status.text = "Пинок: выберите соседнего врага · 2 движения · раз за ход · Esc — отмена"
+		if retreat_mode: _status.text = "Безопасный отход: 2 движения + стоимость пути. Реакции не срабатывают; опасности сохраняются. Esc — отмена."
+		if _cover_guard_mode: _status.text = "Прикрытие: выберите соседнего союзника · 1 основное. Каждое срабатывание стоит 2 движения и поглощает до 3 урона."
 	_after_refresh()
 	_refresh_character_card()
 	if followup.has("receipt_message"): _status.text = followup.receipt_message
@@ -1727,7 +1799,7 @@ func _hover(cell: Vector2i) -> void:
 			_clear_forecast()
 	elif _card_selected_id > 0 and session is BattleCoreReactionsSession:
 		var card := session.state.deck.card(_card_selected_id)
-		var definition := MageCardCatalog.get_card(String(card.get("type_id", "")))
+		var definition := MageCardCatalog.get_card(String(card.get("type_id", "")), session.state.deck.catalog_version)
 		var target_id: int = _card_target_id(definition, cell)
 		var cell_card: bool = definition != null and definition.target_policy in ["valid_cell", "corpse_cell"]
 		if _battle == null or not _battle.can_player_act() or (target_id <= 0 and not cell_card):
@@ -1849,6 +1921,8 @@ func _append_cell_hazards(base: String, hazards: Dictionary, cell: Vector2i) -> 
 	return base + ("\n" + details if not details.is_empty() else "")
 
 func _attack_variant() -> StringName:
+	if session is BattleCoreReactionsSession and session.selected_unit() != null and session.selected_unit().rules_version == 9 and (session as BattleCoreReactionsSession).warrior_selected != &"":
+		return StringName(String((session as BattleCoreReactionsSession).warrior_selected) + ":" + str((session as BattleCoreReactionsSession).series_targets))
 	if session is BattleCoreReactionsSession and WarriorKit.is_skill((session as BattleCoreReactionsSession).warrior_selected): return (session as BattleCoreReactionsSession).warrior_selected
 	if session is BattleCoreReactionsSession and (session as BattleCoreReactionsSession).stun_selected: return &"stun"
 	if session is BattleCoreCombinationSession and (session as BattleCoreCombinationSession).entangle_selected: return &"entangle"
@@ -1886,7 +1960,7 @@ func _request_action_forecast(kind: StringName, cell: Vector2i = Vector2i(-1, -1
 		_action_forecast_effect = reaction_session.elemental_selected
 		if not _action_freshness_expected: _action_forecast_cache = _elemental_cast_cache(reaction_session.selected_unit(), target, _action_forecast_effect, cell if AbilityDefinition.is_cell_spell(_action_forecast_effect) else Vector2i(-1, -1))
 	elif kind == &"mage_card" and session is BattleCoreReactionsSession:
-		var definition := MageCardCatalog.get_card(String(session.state.deck.card(_card_selected_id).get("type_id", "")))
+		var definition := MageCardCatalog.get_card(String(session.state.deck.card(_card_selected_id).get("type_id", "")), session.state.deck.catalog_version)
 		var target_id: int = _card_target_id(definition, cell)
 		var target: UnitState = session.board.get_unit_by_id(target_id) if target_id > 0 else null
 		_action_forecast_card_id = _card_selected_id
@@ -1958,7 +2032,7 @@ func _action_forecast_request_current() -> bool:
 			if not session is BattleCoreReactionsSession or _card_selected_id != _action_forecast_card_id: return false
 			if session.state.deck == null or StringName(String(session.state.deck.card(_card_selected_id).get("type_id", ""))) != _action_forecast_effect: return false
 			var target := session.board.get_unit_by_id(_action_forecast_target_id)
-			var definition := MageCardCatalog.get_card(String(session.state.deck.card(_card_selected_id).get("type_id", "")))
+			var definition := MageCardCatalog.get_card(String(session.state.deck.card(_card_selected_id).get("type_id", "")), session.state.deck.catalog_version)
 			if _card_target_id(definition, _action_forecast_cell) != _action_forecast_target_id: return false
 			if _action_forecast_target_id > 0 and target == null: return false
 			if not _magic_forecast_state_current(): return false
@@ -2307,7 +2381,11 @@ func _render_move_forecast_panel() -> void:
 		_move_forecast_pending, has_pending_path, names, event_lines, tactical_mode
 	)
 
+func _bar_action_key(id: StringName) -> StringName:
+	return &"raise_shields" if id == &"unit.raise_shields" else id
+
 func _action_bar_hovered(action_id: StringName) -> void:
+	action_id = _bar_action_key(action_id)
 	if is_execution_pending(): return
 	var previous := _hovered_bar_action
 	_hovered_bar_action = action_id
@@ -2380,6 +2458,7 @@ func _action_bar_hovered(action_id: StringName) -> void:
 	_request_action_forecast(&"healing")
 
 func _action_bar_hover_left(action_id: StringName) -> void:
+	action_id = _bar_action_key(action_id)
 	if is_execution_pending(): return
 	if _hovered_bar_action == action_id: _hovered_bar_action = &""
 	_update_area_preview()
@@ -2402,10 +2481,11 @@ func _update_action_bar_hover() -> void:
 	if is_execution_pending(): return
 	if _action_bar == null or not _action_bar.visible: return
 	var action_id: StringName = &""
+	if _healing_button != null and _healing_button.is_visible_in_tree() and _healing_button.get_global_rect().has_point(_pointer_position): action_id = &"healing_item"
 	if _action_bar.get_global_rect().has_point(_pointer_position):
 		for button in _action_bar._buttons:
 			if button.visible and button.get_global_rect().has_point(_pointer_position):
-				action_id = StringName(button.get_meta("action_id", &""))
+				action_id = _bar_action_key(StringName(button.get_meta("action_id", &"")))
 				break
 	if action_id == _hovered_bar_action:
 		if (action_id in [&"guard", &"opportunity_guard", &"counterattack_guard", &"raise_shields"] and (_guard_forecast != null or _action_forecast_pending)) or (action_id == &"restore_armor" and (_armor_forecast != null or _action_forecast_pending)) or (action_id == &"healing_item" and (_item_forecast != null or _action_forecast_pending)): _action_bar_hovered(action_id)
@@ -2680,7 +2760,7 @@ func _render_elemental_forecast_panel() -> void:
 	)
 
 func _render_card_forecast_panel() -> void:
-	var definition := MageCardCatalog.get_card(String(_action_forecast_effect))
+	var definition := MageCardCatalog.get_card(String(_action_forecast_effect), session.state.deck.catalog_version)
 	if definition == null: return
 	_forecast_panel.visible = true
 	_forecast_heading.visible = true
@@ -2704,6 +2784,7 @@ func _render_card_forecast_panel() -> void:
 	)
 
 func _elemental_effect_label(effect: StringName) -> String:
+	if ClassV09Kit.is_support(effect) or ClassV09Kit.is_effect(effect): return BattleV09Actions.label(effect)
 	return BattleEventText.elemental_effect_label(effect)
 
 func _elemental_summary(value: Variant) -> String:
