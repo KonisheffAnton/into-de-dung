@@ -1,5 +1,21 @@
 # История и свидетельства проверок
 
+## Более заметная кровь и неблокирующее удержание шипов — 2026-11-30
+
+Base225298d1, ветка codex/balance-v09. [Кровь](TAMED_TROGLODYTE_V1.md)
+усилена с12 до16 капель; [шипы](ENVIRONMENT_HAZARDS_V1.md) держатся0.45с
+и втягиваются0.10с независимо от очереди. Контакт/урон на прежнем выдвижении;
+управление и следующий пакет не ждут хвоста. Core/queue/RNG/save не менялись.
+
+Import/startup PASS. OpenGL hazards128/trap-feedback24/cannibalism150/tempo18,
+environment364/death35/owned64/contact722/battle-presentation68 PASS.
+Проверен настоящий UI: следующий союзник выполняет Guard при поднятых шипах;
+refresh/resize/retrigger/skip/cancel/удаление ловушки и естественные часы.
+Независимое review APPROVE. PNG крови/шипов осмотрены; ручные F5/DPI и новая
+художественная приёмка открыты. Full/core не повторялся;491 protected-файл
+не изменился. Отчёт/manifest/логи/PNG: `test_reports/combat-effects-readability-20261130/REPORT.md`.
+[Прежняя передача побайтно](CODEX_HANDOFF.history-20261130.md).
+
 ## Каннибализм с прыжком и общий темп анимаций — 2026-11-29
 
 Base b3908a4d, ветка codex/balance-v09. Ускорение всех visual clocks на10%

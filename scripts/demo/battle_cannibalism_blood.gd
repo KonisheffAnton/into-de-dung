@@ -5,6 +5,7 @@ const DROPLETS: Array[Vector2] = [
 	Vector2(-26, -10), Vector2(-20, -21), Vector2(-12, -28), Vector2(3, -26),
 	Vector2(18, -20), Vector2(27, -10), Vector2(-29, 1), Vector2(25, 3),
 	Vector2(-17, 7), Vector2(13, 9), Vector2(-7, -16), Vector2(8, -12),
+	Vector2(-32, -15), Vector2(32, -3), Vector2(-5, -32), Vector2(18, 13),
 ]
 const COLORS: Array[Color] = [Color("741019"), Color("a21c25"), Color("bf3037"), Color("86131b")]
 
@@ -26,4 +27,4 @@ func _draw() -> void:
 		var point := start + drift * _progress + Vector2(0, 18.0 * _progress * _progress)
 		var color: Color = COLORS[index % COLORS.size()]
 		color.a = fade
-		draw_rect(Rect2(point.round(), Vector2(3, 3)), color, true)
+		draw_rect(Rect2(point.round(), Vector2(4, 3) if index % 4 == 0 else Vector2(3, 3)), color, true)

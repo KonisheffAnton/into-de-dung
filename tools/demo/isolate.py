@@ -523,7 +523,7 @@ def main():
             invalid = invalid or marker not in output or ", 0 failed" not in output
         if label == "poison":
             invalid = invalid or "POISON RESULTS:" not in output or ", 0 failed" not in output
-        if label in ("acid", "hazards", "hazards_ui"):
+        if label in ("acid", "hazards", "hazards_ui", "trap_feedback"):
             invalid = invalid or label.replace("_", " ").upper() + " RESULTS:" not in output or ", 0 failed" not in output
         if label in ("status_models", "status_snapshots", "status_effects", "status_ui"):
             marker = {"status_models": "STATUS STATE MODEL RESULTS:", "status_snapshots": "ELEMENTAL SNAPSHOT RESULTS:", "status_effects": "STATUS EFFECTS RESULTS:", "status_ui": "STATUS EFFECTS UI RESULTS:"}[label]
@@ -1006,6 +1006,11 @@ def main():
             (out / "hazards-screenshots").mkdir(exist_ok=True)
             hazards_ui_args += ["--", "--captures=" + str(out / "hazards-screenshots")]
         run("hazards_ui", hazards_ui_args, headless=not args.render_check)
+        trap_feedback_args = ["--script", "tests/test_trap_feedback.gd"]
+        if args.render_check:
+            (out / "trap-feedback-screenshots").mkdir(exist_ok=True)
+            trap_feedback_args += ["--", "--captures=" + str(out / "trap-feedback-screenshots")]
+        run("trap_feedback", trap_feedback_args, headless=not args.render_check)
         run("core_readiness_status", ["--script", "tests/test_core_readiness_status.gd"])
         status_args = ["--script", "tests/test_status_effects_ui.gd"]
         if args.render_check:

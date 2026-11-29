@@ -149,6 +149,8 @@ var environment_visual_scene: PackedScene = DEFAULT_ENVIRONMENT_SCENE
 var _environment_visuals: Dictionary = {}
 var _environment_scene: PackedScene
 var _field_presentation := BattleFieldPresentation.new()
+var _trap_playback := BattleTrapPlayback.new()
+var _blocking_trap_cells: Dictionary[Vector2i, bool] = {}
 var _death_playback := BattleDeathPlayback.new()
 var _contact_vitals: Dictionary[String, Array] = {}
 var _contact_overrides: Dictionary[String, Array] = {}
@@ -333,9 +335,14 @@ func clear_presentation_feedback() -> void:
 	clear_presentation_effects()
 	clear_strike_poses()
 	_field_presentation.clear()
+	_trap_playback.clear()
+	_blocking_trap_cells.clear()
 	_rebuild_visuals()
 	_clear_layer(_numbers)
 	_clear_layer(_impacts)
+
+func _exit_tree() -> void:
+	_trap_playback.clear()
 
 static func _strike_key(event: Dictionary) -> String:
 	return "%d:%d" % [int(event.get("root_id", 0)), int(event.get("event_seq", 0))]
@@ -967,6 +974,8 @@ func animate_presentation_frame(events: Array, step: Dictionary = {}, contact_ev
 	var trap_event := BattleFieldPresentation.trap_event(events) if step.get("kind") in [&"hazard_contact", &"hazard_trigger"] else {}
 	var trap_cell: Vector2i = trap_event.get("cell", Vector2i(-1, -1))
 	if trap_cell.x >= 0:
+		cancel_trap_tail(trap_cell)
+		_blocking_trap_cells[trap_cell] = true
 		var trap_kind: String = String(trap_event.get("trap_kind", "floor"))
 		var trap_direction: Vector2i = trap_event.get("direction", Vector2i.ZERO)
 		if trap_kind == "floor":
@@ -1334,25 +1343,66 @@ func _clear_defender_buff() -> void:
 	_defender_buff_visual = null
 	_defender_buff_elapsed = 0.0
 
-func animate_trap_retraction(event: Dictionary) -> Tween:
-	var cell: Vector2i = event.cell
-	var kind: String = String(event.trap_kind)
-	var direction: Vector2i = event.direction
-	# show_presentation_state пересобрал позы: восстанавливаем укол по событию,
-	# сохраняя атомарную публикацию HP; числа живут независимо и не удерживают очередь.
-	_field_presentation.sample_trap(1.0, self, cell, kind, direction)
-	var tween := create_tween()
-	tween.tween_method(_field_presentation.sample_trap.bind(self, cell, kind, direction), 1.0, 0.0, BattleFieldPresentation.SPIKE_RETRACT_SECONDS).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	tween.tween_callback(_finish_trap_retraction.bind(cell))
-	return tween
+func start_trap_tail(event: Dictionary, speed: float) -> void:
+	var cell: Vector2i = event.get("cell", Vector2i(-1, -1))
+	_blocking_trap_cells.erase(cell)
+	_trap_playback.start(event, speed)
+	_field_presentation.sample_trap(1.0, self, event.get("cell", Vector2i(-1, -1)),
+		String(event.get("trap_kind", "floor")), event.get("direction", Vector2i.ZERO))
 
-func _finish_trap_retraction(cell: Vector2i) -> void:
-	# Финальный after уже опубликован и может не пересобирать поле повторно.
-	# Убираем завершённую позу именно этой ловушки, чтобы resize не восстанавливал её хвост.
+func advance_trap_tails(delta: float) -> void:
+	for update: Dictionary in _trap_playback.advance(delta * AnimationTiming.SPEED):
+		var cell: Vector2i = update.cell
+		if bool(update.done):
+			var pose: Dictionary = _field_presentation.cells.get(cell, {})
+			if pose.get("kind") == &"trap": _field_presentation.cells.erase(cell)
+			_reset_trap_overlay(cell)
+		else:
+			_field_presentation.sample_trap(float(update.progress), self, cell,
+				String(update.trap_kind), update.direction)
+
+func set_trap_playback_speed(value: float) -> void:
+	_trap_playback.set_speed(value)
+
+func clear_trap_tails() -> void:
+	_trap_playback.clear()
+	for cell: Vector2i in _field_presentation.cells.keys():
+		var pose: Dictionary = _field_presentation.cells[cell]
+		if pose.get("kind") != &"trap": continue
+		_field_presentation.cells.erase(cell)
+		_reset_trap_overlay(cell)
+
+func cancel_trap_tail(cell: Vector2i) -> void:
+	_trap_playback.cancel(cell)
+	_blocking_trap_cells.erase(cell)
 	var pose: Dictionary = _field_presentation.cells.get(cell, {})
 	if pose.get("kind") == &"trap": _field_presentation.cells.erase(cell)
+	_reset_trap_overlay(cell)
+
+func _reset_trap_overlay(cell: Vector2i) -> void:
 	var overlay := _environment_visuals.get(cell) as BattleEnvironmentVisual
-	if overlay != null: overlay.trap_progress = -1.0
+	var floor_visual := overlay.get_parent() as BattleDemoIsoVisual if is_instance_valid(overlay) else null
+	if floor_visual == null: floor_visual = _terrain_visuals.get(Vector3i(cell.x, cell.y, 0)) as BattleDemoIsoVisual
+	if floor_visual == null: return
+	var values: Dictionary = _index_environment_view().get(cell, {})
+	_add_environment_visual(floor_visual, cell, false, values)
+
+func _restore_trap_tails() -> void:
+	for tail: Dictionary in _trap_playback.restore():
+		var cell: Vector2i = tail.cell
+		if _blocking_trap_cells.has(cell): continue
+		var configured := false
+		for trap: Dictionary in _view_hazards.get("traps", []):
+			if trap.get("cell", Vector2i(-1, -1)) == cell and String(trap.get("kind", "")) == String(tail.trap_kind) and trap.get("direction", Vector2i.ZERO) == tail.direction:
+				configured = true
+				break
+		if not configured or _view_terrain_at(cell) != TerrainType.Type.FLOOR:
+			_trap_playback.cancel(cell)
+			var pose: Dictionary = _field_presentation.cells.get(cell, {})
+			if pose.get("kind") == &"trap": _field_presentation.cells.erase(cell)
+			_reset_trap_overlay(cell)
+			continue
+		_field_presentation.sample_trap(float(tail.progress), self, cell, String(tail.trap_kind), tail.direction)
 
 func _is_presentation_drop(from: Vector2i, to: Vector2i) -> bool:
 	return _view_terrain_at(to) == TerrainType.Type.FLOOR and _view_height_steps(from) > _view_height_steps(to)
@@ -2216,6 +2266,7 @@ func _rebuild_visuals(allow_terrain_reuse: bool = false) -> void:
 	_rebuild_units()
 	_sort_visuals()
 	_field_presentation.restore(self)
+	_restore_trap_tails()
 	for id: int in _slide_poses.keys():
 		var pose: Dictionary = _slide_poses[id]
 		_presentation_slide(pose.progress, id, pose.from, pose.to)
@@ -2617,6 +2668,7 @@ func _sync_vitals_model_masks() -> void:
 
 func _process(delta: float) -> void:
 	_death_playback.advance(self, delta)
+	advance_trap_tails(delta)
 	# Смена canvas/stretch не обязана прислать transform notification дочерним узлам.
 	var screen_transform := get_screen_transform()
 	if screen_transform != _terrain_screen_transform:

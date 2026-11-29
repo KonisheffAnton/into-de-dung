@@ -17,6 +17,32 @@ func check(ok: bool, label: String) -> void:
 		failed += 1
 		printerr("FAIL HAZARDS UI: " + label)
 
+func trap_clock_contract() -> void:
+	var playback := BattleTrapPlayback.new()
+	var floor_cell := Vector2i(2, 3)
+	var wall_cell := Vector2i(4, 3)
+	playback.start({"cell": floor_cell, "trap_kind": "floor"})
+	playback.start({"cell": wall_cell, "trap_kind": "wall", "direction": Vector2i.RIGHT})
+	playback.advance(0.44)
+	check(playback.restore().size() == 2 and playback.restore().all(func(tail: Dictionary) -> bool:
+		return is_equal_approx(float(tail.progress), 1.0)), "separate floor and wall tails hold independently")
+	playback.start({"cell": floor_cell, "trap_kind": "wall", "direction": Vector2i.UP})
+	var latest: Dictionary = playback.restore().filter(func(tail: Dictionary) -> bool: return tail.cell == floor_cell)[0]
+	check(latest.trap_kind == "wall" and latest.direction == Vector2i.UP,
+		"retrigger replaces the same-cell tail with its latest wall direction")
+	playback.advance(0.01)
+	playback.advance(0.05)
+	var tails := playback.restore()
+	var refreshed: Dictionary = tails.filter(func(tail: Dictionary) -> bool: return tail.cell == floor_cell)[0]
+	var older: Dictionary = tails.filter(func(tail: Dictionary) -> bool: return tail.cell == wall_cell)[0]
+	check(is_equal_approx(float(refreshed.progress), 1.0) and is_equal_approx(float(older.progress), 0.5),
+		"retrigger restarts one cell clock without stealing another cell's elapsed time")
+	playback.start({"cell": Vector2i(5, 3), "trap_kind": "floor"}, 2.0)
+	playback.advance(0.28)
+	check(playback.restore().all(func(tail: Dictionary) -> bool: return tail.cell != Vector2i(5, 3)),
+		"playback speed scales the independent hold and retraction clock")
+	playback.clear()
+
 func capture(label: String) -> void:
 	if captures.is_empty(): return
 	await process_frame
@@ -31,12 +57,14 @@ func run() -> void:
 	viewport.size = Vector2i(1280, 800)
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	root.add_child(viewport)
+	trap_clock_contract()
 	await authored_presets()
 	if DisplayServer.get_name() != "headless":
 		await wall_trap_occlusion()
 	board = BattleDemoBoard.new()
 	board.size = Vector2(1280, 800)
 	viewport.add_child(board)
+	board.set_process(false)
 	await process_frame
 	var profile := HeroHubState.create(443)
 	profile.enable_mage_deck()
@@ -372,31 +400,39 @@ func trap_playback(session: BattleCoreReactionsSession) -> void:
 		"real trap shows one exact total at its recipient immediately after extension")
 	check(publications.is_empty(), "lethal trap total does not wait for death or advance after publication")
 	advance(player, 1.0)
-	check(player.active and publications == [frame.after] and player._published.units[unit.id].hp == 0.0
+	advance(player, 0.001) # Финальная техническая публикация уступает один проход рендеру.
+	check(not player.active and not publications.is_empty() and publications[0].units[unit.id].hp == 0.0
 		and board._numbers.get_child_count() > 0 and is_equal_approx(board._environment_visuals[cell].trap_progress, 1.0)
 		and floor_pose.frame == 2,
-		"damage HP and result number publish while spikes remain fully raised")
-	advance(player, 0.04)
-	check(player.active and board._environment_visuals[cell].trap_progress < 1.0,
-		"spikes retract immediately after publication without a 700ms hold")
+		"damage, result number and packet completion publish while spikes remain fully raised")
+	board.advance_trap_tails(0.44 / AnimationTiming.SPEED)
+	check(is_equal_approx(board._environment_visuals[cell].trap_progress, 1.0),
+		"independent tail holds fully extended spikes for the authored interval")
+	board.advance_trap_tails(0.01 / AnimationTiming.SPEED)
+	check(is_equal_approx(board._environment_visuals[cell].trap_progress, 1.0),
+		"tail begins retraction only after the full hold")
+	board.advance_trap_tails(0.05 / AnimationTiming.SPEED)
+	check(board._environment_visuals[cell].trap_progress < 1.0,
+		"spikes retract independently after their authored hold")
 	board.size += Vector2(8, 6)
 	board._rebuild_visuals()
 	floor_pose = board._environment_visuals[cell].get_node(^"FloorTrap/Pose") as AnimatedSprite2D
 	check(board._environment_visuals[cell].trap_progress < 1.0, "resize preserves the active retraction")
 	await capture("damage-spikes-retract")
-	advance(player, 0.061)
-	check(not player.active and publications == [frame.after, frame.after] and board._field_presentation.cells.is_empty()
+	board.advance_trap_tails(0.051 / AnimationTiming.SPEED)
+	check(not player.active and board._field_presentation.cells.is_empty()
 		and floor_pose.frame == 0, "retraction releases the queue within 100ms without duplicate publication")
 	for abort: String in ["skip", "cancel", "speed"]:
+		player.set_speed(2.0 if abort == "speed" else 1.0)
 		player.play(board, before, packet, frame.after)
 		advance(player, 1.0)
+		advance(player, 0.001)
 		if abort == "skip": player.skip()
 		elif abort == "cancel": player.cancel()
 		else:
-			player.set_speed(2.0)
-			advance(player, 0.02)
-			check(player.active and board._environment_visuals[cell].trap_progress < 1.0, "playback speed applies to immediate retraction")
-			advance(player, 0.031)
+			board.advance_trap_tails(0.46 / (AnimationTiming.SPEED * player.speed))
+			check(not player.active and board._environment_visuals[cell].trap_progress < 1.0, "playback speed applies once to the independent tail")
+			board.advance_trap_tails(0.10 / (AnimationTiming.SPEED * player.speed))
 		check(not player.active and board._field_presentation.cells.is_empty() and floor_pose.frame == 0,
 			"retraction resets the floor pose on " + abort)
 	player.set_speed(1.0)
@@ -405,7 +441,8 @@ func trap_playback(session: BattleCoreReactionsSession) -> void:
 	var empty_packet: Array[Dictionary] = [{"step": frame.step.duplicate(true), "events": [empty], "after": before.duplicate(true)}]
 	player.play(board, before, empty_packet, before)
 	advance(player, 0.05)
-	check(player.active and is_equal_approx(board._environment_visuals[cell].trap_progress, 1.0), "empty armed plate still visibly extends and holds")
+	advance(player, 0.001)
+	check(not player.active and is_equal_approx(board._environment_visuals[cell].trap_progress, 1.0), "empty armed plate still visibly extends while action completes")
 	player.skip()
 	check(packet == original and ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict() == snapshot
 		and session.context.get_rng().to_dict() == rng and session.context.simulation_counters() == counters,

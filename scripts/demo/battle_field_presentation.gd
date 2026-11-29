@@ -8,8 +8,8 @@ const COLLAPSE_SECONDS: float = 0.22
 const DEATH_SECONDS: float = 0.20
 const HAZARD_SECONDS: float = 0.12
 const SPIKE_EXTEND_SECONDS: float = 0.04
-const SPIKE_HOLD_SECONDS: float = 0.0
-const SPIKE_RETRACT_SECONDS: float = 0.10
+const SPIKE_HOLD_SECONDS: float = BattleTrapPlayback.HOLD_SECONDS
+const SPIKE_RETRACT_SECONDS: float = BattleTrapPlayback.RETRACT_SECONDS
 var poses: Dictionary = {}
 var cells: Dictionary = {}
 

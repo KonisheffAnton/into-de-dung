@@ -282,10 +282,12 @@ Idle фиксируется через `ambient_animation_paused` до `sync_sce
 AA-край смешивается с фоном; точное RGBA проверяется только на непрозрачной маске.
 
 Выбранные шипы (2026-11-07): `python tools/art/build_selected_spike_animations.py --check`;
-`--render-check --only hazards_ui acid_tile_animation environment_visual_contract
+`--render-check --only hazards_ui trap_feedback acid_tile_animation environment_visual_contract
 presentation_environment presentation_contact battle_view_reuse --screen 0`.
-Проверяются резкие40мс, три готовые позы, after/retract/resize/skip/cancel/speed,
-цикл кальтропов15,6с и точный стык. Для локальной подгонки плиты достаточно
+Проверяются резкие40мс, три готовые позы, независимые hold/retract после after,
+возврат управления/следующий пакет при поднятых шипах, resize/skip/cancel/speed,
+цикл кальтропов15,6с и точный стык. `trap_feedback` проходит настоящий UI-путь
+с независимыми часами доски. Для локальной подгонки плиты достаточно
 `--render-check --only hazards_ui environment_visual_contract --screen 0`:
 GPU проверяет три позы, проекцию четырёх вершин и девяти гнёзд, заполнение
 внутренности тайла и alpha по обратной проекции исходника/маски. Прежний внешний

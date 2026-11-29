@@ -51,7 +51,9 @@ func _play_frames(board: BattleDemoBoard, before: Dictionary, frames: Array[Dict
 
 func set_speed(value: float) -> void:
 	speed = clampf(value, 0.25, 8.0)
-	if is_instance_valid(_board): _board._death_playback.speed = speed
+	if is_instance_valid(_board):
+		_board._death_playback.speed = speed
+		_board.set_trap_playback_speed(speed)
 	if _tween != null and _tween.is_valid(): _tween.set_speed_scale(speed * AnimationTiming.SPEED)
 
 func _next() -> void:
@@ -182,16 +184,14 @@ func _complete_frame() -> void:
 	_board.set_presentation_animation_events([])
 	var trap := BattleFieldPresentation.trap_event(frame.events) if frame.step.get("kind") in [&"hazard_contact", &"hazard_trigger"] else {}
 	if not trap.is_empty():
-		_tween = _board.animate_trap_retraction(trap)
-		_tween.set_speed_scale(speed * AnimationTiming.SPEED)
-		_tween.finished.connect(_next)
+		_board.start_trap_tail(trap, speed)
 	frame_finished.emit(state.duplicate(true))
 	_index += 1
 	_release_consumed_frames()
+	# Удержание шипов после публикации — независимые часы доски, очередь его не ждёт.
 	# Финальный refresh получает следующий кадр. Между фазами одного удара
 	# оставляем прежний непрерывный переход, иначе сдвигается момент контакта.
-	if trap.is_empty():
-		_continue_after_animation()
+	_continue_after_animation()
 
 func _contact_vitals_applied(rows: Array) -> void:
 	if not active or rows.is_empty(): return
@@ -210,6 +210,9 @@ func with_contact_vitals(state: Dictionary) -> Dictionary:
 	return view
 
 func skip() -> void:
+	if not active:
+		if is_instance_valid(_board): _board.clear_trap_tails()
+		return
 	_finish(true)
 
 func _finish(discard_feedback: bool) -> void:
