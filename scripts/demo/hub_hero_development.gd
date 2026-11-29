@@ -2,10 +2,13 @@ extends RefCounted
 class_name HubHeroDevelopment
 
 const ATTRIBUTE_NAMES: Array[String] = ["Мощь", "Ловкость", "Выносливость", "Интеллект", "Мастерство"]
+const DIRECT_NAMES: Dictionary = {&"hp": "Здоровье", &"attack": "Атака", &"movement": "Движение", &"impact": "Воздействие", &"balance": "Равновесие", &"recovery": "Восстановление"}
 
 var target_hero_id: int = 0
 var expected: Dictionary = {}
 var delta: Array[int] = [0, 0, 0, 0, 0]
+var _direct_controls: bool = false
+var _legacy_visibility: Dictionary = {}
 
 func render(page: HubSectionPage, profile: HeroHubState) -> void:
 	if page == null or profile == null: return
@@ -27,6 +30,7 @@ func render(page: HubSectionPage, profile: HeroHubState) -> void:
 
 func handle_action(page: HubSectionPage, profile: HeroHubState, action: String) -> bool:
 	if page == null or profile == null or page.section_id != &"mercenaries": return false
+	if not action.begins_with("development_"): return false
 	if action == "development_open":
 		var button := page._action_button(action)
 		var panel := page._slot("development_panel") as Control
@@ -42,6 +46,19 @@ func handle_action(page: HubSectionPage, profile: HeroHubState, action: String) 
 	if action == "development_close":
 		if not _internal_action_ready(page, action): return true
 		close(page)
+		return true
+	if profile.rules_version == 9:
+		if not _internal_action_ready(page, action) or profile.phase != "hub": return true
+		var hero := _target_hero(profile)
+		if hero == null or hero.to_dict() != expected: return true
+		if action == "development_respec":
+			if hero.level() > 1 and profile.memory_shards > 0:
+				page.direct_development_requested.emit(hero.id, expected.duplicate(true), &"respec")
+		elif action.begins_with("development_choose_"):
+			var index := int(action.trim_prefix("development_choose_"))
+			var offer := hero.current_offer()
+			if index >= 0 and index < offer.size():
+				page.direct_development_requested.emit(hero.id, expected.duplicate(true), offer[index])
 		return true
 	if action == "development_cancel":
 		if not _internal_action_ready(page, action): return true
@@ -91,8 +108,12 @@ func _render_open_button(page: HubSectionPage, profile: HeroHubState) -> void:
 		button.tooltip_text = "Доступно для нанятого живого героя в хабе"
 
 func _render_draft(page: HubSectionPage, profile: HeroHubState, hero: HeroProgression) -> void:
+	_set_version_controls(page, profile.rules_version == 9)
 	page._text("development_title", hero.name)
 	page._text("development_progress", "Уровень %d · XP %d.%d всего" % [hero.level(), floori(float(hero.xp_tenths) / 10.0), hero.xp_tenths % 10])
+	if profile.rules_version == 9:
+		_render_direct(page, profile, hero)
+		return
 	page._text("development_points", "Свободно: %d · в черновике: %d" % [hero.available_points(), _delta_sum()])
 	var preview := _preview(hero)
 	var current_attributes := hero.attributes()
@@ -132,6 +153,55 @@ func _clear_panel(page: HubSectionPage) -> void:
 	if cancel_button != null: cancel_button.disabled = true
 	var close_button := page._action_button("development_close")
 	if close_button != null: close_button.disabled = false
+	for action: String in ["development_choose_0", "development_choose_1", "development_choose_2", "development_respec"]:
+		var button := page._action_button(action)
+		if button != null: button.disabled = true
+
+func _set_version_controls(page: HubSectionPage, direct: bool) -> void:
+	if direct == _direct_controls: return
+	_direct_controls = direct
+	for index: int in ATTRIBUTE_NAMES.size():
+		var value := page._slot("development_value_%d" % index) as Control
+		_version_visibility(value, direct)
+		for prefix: String in ["minus", "plus"]:
+			var button := page._action_button("development_%s_%d" % [prefix, index])
+			_version_visibility(button, direct)
+	for action: String in ["development_apply", "development_cancel"]:
+		var button := page._action_button(action)
+		_version_visibility(button, direct)
+	for action: String in ["development_choose_0", "development_choose_1", "development_choose_2", "development_respec"]:
+		var button := page._action_button(action)
+		if button != null: button.visible = direct
+
+func _version_visibility(control: Control, direct: bool) -> void:
+	if control == null: return
+	if direct:
+		_legacy_visibility[control.get_instance_id()] = control.visible
+		control.hide()
+	else:
+		control.visible = bool(_legacy_visibility.get(control.get_instance_id(), control.visible))
+
+func _render_direct(page: HubSectionPage, profile: HeroHubState, hero: HeroProgression) -> void:
+	page._text("development_points", "Выберите 1 из 3 · осталось улучшений: %d" % hero.available_points() if hero.available_points() > 0 else "Все улучшения выбраны")
+	page._text("development_preview", HubCardStats.direct_summary(hero))
+	var preview := page._slot("development_preview") as Label
+	if preview != null: preview.tooltip_text = "Выбор сохраняется сразу. Закрытие окна не меняет предложение."
+	var offer := hero.current_offer()
+	var values := hero.combat_values()
+	for index: int in 3:
+		var button := page._action_button("development_choose_%d" % index)
+		if button == null: continue
+		button.disabled = profile.phase != "hub" or index >= offer.size()
+		button.text = "—"
+		if index < offer.size():
+			var param: StringName = offer[index]
+			var gain := BalanceV09Rules.improvement(hero.class_id, param)
+			button.text = "%s +%d\n%d → %d" % [DIRECT_NAMES[param], gain, int(values[param]), int(values[param]) + gain]
+	var reset := page._action_button("development_respec")
+	if reset != null:
+		reset.text = "Перераспределить · 1 осколок"
+		reset.tooltip_text = "Заново выбрать все %d улучшений. Осколков: %d. Расход сохраняется сразу." % [hero.level() - 1, profile.memory_shards]
+		reset.disabled = profile.phase != "hub" or hero.level() <= 1 or profile.memory_shards < 1
 
 func _preview_text(profile: HeroHubState, current: HeroProgression, preview: HeroProgression) -> String:
 	var current_attrs := current.attributes()

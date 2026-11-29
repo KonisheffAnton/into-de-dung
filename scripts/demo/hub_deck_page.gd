@@ -12,6 +12,7 @@ var _profile: HeroHubState
 var _editing: bool = false
 var _draft_view: Array[String] = []
 var _catalog: Array[MageCardDefinition] = []
+var _catalog_version: int = 1
 var _view_generation: int = 0
 var _rendered_deck: Dictionary = {}
 
@@ -34,17 +35,25 @@ func render_profile(profile: HeroHubState, editing: bool, draft: Array) -> void:
 	_connect_controls()
 	_profile = profile
 	_rendered_deck = {} if profile == null else profile.mage_deck.duplicate(true)
+	var version: int = 1
+	if not _rendered_deck.is_empty() and typeof(_rendered_deck.get("catalog_version")) == TYPE_INT:
+		version = _rendered_deck.catalog_version
+	if version != _catalog_version:
+		_catalog_version = version
+		_catalog = MageCardCatalog.all(_catalog_version)
+		selected_type_id = ""
+		catalog_page = 0
 	_editing = editing
 	_draft_view.clear()
 	for value: Variant in draft:
 		if typeof(value) == TYPE_STRING: _draft_view.append(String(value))
-	if _catalog.is_empty(): _catalog = MageCardCatalog.all()
+	if _catalog.is_empty(): _catalog = MageCardCatalog.all(_catalog_version)
 	if _catalog.is_empty():
 		selected_type_id = ""
 		catalog_page = 0
 		_render_empty()
 		return
-	if MageCardCatalog.get_card(selected_type_id) == null:
+	if MageCardCatalog.get_card(selected_type_id, _catalog_version) == null:
 		selected_type_id = _catalog[0].id
 	catalog_page = clampi(catalog_page, 0, maxi(ceili(float(_catalog.size()) / float(PAGE_SIZE)) - 1, 0))
 	_render_catalog()
@@ -68,7 +77,7 @@ func _connect_controls() -> void:
 func _inspect_card(button: BaseButton) -> void:
 	if button == null or not is_ancestor_of(button) or button.disabled or not is_visible_in_tree() or not button.is_visible_in_tree(): return
 	var type_id := String(button.get_meta(&"hub_type_id", ""))
-	if MageCardCatalog.get_card(type_id) == null: return
+	if MageCardCatalog.get_card(type_id, _catalog_version) == null: return
 	selected_type_id = type_id
 	_render_selection()
 	_render_actions()
@@ -80,7 +89,7 @@ func _on_button_pressed(button: BaseButton) -> void:
 	if action == "deck_select_card":
 		if button is HubDeckTypeCard and (button as HubDeckTypeCard).drag_started: return
 		var type_id := String(button.get_meta(&"hub_type_id", ""))
-		if MageCardCatalog.get_card(type_id) == null: return
+		if MageCardCatalog.get_card(type_id, _catalog_version) == null: return
 		_inspect_card(button)
 		_request_type_action("add", type_id)
 		return
@@ -108,7 +117,7 @@ func _on_button_pressed(button: BaseButton) -> void:
 		"minus":
 			if _editing and _selected_count() > 0: action_requested.emit("minus", selected_type_id)
 		"save":
-			if _editing and MageCardCatalog.valid_base(_draft_view): action_requested.emit("save", "")
+			if _editing and MageCardCatalog.valid_base(_draft_view, _catalog_version): action_requested.emit("save", "")
 		"cancel":
 			if _editing: action_requested.emit("cancel", "")
 
@@ -139,7 +148,7 @@ func _render_catalog() -> void:
 	_render_pagination()
 
 func _render_selection() -> void:
-	var definition := MageCardCatalog.get_card(selected_type_id)
+	var definition := MageCardCatalog.get_card(selected_type_id, _catalog_version)
 	_text("deck_selected_title", "" if definition == null else definition.name)
 	_text("deck_selected_mana", "" if definition == null else "%d маны · %d/2 копии" % [definition.mana_cost, _selected_count()])
 	_text("deck_selected_description", "" if definition == null else definition.description)
@@ -195,7 +204,7 @@ func _render_actions() -> void:
 	var minus_button := _action_button("minus")
 	if minus_button != null: minus_button.disabled = not editable or _selected_count() <= 0
 	var save_button := _action_button("save")
-	if save_button != null: save_button.disabled = not editable or not MageCardCatalog.valid_base(_draft_view)
+	if save_button != null: save_button.disabled = not editable or not MageCardCatalog.valid_base(_draft_view, _catalog_version)
 	var cancel_button := _action_button("cancel")
 	if cancel_button != null: cancel_button.disabled = not editable
 	var legacy_label := _slot("deck_legacy_hint") as Control
@@ -239,10 +248,10 @@ func _can_edit() -> bool:
 	return _profile != null and _profile.phase == "hub" and not _profile.mage_deck.is_empty() and _profile.mage_deck == _rendered_deck
 
 func _can_add(type_id: String) -> bool:
-	return _can_edit() and MageCardCatalog.get_card(type_id) != null and _current_types().size() < 10 and _current_types().count(type_id) < 2
+	return _can_edit() and MageCardCatalog.get_card(type_id, _catalog_version) != null and _current_types().size() < 10 and _current_types().count(type_id) < 2
 
 func _request_type_action(action: String, type_id: String) -> void:
-	if not is_visible_in_tree() or not _can_edit() or MageCardCatalog.get_card(type_id) == null: return
+	if not is_visible_in_tree() or not _can_edit() or MageCardCatalog.get_card(type_id, _catalog_version) == null: return
 	if action == "add" and not _can_add(type_id): return
 	if action == "remove" and not _current_types().has(type_id): return
 	action_requested.emit(action, type_id)

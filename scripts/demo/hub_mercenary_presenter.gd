@@ -41,7 +41,10 @@ static func render(page: HubSectionPage, profile: HeroHubState) -> void:
 	page._render_skin_notice()
 	page._update_mercenary_action(hero)
 	page._action_enabled("hero_smith", hero != null and not candidates)
-	_render_features(page, hero)
+	if profile.rules_version == 9:
+		_clear_legacy_features(page)
+	else:
+		_render_features(page, hero)
 	if hero == null:
 		for key: String in ["hero_identity", "hero_detail", "hero_equipment", "hero_points"]: page._text(key, "")
 		return
@@ -49,6 +52,15 @@ static func render(page: HubSectionPage, profile: HeroHubState) -> void:
 	var membership := "Кандидат" if candidates else "В отряде" if profile.party.has(hero.id) else "В резерве"
 	page._text("hero_identity", "%s · ур. %d · %s" % [definition.display_name, hero.level(), membership])
 	page._text("hero_points", "+%d очк." % hero.available_points() if hero.available_points() > 0 else "")
+	if profile.rules_version == 9:
+		var detail: String = HubCardStats.direct_summary(hero)
+		if candidates:
+			detail += "\n\nНайм: %d золота" % BalanceV09Rules.hire_cost(hero.level())
+		page._text("hero_detail", detail)
+		var fixed_id: StringName = ClassV09Catalog.fixed(hero.class_id)
+		page._text("hero_equipment", "Постоянный приём: %s\nСлучайный приём: %s" % [
+			BattleV09Actions.label(fixed_id), BattleV09Actions.label(hero.random_active)])
+		return
 	var attrs := hero.attributes()
 	var armor := profile.equipped(hero.id, "armor") if not candidates else {}
 	var weapon := profile.equipped(hero.id, "weapon") if not candidates else {}
@@ -109,3 +121,14 @@ static func _render_features(page: HubSectionPage, hero: HeroProgression) -> voi
 		for index: int in entries.size():
 			var item := entries[index]
 			(row.get_child(index) as HubFeatureIcon).set_feature(item.title, item.description, item.icon, passive)
+
+static func _clear_legacy_features(page: HubSectionPage) -> void:
+	# Описания старых приёмов называют отменённые проценты и ресурсы действия.
+	for passive: bool in [true, false]:
+		var row := page._slot("passive_icons" if passive else "ability_icons") as Container
+		var group := page._slot("passive_group" if passive else "ability_group") as Control
+		if group != null: group.visible = false
+		if row == null: continue
+		for child: Node in row.get_children():
+			row.remove_child(child)
+			child.queue_free()

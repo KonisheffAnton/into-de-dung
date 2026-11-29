@@ -12,6 +12,7 @@ static func render(host: HeroHubScreen) -> void:
 	var rewards_slot: VBoxContainer = page.get_node("Rewards") as VBoxContainer
 
 	var outcome := "Победа" if bool(report.get("victory", false)) else "Поражение"
+	var v09: bool = report.get("schema") == 9 and report.get("ruleset_id") == ExpeditionRulesRegistry.DECK_V09
 	var scope := "походное золото" if String(report.get("gold_scope", "hub")) == "run" else "золото хаба"
 	HubUI.text(page, ^"Title", String(report.get("title", "Итоги боя")))
 	HubUI.text(page, ^"Outcome", "Поход завершён у безопасной точки" if report.get("return_reason") == "early" else "%s · %s" % [outcome, "поход завершён" if bool(report.get("completed", false)) else "бой завершён"])
@@ -23,20 +24,27 @@ static func render(host: HeroHubScreen) -> void:
 		if not value is Dictionary: continue
 		var hero: Dictionary = value
 		var id := int(hero.get("id", 0))
-		var participation := "участник" if bool(hero.get("participated", false)) else "резерв"
+		var participation: String = "участник" if bool(hero.get("participated", false)) else "резерв"
+		if v09 and not bool(hero.get("participated", false)):
+			participation = "оплаченный резерв" if bool(hero.get("paid_reserve", false)) else "резерв без содержания"
 		var survival := "выжил" if bool(hero.get("alive", false)) else "погиб"
 		var xp_before := int(hero.get("xp_before", 0))
 		var xp_after := int(hero.get("xp_after", xp_before))
 		var hero_view: Control = HubUI.instance("report_hero", heroes_slot)
 		HubUI.text(hero_view, ^"Summary", "%s · %s, %s · XP %s → %s (%s) · уровень %d → %d" % [String(hero.get("name", "Герой %d" % id)), participation, survival, _xp(xp_before), _xp(xp_after), _xp_delta(xp_after - xp_before), int(hero.get("level_before", 1)), int(hero.get("level_after", 1))])
 		if hero.has("hp_after_battle"):
-			HubUI.text(hero_view, ^"Recovery", "После боя %.1f HP · восстановлено %.1f · после восстановления %.1f/%d" % [float(hero.get("hp_after_battle", 0.0)), float(hero.get("hp_restored", 0.0)), float(hero.get("hp_after_recovery", 0.0)), int(hero.get("hp_max", 0))])
+			var recovery: String = "После боя %.1f HP · восстановлено %.1f · после восстановления %.1f/%d" % [float(hero.get("hp_after_battle", 0.0)), float(hero.get("hp_restored", 0.0)), float(hero.get("hp_after_recovery", 0.0)), int(hero.get("hp_max", 0))]
+			if v09 and bool(hero.get("alive", false)):
+				recovery = "После боя %.1f/%d HP · следующий бой: полное восстановление" % [float(hero.get("hp_after_battle", 0.0)), int(hero.get("hp_max", 0))]
+			HubUI.text(hero_view, ^"Recovery", recovery)
 			(hero_view.get_node("Recovery") as Label).visible = true
 		else:
 			(hero_view.get_node("Recovery") as Label).visible = false
 
 	_host_content(host, loot_slot)
 	_host_text(host, "Золото: +%d · потери: %d (%s) · эссенция: +%d" % [int(report.get("gold_awarded", 0)), int(report.get("gold_lost", 0)), scope, int(report.get("essence_awarded", 0))], 16)
+	if v09:
+		_host_text(host, "Содержание резерва: %d золота · добыча: %d золота, %d осколок памяти · осколки: +%d / −%d" % [int(report.get("upkeep_paid", 0)), int(report.get("escrow_gold", 0)), int(report.get("escrow_shards", 0)), int(report.get("memory_shards_awarded", 0)), int(report.get("memory_shards_lost", 0))], 15)
 	_show_names(host, "Предметы", report.get("items", []))
 	_show_names(host, "Потеряно", report.get("lost_items", []))
 	var selected_artifact := String(report.get("artifact_selected", ""))
@@ -44,7 +52,7 @@ static func render(host: HeroHubScreen) -> void:
 		var definition := ExpeditionCatalog.artifact(selected_artifact)
 		_host_text(host, "Выбран артефакт: %s" % (definition.title if definition != null else selected_artifact), 15)
 
-	deck_slot.visible = report.get("ruleset_id") == ExpeditionRulesRegistry.DECK
+	deck_slot.visible = report.get("ruleset_id") in [ExpeditionRulesRegistry.DECK, ExpeditionRulesRegistry.DECK_V09]
 	if deck_slot.visible:
 		_host_content(host, deck_slot)
 		MageDeckPanel.report(host)
@@ -74,7 +82,7 @@ static func render(host: HeroHubScreen) -> void:
 	var continue_button: Button = HubUI.bind(page, ^"continue_battle_report", host._mutate.bind(&"dismiss_battle_report"))
 	continue_button.disabled = reward_pending or host._pending_save != null
 	var reward_hint: Label = page.get_node("RewardHint") as Label
-	reward_hint.text = "Сначала выберите награду или откажитесь от неё." if report.get("ruleset_id") == ExpeditionRulesRegistry.DECK else "Сначала выберите один артефакт награды."
+	reward_hint.text = "Сначала выберите награду или откажитесь от неё." if report.get("ruleset_id") in [ExpeditionRulesRegistry.DECK, ExpeditionRulesRegistry.DECK_V09] else "Сначала выберите один артефакт награды."
 	reward_hint.visible = reward_pending
 
 static func _show_names(host: HeroHubScreen, heading: String, values: Variant) -> void:
@@ -85,6 +93,9 @@ static func _show_names(host: HeroHubScreen, heading: String, values: Variant) -
 	_host_text(host, "%s: %s" % [heading, " · ".join(names)], 15)
 
 static func _show_repairs(host: HeroHubScreen, report: Dictionary) -> void:
+	if report.get("schema") == 9 and report.get("ruleset_id") == ExpeditionRulesRegistry.DECK_V09:
+		(host._content as VBoxContainer).visible = false
+		return
 	if host.run.phase == "hub":
 		host._content.hide()
 		return

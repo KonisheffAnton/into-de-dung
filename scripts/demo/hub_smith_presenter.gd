@@ -5,10 +5,36 @@ const ITEMS_PAGE_SIZE: int = 6
 
 static func render(page: HubSectionPage, profile: HeroHubState) -> void:
 	if page == null or profile == null: return
+	_set_v09_action_visibility(page, profile.rules_version == 9)
 	_render_hero_selector(page, profile)
+	if profile.rules_version == 9:
+		_render_v09_inventory(page, profile)
+		_render_v09_figure(page, profile)
+		_render_v09_item_detail(page, profile)
+		return
 	_render_inventory(page, profile)
 	_render_figure(page, profile)
 	_render_item_detail(page, profile)
+
+static func _set_v09_action_visibility(page: HubSectionPage, v09: bool) -> void:
+	var keys: Array[String] = ["smith_equipment", "smith_unequip", "manage"]
+	if v09:
+		if not page.has_meta(&"smith_v09_actions_hidden"):
+			for key: String in keys:
+				var button := page._action_button(key)
+				if button != null: button.set_meta(&"smith_visible_before_v09", button.visible)
+			page.set_meta(&"smith_v09_actions_hidden", true)
+		for key: String in keys:
+			var button := page._action_button(key)
+			if button != null: button.hide()
+		return
+	if not page.has_meta(&"smith_v09_actions_hidden"): return
+	for key: String in keys:
+		var button := page._action_button(key)
+		if button == null or not button.has_meta(&"smith_visible_before_v09"): continue
+		button.visible = bool(button.get_meta(&"smith_visible_before_v09"))
+		button.remove_meta(&"smith_visible_before_v09")
+	page.remove_meta(&"smith_v09_actions_hidden")
 
 static func handle_action(page: HubSectionPage, profile: HeroHubState, action: String) -> bool:
 	if page == null or profile == null or page.section_id != &"smith": return false
@@ -22,6 +48,7 @@ static func handle_action(page: HubSectionPage, profile: HeroHubState, action: S
 		elif action == "smith_hero_next" and index + 1 < hero_ids.size(): page._selected_hero_id = hero_ids[index + 1]
 		return true
 	if action == "smith_equipment" or action == "smith_unequip":
+		if profile.rules_version == 9: return true
 		var button := page._action_button(action)
 		if not page.is_visible_in_tree() or button == null or not button.is_visible_in_tree() or profile.phase != "hub": return true
 		var item := _selected_item(profile, page._selected_item_id)
@@ -58,9 +85,15 @@ static func _render_hero_selector(page: HubSectionPage, profile: HeroHubState) -
 static func _render_figure(page: HubSectionPage, profile: HeroHubState) -> void:
 	var hero: HeroProgression = profile.heroes.get(page._selected_hero_id) as HeroProgression
 	page._portrait("smith_portrait", HubSkeletonCard.hero_texture(hero.class_id, StringName(page.character_skins.get(hero.class_id, &""))) if hero != null else null)
+	for extra: String in ["shield", "helmet", "boots"]:
+		var extra_slot := page._slot("smith_%s_slot" % extra) as HubSmithSlot
+		if extra_slot != null: extra_slot.visible = false
+	page._text("smith_slot_help", "Перетащите вещь на слот или со слота на склад")
 	for slot_name: String in ["weapon", "armor"]:
 		var slot := page._slot("smith_%s_slot" % slot_name) as HubSmithSlot
 		if slot == null: continue
+		slot.visible = true
+		slot.add_theme_font_size_override("font_size", 27)
 		var item: Dictionary = profile.equipped(hero.id, slot_name) if hero != null else {}
 		var definition := HeroGearCatalog.definition(String(item.get("definition", ""))) if not item.is_empty() else null
 		slot.smith_page = page
@@ -69,7 +102,100 @@ static func _render_figure(page: HubSectionPage, profile: HeroHubState) -> void:
 		slot.tooltip_text = ("Оружие · пустой слот" if slot_name == "weapon" else "Доспех · пустой слот") if definition == null else definition.display_name + " · клик для осмотра"
 		slot.disabled = hero == null
 
+static func _render_v09_figure(page: HubSectionPage, profile: HeroHubState) -> void:
+	var hero: HeroProgression = profile.heroes.get(page._selected_hero_id) as HeroProgression
+	page._portrait("smith_portrait", HubSkeletonCard.hero_texture(hero.class_id, StringName(page.character_skins.get(hero.class_id, &""))) if hero != null else null)
+	for slot_name: String in ["weapon", "armor", "shield", "helmet", "boots"]:
+		var slot := page._slot("smith_%s_slot" % slot_name) as HubSmithSlot
+		if slot == null: continue
+		slot.visible = hero != null and (slot_name != "shield" or hero.class_id == &"shieldbearer")
+		var item: Dictionary = profile.equipped(hero.id, slot_name) if hero != null and slot.visible else {}
+		var definition: ItemDef = profile.item_definition(String(item.get("definition", ""))) if not item.is_empty() else null
+		# ID остаётся для осмотра, но источник перетаскивания отключён у неотъемлемого набора.
+		slot.smith_page = null
+		slot.item_id = int(item.get("id", 0))
+		slot.disabled = true
+		if definition == null:
+			slot.text = "—"
+			slot.tooltip_text = "Нет предмета"
+			continue
+		var maximum: int = definition.armor_max
+		slot.text = "%d/%d" % [int(item.remaining), maximum] if maximum > 0 else _v09_symbol(slot_name)
+		slot.add_theme_font_size_override("font_size", 16 if maximum > 0 else 27)
+		slot.tooltip_text = "%s · неотъемлемое снаряжение" % definition.display_name
+		if maximum > 0: slot.tooltip_text += "\nПрочность: %d/%d" % [int(item.remaining), maximum]
+	page._text("smith_slot_help", "Неотъемлемое снаряжение класса · замена и улучшения пока недоступны")
+
+static func _v09_symbol(slot_name: String) -> String:
+	match slot_name:
+		"weapon": return "⚔"
+		"shield": return "◈"
+		"helmet": return "♜"
+		"boots": return "⌁"
+	return "◆"
+
+static func _render_v09_inventory(page: HubSectionPage, profile: HeroHubState) -> void:
+	for key: String in ["smith_type_filter", "smith_fit_filter"]:
+		var filter := page._slot(key) as Control
+		if filter != null: filter.visible = false
+	var ids: Array[int] = []
+	for id: int in profile.items: ids.append(id)
+	ids.sort()
+	page._items_page = clampi(page._items_page, 0, maxi(0, (ids.size() - 1) / ITEMS_PAGE_SIZE))
+	page._text("item_count", "Неотъемлемые вещи · %d" % ids.size())
+	page._text("item_page", "%d / %d" % [page._items_page + 1, maxi(1, ceili(float(ids.size()) / ITEMS_PAGE_SIZE))])
+	page._action_enabled("items_prev", page._items_page > 0)
+	page._action_enabled("items_next", (page._items_page + 1) * ITEMS_PAGE_SIZE < ids.size())
+	for index: int in ITEMS_PAGE_SIZE:
+		var card := page._slot("item_%d" % index) as HubSmithItemCard
+		if card == null: continue
+		var item_index: int = page._items_page * ITEMS_PAGE_SIZE + index
+		if item_index >= ids.size():
+			card.render_card("", "—")
+			card.tooltip_text = ""
+			card.smith_page = null
+			card.item_id = 0
+			continue
+		var item: Dictionary = profile.items[ids[item_index]]
+		var definition: ItemDef = profile.item_definition(String(item.definition))
+		var owner: HeroProgression = profile.heroes.get(item.hero_id) as HeroProgression
+		var owner_name: String = owner.name if owner != null else "Неизвестный герой"
+		var slot_name: String = profile.item_slot(String(item.definition))
+		card.render_card("item:%d" % ids[item_index], definition.display_name, owner_name, _v09_symbol(slot_name))
+		card.tooltip_text = "%s · %s · неотъемлемое" % [definition.display_name, owner_name]
+		if definition.armor_max > 0:
+			card.tooltip_text += "\nПрочность: %d/%d" % [int(item.remaining), definition.armor_max]
+		card.smith_page = null
+		card.item_id = ids[item_index]
+	if not ids.has(page._selected_item_id):
+		var first_visible: int = page._items_page * ITEMS_PAGE_SIZE
+		page._selected_item_id = ids[first_visible] if first_visible < ids.size() else 0
+
+static func _render_v09_item_detail(page: HubSectionPage, profile: HeroHubState) -> void:
+	var item: Dictionary = _selected_item(profile, page._selected_item_id)
+	if item.is_empty():
+		page._text("item_title", "Выберите предмет")
+		page._text("item_symbol", "—")
+		page._text("item_detail", "Нет предмета")
+		_set_detail_tooltip(page, "")
+	else:
+		var definition: ItemDef = profile.item_definition(String(item.definition))
+		var owner: HeroProgression = profile.heroes.get(item.hero_id) as HeroProgression
+		var slot_name: String = profile.item_slot(String(item.definition))
+		var details: String = "Владелец: %s\nНеотъемлемое снаряжение класса" % (owner.name if owner != null else "—")
+		if definition.armor_max > 0: details += "\nПрочность: %d/%d" % [int(item.remaining), definition.armor_max]
+		page._text("item_title", definition.display_name)
+		page._text("item_symbol", _v09_symbol(slot_name))
+		page._text("item_detail", details)
+		_set_detail_tooltip(page, details)
+	page._text("smith_compare", "Классовый набор фиксирован")
+	page._text("smith_equipment_hint", "Замена, снятие и улучшения пока недоступны")
+	_set_equipment_action(page, false, false)
+
 static func _render_inventory(page: HubSectionPage, profile: HeroHubState) -> void:
+	for key: String in ["smith_type_filter", "smith_fit_filter"]:
+		var filter := page._slot(key) as Control
+		if filter != null: filter.visible = true
 	var ids := page._item_ids()
 	page._items_page = clampi(page._items_page, 0, maxi(0, (ids.size() - 1) / ITEMS_PAGE_SIZE))
 	page._text("item_count", "Все вещи · %d" % ids.size())

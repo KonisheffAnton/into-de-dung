@@ -402,6 +402,11 @@ theme_override_colors/font_color = Color(0.25, 0.18, 0.12, 1)
 autowrap_mode = 2
 text = "Броня в хабе восстановлена бесплатно. Перед выходом восстановится здоровье."
 
+[node name="ReserveUpkeep" type="VBoxContainer" parent="Layout/Content/PreparationPanel/PreparationContent/PreparationScroll/PreparationDetails"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+
 [node name="Warnings" type="VBoxContainer" parent="Layout/Content/PreparationPanel/PreparationContent/PreparationScroll/PreparationDetails"]
 layout_mode = 2
 size_flags_horizontal = 3

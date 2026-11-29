@@ -8,6 +8,8 @@ signal hire_requested(candidate_id: int)
 signal party_requested(hero_id: int, join_party: bool)
 signal equipment_requested(item_id: int, hero_id: int, equip_item: bool)
 signal allocation_requested(hero_id: int, expected: Dictionary, delta: Array[int])
+signal direct_development_requested(hero_id: int, expected: Dictionary, action: StringName)
+signal economy_requested(action: StringName, expected: Dictionary)
 signal skin_selection_requested(class_id: StringName, skin_id: StringName)
 signal deck_action_requested(action: String, type_id: String)
 signal party_move_requested(hero_id: int, target_index: int, expected_party: Array[int])
@@ -50,6 +52,8 @@ var _profile: HeroHubState
 var _picker_slot: int = -1
 var _picker_expected: Array[int] = []
 var _editing_deck: bool = false
+var _paid_reserve_ids: Array[int] = []
+@onready var _upkeep_box: VBoxContainer = $Layout/Content/PreparationPanel/PreparationContent/PreparationScroll/PreparationDetails/ReserveUpkeep
 
 func _ready() -> void:
 	for tab_id: StringName in TAB_IDS:
@@ -85,6 +89,8 @@ func _ready() -> void:
 				page.hire_requested.connect(_on_hire_requested)
 				page.party_requested.connect(_on_party_requested)
 				page.allocation_requested.connect(_on_allocation_requested)
+				page.direct_development_requested.connect(_on_direct_development_requested)
+				page.economy_requested.connect(_on_economy_requested)
 				page.skin_selection_requested.connect(_on_skin_selection_requested)
 				page.hero_route_requested.connect(_on_hero_route_requested)
 			elif page.section_id == &"smith":
@@ -119,6 +125,9 @@ func render_profile(profile: HeroHubState, expedition: bool, tab: StringName, la
 	_essence.text = "Эссенция   %d" % profile.essence
 	_items.text = "Экипировка · всего   %d" % profile.items.size()
 	_reserve.text = "В резерве   %d" % _living_reserve_count(profile)
+	if profile.rules_version == 9:
+		_items.text = "Осколки памяти   %d" % profile.memory_shards
+		_reserve.text += " / %d" % profile.reserve_capacity
 	if _active_tab != &"expedition": return
 	var active_count: int = profile.party.size()
 	_party_count.text = str(active_count)
@@ -137,6 +146,15 @@ func render_profile(profile: HeroHubState, expedition: bool, tab: StringName, la
 	if missing_host: _launch_hint.text = "Выберите носителя перед выходом."
 	if editing: _launch_hint.text = "Завершите редактирование колоды"
 	_start_button.disabled = not launch_enabled or missing_host
+	_render_upkeep(profile)
+	if profile.rules_version == 9:
+		if upkeep_total() > profile.gold:
+			_start_button.disabled = true
+			_launch_hint.text = "Не хватает золота на выбранный резерв."
+		for hero: HeroProgression in profile.heroes.values():
+			if hero.available_points() > 0:
+				_start_button.disabled = true
+				_launch_hint.text = "Завершите выбор улучшений всех героев перед походом."
 	_fix_button.visible = not launch_enabled or missing_host
 	_fix_button.text = "К колоде" if editing else ("Выбрать носителя" if missing_host and not profile.party.is_empty() else "Выбрать отряд")
 	if not editing and not _has_living_heroes(profile): _fix_button.text = "Нанять героя"
@@ -203,7 +221,9 @@ func _render_warnings(profile: HeroHubState) -> void:
 		child.queue_free()
 	if profile.party.size() > 0 and profile.party.size() < HeroHubState.MAX_PARTY:
 		_add_warning("В отряде есть свободные места", 0, &"party")
-	for id: int in profile.party:
+	var development_ids: Array[int] = profile.party.duplicate()
+	if profile.rules_version == 9: development_ids.assign(profile.heroes.keys()); development_ids.sort()
+	for id: int in development_ids:
 		var hero := profile.heroes.get(id) as HeroProgression
 		if hero == null: continue
 		if hero.available_points() > 0:
@@ -284,6 +304,61 @@ func _on_allocation_requested(hero_id: int, expected: Dictionary, delta: Array[i
 
 func _on_skin_selection_requested(class_id: StringName, skin_id: StringName) -> void:
 	if _active_tab == &"mercenaries" and is_visible_in_tree(): skin_selection_requested.emit(class_id, skin_id)
+
+func _on_direct_development_requested(hero_id: int, expected: Dictionary, action: StringName) -> void:
+	if _active_tab == &"mercenaries" and is_visible_in_tree(): direct_development_requested.emit(hero_id, expected, action)
+
+func _on_economy_requested(action: StringName, expected: Dictionary) -> void:
+	if _active_tab == &"mercenaries" and is_visible_in_tree(): economy_requested.emit(action, expected)
+
+func paid_reserve_ids() -> Array[int]:
+	var result: Array[int] = []
+	if _profile == null or _profile.rules_version != 9: return result
+	for id: int in _paid_reserve_ids:
+		var hero := _profile.heroes.get(id) as HeroProgression
+		if hero != null and hero.hp_current > 0.0 and not _profile.party.has(id): result.append(id)
+	result.sort()
+	return result
+
+func clear_paid_reserve() -> void:
+	_paid_reserve_ids.clear()
+
+func upkeep_total() -> int:
+	var total := 0
+	for id: int in paid_reserve_ids(): total += BalanceV09Rules.upkeep((_profile.heroes[id] as HeroProgression).level())
+	return total
+
+func _render_upkeep(profile: HeroHubState) -> void:
+	_upkeep_box.visible = profile.rules_version == 9
+	for child: Node in _upkeep_box.get_children():
+		_upkeep_box.remove_child(child)
+		child.queue_free()
+	if not _upkeep_box.visible: return
+	_paid_reserve_ids = paid_reserve_ids()
+	var title := Label.new()
+	title.text = "Оплаченный резерв · %d золота" % upkeep_total()
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.tooltip_text = "Оплата при выходе: 10% опыта и возможность пополнить отряд у костра. Неоплаченные герои остаются в хабе."
+	_upkeep_box.add_child(title)
+	var ids := profile.heroes.keys(); ids.sort()
+	for id: int in ids:
+		var hero: HeroProgression = profile.heroes[id]
+		if profile.party.has(id) or hero.hp_current <= 0.0: continue
+		var button := CheckButton.new()
+		button.name = "Upkeep%d" % id
+		button.text = "%s · %d золота" % [hero.name, BalanceV09Rules.upkeep(hero.level())]
+		button.add_theme_font_size_override("font_size", 14)
+		button.set_pressed_no_signal(_paid_reserve_ids.has(id))
+		button.disabled = _editing_deck
+		button.toggled.connect(_on_upkeep_toggled.bind(id))
+		_upkeep_box.add_child(button)
+
+func _on_upkeep_toggled(value: bool, hero_id: int) -> void:
+	if _active_tab != &"expedition" or not is_visible_in_tree() or _editing_deck: return
+	if value and not _paid_reserve_ids.has(hero_id): _paid_reserve_ids.append(hero_id)
+	elif not value: _paid_reserve_ids.erase(hero_id)
+	# Обновление владельцем сохраняет те же предложения и не записывает выбор до старта.
+	tab_requested.emit(&"expedition")
 
 func _on_hero_route_requested(hero_id: int, destination: StringName) -> void:
 	if _active_tab == &"mercenaries" and is_visible_in_tree(): hero_route_requested.emit(hero_id, destination)

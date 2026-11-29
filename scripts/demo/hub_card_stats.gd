@@ -4,6 +4,9 @@ class_name HubCardStats
 static func attack_base(profile: HeroHubState, hero: HeroProgression, starting_gear: bool = false) -> float:
 	if profile == null or hero == null:
 		return 0.0
+	if profile.rules_version == 9:
+		var direct_values: Dictionary = hero.combat_values()
+		return float(direct_values.get("attack", 0))
 	var class_definition := HeroCatalog.class_definition(hero.class_id)
 	if class_definition == null:
 		return 0.0
@@ -20,7 +23,17 @@ static func number_text(value: float) -> String:
 
 static func tooltip_summary(profile: HeroHubState, hero: HeroProgression, starting_gear: bool = false) -> String:
 	if profile == null or hero == null: return ""
+	if profile.rules_version == 9: return direct_summary(hero)
 	return "Базовый урон до защиты: %s\nЗдоровье: %s / %s" % [number_text(attack_base(profile, hero, starting_gear)), number_text(hero.hp_current), number_text(hero.max_hp())]
+
+static func direct_summary(hero: HeroProgression) -> String:
+	if hero == null or hero.direct == null: return ""
+	var values: Dictionary = hero.combat_values()
+	for key: String in ["hp", "attack", "movement", "impact", "balance", "recovery"]:
+		if not values.has(key): return ""
+	return "Здоровье: %s / %d\nАтака: %d\nДвижение: %d\nВоздействие: %d\nРавновесие: %d\nВосстановление: %d" % [
+		number_text(hero.hp_current), int(values.hp), int(values.attack), int(values.movement),
+		int(values.impact), int(values.balance), int(values.recovery)]
 
 static func _weapon_damage(key: String, fallback: int) -> float:
 	var definition := HeroGearCatalog.definition(key)

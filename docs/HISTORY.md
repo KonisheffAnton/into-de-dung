@@ -1,5 +1,19 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: хаб, развитие и походный интерфейс — 2026-11-29
+
+[Контракт](BALANCE_V09.md): шесть параметров/три предложения/сброс, цены,
+резерв и содержание, intrinsic gear, каталог9, отчёт/услуги/подкрепление.
+Import/hub9 249/expeditionUI9 43/magePresenter164/smith2125 PASS;
+legacy development2600/dashboard90/mercenaries224/deck7108/mageDeckUI129/
+expeditionUI50 PASS. Review25SHA APPROVE; hiddenGL253 PASS, четыре PNG
+осмотрены на читаемость/цены/щит. Не ручной F5 и не полный3v3. Исправлен
+повторный выбор содержания после записанного старта; fail/retry сохраняет draft.
+14 устаревших golden-tooltip воспроизведены на baseceecfd59 и обновлены
+по текущему presenter; все остальные поля совпали. Production flag9 и
+автомиграция ещё выключены. stage30-* в retained report; SHA/closeout —
+test_reports/balance-v09. [Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-17.md).
+
 ## Баланс v0.9: постоянные итоги похода — 2026-11-29
 
 [Контракт](BALANCE_V09.md): receipt/потери/XP оплаченного резерва, escrow,

@@ -6,6 +6,8 @@ signal hire_requested(candidate_id: int)
 signal party_requested(hero_id: int, join_party: bool)
 signal equipment_requested(item_id: int, hero_id: int, equip_item: bool)
 signal allocation_requested(hero_id: int, expected: Dictionary, delta: Array[int])
+signal direct_development_requested(hero_id: int, expected: Dictionary, action: StringName)
+signal economy_requested(action: StringName, expected: Dictionary)
 signal skin_selection_requested(class_id: StringName, skin_id: StringName)
 signal hero_route_requested(hero_id: int, destination: StringName)
 
@@ -72,6 +74,7 @@ func render_profile(profile: HeroHubState) -> void:
 	match section_id:
 		&"mercenaries":
 			_render_mercenaries()
+			_render_economy()
 			_development.render(self, profile)
 		&"smith": HubSmithPresenter.render(self, profile)
 		&"schools": _render_schools()
@@ -181,6 +184,9 @@ func _render_skin_notice() -> void:
 	notice.visible = not skin_notice.is_empty()
 
 func _update_mercenary_action(hero: HeroProgression) -> void:
+	if _profile.rules_version == 9:
+		_update_direct_mercenary_action(hero)
+		return
 	var action_button := _action_button("mercenary_action")
 	# Кнопка и подпись независимы: удаление одной не останавливает обновление другой.
 	var action_text := "Нанять бесплатно" if _selected_candidate else "В отряд"
@@ -211,16 +217,53 @@ func _update_mercenary_action(hero: HeroProgression) -> void:
 		hint = "Бесплатно · новый герой появится в резерве" if _selected_candidate else "Перевод без стоимости"
 	_text("mercenary_hint", hint)
 
+func _update_direct_mercenary_action(hero: HeroProgression) -> void:
+	var button := _action_button("mercenary_action")
+	if button == null: return
+	var available := _profile.phase == "hub" and hero != null
+	var hint := "Перевод без стоимости"
+	if _selected_candidate and hero != null:
+		var price := BalanceV09Rules.hire_cost(hero.level())
+		button.text = "Нанять · %d золота" % price
+		var probe := HeroHubState.from_dict(_profile.to_dict())
+		available = available and probe != null and probe.hire(_profile.candidates.find(hero))
+		hint = "Новый герой появится в резерве" if available else "Недостаточно золота или свободных мест в резерве"
+	else:
+		var in_party := hero != null and _profile.party.has(hero.id)
+		button.text = "В резерв" if in_party else "В отряд"
+		available = available and hero.hp_current > 0.0 and ((_profile.heroes.size() - _profile.party.size() < _profile.reserve_capacity) if in_party else (_profile.party.size() < HeroHubState.MAX_PARTY))
+		if not available: hint = "Нет свободного места или живой герой не выбран"
+	button.disabled = not available
+	_text("mercenary_hint", hint)
+
+func _render_economy() -> void:
+	var direct := _profile.rules_version == 9
+	var buy := _action_button("reserve_slot")
+	var refresh := _action_button("candidate_refresh")
+	if buy != null:
+		buy.visible = direct and _mercenary_mode == &"owned"
+		var price := BalanceV09Rules.reserve_slot_cost(_profile.reserve_capacity - BalanceV09Rules.INITIAL_RESERVE_CAPACITY + 1)
+		buy.text = "+1 место резерва · %d золота" % price
+		buy.disabled = _profile.phase != "hub" or price < 0 or _profile.gold < price
+	if refresh != null:
+		refresh.visible = direct and _mercenary_mode == &"hire"
+		refresh.text = "Обновить кандидатов · %d золота" % BalanceV09Rules.CANDIDATE_REFRESH_COST
+		refresh.disabled = _profile.phase != "hub" or _profile.gold < BalanceV09Rules.CANDIDATE_REFRESH_COST
+	if direct: _text("roster_count", "Отряд %d · резерв %d/%d" % [_profile.party.size(), _profile.heroes.size() - _profile.party.size(), _profile.reserve_capacity])
+
 func _item_ids() -> Array[int]:
 	var ids: Array[int] = []
 	for id: int in _profile.items:
 		if section_id == &"smith":
 			var item: Dictionary = _profile.items[id]
-			var kind := HeroGearCatalog.slot(String(item.get("definition", "")))
+			var kind := _profile.item_slot(String(item.get("definition", "")))
 			if _smith_type != "all" and kind != _smith_type: continue
 			if _smith_fit:
 				var hero: HeroProgression = _profile.heroes.get(_selected_hero_id) as HeroProgression
-				if hero == null or not HeroGearCatalog.allowed(String(item.get("definition", "")), hero.class_id): continue
+				if hero == null: continue
+				if _profile.rules_version == 9:
+					if int(item.hero_id) != hero.id: continue
+				elif not HeroGearCatalog.allowed(String(item.get("definition", "")), hero.class_id): continue
 		ids.append(id)
 	ids.sort()
 	return ids
@@ -250,6 +293,11 @@ func _on_selected(key: String) -> void:
 	render_profile(_profile)
 
 func _on_action(action: String) -> void:
+	if action in ["reserve_slot", "candidate_refresh"]:
+		var button := _action_button(action)
+		if section_id != &"mercenaries" or _profile == null or _profile.rules_version != 9 or _profile.phase != "hub" or not is_visible_in_tree() or button == null or not button.is_visible_in_tree() or button.disabled: return
+		economy_requested.emit(&"buy_reserve_slot" if action == "reserve_slot" else &"refresh_candidates", _profile.to_dict())
+		return
 	if action in ["mercenaries_owned", "mercenaries_hire"]:
 		if section_id != &"mercenaries" or not is_visible_in_tree() or _profile == null: return
 		_development.close(self)
@@ -267,6 +315,7 @@ func _on_action(action: String) -> void:
 		if _profile != null: render_profile(_profile)
 		return
 	if action == "manage":
+		if section_id == &"smith" and _profile != null and _profile.rules_version == 9: return
 		manage_requested.emit()
 		return
 	if action == "mercenary_action":
@@ -276,6 +325,10 @@ func _on_action(action: String) -> void:
 		if _profile.phase != "hub": return
 		if _selected_candidate:
 			var candidate: HeroProgression = _selected_hero()
+			if _profile.rules_version == 9:
+				_update_direct_mercenary_action(candidate)
+				if not action_button.disabled: hire_requested.emit(candidate.id)
+				return
 			if candidate == null or not _profile.candidates.has(candidate) or _profile.heroes.size() >= HeroHubState.MAX_ROSTER or _profile.items.size() + 2 > HeroHubState.MAX_ITEMS or _profile.next_id >= 1000000000: return
 			hire_requested.emit(candidate.id)
 		else:

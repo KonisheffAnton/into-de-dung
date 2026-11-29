@@ -87,10 +87,14 @@ func _refresh() -> void:
 	_preview.configure(hero.class_id,StringName(_skins.get(hero.class_id,&"")),_appearance())
 	_details.text = "%s\n%s · уровень %d · HP %s" % [hero.name,HeroCatalog.class_definition(hero.class_id).display_name,hero.level(),str(hero.max_hp())]
 	var lines: PackedStringArray = []
+	var catalog_version: int = 1
+	if typeof(_profile.mage_deck.get("catalog_version")) == TYPE_INT:
+		catalog_version = int(_profile.mage_deck.catalog_version)
 	for type_id: String in ["card.light_step","card.binding_thread"]:
 		var count: int = _profile.mage_deck.base_types.count(type_id)
 		if count == 0: continue
-		var card := MageCardCatalog.get_card(type_id)
+		var card := MageCardCatalog.get_card(type_id, catalog_version)
+		if card == null: continue
 		lines.append("%s ×%d\n%s" % [card.name,count,card.description])
 	_cards.text = "Карты носителя в вашей колоде:\n" + ("\n\n".join(lines) if not lines.is_empty() else "Пока нет. Добавьте их на странице «Колода».")
 

@@ -12,6 +12,9 @@ static func publish(demo: BattleDemo) -> void:
 	var attack := false
 	var primary := board.displayed_selected_id
 	var cell := board._view_unit_cell(primary)
+	var catalog_version: int = 1
+	if demo.session != null and demo.session.state != null and demo.session.state.deck != null:
+		catalog_version = demo.session.state.deck.catalog_version
 	if demo._environment_forecast_pending or demo._environment_forecast != null:
 		title = "Окружение · при нынешней расстановке"
 		value = demo._environment_forecast
@@ -25,7 +28,7 @@ static func publish(demo: BattleDemo) -> void:
 		primary = UnitId.NONE
 		cell = Vector2i(-1, -1)
 	elif demo._action_forecast_pending:
-		title = _card_title(demo._action_forecast_effect) if demo._action_forecast_kind == &"mage_card" else _action_title(demo._action_forecast_kind)
+		title = _card_title(demo._action_forecast_effect, catalog_version) if demo._action_forecast_kind == &"mage_card" else _action_title(demo._action_forecast_kind)
 		pending = true
 		if demo._action_forecast_target_id > 0: primary = demo._action_forecast_target_id
 		cell = demo._action_forecast_cell if demo._action_forecast_cell.x >= 0 else board._view_unit_cell(primary)
@@ -33,7 +36,7 @@ static func publish(demo: BattleDemo) -> void:
 		title = "Восстановление брони"
 		value = demo._armor_forecast
 	elif demo._elemental_forecast != null:
-		title = _card_title(demo._action_forecast_effect) if demo._action_forecast_kind == &"mage_card" else demo._elemental_effect_label(demo._action_forecast_effect)
+		title = _card_title(demo._action_forecast_effect, catalog_version) if demo._action_forecast_kind == &"mage_card" else demo._elemental_effect_label(demo._action_forecast_effect)
 		value = demo._elemental_forecast
 		primary = demo._action_forecast_target_id
 		cell = board._view_unit_cell(primary)
@@ -105,6 +108,6 @@ static func publish(demo: BattleDemo) -> void:
 static func _action_title(kind: StringName) -> String:
 	return {&"armor": "Восстановление брони", &"elemental": "Способность", &"guard": "Стойка", &"raise_shields": "Поднять щиты", &"raise": "Поднять тело", &"summon": "Призыв", &"heal": "Лечение"}.get(kind, "Действие")
 
-static func _card_title(type_id: StringName) -> String:
-	var definition := MageCardCatalog.get_card(String(type_id))
+static func _card_title(type_id: StringName, catalog_version: int = 1) -> String:
+	var definition := MageCardCatalog.get_card(String(type_id), catalog_version)
 	return definition.name if definition != null else "Карта мага"

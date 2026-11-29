@@ -1252,7 +1252,7 @@ func _matching_mage_cast(events: Array, step: Dictionary) -> Dictionary:
 		if event.get("kind") not in [&"mage_cast", &"mage_card_played"] or int(event.get("actor_unit_id", -1)) != 0: continue
 		if int(event.get("command_seq", -1)) != int(step.get("command_seq", -2)): continue
 		if event.get("kind") == &"mage_card_played":
-			var card := MageCardCatalog.get_card(String(event.get("type_id","")))
+			var card := MageCardCatalog.get_card(String(event.get("type_id","")), _mage_catalog_version())
 			if step.get("kind") == &"mage_card_play" and card != null and card.effect.begins_with("mage.") and source.get("kind") == &"mage" and source.get("source_instance_id") == card.source_id(): return event
 			continue
 		var spell := _mage_visual_spell(event)
@@ -1263,9 +1263,14 @@ func _matching_mage_cast(events: Array, step: Dictionary) -> Dictionary:
 
 func _mage_visual_spell(cast: Dictionary) -> StringName:
 	if cast.get("kind") == &"mage_card_played":
-		var card := MageCardCatalog.get_card(String(cast.get("type_id","")))
+		var card := MageCardCatalog.get_card(String(cast.get("type_id","")), _mage_catalog_version())
 		return StringName(card.effect) if card != null else &""
 	return StringName(cast.get("spell_id", &""))
+
+func _mage_catalog_version() -> int:
+	if session != null and session.state != null and session.state.deck != null:
+		return session.state.deck.catalog_version
+	return 1
 
 func _mage_result_matches(event: Dictionary, cast: Dictionary) -> bool:
 	var source: Dictionary = event.get("source", {})

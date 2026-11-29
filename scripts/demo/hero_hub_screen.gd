@@ -40,6 +40,8 @@ func _ready() -> void:
 	_dashboard.party_requested.connect(_on_mercenary_party_requested)
 	_dashboard.equipment_requested.connect(_on_smith_equipment_requested)
 	_dashboard.allocation_requested.connect(_on_mercenary_allocation_requested)
+	_dashboard.direct_development_requested.connect(_on_direct_development_requested)
+	_dashboard.economy_requested.connect(_on_economy_requested)
 	_dashboard.skin_selection_requested.connect(_on_skin_selection_requested)
 	_dashboard.deck_action_requested.connect(_base_deck_action.bind(&"deck"))
 	_dashboard.party_move_requested.connect(_on_dashboard_party_move)
@@ -114,6 +116,9 @@ func _commit(candidate: HeroHubState) -> void:
 			battle_view.hide()
 		_render()
 		return
+	if run != null and run.rules_version == 9 and run.phase == "hub" and candidate.phase == "expedition":
+		# Только записанный выход расходует черновик; отказ записи оставляет выбор для retry.
+		_dashboard.clear_paid_reserve()
 	if run != null and run.phase != "hub" and candidate.phase == "hub":
 		# Новый выход завершён: после отчёта встречаем игрока на главной странице хаба.
 		_hub_management = false
@@ -170,7 +175,7 @@ func _start_battle() -> void:
 			_return_hub_dashboard()
 			_dashboard.open_host_dialog()
 			return
-		_expedition_action("start")
+		_expedition_action("start", {"paid_reserve_ids":_dashboard.paid_reserve_ids()} if run.rules_version == 9 else {})
 		return
 	if run == null or run.party.is_empty() or _pending_save != null or not _storage_error.is_empty():
 		return
@@ -266,7 +271,7 @@ func _render() -> void:
 	if battle_view != null:
 		_clear_battle()
 	if run != null:
-		if run.phase == "expedition" and not run.party.has(selected_hero_id): selected_hero_id = run.party[0]
+		if run.phase == "expedition" and run.rules_version != 9 and not run.party.has(selected_hero_id) and not run.party.is_empty(): selected_hero_id = run.party[0]
 		var selected: HeroProgression = run.heroes.get(selected_hero_id)
 		if selected == null or selected.hp_current <= 0.0:
 			selected_hero_id = 0
@@ -329,6 +334,9 @@ func _can_navigate_hub() -> bool:
 
 func _open_hub_management() -> void:
 	if not _can_navigate_hub(): return
+	if run.rules_version == 9:
+		_on_hub_tab_requested(&"mercenaries")
+		return
 	_hub_management = true
 	_render()
 
@@ -416,7 +424,7 @@ func _base_deck_action(action: String, type_id: String, surface: StringName) -> 
 		_render()
 		return
 	if action in ["add", "remove"]:
-		if surface != &"deck" or MageCardCatalog.get_card(type_id) == null: return
+		if surface != &"deck" or MageCardCatalog.get_card(type_id, int(run.mage_deck.get("catalog_version", 1))) == null: return
 		var current: Array = deck_draft if deck_editing else run.mage_deck.base_types
 		if action == "add" and (current.size() >= 10 or current.count(type_id) >= 2): return
 		if action == "remove" and not current.has(type_id): return
@@ -440,11 +448,11 @@ func _base_deck_action(action: String, type_id: String, surface: StringName) -> 
 		deck_draft.clear()
 		_base_deck_expected.clear()
 	elif action == "save":
-		if not MageCardCatalog.valid_base(deck_draft): return
+		if not MageCardCatalog.valid_base(deck_draft, int(run.mage_deck.get("catalog_version", 1))): return
 		_mutate(&"set_mage_base", [deck_draft.duplicate()])
 		return
 	elif action in ["plus", "minus"]:
-		if MageCardCatalog.get_card(type_id) == null: return
+		if MageCardCatalog.get_card(type_id, int(run.mage_deck.get("catalog_version", 1))) == null: return
 		if action == "minus": deck_draft.erase(type_id)
 		elif deck_draft.count(type_id) < 2: deck_draft.append(type_id)
 	else: return
@@ -466,6 +474,7 @@ func _on_mercenary_party_requested(hero_id: int, join_party: bool) -> void:
 	_toggle_party(hero_id)
 
 func _on_smith_equipment_requested(item_id: int, hero_id: int, equip_item: bool) -> void:
+	if run != null and run.rules_version == 9: return
 	if not _can_navigate_hub() or _hub_management or _hub_tab != &"smith" or not _dashboard.is_visible_in_tree() or battle_view != null: return
 	if not run.items.has(item_id) or not run.heroes.has(hero_id): return
 	var hero: HeroProgression = run.heroes[hero_id]
@@ -485,6 +494,15 @@ func _on_mercenary_allocation_requested(hero_id: int, expected: Dictionary, delt
 	# Предпросмотр относится к точному герою; повторный или устаревший запрос не тратит очки снова.
 	if hero.hp_current <= 0.0 or hero.to_dict() != expected: return
 	_mutate(&"allocate", [hero_id, delta.duplicate()])
+
+func _on_direct_development_requested(hero_id: int, expected: Dictionary, action: StringName) -> void:
+	if not _can_change_mercenaries() or run.rules_version != 9 or not run.heroes.has(hero_id): return
+	var hero: HeroProgression = run.heroes[hero_id]
+	if hero.hp_current <= 0.0 or hero.to_dict() != expected: return
+	if action == &"respec":
+		_mutate(&"respec", [hero_id])
+	elif hero.current_offer().has(action):
+		_mutate(&"choose_improvement", [hero_id, action, hero.direct.choices.size()])
 
 func _skin_settings_path() -> String:
 	return skin_settings_path if not skin_settings_path.is_empty() else CharacterSkinSettings.DEFAULT_PATH
@@ -556,6 +574,8 @@ func _achievement_content() -> void:
 		HubUI.text(entry, ^"Description", definition.description)
 
 func _hero_detail(hero: HeroProgression) -> String:
+	if run.rules_version == 9:
+		return "%s · уровень %d · осталось улучшений %d\n%s\n%s · %s" % [HeroCatalog.class_definition(hero.class_id).display_name, hero.level(), hero.available_points(), HubCardStats.direct_summary(hero), BattleV09Actions.label(ClassV09Catalog.fixed(hero.class_id)), BattleV09Actions.label(hero.random_active)]
 	var definition := HeroCatalog.class_definition(hero.class_id)
 	var stats := hero.attributes()
 	var is_candidate := not run.heroes.has(hero.id)
@@ -587,6 +607,17 @@ func _allocation_controls() -> void:
 	if hero == null:
 		_text("Выберите героя для изменения характеристик.")
 		return
+	if run.rules_version == 9:
+		_text(HubCardStats.direct_summary(hero))
+		_text("Выберите одно улучшение. Осталось: %d" % hero.available_points())
+		var values := hero.combat_values()
+		for param: StringName in hero.current_offer():
+			var gain := BalanceV09Rules.improvement(hero.class_id, param)
+			_button_for(_content, "%s +%d · %d → %d" % [HubHeroDevelopment.DIRECT_NAMES[param], gain, values[param], int(values[param]) + gain], "direct_%s" % param, _direct_choice.bind(hero.id, param, hero.to_dict()))
+		if run.phase == "hub":
+			var reset := _button_for(_content, "Перераспределить · 1 осколок (есть %d)" % run.memory_shards, "direct_respec", _direct_choice.bind(hero.id, &"respec", hero.to_dict()))
+			reset.disabled = hero.level() <= 1 or run.memory_shards < 1
+		return
 	var attributes := ["Мощь", "Ловкость", "Выносливость", "Интеллект", "Мастерство"]
 	var preview := HeroProgression.from_dict(hero.to_dict())
 	var preview_ok := preview != null and _delta_sum() > 0 and preview.apply_allocation(pending_delta)
@@ -610,6 +641,7 @@ func _allocation_controls() -> void:
 	reset.disabled = hero.available_points() == hero.level() - 1 or run.gold < HeroHubState.RESPEC_PRICE
 
 func _stat_preview(hero: HeroProgression) -> String:
+	if run.rules_version == 9: return HubCardStats.direct_summary(hero)
 	var attrs := hero.attributes()
 	return "Мощь %d · Ловкость %d · Выносливость %d · Интеллект %d · Мастерство %d · HP %.1f/%.1f · HP макс. %.1f · равновесие %d · движение %.0f · физ. %.1f%% / огонь %.1f%% · %s · %s · флакон %d HP" % [attrs[0], attrs[1], attrs[2], attrs[3], attrs[4], hero.hp_current, hero.max_hp(), hero.max_hp(), hero.balance_max(), hero.move_max(), hero.physical_resistance(), hero.fire_resistance(), _attribute_effects_text(hero), _attack_base_text(hero), 4 + attrs[0]]
 
@@ -652,7 +684,7 @@ func _equipment_controls() -> void:
 	HubUI.text(page, ^"EquipmentSelected", "Экипировка героя: " + _selected_name())
 	for item_id: int in run.items:
 		var item: Dictionary = run.items[item_id]
-		var definition := HeroGearCatalog.definition(String(item.definition))
+		var definition := run.item_definition(String(item.definition))
 		if definition == null: continue
 		var owner := "на складе" if int(item.hero_id) == 0 else "надето на " + String((run.heroes[item.hero_id] as HeroProgression).name)
 		var detail := " · броня %.1f/%d" % [float(item.remaining), definition.armor_max] if definition.armor_max > 0 else ""
@@ -668,6 +700,23 @@ func _equipment_controls() -> void:
 		var discard := HubUI.bind(row, ^"Discard", _discard.bind(item_id))
 		discard.name = "discard_%d" % item_id
 		discard.visible = int(item.hero_id) == 0
+		if run.rules_version == 9:
+			unequip.hide(); equip.hide(); discard.hide()
+
+func _direct_choice(hero_id: int, parameter: StringName, expected: Dictionary) -> void:
+	if run == null or run.rules_version != 9 or not run.heroes.has(hero_id) or _pending_save != null or not _storage_error.is_empty() or battle_view != null or run.battle_report.get("open", false): return
+	var hero: HeroProgression = run.heroes[hero_id]
+	if hero.to_dict() != expected: return
+	if run.phase == "expedition":
+		if not _page("ExpeditionPage").is_visible_in_tree() or run.expedition.phase not in ["route", "camp_departure"]: return
+		_expedition_action("choose_improvement", {"hero":hero_id, "parameter":String(parameter), "expected_choices":hero.direct.choices.size()})
+	elif _hub_management and _page("BasePage").is_visible_in_tree():
+		if parameter == &"respec": _mutate(&"respec", [hero_id])
+		else: _mutate(&"choose_improvement", [hero_id, parameter, hero.direct.choices.size()])
+
+func _on_economy_requested(action: StringName, expected: Dictionary) -> void:
+	if not _can_change_mercenaries() or run.rules_version != 9 or run.to_dict() != expected: return
+	if action in [&"buy_reserve_slot", &"refresh_candidates"]: _mutate(action, [])
 
 func _toggle_party(id: int) -> void:
 	_mutate(&"toggle_party", [id])
