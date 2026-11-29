@@ -1,5 +1,17 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: постоянные итоги похода — 2026-11-29
+
+[Контракт](BALANCE_V09.md): receipt/потери/XP оплаченного резерва, escrow,
+report9, награда/извлечение карт, возврат/поражение, camp-подкрепление.
+Import/outcome64/flow267/runtime55/start57/profile93/store56 PASS;
+legacy transitions191/postbattle164/deckExp524 PASS; 12-file review APPROVE.
+Runtime включает настоящую фабрику/очередь смерти, живого helper при гибели
+отряда, запись и чтение отчёта. Открытое участие сверяется с текущим отрядом.
+Production UI/миграция и сравнительный полный3v3 впереди. stage29-* в retained
+report; SHA/closeout — test_reports/balance-v09.
+[Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-16.md).
+
 ## Баланс v0.9: выбор классовых действий ИИ — 2026-11-29
 
 [Контракт](BALANCE_V09.md): допустимые команды, прогноз на checked clone,

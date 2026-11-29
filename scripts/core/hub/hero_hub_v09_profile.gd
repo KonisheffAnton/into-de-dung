@@ -35,7 +35,7 @@ static func create(seed_value: int) -> HeroHubState:
 
 static func from_dict(data: Variant) -> HeroHubState:
 	if not ItemSimulationSnapshot._shape(data, SHAPE) or data.schema != 9 or data.hero_catalog_version != 4: return null
-	if data.phase not in ["hub", "expedition"] or not data.battle_report.is_empty() or data.h1_ruleset != "": return null
+	if data.phase not in ["hub", "expedition"] or data.h1_ruleset != "": return null
 	if data.phase == "hub" and not data.expedition.is_empty(): return null
 	if data.gold < 0 or data.gold > LIMIT or data.essence < 0 or data.essence > LIMIT or data.memory_shards < 0 or data.memory_shards > LIMIT: return null
 	if data.next_id < 1 or data.next_id > LIMIT or data.next_item_id < 1 or data.next_item_id > LIMIT or data.run_serial < 0 or data.run_serial > LIMIT: return null
@@ -75,6 +75,8 @@ static func from_dict(data: Variant) -> HeroHubState:
 		result.expedition = ExpeditionRunState.from_dict(data.expedition)
 		if result.expedition == null or not result.expedition.is_v09() or not result.expedition.valid_profile(result): return null
 		if result.expedition.host_hero_id != result.mage_deck.host_hero_id: return null
+	if not ExpeditionV09Report.valid(data.battle_report, result): return null
+	result.battle_report = data.battle_report.duplicate(true)
 	return result
 
 static func eligible(source: HeroHubState) -> bool:

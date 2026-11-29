@@ -24,7 +24,9 @@ ExpeditionV09Roster готовит оплату без мутаций; отде�
 фиксируют оплату/состав/RNG и checkpoint9 первой битвы одной копией профиля.
 Run codec связывает checkpoint с ledger и профилем. HeroV09BattleSetup передаёт
 прямые параметры/сохранённую активку в factory; она создаёт классовые наборы,
-unit9, abilities/deck/effects9. Обработка исходов и UI9 пока впереди.
+unit9, abilities/deck/effects9. ExpeditionV09Outcome чисто проверяет receipt;
+transitions9 применяют потери/XP/добычу/возврат, ExpeditionV09Report проверяет
+собственную схему9 без старого лечения/XP. Production UI9 пока впереди.
 `UnitState.rules_version=9` проходит полные снимки и spatial guards; только
 в этом режиме BattleTurnRefill восстанавливает равновесие по RECOVERY и HP по
 `max(0,R−Bmax)`. Проверки после сигналов останавливают последующие записи при

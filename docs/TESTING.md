@@ -42,6 +42,11 @@ current_schema_boundary forecast_restore_isolation spatial_guard_stats core`.
 `battle_v09_*`. Для BT9: `--check --only battle_v09_ai tactical_battle
 battle_execution_worker battle_v09_session` одной строкой. UI9 дополнительно
 проверяется `--render-check --only battle_v09_ui` и осмотром двух PNG.
+Итоги9: `--check --only expedition_v09_outcome expedition_v09_flow
+expedition_v09_runtime hero_hub_v09_store hero_hub_v09_profile
+expedition_transitions expedition_postbattle mage_deck_expedition`. Runtime
+проверяет настоящий factory/death queue/outcome и запись/чтение отчёта в
+изолированном профиле. Это не сравнительный бой политик ИИ.
 
 Толчок на контакте (2026-11-25): `--render-check --only presentation_push_slide
 presentation_contact presentation_consequences presentation_environment

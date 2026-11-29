@@ -39,6 +39,7 @@ static func finish(hub: HeroHubState, report: Dictionary, hp: Dictionary) -> voi
 	hub.battle_report = report.duplicate(true)
 
 static func repair_quote(hub: HeroHubState, hero_id: int) -> Dictionary:
+	if hub.rules_version == 9: return {}
 	# Платный ремонт остаётся услугой внутри похода; возврат уже восстановил всю броню.
 	if hub.phase != "expedition" or hub.expedition == null: return {}
 	var report := hub.battle_report
@@ -73,6 +74,7 @@ static func repair(hub: HeroHubState, hero_id: int) -> bool:
 	return true
 
 static func valid_report(data: Dictionary, hub: HeroHubState) -> bool:
+	if hub.rules_version == 9: return ExpeditionV09Report.valid(data, hub)
 	if data.get("ruleset_id") == ExpeditionRulesRegistry.DECK: return MageDeckReport.valid(data,hub)
 	return _valid_legacy_report(data,hub)
 
