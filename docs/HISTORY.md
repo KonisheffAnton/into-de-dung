@@ -1,5 +1,14 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: сборка настоящего боя — 2026-11-29
+
+[Контракт](BALANCE_V09.md): direct stats, intrinsic-наборы, сохранённые активки,
+class RNG, deck9/effects9. Исправлены четыре переноса старых правил во factory.
+Import/runtime99/factory336/helper87/start57/deckExpedition524, legacy
+hubPlaythrough40/classShowcase295/Warrior67/hobgoblin63/troglodyte57 PASS;
+6-file review APPROVE. UI/ИИ/исходы9 и F5 ещё впереди.
+stage26-final/reviewed-validation.json. [Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-13.md).
+
 ## Баланс v0.9: оплаченный старт похода — 2026-11-29
 
 [Контракт](BALANCE_V09.md): run9/checkpoint9, выбранный резерв/upkeep, стартовый

@@ -7,8 +7,7 @@ const TAMED_TROGLODYTE: TamedTroglodyteDefinition = preload("res://resources/ene
 
 static func create(run: HeroHubState) -> Dictionary:
 	if run == null or HeroHubState.from_dict(run.to_dict()) == null: return {}
-	# Старый builder читает массив атрибутов; новый checkpoint подключается отдельным пакетом.
-	if run.rules_version == 9: return {}
+	var v09: bool = run.rules_version == 9
 	var expedition := run.phase == "expedition" and run.expedition != null and run.expedition.phase == "battle"
 	var deck: bool = expedition and run.expedition.is_deck()
 	if run.phase != "battle" and not expedition: return {}
@@ -44,23 +43,29 @@ static func create(run: HeroHubState) -> Dictionary:
 	var equipment: Array[EquipmentState] = []
 	var definitions: Array[AttackDefinition] = []
 	var ordinary := _attack(&"demo_strike")
-	ordinary.damage_components.append(_fire(2))
+	if not v09: ordinary.damage_components.append(_fire(2))
 	definitions.append(ordinary)
 	if deck: definitions.append(MageDeckRules.raised_attack_definition())
-	var entangle := _attack(&"entangling_strike")
-	entangle.entangle_on_physical_hp = true
-	definitions.append(entangle)
-	var stunning := _attack(&"stunning_strike")
-	stunning.stun_on_physical_hp = true
-	definitions.append(stunning)
+	if not v09:
+		var entangle := _attack(&"entangling_strike")
+		entangle.entangle_on_physical_hp = true
+		definitions.append(entangle)
+		var stunning := _attack(&"stunning_strike")
+		stunning.stun_on_physical_hp = true
+		definitions.append(stunning)
 	for reaction_id: StringName in [&"opportunity_strike", &"counter_strike"]:
 		var reaction := _attack(reaction_id)
 		reaction.reaction_strike = true
 		reaction.chain_push = false
 		reaction.critical_on_control = false
 		definitions.append(reaction)
-	definitions.append(WarriorKit.definition(WarriorKit.CLEAVE))
-	definitions.append(WarriorKit.definition(WarriorKit.KICK))
+	definitions.append(WarriorKit.definition(WarriorKit.CLEAVE, 9 if v09 else 0))
+	definitions.append(WarriorKit.definition(WarriorKit.KICK, 9 if v09 else 0))
+	if v09:
+		for id: StringName in [ClassV09Kit.FIRE_ARROW, ClassV09Kit.CRUSH, ClassV09Kit.THROW, ClassV09Kit.POISON_BLADE, ClassV09Kit.LONG_SHOT, ClassV09Kit.PUSH_SHOT, ClassV09Kit.SWEEP, ClassV09Kit.VOLLEY, ClassV09Kit.SHIELD_BASH]:
+			definitions.append(ClassV09Kit.definition(id))
+	var class_rng := RandomNumberGenerator.new()
+	class_rng.seed = int(node.get("battle_seed", 9101 + run.run_serial)) ^ 0x56303943
 	for index: int in range(run.party.size() + enemy_count):
 		var hero: HeroProgression = run.heroes[run.party[index]] if index < run.party.size() else null
 		var enemy_index := index - run.party.size()
@@ -86,11 +91,19 @@ static func create(run: HeroHubState) -> Dictionary:
 		})
 		if is_troglodyte: stats = StatsBag.from_base_values(TAMED_TROGLODYTE.base_stats())
 		if is_hobgoblin: stats = StatsBag.from_base_values(SICK_HOBGOBLIN.base_stats())
-		if hero != null:
+		if v09:
+			if hero != null: stats = HeroV09BattleSetup.stats_for(hero)
+			elif enemy_definition != null: stats = HeroV09BattleSetup.stats_for_class(enemy_class)
+			else:
+				# Числа существующих монстров сохранены; базовое восстановление пока общее.
+				stats.set_base_value(StatTypes.StatType.RECOVERY, 2.0)
+				stats.set_base_value(StatTypes.StatType.BONUS_ACTIONS_MAX, 0.0)
+			if stats == null: session.close(); return {}
+		elif hero != null:
 			var attributes := hero.attributes()
 			var attribute_types := [StatTypes.StatType.POWER, StatTypes.StatType.DEXTERITY, StatTypes.StatType.ENDURANCE, StatTypes.StatType.INTELLECT, StatTypes.StatType.MASTERY]
 			for attribute_index: int in attribute_types.size(): stats.set_base_value(attribute_types[attribute_index], float(attributes[attribute_index]))
-		elif enemy_definition != null:
+		elif not v09 and enemy_definition != null:
 			# Возможности класса используют те же пять характеристик, без генерации нового героя/RNG.
 			var attribute_types := [StatTypes.StatType.POWER, StatTypes.StatType.DEXTERITY, StatTypes.StatType.ENDURANCE, StatTypes.StatType.INTELLECT, StatTypes.StatType.MASTERY]
 			for attribute_index: int in attribute_types.size(): stats.set_base_value(attribute_types[attribute_index], float(enemy_definition.base_attributes[attribute_index]))
@@ -100,14 +113,16 @@ static func create(run: HeroHubState) -> Dictionary:
 			unit.debug_name = TAMED_TROGLODYTE.display_name
 			unit.archetype_id = TroglodyteKit.ID
 		if is_hobgoblin: unit.debug_name = SICK_HOBGOBLIN.display_name
+		unit.rules_version = 9 if v09 else 0
 		unit.armor = ArmorState.new(); unit.armor.in_battle = false
+		if v09: unit.armor.protection_v09 = BalanceV09Protection.make()
 		unit.armor.fractional = true
 		unit.bleeding = BleedingState.new(); unit.bleeding.stacked = true
-		unit.bleeding.authored = true
+		unit.bleeding.authored = not v09
 		unit.control = ControlState.new(); unit.elemental = ElementalState.new()
-		unit.elemental.authored = true
+		unit.elemental.authored = not v09
 		unit.combat_perks = CombatPerksState.new()
-		if not enemy_data.is_empty():
+		if not enemy_data.is_empty() and not v09:
 			unit.debug_name = enemy_data.name
 			unit.combat_perks.definition.tank_reactions = enemy_data.role == "guard"
 			unit.combat_perks.definition.counterattack = enemy_data.role == "guard"
@@ -124,12 +139,12 @@ static func create(run: HeroHubState) -> Dictionary:
 			unit.combat_perks.definition.stunning_strike = hero.class_id == &"warrior"
 			unit.combat_perks.definition.sneak_attack = hero.class_id == &"rogue"
 			if hero.class_id == &"fighter": unit.combat_perks.warrior = WarriorKit.make()
-			if hero.class_id == &"shieldbearer":
+			if hero.class_id == &"shieldbearer" and not v09:
 				unit.combat_perks.definition.passive_opportunist = true
 				unit.armor.raised_shield = RaisedShield.make()
 			hero_units[hero.id] = unit.id
 			var attack := _attack(MageDeckRules.hero_attack_id(unit.id))
-			if hero.class_id == &"mage":
+			if hero.class_id == &"mage" and not v09:
 				var weapon := run.equipped(hero.id, "weapon")
 				attack.damage_components.append(_fire(3 + (hero_class.weapon_damage if not weapon.is_empty() else 0)))
 			definitions.append(attack)
@@ -139,10 +154,10 @@ static func create(run: HeroHubState) -> Dictionary:
 			# Обычные бойцы, Страж и Щит получают только рисунок; Дозорный сохраняет свой вид.
 			session.unit_visual_classes[unit.id] = &"warrior"
 		if enemy_definition != null:
-			ClassShowcaseRoster.apply_class(unit, enemy_class)
+			if not v09: ClassShowcaseRoster.apply_class(unit, enemy_class)
 			unit.debug_name = "%s · противник %d" % [enemy_definition.display_name, enemy_index + 1]
 			var attack := _attack(MageDeckRules.hero_attack_id(unit.id))
-			if enemy_class == &"mage": attack.damage_components.append(_fire(enemy_definition.weapon_damage))
+			if enemy_class == &"mage" and not v09: attack.damage_components.append(_fire(enemy_definition.weapon_damage))
 			definitions.append(attack)
 			session.actor_loadouts[unit.id] = {"class_id":enemy_class, "attack_id":attack.id}
 			session.unit_visual_classes[unit.id] = enemy_class
@@ -152,13 +167,20 @@ static func create(run: HeroHubState) -> Dictionary:
 			definitions.append(attack)
 			session.actor_loadouts[unit.id] = {"class_id":SICK_HOBGOBLIN.id, "attack_id":attack.id}
 			session.unit_visual_classes[unit.id] = SICK_HOBGOBLIN.id
-			unit.armor.natural.physical = int(CharacterAttributeRules.resistance_contribution(SICK_HOBGOBLIN.attributes[1]))
-			unit.armor.natural.fire = int(CharacterAttributeRules.resistance_contribution(SICK_HOBGOBLIN.attributes[3]))
+			if not v09:
+				unit.armor.natural.physical = int(CharacterAttributeRules.resistance_contribution(SICK_HOBGOBLIN.attributes[1]))
+				unit.armor.natural.fire = int(CharacterAttributeRules.resistance_contribution(SICK_HOBGOBLIN.attributes[3]))
 		if is_troglodyte:
 			var attack := _attack(MageDeckRules.hero_attack_id(unit.id))
 			definitions.append(attack)
 			session.actor_loadouts[unit.id] = {"class_id":TroglodyteKit.ID, "attack_id":attack.id}
 			session.unit_visual_classes[unit.id] = TroglodyteKit.ID
+		if v09 and (hero != null or enemy_definition != null):
+			unit.archetype_id = hero.class_id if hero != null else enemy_class
+			var pool := ClassV09Catalog.random_pool(unit.archetype_id)
+			var random_active: StringName = hero.random_active if hero != null else pool[class_rng.randi_range(0, pool.size() - 1)]
+			unit.combat_perks = HeroV09BattleSetup.perks_for(unit.archetype_id, random_active)
+			if unit.combat_perks == null: session.close(); return {}
 		unit.combat_perks.uses_bonus_actions = true
 		unit.enable_action_resources(); unit.try_refill_turn_resources()
 		session.board.add_unit(unit)
@@ -167,26 +189,33 @@ static func create(run: HeroHubState) -> Dictionary:
 		var inventory := InventoryState.new(owner)
 		var equipped := EquipmentState.new(owner)
 		owners.append(owner); inventories.append(inventory); equipment.append(equipped)
-		if not enemy_data.is_empty() and enemy_data.armor > 0:
+		if not enemy_data.is_empty() and enemy_data.armor > 0 and not (v09 and enemy_definition != null):
 			var coat := ItemDef.new()
 			coat.id = StringName("opening_armor_" + String(enemy_data.role))
 			coat.display_name = "Броня противника"; coat.armor_max = enemy_data.armor
 			if not equipped.equip(EquipmentState.EquipSlot.ARMOR, owner.create_item(coat)):
 				session.close(); return {}
+		if v09 and (hero != null or enemy_definition != null):
+			if not ClassV09EquipmentRuntime.populate(owner, equipped): session.close(); return {}
 		if hero != null:
 			for id: int in run.items:
 				var record: Dictionary = run.items[id]
 				if record.hero_id != hero.id: continue
-				var item := owner.create_item(HeroGearCatalog.definition(record.definition))
-				var slot := EquipmentState.EquipSlot.WEAPON if HeroGearCatalog.slot(record.definition) == "weapon" else EquipmentState.EquipSlot.ARMOR
-				if item == null or not equipped.equip(slot, item):
-					session.close(); return {}
+				var item: ItemInstance
+				if v09:
+					var parsed := ClassV09Equipment.parse(StringName(record.definition))
+					item = owner.get_item_at(ItemOwnerState.EQUIPMENT_BASE + int(parsed.slot))
+					if item == null or String(item.get_definition_id()) != record.definition: session.close(); return {}
+				else:
+					item = owner.create_item(HeroGearCatalog.definition(record.definition))
+					var slot := EquipmentState.EquipSlot.WEAPON if HeroGearCatalog.slot(record.definition) == "weapon" else EquipmentState.EquipSlot.ARMOR
+					if item == null or not equipped.equip(slot, item): session.close(); return {}
 				item.armor_remaining = record.remaining
 				gear_items[id] = {"owner_id":unit.id,"item_id":item.get_item_instance_id()}
 			var flask := ItemDef.new()
 			flask.id = &"tactical_healing_flask"
 			flask.display_name = "Походный флакон"
-			flask.use_heal_amount = 4.0 + float(hero.attributes()[0])
+			flask.use_heal_amount = 4.0 if v09 else 4.0 + float(hero.attributes()[0])
 			flask.max_charges = 1
 			# Разные определения не делят ID: копии прогноза восстанавливают точную силу лечения.
 			flask.id = StringName("hero_flask_%d" % unit.id)
@@ -232,18 +261,19 @@ static func create(run: HeroHubState) -> Dictionary:
 	session._queue = ActionQueue.new()
 	var item_definitions: Dictionary = {}
 	for owner: ItemOwnerState in owners: item_definitions.merge(owner._definitions, true)
-	var ability_definitions := AbilityCatalog.build(rules, item_definitions, true)
+	var ability_definitions := AbilityCatalog.build(rules, item_definitions, true, v09)
 	var has_raised_shield := false
 	for unit: UnitState in session.units:
-		if unit.armor != null and not unit.armor.raised_shield.is_empty():
+		if unit.armor != null and (not unit.armor.raised_shield.is_empty() or (v09 and unit.archetype_id == &"shieldbearer")):
 			has_raised_shield = true
 			break
 	if has_raised_shield: ability_definitions.append(RaiseShieldsCommand.definition())
 	session.state.abilities = BattleAbilityState.create(ability_definitions)
 	if deck:
 		session.state.abilities = BattleAbilityState.create_deck(ability_definitions,Faction.Type.ENEMY)
-		session.state.deck = BattleDeckState.create(run.expedition.active_cards(),run.expedition.checkpoint.draw_seed)
+		session.state.deck = BattleDeckState.create(run.expedition.active_cards(),run.expedition.checkpoint.draw_seed,9 if v09 else 1)
 		session.state.card_effects = BattleCardEffectState.new()
+		session.state.card_effects.rules_version = 9 if v09 else 0
 		session.state.card_effects.host_unit_id = hero_units[run.expedition.host_hero_id]
 		session.board.get_unit_by_id(session.state.card_effects.host_unit_id).debug_name += " · носитель"
 		for unit: UnitState in session.units:
@@ -256,6 +286,7 @@ static func create(run: HeroHubState) -> Dictionary:
 	if expedition:
 		var reward := ExpeditionCatalog.room(node.kind)
 		session.flow_log[1] = "%s · встреча %d. Победа: выжившим +%d XP, резерву 10%%; добыча +%d золота." % [reward.title,int(node.variant) + 1,reward.xp,reward.gold]
+		if v09: session.flow_log[1] = session.flow_log[1].replace("резерву 10%", "оплаченному резерву 10%")
 		if not opening.is_empty():
 			var opponents := "Страж, Щит, Дозорный"
 			if not showcase_classes.is_empty():
@@ -269,7 +300,7 @@ static func create(run: HeroHubState) -> Dictionary:
 		session.close(); return {}
 	var bundle := {"session":session,"hero_units":hero_units,"gear_items":gear_items,"serial":run.expedition.battle_serial if expedition else run.run_serial}
 	if expedition: bundle.merge({"run_id":run.expedition.run_id,"node_id":node.id})
-	if deck: bundle["ruleset_id"] = ExpeditionRulesRegistry.DECK
+	if deck: bundle["ruleset_id"] = run.expedition.ruleset_id
 	return bundle
 
 static func outcome(bundle: Dictionary) -> Dictionary:
