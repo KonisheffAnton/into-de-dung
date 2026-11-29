@@ -280,4 +280,3 @@ func _capture(label: String) -> void:
 	await RenderingServer.frame_post_draw
 	check(viewport.get_texture().get_image().save_png(captures.path_join("cannibalism-" + label + ".png")) == OK,
 		"capture " + label)
-
