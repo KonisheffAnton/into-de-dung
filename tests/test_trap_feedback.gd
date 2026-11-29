@@ -6,6 +6,7 @@ func _run() -> void:
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	root.add_child(viewport)
 	await _check_live_trap_tail()
+	await _check_empty_trap_tail()
 	viewport.queue_free()
 	await process_frame
 	print("TRAP FEEDBACK RESULTS: %d passed, %d failed" % [passed, failed])
@@ -111,7 +112,7 @@ func _check_tail_lifecycle(board: BattleDemoBoard, session: BattleCoreReactionsS
 	check(not board._trap_playback.restore().is_empty() and overlay.wall_trap_direction == Vector2i.UP
 		and not overlay.floor_trap and is_equal_approx(overlay.trap_progress, 1.0),
 		"active wall survives resize when a floor trap is first in the same cell")
-	board.advance_trap_tails(0.44 / AnimationTiming.SPEED)
+	board.advance_trap_tails(0.89 / AnimationTiming.SPEED)
 	var floor_event := wall_event.duplicate(true)
 	floor_event.trap_kind = "floor"
 	floor_event.direction = Vector2i.ZERO
@@ -144,3 +145,66 @@ func _check_tail_lifecycle(board: BattleDemoBoard, session: BattleCoreReactionsS
 	check(board._trap_playback.restore().is_empty(), "explicit cancel leaves no background tail after refresh")
 	player.queue_free()
 	await process_frame
+
+func _check_empty_trap_tail() -> void:
+	var fixture := await _make_battle(95422)
+	check(not fixture.is_empty(), "empty trap fixture starts")
+	if fixture.is_empty(): return
+	var session := fixture.session as BattleCoreReactionsSession
+	var board := fixture.board as BattleDemoBoard
+	var fighter := session.board.get_unit_by_id(int(fixture.fighter_id))
+	var origin := fighter.cell
+	var cell := Vector2i(-1, -1)
+	for direction: Vector2i in [Vector2i.DOWN, Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT]:
+		var candidate := origin + direction
+		if session.board.is_in_bounds(candidate) and session.board.can_enter(candidate, fighter):
+			cell = candidate
+			break
+	check(cell.x >= 0, "empty trap fixture has an adjacent floor")
+	if cell.x < 0:
+		await _close_battle(fixture)
+		return
+	session.board.set_height_steps(cell, session.board.get_height_steps(origin))
+	session.state.environment.hazards = BattleHazards.empty()
+	check(BattleHazards.add_trap(session.state.environment.hazards, cell), "empty trap fixture adds a floor plate")
+	check(session.move_to(cell).status == ActionReceipt.APPLIED, "real movement arms the floor plate")
+	check(session.move_to(origin).status == ActionReceipt.APPLIED, "real movement leaves the armed plate empty")
+	check(session.board.occupant_at(cell) == null, "armed plate has no victim at trigger time")
+	board.refresh()
+	board.set_process(false)
+	var before := ActionPresentationState.capture(session.state)
+	session._queue.capture_presentation = true
+	var receipt := session._queue.submit(BleedingTurnCommand.new(fighter.faction, session.context.get_revision()), session.context)
+	var frames := receipt.get_presentation_frames()
+	var index := frames.find_custom(func(frame: Dictionary) -> bool: return not BattleFieldPresentation.trap_event(frame.events).is_empty())
+	check(receipt.status == ActionReceipt.APPLIED and index >= 0, "real turn receipt captures an empty trap firing")
+	if index < 0:
+		await _close_battle(fixture)
+		return
+	var event := BattleFieldPresentation.trap_event(frames[index].events)
+	check(int(event.target_unit_id) == 0 and frames[index].step.kind == &"hazard_trigger",
+		"empty firing uses its real command frame without a victim")
+	check(not frames[index].events.any(func(row: Dictionary) -> bool: return row.kind in [&"damaged", &"died"]),
+		"empty trap frame contains no damage or death")
+	var committed := _snapshot(session)
+	var player := BattlePresentationPlayer.new()
+	viewport.add_child(player)
+	player.play(board, before, frames, ActionPresentationState.capture(session.state))
+	await _drain_paused_player(player)
+	var overlay := board._environment_visuals.get(cell) as BattleEnvironmentVisual
+	check(overlay != null and is_equal_approx(overlay.trap_progress, 1.0)
+		and board._numbers.get_child_count() == 0, "actual empty packet completes with fully raised spikes and no damage number")
+	board.advance_trap_tails(0.89 / AnimationTiming.SPEED)
+	board.refresh()
+	check(is_equal_approx(overlay.trap_progress, 1.0), "empty spikes remain fully raised through the longer hold and refresh")
+	if DisplayServer.get_name() != "headless":
+		await process_frame
+		await RenderingServer.frame_post_draw
+		check(viewport.get_texture().get_image().save_png(_capture_path().path_join("empty-spikes-long-hold.png")) == OK,
+			"capture actual empty spikes near the end of the longer hold")
+	board.advance_trap_tails(0.12 / AnimationTiming.SPEED)
+	check(board._trap_playback.restore().is_empty() and is_equal_approx(overlay.trap_progress, -1.0),
+		"empty trap retracts after the longer hold without retaining a clock")
+	check(_snapshot(session) == committed, "empty trap playback leaves committed state and RNG unchanged")
+	player.queue_free()
+	await _close_battle(fixture)

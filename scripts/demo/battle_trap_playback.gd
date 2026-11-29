@@ -2,7 +2,7 @@ extends RefCounted
 class_name BattleTrapPlayback
 
 ## Хранит только отделённую позу ловушки и её часы, чтобы показ не удерживал очередь.
-const HOLD_SECONDS: float = 0.45
+const HOLD_SECONDS: float = 0.90
 const RETRACT_SECONDS: float = 0.10
 
 var _tails: Dictionary[Vector2i, Dictionary] = {}

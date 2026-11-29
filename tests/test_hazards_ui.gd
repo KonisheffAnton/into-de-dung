@@ -23,7 +23,7 @@ func trap_clock_contract() -> void:
 	var wall_cell := Vector2i(4, 3)
 	playback.start({"cell": floor_cell, "trap_kind": "floor"})
 	playback.start({"cell": wall_cell, "trap_kind": "wall", "direction": Vector2i.RIGHT})
-	playback.advance(0.44)
+	playback.advance(0.89)
 	check(playback.restore().size() == 2 and playback.restore().all(func(tail: Dictionary) -> bool:
 		return is_equal_approx(float(tail.progress), 1.0)), "separate floor and wall tails hold independently")
 	playback.start({"cell": floor_cell, "trap_kind": "wall", "direction": Vector2i.UP})
@@ -38,7 +38,7 @@ func trap_clock_contract() -> void:
 	check(is_equal_approx(float(refreshed.progress), 1.0) and is_equal_approx(float(older.progress), 0.5),
 		"retrigger restarts one cell clock without stealing another cell's elapsed time")
 	playback.start({"cell": Vector2i(5, 3), "trap_kind": "floor"}, 2.0)
-	playback.advance(0.28)
+	playback.advance(0.51)
 	check(playback.restore().all(func(tail: Dictionary) -> bool: return tail.cell != Vector2i(5, 3)),
 		"playback speed scales the independent hold and retraction clock")
 	playback.clear()
@@ -405,7 +405,7 @@ func trap_playback(session: BattleCoreReactionsSession) -> void:
 		and board._numbers.get_child_count() > 0 and is_equal_approx(board._environment_visuals[cell].trap_progress, 1.0)
 		and floor_pose.frame == 2,
 		"damage, result number and packet completion publish while spikes remain fully raised")
-	board.advance_trap_tails(0.44 / AnimationTiming.SPEED)
+	board.advance_trap_tails(0.89 / AnimationTiming.SPEED)
 	check(is_equal_approx(board._environment_visuals[cell].trap_progress, 1.0),
 		"independent tail holds fully extended spikes for the authored interval")
 	board.advance_trap_tails(0.01 / AnimationTiming.SPEED)
@@ -430,7 +430,7 @@ func trap_playback(session: BattleCoreReactionsSession) -> void:
 		if abort == "skip": player.skip()
 		elif abort == "cancel": player.cancel()
 		else:
-			board.advance_trap_tails(0.46 / (AnimationTiming.SPEED * player.speed))
+			board.advance_trap_tails(0.91 / (AnimationTiming.SPEED * player.speed))
 			check(not player.active and board._environment_visuals[cell].trap_progress < 1.0, "playback speed applies once to the independent tail")
 			board.advance_trap_tails(0.10 / (AnimationTiming.SPEED * player.speed))
 		check(not player.active and board._field_presentation.cells.is_empty() and floor_pose.frame == 0,
