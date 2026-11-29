@@ -5,6 +5,7 @@ class_name HeroHubScreen
 @export var skin_settings_path: String = ""
 @export var expedition_mode: bool = false
 @export var mage_deck_mode: bool = false
+@export var balance_v09_mode: bool = false
 var deck_editing: bool = false
 var deck_draft: Array = []
 var _base_deck_expected: Dictionary = {}
@@ -31,6 +32,9 @@ var skin_settings: CharacterSkinSettings = CharacterSkinSettings.new()
 var _skin_notice: String = ""
 
 func _ready() -> void:
+	if balance_v09_mode:
+		expedition_mode = true
+		mage_deck_mode = true
 	_root_panel = $Panel
 	_dashboard = $ExpeditionDashboard
 	_dashboard.start_requested.connect(_start_battle)
@@ -56,9 +60,20 @@ func _ready() -> void:
 	_start_button = _page("BasePage").get_node("Footer/Start") as Button
 	skin_settings.read_file(_skin_settings_path())
 	var save_existed := FileAccess.file_exists(save_path) or FileAccess.file_exists(save_path + ".bak")
-	var loaded := HeroHubStore.read_run(save_path,mage_deck_mode)
+	var loaded := HeroHubStore.read_run(save_path, mage_deck_mode, balance_v09_mode)
 	run = loaded.get("run") as HeroHubState
 	_storage_error = String(loaded.get("error", ""))
+	if run != null and run.rules_version == 9:
+		# Флаг разрешает переход, но уже записанный9 всегда продолжает свой режим похода.
+		expedition_mode = true
+		mage_deck_mode = true
+	if balance_v09_mode and run != null and _storage_error.is_empty() and (not save_existed or loaded.get("migrated", false)):
+		var candidate := run
+		# Подготовленный профиль ещё не опубликован: при отказе остаётся прежний source.
+		run = HeroHubState.from_dict(candidate.migration_v09.source_profile) if loaded.get("migrated", false) else null
+		selected_hero_id = candidate.party[0] if not candidate.party.is_empty() else 0
+		_commit(candidate)
+		return
 	if run != null and not save_existed and _storage_error.is_empty():
 		# Первый профиль сразу фиксируется, чтобы кандидаты и стартовый отряд не менялись после перезапуска.
 		selected_hero_id = run.party[0] if not run.party.is_empty() else 0
@@ -139,6 +154,15 @@ func _commit(candidate: HeroHubState) -> void:
 	_storage_error = ""
 	_message = "Профиль сохранён."
 	_clear_battle()
+	if balance_v09_mode and HeroHubV09Profile.eligible(run):
+		# Закрытый старый отчёт сначала записан: archive должен совпасть с файлом на диске.
+		var migrated := HeroHubV09Profile.migrate(run)
+		if migrated == null:
+			_storage_error = "Не удалось подготовить переход на новый баланс. Прежнее сохранение сохранено."
+			_render()
+		else:
+			_commit(migrated)
+		return
 	_render()
 
 func _retry_save() -> void:

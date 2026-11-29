@@ -43,6 +43,7 @@ func _run() -> void:
 		quit(1)
 		return
 	check(hub.run.hero_catalog_version == 4, "main menu creates catalog4 profile")
+	check(hub.run.rules_version == 9 and hub.run.mage_deck.catalog_version == 9, "production menu starts the new balance and card catalog")
 	var party_classes: Dictionary = {}
 	for hero_id: int in hub.run.party:
 		var hero: HeroProgression = hub.run.heroes[hero_id]

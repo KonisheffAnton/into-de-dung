@@ -400,8 +400,8 @@ def main():
             invalid = invalid or label.replace("_", " ").upper() + " RESULTS:" not in output or ", 0 failed" not in output
         if label in ("class_v09_equipment", "balance_v09_equipment", "balance_v09_equipment_edges"):
             invalid = invalid or label.replace("_", " ").upper() + " RESULTS:" not in output or ", 0 failed" not in output
-        if label == "hub_v09_ui":
-            invalid = invalid or "HUB V09 UI RESULTS:" not in output or ", 0 failed" not in output
+        if label in ("hub_v09_ui", "hub_v09_migration_ui"):
+            invalid = invalid or label.replace("_", " ").upper() + " RESULTS:" not in output or ", 0 failed" not in output
         if label in ("hero_progression", "hero_hub", "hero_hub_ui", "hero_hub_playthrough"):
             marker = {"hero_progression": "HERO PROGRESSION RESULTS:", "hero_hub": "HERO HUB RESULTS:", "hero_hub_ui": "HERO HUB UI RESULTS:", "hero_hub_playthrough": "HERO HUB PLAYTHROUGH RESULTS:"}[label]
             invalid = invalid or marker not in output or ", 0 failed" not in output
@@ -884,6 +884,7 @@ def main():
         run("expedition_v09_flow", ["--script", "tests/test_expedition_v09_flow.gd"])
         run("expedition_v09_runtime", ["--script", "tests/test_expedition_v09_runtime.gd"])
         run("hub_v09_ui", ["--script", "tests/test_hub_v09_ui.gd"], headless=not args.render_check)
+        run("hub_v09_migration_ui", ["--script", "tests/test_hub_v09_migration_ui.gd"])
         run("expedition_v09_ui", ["--script", "tests/test_expedition_v09_ui.gd"], headless=not args.render_check)
         run("hero_hub_v09_battle_factory", ["--script", "tests/test_hero_hub_v09_battle_factory.gd"])
         run("hero_hub_v09_battle_runtime", ["--script", "tests/test_hero_hub_v09_battle_runtime.gd"])

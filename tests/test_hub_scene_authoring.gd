@@ -213,6 +213,8 @@ func _check_menu_profiles(scene: PackedScene) -> void:
 	_remove_save(first_path)
 	var persistent := scene.instantiate() as Control
 	persistent.set("temporary_profile", false)
+	# Этот сценарий проверяет владение исходными файлами без отдельной миграции.
+	persistent.set("balance_v09_mode", false)
 	persistent.set("save_path", legacy_path)
 	menu_viewport.add_child(persistent)
 	check(String(persistent.get("save_path")) == legacy_path, "opt-out honors the persistent save override")

@@ -4,6 +4,7 @@ static var _temporary_profile_counter: int = 0
 
 @export var save_path: String = "user://hero-hub-v1.save"
 @export var mage_deck_mode: bool = true
+@export var balance_v09_mode: bool = true
 @export var temporary_profile: bool = true
 
 var _owned_temporary_save_path: String = ""
@@ -53,4 +54,5 @@ func _open_hub() -> void:
 	var hub: HeroHubScreen = load("res://scenes/demo/hero_hub.tscn").instantiate() as HeroHubScreen
 	hub.name = "ExpeditionHub"; hub.expedition_mode = true; hub.save_path = save_path
 	hub.mage_deck_mode = mage_deck_mode
+	hub.balance_v09_mode = balance_v09_mode
 	hub.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); add_child(hub)
