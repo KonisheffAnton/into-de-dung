@@ -265,7 +265,8 @@ func _refill(faction: Faction.Type) -> bool:
 		return false
 	return true
 
-func step_enemy() -> ActionReceipt:
+## Явный выбор нужен воспроизводимому стенду; обычный бой сохраняет сбалансированную политику.
+func step_enemy(v09_policy: BattleV09BT.Policy = BattleV09BT.Policy.BALANCED) -> ActionReceipt:
 	if phase != Phase.ENEMY_TURN or not _available(): return null
 	_check_outcome()
 	if phase != Phase.ENEMY_TURN: return null
@@ -280,7 +281,7 @@ func step_enemy() -> ActionReceipt:
 	if actor == null or not actor.is_alive() or (actor.rules_version != 9 and _enemy_actions >= 2):
 		_next_enemy()
 		return null
-	var intent := BattleDemoBT.new().decide(self, actor)
+	var intent := BattleDemoBT.new(v09_policy).decide(self, actor)
 	if intent == null or intent.kind == BattleAIIntent.Kind.WAIT:
 		_next_enemy()
 		return null

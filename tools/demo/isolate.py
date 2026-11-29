@@ -315,7 +315,8 @@ def main():
         launch_error = None
         try:
             with (out / (label + ".log")).open("wb") as log:
-                result = subprocess.run(command, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=600 if legacy else 120, **hidden)
+                result = subprocess.run(command, env=env, stdout=log, stderr=subprocess.STDOUT,
+                                        timeout=600 if legacy or label == "balance_v09_full_battles" else 120, **hidden)
         except subprocess.TimeoutExpired:
             timed_out = True
             result = None
@@ -876,6 +877,7 @@ def main():
         run("battle_v09_actions", ["--script", "tests/test_battle_v09_actions.gd"])
         run("battle_v09_ai", ["--script", "tests/test_battle_v09_ai.gd"])
         run("battle_v09_session", ["--script", "tests/test_battle_v09_session.gd"])
+        run("balance_v09_full_battles", ["--script", "tests/test_balance_v09_full_battles.gd", "--", "--report=user://balance-v09-full-battles.json"])
         run("battle_v09_ui", ["--script", "tests/test_battle_v09_ui.gd"], headless=not args.render_check)
         run("expedition_v09_plan", ["--script", "tests/test_expedition_v09_plan.gd"])
         run("expedition_v09_roster", ["--script", "tests/test_expedition_v09_roster.gd"])

@@ -48,6 +48,12 @@ expedition_transitions expedition_postbattle mage_deck_expedition`. Runtime
 проверяет настоящий factory/death queue/outcome и запись/чтение отчёта в
 изолированном профиле. Это не сравнительный бой политик ИИ.
 
+Полный3v3: `--check --only balance_v09_full_battles` через тот же launcher.
+Два состава×три политики×два повтора; реальная очередь, карты и оба RNG.
+JSON записывается в `user://balance-v09-full-battles.json` приватного профиля.
+Подготовка комнаты синтетическая, измеряемый бой исполняется целиком.
+Для12 боёв timeout600s;3–5 ходов — измерение, а не обязательный assert.
+
 Толчок на контакте (2026-11-25): `--render-check --only presentation_push_slide
 presentation_contact presentation_consequences presentation_environment
 presentation_ranged presentation_attack_styles battle_presentation_owned death_feedback
