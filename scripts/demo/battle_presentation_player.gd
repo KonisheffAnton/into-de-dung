@@ -51,7 +51,7 @@ func _play_frames(board: BattleDemoBoard, before: Dictionary, frames: Array[Dict
 func set_speed(value: float) -> void:
 	speed = clampf(value, 0.25, 8.0)
 	if is_instance_valid(_board): _board._death_playback.speed = speed
-	if _tween != null and _tween.is_valid(): _tween.set_speed_scale(speed)
+	if _tween != null and _tween.is_valid(): _tween.set_speed_scale(speed * AnimationTiming.SPEED)
 
 func _next() -> void:
 	if not active: return
@@ -80,7 +80,7 @@ func _next() -> void:
 				chain_tween.kill()
 				return
 			_tween = chain_tween
-			_tween.set_speed_scale(speed)
+			_tween.set_speed_scale(speed * AnimationTiming.SPEED)
 			_tween.finished.connect(_complete_chain)
 			return
 		if _board.has_presentation_animation(frame.events):
@@ -88,7 +88,7 @@ func _next() -> void:
 		_start_chain_frame(_index)
 		if _board.has_presentation_animation(frame.events):
 			_tween = _board.animate_presentation_frame(frame.events, frame.step, BattleDamageFeedback.obstacle_results(_frames, _index))
-			_tween.set_speed_scale(speed)
+			_tween.set_speed_scale(speed * AnimationTiming.SPEED)
 			_tween.finished.connect(_complete_frame)
 			return
 		_board.release_contact_vitals(frame.events)
@@ -182,7 +182,7 @@ func _complete_frame() -> void:
 	var trap := BattleFieldPresentation.trap_event(frame.events) if frame.step.get("kind") in [&"hazard_contact", &"hazard_trigger"] else {}
 	if not trap.is_empty():
 		_tween = _board.animate_trap_retraction(trap)
-		_tween.set_speed_scale(speed)
+		_tween.set_speed_scale(speed * AnimationTiming.SPEED)
 		_tween.finished.connect(_next)
 	frame_finished.emit(state.duplicate(true))
 	_index += 1

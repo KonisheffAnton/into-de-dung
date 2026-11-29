@@ -12,7 +12,7 @@ func configure(class_id: StringName, skin_id: StringName, appearance: Dictionary
 
 func _process(delta: float) -> void:
 	if not is_visible_in_tree(): return
-	elapsed += delta
+	elapsed += delta * AnimationTiming.SPEED
 	if style.get("flicker","soft") == "soft": queue_redraw()
 
 func _draw() -> void:

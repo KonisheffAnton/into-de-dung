@@ -18,7 +18,7 @@ func start(tint: Color) -> void:
 	_stop_tween()
 	_tint = tint
 	sample(0.0)
-	_tween = create_tween()
+	_tween = create_tween().set_speed_scale(AnimationTiming.SPEED)
 	_tween.tween_method(Callable(self, "sample"), 0.0, 1.0, maxf(lifetime, 0.001))
 	_tween.tween_callback(queue_free)
 

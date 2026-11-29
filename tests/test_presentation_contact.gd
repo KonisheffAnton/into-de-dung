@@ -77,7 +77,7 @@ func advance(seconds: float) -> void:
 	if not player.active: return
 	var tween := player._tween
 	tween.pause()
-	tween.custom_step(seconds)
+	tween.custom_step(seconds / AnimationTiming.SPEED)
 	if player.active: player._tween.pause()
 
 func finish() -> void:
@@ -218,8 +218,8 @@ func scenario(mode: String) -> void:
 		player.play(board, data.before, data.frames, data.after)
 		player._tween.pause()
 		var label_y := first._label.position.y
-		first._tween.custom_step(0.2)
-		check(board._numbers.get_child_count() == feedback_count and is_equal_approx(label_y - first._label.position.y, first.rise / 6.0), "next command and x3 retain real-time number lifetime")
+		first._tween.custom_step(0.2 / AnimationTiming.SPEED)
+		check(board._numbers.get_child_count() == feedback_count and is_equal_approx(label_y - first._label.position.y, first.rise / 6.0), "next command and x3 retain independent base-tempo number lifetime")
 		advance(0.041)
 		check(board._presentation_visual(a).action_offset.length() > 1.0, "x3 advances windup")
 		player.skip()
@@ -227,11 +227,11 @@ func scenario(mode: String) -> void:
 		check(board._presentation_visual(a).action_offset == Vector2.ZERO, "skip clears pose")
 	if mode == "hp":
 		var number := board._numbers.get_child(0) as BattlePresentationNumber
-		number._tween.custom_step(0.85)
+		number._tween.custom_step(0.85 / AnimationTiming.SPEED)
 		check(is_equal_approx(number._label.modulate.a, 1.0), "number holds readable before fade")
-		number._tween.custom_step(0.25)
+		number._tween.custom_step(0.25 / AnimationTiming.SPEED)
 		check(number._label.modulate.a < 1.0 and number._label.modulate.a > 0.0, "number fades after hold")
-		number._tween.custom_step(0.2)
+		number._tween.custom_step(0.2 / AnimationTiming.SPEED)
 		await process_frame
 		check(not is_instance_valid(number), "number expires independently after clip")
 	player.cancel()

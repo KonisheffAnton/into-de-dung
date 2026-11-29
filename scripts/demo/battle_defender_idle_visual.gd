@@ -304,7 +304,7 @@ func _process(delta: float) -> void:
 		sync_scene_art()
 		return
 	# Общие часы сохраняют фазу по ID; у лучницы выбран более длинный цикл 2.6 с.
-	var clock_delta := delta
+	var clock_delta := delta * AnimationTiming.SPEED
 	if _uses_enemy_warrior_art():
 		clock_delta *= DefenderIdleClock.CYCLE_DURATION / _clip_duration(enemy_warrior_idle_frames, &"idle")
 	elif visual_class_id == &"archer":

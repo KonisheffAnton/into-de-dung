@@ -6,6 +6,7 @@ extends Node2D
 @onready var _sprite: AnimatedSprite2D = $Animation
 
 func _ready() -> void:
+	_sprite.speed_scale *= AnimationTiming.SPEED
 	visibility_changed.connect(_sync_playback)
 	_sync_playback()
 

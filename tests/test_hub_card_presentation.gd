@@ -55,7 +55,7 @@ func _check_portrait() -> void:
 	portrait.motion_enabled = true
 	check(portrait.is_processing() and portrait.texture == skin.still, "valid idle enables local animation from still")
 	var elapsed := skin.clip_duration(&"idle") * 0.4
-	portrait._process(elapsed)
+	portrait._process(elapsed / AnimationTiming.SPEED)
 	var phase_texture := portrait.texture
 	var phase := portrait._elapsed
 	check(phase_texture == _texture_at(skin, elapsed), "idle frame sampling follows authored frame durations")

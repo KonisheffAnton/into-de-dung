@@ -70,7 +70,7 @@ func packet(s: BattleCoreReactionsSession, fault: bool = false) -> Dictionary:
 func advance(seconds: float) -> void:
 	if not player.active: return
 	player._tween.pause()
-	player._tween.custom_step(seconds)
+	player._tween.custom_step(seconds / AnimationTiming.SPEED)
 	if player.active: player._tween.pause()
 
 func finish() -> void:

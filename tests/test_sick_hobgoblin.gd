@@ -171,7 +171,7 @@ func _test_visuals(session: BattleCoreReactionsSession, unit_id: int) -> void:
 	check(definition.still.get_image().get_used_rect().size.y < warrior.skin_definition.still.get_image().get_used_rect().size.y * 0.7,
 		"native silhouette remains roughly two thirds of Warrior")
 	_start_roar(visual)
-	visual._process(1.12)
+	visual._process(1.12 / AnimationTiming.SPEED)
 	visual.set_process(false)
 	check(sprite.texture == definition.animations.get_frame_texture(&"buff", 16), "roar uses selected frame16")
 	var phase := visual._skin_ambient_elapsed

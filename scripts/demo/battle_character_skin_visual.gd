@@ -170,6 +170,7 @@ func _process(delta: float) -> void:
 		sync_scene_art()
 		return
 	if not is_finite(delta) or delta <= 0.0: return
+	delta *= AnimationTiming.SPEED
 	if _skin_ambient_elapsed >= 0.0:
 		_skin_ambient_elapsed += delta
 		if _skin_ambient_elapsed >= float(_skin_durations.get(&"buff", 0.0)):

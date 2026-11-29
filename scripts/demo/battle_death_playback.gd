@@ -28,7 +28,7 @@ func advance(board: BattleDemoBoard, delta: float) -> void:
 	var completed := false
 	for id: int in records.keys():
 		var record: Dictionary = records[id]
-		record.elapsed = minf(float(record.duration), float(record.elapsed) + delta * speed)
+		record.elapsed = minf(float(record.duration), float(record.elapsed) + delta * speed * AnimationTiming.SPEED)
 		restore(board, id)
 		# Короткая смерть может закончиться раньше восстановления стрелка.
 		# До environment_death/final держим тот же последний кадр, без пустого промежутка.

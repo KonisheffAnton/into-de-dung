@@ -58,11 +58,11 @@ func packet_move(s: BattleCoreReactionsSession, destination: Vector2i, label: St
 
 
 func advance(seconds: float) -> void:
-	board._death_playback.advance(board, seconds)
+	board._death_playback.advance(board, seconds / AnimationTiming.SPEED)
 	if not player.active or player._tween == null:
 		return
 	player._tween.pause()
-	player._tween.custom_step(seconds)
+	player._tween.custom_step(seconds / AnimationTiming.SPEED)
 	if player.active and player._tween != null:
 		player._tween.pause()
 

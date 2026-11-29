@@ -50,7 +50,7 @@ func _process(delta: float) -> void:
 		set_process(false)
 		return
 	# Фаза живёт только в карточке и не сбрасывается повторной настройкой того же образа.
-	_elapsed = fmod(_elapsed + delta, _skin.clip_duration(&"idle"))
+	_elapsed = fmod(_elapsed + delta * AnimationTiming.SPEED, _skin.clip_duration(&"idle"))
 	texture = _frame_at(_elapsed)
 
 func _frame_at(elapsed: float) -> Texture2D:

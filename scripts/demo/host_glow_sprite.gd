@@ -14,7 +14,7 @@ func configure(skin_id: StringName, texture: Texture2D, appearance: Dictionary, 
 	queue_redraw()
 
 func _process(delta: float) -> void:
-	elapsed += delta
+	elapsed += delta * AnimationTiming.SPEED
 	queue_redraw()
 
 func _draw() -> void:

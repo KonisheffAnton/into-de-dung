@@ -102,12 +102,12 @@ func _run() -> void:
 	visual._process(0.0)
 	check(idle.texture == ARCHER_IDLE.get_frame_texture(&"idle", 0), "idle starts on its first authored frame")
 	for step: int in range(1, 13):
-		visual._process(13.0 / 60.0)
+		visual._process(13.0 / 60.0 / AnimationTiming.SPEED)
 		check(idle.texture == ARCHER_IDLE.get_frame_texture(&"idle", step % 12),
 			"13 authored ticks sample/wrap frame %02d" % (step % 12 + 1))
 	check(is_equal_approx(visual.idle_clock.get_elapsed(), DefenderIdleClock.CYCLE_DURATION)
 		and idle.texture == ARCHER_IDLE.get_frame_texture(&"idle", 0),
-		"idle returns to its first frame after exactly 2.6 seconds")
+		"idle returns to its first frame after 2.6 authored seconds at the new base tempo")
 	await _capture(viewport, "archer-idle-allied")
 	var elapsed := visual.idle_clock.get_elapsed()
 	visual.frozen = true

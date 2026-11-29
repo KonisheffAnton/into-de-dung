@@ -89,7 +89,7 @@ func _sync_glow(index: int) -> void:
 
 func _process(delta: float) -> void:
 	# Локальные часы представления: скрытый экран не тикает и не читает боевую сессию/RNG.
-	_clock = fmod(_clock + delta, 3600.0)
+	_clock = fmod(_clock + delta * AnimationTiming.SPEED, 3600.0)
 	for index: int in _skins.size():
 		var skin := _skins[index]
 		if skin == null or not skin.clip_valid(&"idle"): continue

@@ -2474,7 +2474,7 @@ func _process(delta: float) -> void:
 		for visual: BattleDemoIsoVisual in _entity_visuals:
 			if is_instance_valid(visual) and visual.role == BattleDemoIsoVisual.Role.UNIT:
 				visual.queue_screen_hud_redraw()
-	_warning_phase = fmod(_warning_phase + delta * TAU / 1.8, TAU)
+	_warning_phase = fmod(_warning_phase + delta * AnimationTiming.SPEED * TAU / 1.8, TAU)
 	for cell: Vector2i in _view_collapse:
 		var overlay := _environment_visuals.get(cell) as BattleEnvironmentVisual
 		if overlay != null: overlay.warning_phase = _warning_phase
@@ -2822,6 +2822,7 @@ func animate_fall(unit: UnitState, origin: Vector2i, destination: Vector2i) -> v
 	ghost.position = _world_cell_center(origin) - center
 	_falling[unit_view.id] = mask
 	var tween := mask.create_tween()
+	tween.set_speed_scale(AnimationTiming.SPEED)
 	tween.tween_property(ghost, "position", Vector2.ZERO, 0.18)
 	# После входа в провал передняя кромка скрывает нижнюю часть фигуры.
 	tween.tween_callback(func() -> void:
