@@ -391,6 +391,14 @@ K10–K12 (BattleCoreReactionsSession, наследник K9/K2) — основ�
 
 ## Представление боя — V1
 
+Общие часы рисунка используют `AnimationTiming.SPEED` (U2026-11-29:1.1)
+на входе Tween/process/AnimatedSprite2D; семплы и ресурсы остаются в авторском
+времени. Этот коэффициент не входит в симуляцию или `Engine.time_scale`.
+Область и сочетание с кнопкой скорости — [показ V1](BATTLE_PRESENTATION_V1.md).
+Каннибализм переносит троглодита через `BattleBoard` в атомарном шаге команды;
+показ связывает рёв/прыжок/кровь и контактное лечение по отделённому пакету.
+Правила переноса и проверка callbacks — [троглодит](TAMED_TROGLODYTE_V1.md).
+
 `ActionPresentationState.capture` копирует значения доски, бойцов, среды и мага;
 максимумы и attack_range читает чистой формулой после `StatsBag.snapshot_runtime_valid`,
 без копирования объектов и изменения кэша Stat. DTO не содержит runtime/Resource/Node ссылок

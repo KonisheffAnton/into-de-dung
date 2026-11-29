@@ -35,6 +35,7 @@ func _play_frames(board: BattleDemoBoard, before: Dictionary, frames: Array[Dict
 	cancel(false)
 	_board = board
 	_board.contact_vitals_applied.connect(_contact_vitals_applied)
+	_board.remember_consumed_corpses(before, frames)
 	_board.configure_contact_vitals(frames)
 	_board._death_playback.speed = speed
 	_frames = frames

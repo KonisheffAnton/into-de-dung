@@ -203,6 +203,9 @@ var _support_started: bool = false
 var _defender_buff_visual: BattleDefenderIdleVisual
 var _defender_buff_elapsed: float = 0.0
 var _skin_cast_facing: Dictionary = {}
+var _cannibal_pose: Dictionary = {}
+var _cannibal_blood: BattleCannibalismBlood
+var _consumed_corpse_sources: Dictionary[int, bool] = {}
 
 func show_presentation_state(value: Dictionary) -> void:
 	clear_presentation_effects()
@@ -281,6 +284,10 @@ static func _presentation_resources(row: Dictionary) -> Dictionary:
 
 func clear_presentation_effects() -> void:
 	_clear_defender_buff()
+	_restore_cannibalism_view()
+	_cannibal_pose.clear()
+	if is_instance_valid(_cannibal_blood): _cannibal_blood.queue_free()
+	_cannibal_blood = null
 	_clear_layer(_ghosts)
 	_reaction_cues.clear()
 	if _mage_target_id != UnitId.NONE: _set_action_offset(_mage_target_id, Vector2.ZERO)
@@ -535,6 +542,10 @@ func _hit_impact(event: Dictionary, tint: Color) -> void:
 func _place_impacts() -> void:
 	if _impacts == null: return
 	for impact: Node2D in _impacts.get_children():
+		if impact is BattleCannibalismBlood:
+			impact.position = _world_cell_center(impact.get_meta("cell", Vector2i(-1, -1)))
+			impact.scale = Vector2.ONE * grid_config.tile_size.x / 128.0
+			continue
 		var anchor: Vector2 = impact.get_meta("anchor")
 		impact.position = _world_cell_center(impact.get_meta("cell")) + anchor * grid_config.tile_size.x / 128.0
 		impact.scale = Vector2.ONE * grid_config.tile_size.x / 128.0 * float(impact.get_meta("impact_scale", 0.7))
@@ -587,6 +598,17 @@ func _show_contact_result(events: Array, strike: Dictionary = {}) -> void:
 	_begin_contact_deaths(events)
 	_apply_contact_vitals(key)
 	_show_event_feedback(events, strike, true, false)
+
+func remember_consumed_corpses(before: Dictionary, frames: Array[Dictionary]) -> void:
+	# Skip может опередить контакт, а FAULTED prefix уже удалить тело в core.
+	# Запоминаем источник по отделённому пакету; пока fresh DTO есть, тело видно.
+	var sources: Dictionary[int, int] = {}
+	for corpse: Dictionary in before.get("corpses", []): sources[int(corpse.id)] = int(corpse.source_unit_id)
+	for frame: Dictionary in frames:
+		for event: Dictionary in frame.get("events", []):
+			if event.get("kind") == &"corpse_consumed" and sources.has(int(event.get("corpse_id", 0))):
+				_consumed_corpse_sources[sources[int(event.corpse_id)]] = true
+		for corpse: Dictionary in frame.get("after", {}).get("corpses", []): sources[int(corpse.id)] = int(corpse.source_unit_id)
 
 func configure_contact_vitals(frames: Array[Dictionary]) -> void:
 	_contact_vitals.clear()
@@ -912,6 +934,8 @@ static func _presentation_caption(event: Dictionary) -> String:
 	return ""
 
 func animate_presentation_frame(events: Array, step: Dictionary = {}, contact_events: Array = []) -> Tween:
+	var cannibal := _matching_cannibalism(events, step)
+	if not cannibal.is_empty(): return _animate_cannibalism(cannibal)
 	var defender := _matching_defender_buff(events, step)
 	if defender != null:
 		_defender_buff_visual = defender
@@ -1122,6 +1146,123 @@ func animate_presentation_frame(events: Array, step: Dictionary = {}, contact_ev
 	if not visible_event: tween.tween_interval(0.0)
 	return tween
 
+func _matching_cannibalism(events: Array, step: Dictionary) -> Dictionary:
+	if step.get("status") != "APPLIED" or step.get("kind") != &"cannibalize": return {}
+	var seq := int(step.get("command_seq", -2))
+	for event: Dictionary in events:
+		if event.get("kind") != &"corpse_consumed" or int(event.get("command_seq", -1)) != seq: continue
+		var actor_id := int(event.get("actor_unit_id", UnitId.NONE))
+		if actor_id <= 0 or actor_id != int(event.get("target_unit_id", UnitId.NONE)): continue
+		if _view_actor_classes.get(actor_id, &"") != TroglodyteKit.ID: continue
+		var visual := _presentation_visual(actor_id) as BattleDefenderIdleVisual
+		if visual == null or not visual.can_play_buff(): continue
+		var corpse_id := int(event.get("corpse_id", 0))
+		if corpse_id <= 0: continue
+		var event_cell: Vector2i = event.get("cell", Vector2i(-1, -1))
+		var corpse_matches := false
+		for corpse: Dictionary in _view_corpses:
+			if int(corpse.get("id", 0)) == corpse_id and corpse.get("cell", Vector2i(-1, -1)) == event_cell and String(corpse.get("remains", "")) == "fresh":
+				corpse_matches = true
+				break
+		if not corpse_matches: continue
+		return {"actor_unit_id": actor_id, "actor_cell": _view_unit_cell(actor_id),
+			"cell": event_cell, "corpse_id": corpse_id,
+			"event": event.duplicate(true), "events": events.duplicate(true), "visual": visual,
+			"before_corpses": _view_corpses.duplicate(true), "hidden_source_id": UnitId.NONE,
+			"facing_before": visual.presentation_facing_x}
+	return {}
+
+func _animate_cannibalism(action: Dictionary) -> Tween:
+	var visual := action.visual as BattleDefenderIdleVisual
+	_defender_buff_visual = visual
+	_cannibal_pose = action.duplicate(true)
+	_sample_defender_buff(0.0)
+	var tween := create_tween()
+	var roar_seconds := visual.buff_duration()
+	tween.tween_method(_sample_defender_buff, 0.0, roar_seconds, roar_seconds)
+	# Рёв полностью завершается до прыжка: это авторский активный клип, а не idle.
+	tween.tween_callback(_begin_cannibal_jump.bind(action))
+	tween.tween_method(_sample_cannibal_jump.bind(action), 0.0, 1.0, POUNCE_JUMP_SECONDS)
+	tween.tween_callback(_cannibal_contact.bind(action))
+	tween.tween_method(_sample_cannibal_blood, 0.0, 1.0, 0.32)
+	tween.tween_callback(_finish_cannibalism)
+	return tween
+
+func _begin_cannibal_jump(action: Dictionary) -> void:
+	_clear_defender_buff()
+	var direction := _world_cell_center(action.cell) - _world_cell_center(action.actor_cell)
+	var visual := _presentation_visual(int(action.actor_unit_id))
+	if visual != null and not is_zero_approx(direction.x):
+		visual.presentation_facing_x = 1 if direction.x > 0.0 else -1
+
+func _sample_cannibal_jump(progress: float, action: Dictionary) -> void:
+	var actor_id := int(action.actor_unit_id)
+	var visual := _presentation_visual(actor_id)
+	if visual == null: return
+	var amount := clampf(progress, 0.0, 1.0)
+	# Переносим опору и ключ глубины вместе с телом: один action_offset оставлял
+	# приземлившегося троглодита под передней плиткой. Дуга остаётся рисунком.
+	_presentation_motion(amount, actor_id, action.actor_cell, action.cell)
+	_set_action_offset(actor_id, Vector2(0.0, -sin(PI * amount) * 23.0))
+	_cannibal_pose["tween_progress"] = amount
+
+func _cannibal_contact(action: Dictionary) -> void:
+	# Удаляем только DTO отображения конкретного останка: core уже выполнил команду.
+	for index in range(_view_corpses.size() - 1, -1, -1):
+		if int(_view_corpses[index].get("id", 0)) == int(action.corpse_id):
+			var source_id := int(_view_corpses[index].get("source_unit_id", UnitId.NONE))
+			_view_corpses.remove_at(index)
+			if source_id > 0 and source_id != int(action.actor_unit_id):
+				_consumed_corpse_sources[source_id] = true
+				var corpse_visual := _presentation_visual(source_id)
+				if corpse_visual != null:
+					corpse_visual.hide()
+					_cannibal_pose["hidden_source_id"] = source_id
+	_rebuild_visuals(true)
+	_show_contact_result(action.events)
+	_cannibal_blood = BattleCannibalismBlood.new()
+	_cannibal_blood.set_meta("cell", action.cell)
+	_impacts.add_child(_cannibal_blood)
+	_place_impacts()
+	_cannibal_blood.sample(0.0)
+	queue_redraw()
+
+func _sample_cannibal_blood(progress: float) -> void:
+	if is_instance_valid(_cannibal_blood): _cannibal_blood.sample(progress)
+	if progress >= 1.0: _finish_cannibal_blood()
+
+func _finish_cannibal_blood() -> void:
+	if is_instance_valid(_cannibal_blood): _cannibal_blood.queue_free()
+	_cannibal_blood = null
+
+func _finish_cannibalism() -> void:
+	if not _cannibal_pose.is_empty():
+		var actor_id := int(_cannibal_pose.actor_unit_id)
+		# After публикует уже новую клетку, поэтому убираем offset прямо перед границей кадра.
+		_set_action_offset(actor_id, Vector2.ZERO)
+		var visual := _presentation_visual(actor_id)
+		if visual != null: visual.presentation_facing_x = int(_cannibal_pose.get("facing_before", 0))
+	_cannibal_pose.clear()
+
+func _restore_cannibalism_view() -> void:
+	if _cannibal_pose.is_empty(): return
+	var pose := _cannibal_pose
+	_cannibal_pose = {}
+	_view_corpses.assign(pose.get("before_corpses", []).duplicate(true))
+	var actor_id := int(pose.get("actor_unit_id", UnitId.NONE))
+	for row: Dictionary in _view_units:
+		if row.unit.id == actor_id: row.cell = pose.actor_cell
+	var actor := _presentation_visual(actor_id)
+	if actor != null:
+		_set_action_offset(actor_id, Vector2.ZERO)
+		actor.presentation_facing_x = int(pose.get("facing_before", 0))
+	var hidden_id := int(pose.get("hidden_source_id", UnitId.NONE))
+	if hidden_id > 0:
+		var visual := _presentation_visual(hidden_id)
+		if visual != null: visual.show()
+	_death_playback.reconcile(self)
+	_rebuild_visuals(true)
+
 func _death_seconds(id: int, fallback: float = BattleFieldPresentation.DEATH_SECONDS) -> float:
 	var visual := _presentation_visual(id) as BattleDefenderIdleVisual
 	return visual.death_duration() if visual != null and visual.can_play_death() else fallback
@@ -1162,7 +1303,7 @@ func _matching_obstacle_deaths(events: Array) -> Dictionary:
 func _matching_defender_buff(events: Array, step: Dictionary) -> BattleDefenderIdleVisual:
 	if step.get("status") != &"APPLIED": return null
 	# Общий жест всех текущих защитных усилений; расход/срабатывание защиты не активация.
-	var expected: StringName = {&"guard": &"guarded", &"raise_shields": &"raised_shields", &"cannibalize": &"corpse_consumed"}.get(step.get("kind"), &"")
+	var expected: StringName = {&"guard": &"guarded", &"raise_shields": &"raised_shields"}.get(step.get("kind"), &"")
 	if expected == &"": return null
 	for event: Dictionary in events:
 		if event.get("kind") != expected or int(event.get("command_seq", -1)) != int(step.get("command_seq", -2)): continue
@@ -1172,8 +1313,6 @@ func _matching_defender_buff(events: Array, step: Dictionary) -> BattleDefenderI
 		# У разбойника пока нет активного self-buff: жест обслуживает только обычную защиту.
 		if actor_class == &"rogue":
 			if expected != &"guarded": continue
-		elif actor_class == TroglodyteKit.ID:
-			if expected != &"corpse_consumed": continue
 		elif actor_class not in [&"warrior", &"shieldbearer"]: continue
 		var visual := _presentation_visual(actor_id) as BattleDefenderIdleVisual
 		if visual != null and visual.can_play_buff(): return visual
@@ -2081,6 +2220,10 @@ func _rebuild_visuals(allow_terrain_reuse: bool = false) -> void:
 		var pose: Dictionary = _slide_poses[id]
 		_presentation_slide(pose.progress, id, pose.from, pose.to)
 	_sample_defender_buff(_defender_buff_elapsed)
+	if not _cannibal_pose.is_empty():
+		var amount := float(_cannibal_pose.get("tween_progress", 0.0))
+		_sample_cannibal_jump(amount, _cannibal_pose)
+	_place_impacts()
 	_restore_attack_facings()
 	_sync_host_anchor_visual()
 	_sync_attack_target_marker()
@@ -2136,6 +2279,13 @@ func _rebuild_units() -> void:
 			managed.ambient_animation_paused = _presentation_animation_unit_ids.has(unit.id) or _fresh_corpse_units.has(unit.id) or _death_playback.records.has(unit.id)
 			managed.reset_view_pose()
 			managed.apply_view(_unit_view_values(row), grid_config)
+			if _consumed_corpse_sources.has(unit.id):
+				if unit.alive:
+					_consumed_corpse_sources.erase(unit.id)
+					managed.show()
+				elif _fresh_corpse_units.has(unit.id): managed.show()
+				else:
+					managed.hide()
 			if visual is BattleDefenderIdleVisual:
 				var defender := visual as BattleDefenderIdleVisual
 				# Класс/сторону синхронизирует apply, замену текстуры — её сигнал.
@@ -2169,6 +2319,13 @@ func _rebuild_units() -> void:
 		_attach_visual(visual)
 		visual.sync_scene_art()
 		visual.action_offset = (_action_offsets.get(unit.id, Vector2.ZERO) as Vector2) * grid_config.tile_size.x / 128.0
+		if _consumed_corpse_sources.has(unit.id):
+			if unit.alive:
+				_consumed_corpse_sources.erase(unit.id)
+				visual.show()
+			elif _fresh_corpse_units.has(unit.id): visual.show()
+			else:
+				visual.hide()
 		if _death_playback.records.has(unit.id): _death_playback.restore(self, unit.id)
 		elif _fresh_corpse_units.has(unit.id): _apply_fresh_corpse_pose(visual)
 

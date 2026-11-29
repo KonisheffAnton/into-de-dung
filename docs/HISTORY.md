@@ -1,5 +1,24 @@
 # История и свидетельства проверок
 
+## Каннибализм с прыжком и общий темп анимаций — 2026-11-29
+
+Base b3908a4d, ветка codex/balance-v09. Ускорение всех visual clocks на10%
+выделено в39dd48dc. [Темп](BATTLE_PRESENTATION_V1.md),
+[каннибализм](TAMED_TROGLODYTE_V1.md): полный рёв → прыжок → кровь/лечение,
+без возврата; действительная клетка и occupancy совпадают с посадкой.
+Guard/full snapshot защищают movement callback; landing сохраняет последствия
+среды. Save/queue/enum/frozen и main_menu не менялись.
+
+Import/startup, core9428/troglodyte99/event7 PASS. OpenGL cannibalism150,
+tempo18/contact722/ranged238/attackstyles601/environment364/death35,
+owned64/hub46/glow1036/acid248/skin42/hob66/archer68/card122 PASS.
+Ревью APPROVE после исправлений съеденного тела на skip/final и depth прыжка.
+Осмотрены GPU PNG jump/contact в обеих проекциях; ручной F5/DPI и приёмка
+темпа/арта открыты. Полный исторический launcher не заявляется зелёным.
+Отчёт `test_reports/troglodyte-cannibalism-20261129/REPORT.md`; snapshots,
+логи и PNG — `test_reports/demo-fac4982c391846419e6ad5d2406fcd63`.
+[Прежняя передача побайтно](CODEX_HANDOFF.history-20261129-21.md).
+
 ## Баланс v0.9: завершение согласованного объёма и UI — 2026-11-29
 
 [Контракт](BALANCE_V09.md), [архитектура](ARCHITECTURE.md): S1–33 подключены;

@@ -151,6 +151,8 @@ func _run() -> void:
 	check(intent.kind == BattleAIIntent.Kind.CANNIBALIZE and intent.corpse_id == int(fresh.id),
 		"hungry BT selects a nearby fresh corpse before other behavior")
 	var command := CannibalizeCommand.new(trog.id, int(fresh.id), session.context.get_revision())
+	var jump_origin := trog.cell
+	var move_before_jump := trog.move_points_left
 	var snapshot_before := ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict()
 	var rng_before := session.context.get_rng().to_dict().duplicate(true)
 	var counters_before := session.context.simulation_counters()
@@ -171,6 +173,9 @@ func _run() -> void:
 		"live cannibalism matches preview full snapshot, RNG, counters, admission and receipt")
 	check(is_equal_approx(trog.vitals.get_hp(), 22.25) and trog.action_resources.get_main_left() == 0
 		and session.state.environment.corpses.is_empty(), "half missing fractional HP is restored and one main action consumes the corpse")
+	check(trog.cell == fresh.cell and session.board.occupant_at(fresh.cell) == trog
+		and session.board.occupant_at(jump_origin) == null and trog.move_points_left == move_before_jump,
+		"cannibalism lands on the corpse and stays there without spending movement")
 	var consumed := false
 	for event: Dictionary in receipt.get_events():
 		if event.get("kind") == &"corpse_consumed":
@@ -224,7 +229,10 @@ func _run() -> void:
 	check(undead_corpse.get("remains") == "bones" and undead_corpse.get("fresh_turns_left") == 0,
 		"queued death of an undead troglodyte leaves bones immediately")
 	session.close()
-	for mutation: String in ["identity", "admission", "rng"]: _test_cannibal_callback(mutation)
+	for mutation: String in ["identity", "admission", "rng"]:
+		_test_cannibal_callback(mutation)
+		_test_cannibal_callback(mutation, true)
+	for mode: String in ["same", "raised", "occupied", "entangled", "height", "fire", "v09"]: _test_jump_case(mode)
 	print("TAMED TROGLODYTE RESULTS: %d passed, %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)
 
@@ -315,7 +323,7 @@ func _finish_early() -> void:
 	print("TAMED TROGLODYTE RESULTS: %d passed, %d failed" % [passed, failed + 1])
 	quit(1)
 
-func _test_cannibal_callback(mutation: String) -> void:
+func _test_cannibal_callback(mutation: String, moving: bool = false) -> void:
 	var profile := HeroHubState.create(772302, 4)
 	profile.start_battle()
 	var bundle := HeroHubBattleFactory.create(profile)
@@ -338,8 +346,74 @@ func _test_cannibal_callback(mutation: String) -> void:
 			"identity": actor.archetype_id = &"changed_during_heal"
 			"admission": session.context._move_rules._admitted_unit_ids.erase(actor.id)
 			"rng": session.context.get_rng().next_int(&"combat", 100)
-	actor.vitals.hp_changed.connect(mutate)
+	var move_mutate := func(_unit: UnitState, _from: Vector2i, _to: Vector2i) -> void: mutate.call(0.0, 0.0)
+	if moving: session.board.unit_position_changed.connect(move_mutate)
+	else: actor.vitals.hp_changed.connect(mutate)
 	var receipt := session._queue.submit(CannibalizeCommand.new(actor.id, int(corpse.id), session.context.get_revision()), session.context)
-	check(receipt.status == ActionReceipt.FAULTED and actor.vitals.get_hp() == 21.0 and actor.action_resources.get_main_left() == 0 and session.state.environment.corpses_at(corpse.cell).is_empty(), "heal callback faults and retains paid completed prefix: " + mutation)
-	actor.vitals.hp_changed.disconnect(mutate)
+	check(receipt.status == ActionReceipt.FAULTED and actor.vitals.get_hp() == (18.0 if moving else 21.0)
+		and actor.cell == corpse.cell and actor.action_resources.get_main_left() == 0 and session.state.environment.corpses_at(corpse.cell).is_empty(),
+		("move" if moving else "heal") + " callback faults and retains paid completed prefix: " + mutation)
+	if moving: session.board.unit_position_changed.disconnect(move_mutate)
+	else: actor.vitals.hp_changed.disconnect(mutate)
+	session.close()
+
+func _test_jump_case(mode: String) -> void:
+	var profile := HeroHubState.create(772303, 4)
+	if mode == "v09":
+		var source := HeroHubState.create_v09(772303)
+		for hero_id: int in source.heroes:
+			if source.party.size() >= HeroHubState.MAX_PARTY: break
+			source.party.append(hero_id)
+		source.mage_deck.host_hero_id = source.party[0]
+		var transition := ExpeditionTransitions.apply(source, "start")
+		check(transition.is_ok(), "v09 jump profile starts: " + transition.reason)
+		if not transition.is_ok(): return
+		profile = transition.profile
+	else: profile.start_battle()
+	var bundle := HeroHubBattleFactory.create(profile)
+	var session: BattleCoreReactionsSession = bundle.session
+	if mode == "v09":
+		session.state.abilities.serials = [1, 2]
+		session.state.abilities.ended = [1, 1]
+		session.state.abilities.team = Faction.Type.ENEMY
+		session.state.abilities.stage = "active"
+		session.state.abilities.mage_allowed = false
+		session.state.deck.mulligan_done = true
+	else: session.state.abilities = null
+	var actor: UnitState
+	var victim: UnitState
+	var blocker: UnitState
+	for unit: UnitState in session.units:
+		if TroglodyteKit.owns(unit): actor = unit
+		elif victim == null: victim = unit
+		else: blocker = unit
+	var corpse := _corpse_event(_kill_adjacent(session, actor, victim, false))
+	if mode == "v09": actor.has_moved = false
+	actor.vitals.set_hp(18.0)
+	actor.action_resources._set_for_refill(1, 0)
+	if mode == "same": session.board.move_unit(actor, corpse.cell)
+	if mode in ["raised", "height"]:
+		session.board.set_height_steps(corpse.cell, session.board.get_height_steps(actor.cell) + (1 if mode == "raised" else 2))
+		victim.height = session.board.get_height(corpse.cell)
+	if mode == "occupied": session.board.move_unit(blocker, corpse.cell)
+	if mode == "entangled": actor.control.entangled_turns = 1
+	if mode == "fire": session.state.environment.ignite(corpse.cell, "burning")
+	var captured := ItemSimulationSnapshot.capture(session.state, [])
+	check(captured.code == ItemSnapshotResult.Code.OK, mode + " jump fixture snapshot: " + captured.reason)
+	if captured.code != ItemSnapshotResult.Code.OK: session.close(); return
+	var before := captured.snapshot.to_dict()
+	var command := CannibalizeCommand.new(actor.id, int(corpse.id), session.context.get_revision())
+	var reason := command.validate(session.context)
+	if mode in ["occupied", "entangled", "height"]:
+		var expected: StringName = {"occupied": &"cannibalize/occupied", "entangled": &"control/entangled", "height": &"cannibalize/out_of_reach"}[mode]
+		check(reason == expected and ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict() == before, mode + " jump denied before payment")
+	else:
+		var preview := ForecastSimulation.run(session.context, session._queue, command)
+		check(ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict() == before, mode + " jump preview stays isolated")
+		var receipt := session._queue.submit(command, session.context)
+		check(receipt.status == ActionReceipt.APPLIED and actor.cell == corpse.cell
+			and session.board.occupant_at(corpse.cell) == actor and actor.height == session.board.get_height(corpse.cell), mode + " jump preserves landing occupancy and height")
+		check(receipt.get_events() == preview.events and ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict() == preview.snapshot_after, mode + " jump matches preview")
+		if mode == "v09": check(actor.has_moved, "v09 jump records the committed movement for passives")
+		if mode == "fire": check(receipt.get_steps().any(func(step: Dictionary) -> bool: return step.kind == &"fire_entry"), "jump retains landing fire consequence")
 	session.close()

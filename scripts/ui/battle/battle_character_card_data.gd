@@ -37,7 +37,7 @@ static func live(unit: UnitState, state: ItemSimulationState, loadout: Dictionar
 	if is_troglodyte:
 		details.append("Плотный воин ближнего боя")
 		details.append("Толстая кожа — прямой урон меньше на 2 (один раз за попадание); не действует на периодический урон, падения и ловушки.")
-		details.append("Каннибализм — 1 основное действие; пожирает свежий труп на своей или соседней по стороне клетке, восстанавливая 50% недостающего здоровья. Кости не подходят.")
+		details.append("Каннибализм — 1 основное действие; прыгает к свежему трупу на своей или соседней по стороне клетке, остаётся там и пожирает его, восстанавливая 50% недостающего здоровья. Кости не подходят.")
 	var owner := state.get_owner(unit.id)
 	if owner != null:
 		for item: ItemInstance in owner._items.values():
@@ -85,13 +85,13 @@ static func frame(row: Dictionary, identity: Dictionary) -> Dictionary:
 		status_bbcode = BattleStatusPresentation.escape_bbcode(statuses)
 	if is_troglodyte:
 		var thick_skin := "Толстая кожа — прямой урон меньше на 2 (один раз за попадание); не действует на периодический урон, падения и ловушки."
-		var cannibalism := "Каннибализм — 1 основное действие; пожирает свежий труп на своей или соседней по стороне клетке, восстанавливая 50% недостающего здоровья. Кости не подходят."
+		var cannibalism := "Каннибализм — 1 основное действие; прыгает к свежему трупу на своей или соседней по стороне клетке, остаётся там и пожирает его, восстанавливая 50% недостающего здоровья. Кости не подходят."
 		statuses += "\n" + thick_skin + "\n" + cannibalism
 		status_bbcode += "\n[img=32x32]res://assets/ui/abilities/troglodyte_thick_skin.svg[/img] [color=#e0ddcb]%s[/color]" % BattleStatusPresentation.escape_bbcode(thick_skin)
 		status_bbcode += "\n[img=32x32]res://assets/ui/abilities/troglodyte_cannibalism.svg[/img] [color=#e0ddcb]%s[/color]" % BattleStatusPresentation.escape_bbcode(cannibalism)
 	var details_text := "Снаряжение и свойства доступны после действия."
 	if is_troglodyte:
-		details_text = "Плотный воин ближнего боя\n\nТолстая кожа — прямой урон меньше на 2 (один раз за попадание); не действует на периодический урон, падения и ловушки.\n\nКаннибализм — 1 основное действие; пожирает свежий труп на своей или соседней по стороне клетке, восстанавливая 50% недостающего здоровья. Кости не подходят."
+		details_text = "Плотный воин ближнего боя\n\nТолстая кожа — прямой урон меньше на 2 (один раз за попадание); не действует на периодический урон, падения и ловушки.\n\nКаннибализм — 1 основное действие; прыгает к свежему трупу на своей или соседней по стороне клетке, остаётся там и пожирает его, восстанавливая 50% недостающего здоровья. Кости не подходят."
 	var actions_text := "Основное  %d   ·   Доп.  %d\nДвижение  %s" % [int(row.get("main", 0)), int(row.get("bonus", 0)), _amount(float(row.get("move", 0.0)))]
 	var attributes_text := "Характеристики доступны после действия."
 	if int(row.get("rules_version", 0)) == 9:

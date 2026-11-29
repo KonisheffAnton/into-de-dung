@@ -1,5 +1,18 @@
 # Проверка проекта
 
+Каннибализм/темп анимаций (2026-11-29): `python tools/demo/isolate.py
+--render-check --only troglodyte_cannibalism_presentation animation_timing
+tamed_troglodyte presentation_contact presentation_ranged presentation_attack_styles
+presentation_environment death_feedback battle_presentation_owned
+hub_card_presentation host_glow acid_tile_animation tamed_troglodyte_visual
+sick_hobgoblin archer_idle --screen 0` одной строкой. Прыжок проверяется
+реальной командой/прогнозом, на своей/соседней/приподнятой клетке, с отказами
+и callback-мутациями; GPU — рёв/прыжок/кровь/лечение, skip/cancel/final и resize.
+Осмотреть PNG jump/contact на настоящих спрайтах. `animation_timing` проверяет
+реальные входные секунды, старые покадровые пробы переводят авторское время
+через общий коэффициент. При изменении команды дополнительно core и
+action_event_validator; ручной F5 и художественная приёмка отдельно.
+
 Баланс v0.9 (2026-11-28): `python tools/demo/isolate.py --check --only
 balance_v09_rules hero_direct_progression balance_v09_recovery
 balance_v09_hit_calculation balance_v09_armor_runtime balance_v09_attack
