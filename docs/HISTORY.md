@@ -1,5 +1,13 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: оплаченный старт похода — 2026-11-29
+
+[Контракт](BALANCE_V09.md): run9/checkpoint9, выбранный резерв/upkeep, стартовый
+состав, полное восстановление перед боем, строгая связь checkpoint с ledger.
+Import/roster37/start57/legacyTransitions191/deckExpedition524/profile93/Store56
+PASS; 8-file review APPROVE. Battle builder/исходы/итоги/UI9 ещё впереди.
+stage25-*-validation.json. [Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-12.md).
+
 ## Баланс v0.9: versioned план похода — 2026-11-29
 
 [Контракт](BALANCE_V09.md): plan9/content9/DECK_V09, пятнадцать карт наград,

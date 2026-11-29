@@ -16,6 +16,10 @@ Store поддерживает отдельный envelope9 и явную read-o
 Production factory/UI пока используют прежний V1; полного перехода нет.
 ExpeditionRulesRegistry/Generator уже различают plan4/V1 и plan9/V09:
 граф/боевые seeds общие, manifest/награды выбираются по явному каталогу.
+ExpeditionV09Roster готовит оплату без мутаций; отдельные transitions9
+фиксируют оплату/состав/RNG и checkpoint9 первой битвы одной копией профиля.
+Run codec связывает checkpoint с ledger и профилем; новый battle builder
+и обработка исходов пока впереди.
 `UnitState.rules_version=9` проходит полные снимки и spatial guards; только
 в этом режиме BattleTurnRefill восстанавливает равновесие по RECOVERY и HP по
 `max(0,R−Bmax)`. Проверки после сигналов останавливают последующие записи при

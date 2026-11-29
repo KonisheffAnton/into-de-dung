@@ -35,8 +35,8 @@ static func create(seed_value: int) -> HeroHubState:
 
 static func from_dict(data: Variant) -> HeroHubState:
 	if not ItemSimulationSnapshot._shape(data, SHAPE) or data.schema != 9 or data.hero_catalog_version != 4: return null
-	# До подключения походного codec новая форма допускает только состояние хаба.
-	if data.phase != "hub" or not data.expedition.is_empty() or not data.battle_report.is_empty() or data.h1_ruleset != "": return null
+	if data.phase not in ["hub", "expedition"] or not data.battle_report.is_empty() or data.h1_ruleset != "": return null
+	if data.phase == "hub" and not data.expedition.is_empty(): return null
 	if data.gold < 0 or data.gold > LIMIT or data.essence < 0 or data.essence > LIMIT or data.memory_shards < 0 or data.memory_shards > LIMIT: return null
 	if data.next_id < 1 or data.next_id > LIMIT or data.next_item_id < 1 or data.next_item_id > LIMIT or data.run_serial < 0 or data.run_serial > LIMIT: return null
 	if data.reserve_capacity < BalanceV09Rules.INITIAL_RESERVE_CAPACITY or data.reserve_capacity > LIMIT or data.last_result.length() > 1024: return null
@@ -70,6 +70,11 @@ static func from_dict(data: Variant) -> HeroHubState:
 	result.rng_state = data.rng_state; result.expedition_rng_state = data.expedition_rng_state
 	result.reserve_capacity = data.reserve_capacity; result.last_result = data.last_result
 	result.migration_v09 = data.migration_v09.duplicate(true)
+	result.phase = data.phase
+	if data.phase == "expedition":
+		result.expedition = ExpeditionRunState.from_dict(data.expedition)
+		if result.expedition == null or not result.expedition.is_v09() or not result.expedition.valid_profile(result): return null
+		if result.expedition.host_hero_id != result.mage_deck.host_hero_id: return null
 	return result
 
 static func eligible(source: HeroHubState) -> bool:

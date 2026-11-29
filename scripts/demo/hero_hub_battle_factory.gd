@@ -7,6 +7,8 @@ const TAMED_TROGLODYTE: TamedTroglodyteDefinition = preload("res://resources/ene
 
 static func create(run: HeroHubState) -> Dictionary:
 	if run == null or HeroHubState.from_dict(run.to_dict()) == null: return {}
+	# Старый builder читает массив атрибутов; новый checkpoint подключается отдельным пакетом.
+	if run.rules_version == 9: return {}
 	var expedition := run.phase == "expedition" and run.expedition != null and run.expedition.phase == "battle"
 	var deck: bool = expedition and run.expedition.is_deck()
 	if run.phase != "battle" and not expedition: return {}

@@ -17,6 +17,7 @@ static func apply(source: HeroHubState, action: String, args: Dictionary = {}) -
 	return result
 
 static func _apply(hub: HeroHubState, action: String, args: Dictionary) -> String:
+	if hub.rules_version == 9: return ExpeditionV09Transitions.apply(hub, action, args)
 	if action == "start":
 		if hub.phase != "hub" or hub.party.is_empty() or hub.run_serial >= ExpeditionRunState.MAX_VALUE: return "expedition/cannot_start"
 		var requested_host: int = 0

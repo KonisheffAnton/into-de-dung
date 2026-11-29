@@ -21,9 +21,17 @@ var active_ids: Array[int] = []
 var next_card_id: int = 1
 var reward_decisions: Array[Dictionary] = []
 var host_hero_id: int = 0
+var initial_party: Array[int] = []
+var paid_reserve: Array[Dictionary] = []
+var upkeep_paid: int = 0
+var fallen_ids: Array[int] = []
+var memory_shards: int = 0
+
+func is_v09() -> bool:
+	return ruleset_id == ExpeditionRulesRegistry.DECK_V09
 
 func is_deck() -> bool:
-	return ruleset_id == ExpeditionRulesRegistry.DECK
+	return ruleset_id in [ExpeditionRulesRegistry.DECK, ExpeditionRulesRegistry.DECK_V09]
 
 func active_cards() -> Array:
 	var result: Array = []
@@ -53,28 +61,40 @@ func to_dict() -> Dictionary:
 		"artifacts":artifacts.duplicate(true),"next_artifact_id":next_artifact_id,"fallen":fallen.duplicate()}
 	if is_deck():
 		data.erase("artifacts"); data.erase("next_artifact_id")
-		data.merge({"catalog_id":"mage-neutral-v1","catalog_version":1,"cards":cards.duplicate(true),"active_ids":active_ids.duplicate(),"next_card_id":next_card_id,"reward_decisions":reward_decisions.duplicate(true),"host_hero_id":host_hero_id},true)
+		var version: int = 9 if is_v09() else 1
+		data.merge({"catalog_id":MageCardCatalog.catalog_id_for_version(version),"catalog_version":version,"cards":cards.duplicate(true),"active_ids":active_ids.duplicate(),"next_card_id":next_card_id,"reward_decisions":reward_decisions.duplicate(true),"host_hero_id":host_hero_id},true)
+	if is_v09():
+		data.schema = 9
+		data.merge({"initial_party":initial_party.duplicate(),"paid_reserve":paid_reserve.duplicate(true),"upkeep_paid":upkeep_paid,"fallen_ids":fallen_ids.duplicate(),"memory_shards":memory_shards})
 	return data
 
 static func from_dict(data: Variant) -> ExpeditionRunState:
 	if not data is Dictionary or typeof(data.get("schema")) != TYPE_INT: return null
-	if typeof(data.get("ruleset_id")) != TYPE_STRING or data.ruleset_id not in [ExpeditionRulesRegistry.LEGACY, ExpeditionRulesRegistry.DECK]: return null
-	var deck: bool = data.ruleset_id == ExpeditionRulesRegistry.DECK
-	if data.schema != 5: return null
+	if typeof(data.get("ruleset_id")) != TYPE_STRING or data.ruleset_id not in [ExpeditionRulesRegistry.LEGACY, ExpeditionRulesRegistry.DECK, ExpeditionRulesRegistry.DECK_V09]: return null
+	var v09: bool = data.ruleset_id == ExpeditionRulesRegistry.DECK_V09
+	var deck: bool = data.ruleset_id in [ExpeditionRulesRegistry.DECK, ExpeditionRulesRegistry.DECK_V09]
+	if data.schema != (9 if v09 else 5): return null
 	var shape := {"schema":TYPE_INT,"ruleset_id":TYPE_STRING,"run_id":TYPE_INT,"plan":TYPE_DICTIONARY,"phase":TYPE_STRING,"route":TYPE_ARRAY,"resolved":TYPE_ARRAY,"ordinary_item_ids":TYPE_ARRAY,"battle_serial":TYPE_INT,"checkpoint":TYPE_DICTIONARY,"gold":TYPE_INT,"repair_spent":TYPE_INT,"fallen":TYPE_ARRAY}
 	if not deck: shape.merge({"artifacts":TYPE_ARRAY,"next_artifact_id":TYPE_INT})
 	if deck:
 		shape.merge({"catalog_id":TYPE_STRING,"catalog_version":TYPE_INT,"cards":TYPE_ARRAY,"active_ids":TYPE_ARRAY,"next_card_id":TYPE_INT,"reward_decisions":TYPE_ARRAY,"host_hero_id":TYPE_INT})
+	if v09: shape.merge({"initial_party":TYPE_ARRAY,"paid_reserve":TYPE_ARRAY,"upkeep_paid":TYPE_INT,"fallen_ids":TYPE_ARRAY,"memory_shards":TYPE_INT})
 	if not ItemSimulationSnapshot._shape(data,shape): return null
-	if deck and (data.ruleset_id != ExpeditionRulesRegistry.DECK or data.catalog_id != "mage-neutral-v1" or data.catalog_version != 1): return null
+	if deck and (data.catalog_id != MageCardCatalog.catalog_id_for_version(9 if v09 else 1) or data.catalog_version != (9 if v09 else 1)): return null
+	if v09 and not ExpeditionV09Roster.valid_ledger(data.initial_party, data.paid_reserve, data.upkeep_paid, data.fallen_ids): return null
 	if data.run_id < 1 or data.run_id > MAX_VALUE or not ExpeditionGenerator.valid(data.plan): return null
 	if data.plan.ruleset_id != data.ruleset_id: return null
 	if data.phase not in ["route","battle","reward","service","camp_departure"] or data.gold < 0 or data.gold > MAX_VALUE: return null
 	if data.battle_serial < 0 or data.battle_serial > 6: return null
 	if not deck and (data.next_artifact_id < 1 or data.next_artifact_id > 6 or data.artifacts.size() > 5): return null
-	if data.route.size() > 7 or data.ordinary_item_ids.size() > HeroHubState.MAX_PARTY * 2 or data.fallen.size() > HeroHubState.MAX_PARTY: return null
+	if data.route.size() > 7 or data.ordinary_item_ids.size() > HeroHubState.MAX_PARTY * (5 if v09 else 2) or data.fallen.size() > (data.initial_party.size() + data.paid_reserve.size() if v09 else HeroHubState.MAX_PARTY): return null
+	if v09 and (data.fallen.size() != data.fallen_ids.size() or data.repair_spent != 0): return null
 	var result := ExpeditionRunState.new()
 	result.ruleset_id = data.ruleset_id
+	if v09:
+		result.initial_party.assign(data.initial_party); result.paid_reserve.assign(data.paid_reserve.duplicate(true))
+		result.upkeep_paid = data.upkeep_paid; result.fallen_ids.assign(data.fallen_ids)
+		result.memory_shards = data.memory_shards
 	result.host_hero_id = int(data.get("host_hero_id", 0))
 	result.run_id = data.run_id; result.plan = data.plan.duplicate(true); result.phase = data.phase
 	var previous: int = 0
@@ -103,13 +123,16 @@ static func from_dict(data: Variant) -> ExpeditionRunState:
 		if data.plan.nodes[id - 1].kind in ["battle","elite","final"]: combat_count += 1
 	if combat_count != data.battle_serial: return null
 	var expected_gold: int = 0
+	var expected_shards: int = 0
 	for id: int in result.route:
 		var node: Dictionary = data.plan.nodes[id - 1]
 		if result.resolved.has(id) or (id == result.route.back() and result.phase == "reward"):
+			if node.kind == "final": expected_shards += 1
 			if node.kind == "cache": expected_gold += ExpeditionCatalog.RICH_CACHE_GOLD if node.modifier == "rich" else ExpeditionCatalog.CACHE_GOLD
 			else: expected_gold += ExpeditionCatalog.room(node.kind).gold
 	var spent: int = data.repair_spent
 	if spent < 0 or spent > expected_gold or data.gold != expected_gold - spent: return null
+	if v09 and data.memory_shards != expected_shards: return null
 	result.repair_spent = spent
 	for id: Variant in data.ordinary_item_ids:
 		if typeof(id) != TYPE_INT or id < 1 or id >= MAX_VALUE or result.ordinary_item_ids.has(id): return null
@@ -154,7 +177,9 @@ func _completed_reward_count() -> int:
 	return count
 
 func valid_profile(hub: HeroHubState) -> bool:
+	if is_v09() != (hub.rules_version == 9): return false
 	if is_deck() and hub.mage_deck.is_empty(): return false
+	if is_v09() and (hub.mage_deck.get("catalog_version") != 9 or not _valid_v09_members(hub)): return false
 	if hub.phase != "expedition" or hub.run_serial != run_id or hub.party.is_empty(): return false
 	if is_deck() and ((host_hero_id == 0 and phase == "battle") or (host_hero_id != 0 and not hub.party.has(host_hero_id))): return false
 	for id: int in hub.party:
@@ -179,22 +204,26 @@ static func make_checkpoint(hub: HeroHubState, seed_value: int) -> Dictionary:
 		if hub.party.has(hub.items[id].hero_id): items.append(hub.items[id].duplicate(true))
 	var run := hub.expedition
 	if run.is_deck():
-		return {"schema":2,"ruleset_id":ExpeditionRulesRegistry.DECK,"run_id":run.run_id,"node_id":run.current_node().id,"battle_serial":run.battle_serial,"host_hero_id":run.host_hero_id,
-			"legacy_inputs":{"heroes":heroes,"items":items,"seed":seed_value},"cards":run.cards.duplicate(true),"active_ids":run.active_ids.duplicate(),"catalog_id":"mage-neutral-v1","catalog_version":1,
+		var version: int = 9 if run.is_v09() else 1
+		var result := {"schema":9 if run.is_v09() else 2,"ruleset_id":run.ruleset_id,"run_id":run.run_id,"node_id":run.current_node().id,"battle_serial":run.battle_serial,"host_hero_id":run.host_hero_id,
+			"cards":run.cards.duplicate(true),"active_ids":run.active_ids.duplicate(),"catalog_id":MageCardCatalog.catalog_id_for_version(version),"catalog_version":version,
 			"draw_seed":BattleDeckState.draw_seed(run.run_id,run.current_node().id,run.battle_serial,seed_value)}
+		result["inputs" if run.is_v09() else "legacy_inputs"] = {"heroes":heroes,"items":items,"seed":seed_value}
+		return result
 	return {"heroes":heroes,"items":items,"artifacts":run.artifacts.duplicate(true),"seed":seed_value}
 
 func _read_cards(data: Dictionary) -> bool:
+	var version: int = 9 if is_v09() else 1
 	if host_hero_id < 0 or host_hero_id >= MAX_VALUE or (host_hero_id == 0 and phase == "battle"): return false
 	if data.next_card_id < 11 or data.next_card_id >= ActionContext.MAX_ID or data.cards.size() != data.next_card_id - 1: return false
 	var base_types: Array = []
 	for i: int in data.cards.size():
 		var card: Variant = data.cards[i]
 		if not ItemSimulationSnapshot._shape(card,{"id":TYPE_INT,"type_id":TYPE_STRING,"origin":TYPE_STRING}): return false
-		if card.id != i + 1 or MageCardCatalog.get_card(card.type_id) == null or card.origin != ("base" if i < 10 else "found"): return false
+		if card.id != i + 1 or MageCardCatalog.get_card(card.type_id, version) == null or card.origin != ("base" if i < 10 else "found"): return false
 		if i < 10: base_types.append(card.type_id)
 		cards.append(card.duplicate(true))
-	if not MageCardCatalog.valid_base(base_types): return false
+	if not MageCardCatalog.valid_base(base_types, version): return false
 	var sorted: Array = base_types.duplicate(); sorted.sort()
 	if sorted != base_types: return false
 	var previous: int = 0
@@ -219,8 +248,50 @@ func _read_cards(data: Dictionary) -> bool:
 	return true
 
 func _valid_deck_checkpoint() -> bool:
-	if not ItemSimulationSnapshot._shape(checkpoint,{"schema":TYPE_INT,"ruleset_id":TYPE_STRING,"run_id":TYPE_INT,"node_id":TYPE_INT,"battle_serial":TYPE_INT,"legacy_inputs":TYPE_DICTIONARY,"cards":TYPE_ARRAY,"active_ids":TYPE_ARRAY,"catalog_id":TYPE_STRING,"catalog_version":TYPE_INT,"draw_seed":TYPE_INT,"host_hero_id":TYPE_INT}): return false
-	if checkpoint.schema != 2 or checkpoint.ruleset_id != ruleset_id or checkpoint.run_id != run_id or checkpoint.node_id != current_node().id or checkpoint.battle_serial != battle_serial or checkpoint.host_hero_id != host_hero_id: return false
-	if checkpoint.catalog_id != "mage-neutral-v1" or checkpoint.catalog_version != 1 or checkpoint.cards != cards or checkpoint.active_ids != active_ids: return false
-	if not ItemSimulationSnapshot._shape(checkpoint.legacy_inputs,{"heroes":TYPE_ARRAY,"items":TYPE_ARRAY,"seed":TYPE_INT}) or checkpoint.legacy_inputs.seed != current_node().battle_seed: return false
+	var input_key: String = "inputs" if is_v09() else "legacy_inputs"
+	var shape := {"schema":TYPE_INT,"ruleset_id":TYPE_STRING,"run_id":TYPE_INT,"node_id":TYPE_INT,"battle_serial":TYPE_INT,"cards":TYPE_ARRAY,"active_ids":TYPE_ARRAY,"catalog_id":TYPE_STRING,"catalog_version":TYPE_INT,"draw_seed":TYPE_INT,"host_hero_id":TYPE_INT}
+	shape[input_key] = TYPE_DICTIONARY
+	if not ItemSimulationSnapshot._shape(checkpoint,shape): return false
+	if checkpoint.schema != (9 if is_v09() else 2) or checkpoint.ruleset_id != ruleset_id or checkpoint.run_id != run_id or checkpoint.node_id != current_node().id or checkpoint.battle_serial != battle_serial or checkpoint.host_hero_id != host_hero_id: return false
+	var version: int = 9 if is_v09() else 1
+	if checkpoint.catalog_id != MageCardCatalog.catalog_id_for_version(version) or checkpoint.catalog_version != version or checkpoint.cards != cards or checkpoint.active_ids != active_ids: return false
+	var inputs: Dictionary = checkpoint[input_key]
+	if not ItemSimulationSnapshot._shape(inputs,{"heroes":TYPE_ARRAY,"items":TYPE_ARRAY,"seed":TYPE_INT}) or inputs.seed != current_node().battle_seed: return false
+	if is_v09() and not _valid_v09_inputs(inputs): return false
 	return checkpoint.draw_seed == BattleDeckState.draw_seed(run_id,current_node().id,battle_serial,current_node().battle_seed)
+
+func _valid_v09_inputs(inputs: Dictionary) -> bool:
+	if inputs.heroes.is_empty() or inputs.heroes.size() > HeroHubState.MAX_PARTY: return false
+	var eligible: Array[int] = initial_party.duplicate()
+	var paid_levels: Dictionary = {}
+	for row: Dictionary in paid_reserve:
+		eligible.append(row.hero_id); paid_levels[row.hero_id] = row.level
+	var heroes: Dictionary = {}
+	for row: Variant in inputs.heroes:
+		var hero := HeroProgression.from_dict(row)
+		if hero == null or hero.direct == null or hero.hp_current != hero.max_hp() or hero.available_points() != 0 or heroes.has(hero.id): return false
+		if not eligible.has(hero.id) or fallen_ids.has(hero.id) or hero.level() < paid_levels.get(hero.id, 1): return false
+		heroes[hero.id] = hero
+	for id: int in initial_party:
+		if not fallen_ids.has(id) and not heroes.has(id): return false
+	if not heroes.has(host_hero_id) or not HeroV09Gear.valid_rows(inputs.items, heroes, MAX_VALUE): return false
+	var item_ids: Array[int] = []
+	for item: Dictionary in inputs.items:
+		item_ids.append(item.id)
+		var parsed := ClassV09Equipment.parse(StringName(item.definition))
+		if item.remaining != ClassV09Equipment.definition(parsed.class_id, parsed.slot).armor_max: return false
+	return item_ids == ordinary_item_ids
+
+func _valid_v09_members(hub: HeroHubState) -> bool:
+	var eligible: Array[int] = initial_party.duplicate()
+	for row: Dictionary in paid_reserve:
+		eligible.append(row.hero_id)
+		var hero := hub.heroes.get(row.hero_id) as HeroProgression
+		if hero != null and hero.level() < row.level: return false
+	for id: int in eligible:
+		if hub.heroes.has(id) == fallen_ids.has(id): return false
+	for id: int in initial_party:
+		if not fallen_ids.has(id) and not hub.party.has(id): return false
+	for id: int in hub.party:
+		if not eligible.has(id): return false
+	return ordinary_item_ids == hub.battle_items()
