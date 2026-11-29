@@ -47,6 +47,7 @@ static func capture(state: ItemSimulationState) -> Dictionary:
 			"reaction": MeleeThreat.reaction_points(unit),
 			"reaction_view": capture_reaction_view(state, unit),
 		}
+		units[unit.id].merge(capture_v09_view(state, unit))
 	var environment := state.environment
 	var abilities: Dictionary = state.abilities.to_dict().duplicate(true) if state.abilities != null else {}
 	var result := {
@@ -62,6 +63,40 @@ static func capture(state: ItemSimulationState) -> Dictionary:
 	if state.deck != null:
 		result["deck"] = state.deck.to_dict(); result["card_effects"] = state.card_effects.to_dict()
 	if environment != null and not environment.hazards.is_empty(): result["hazards"] = BattleHazards.canonical(environment.hazards)
+	return result
+
+## Дополнение кадра содержит только копии значений; UI не читает будущий live-граф.
+static func capture_v09_view(state: ItemSimulationState, unit: UnitState) -> Dictionary:
+	if state == null or unit == null or unit.rules_version != 9: return {}
+	var stats_valid := unit.stats != null and unit.stats.snapshot_runtime_valid()
+	var values := {"attack": StatTypes.StatType.STRENGTH, "impact": StatTypes.StatType.IMPACT_POWER,
+		"movement_max": StatTypes.StatType.MOVE_RANGE, "recovery": StatTypes.StatType.RECOVERY,
+		"attack_range": StatTypes.StatType.ATTACK_RANGE}
+	var result := {"rules_version": 9, "temporary_move": unit.temporary_move_left,
+		"protection_v09": unit.armor.protection_v09.duplicate(true) if unit.armor != null else {},
+		"class_effects_v09": unit.class_effects_v09.duplicate(true),
+		"cover_v09": unit.combat_perks.cover_v09.duplicate(true) if unit.combat_perks != null else {},
+		"equipment_shield": ClassV09EquipmentRuntime.shield(state.get_owner(unit.id)),
+		"team_serials": state.abilities.serials.duplicate() if state.abilities != null else [0, 0],
+		"team_serial": 0, "fire_imbues": [], "cover_ready": false, "cover_target_name": ""}
+	for key: String in values:
+		result[key] = unit.stats.snapshot_value_unchecked(values[key]) if stats_valid else 0.0
+	if unit.faction in [Faction.Type.PLAYER, Faction.Type.ENEMY]:
+		result.team_serial = result.team_serials[unit.faction]
+	if state.card_effects != null:
+		for effect: Dictionary in state.card_effects.fire_imbues:
+			if effect.unit_id == unit.id: result.fire_imbues.append(effect.duplicate(true))
+	if BalanceV09CoverRules.active(unit):
+		var target := state.get_board().get_unit_by_id(unit.combat_perks.cover_v09.target_id)
+		if target != null:
+			result.cover_target_name = target.debug_name
+			result.cover_ready = unit.is_alive() and target.is_alive() and unit.is_friendly_to(target) \
+				and unit != target and target.rules_version == 9 and not state.is_summon_pending(unit.id) \
+				and ControlRules.action_reason(unit) == &"" and not ClassV09Effects.blinded(unit.class_effects_v09) \
+				and unit.move_points_left >= 2.0 and result.team_serial < unit.combat_perks.cover_v09.expires_turn \
+				and state.get_board().occupant_at(unit.cell) == unit and state.get_board().occupant_at(target.cell) == target \
+				and absi(unit.cell.x - target.cell.x) + absi(unit.cell.y - target.cell.y) == 1 \
+				and MeleeThreat.reaches(state.get_board(), unit, target.cell)
 	return result
 
 ## Worker-показ получает только значения: live UnitState не утекает в кадр.
@@ -90,6 +125,7 @@ static func capture_reaction_view(state: ItemSimulationState, unit: UnitState) -
 		"uses_bonus": perks != null and perks.uses_bonus_actions,
 		"owned": MeleeThreat.has_reactions(unit), "ready": ready, "cover_target_id": target_id, "cover_valid": cover_valid}
 	if MeleeThreat.has_passive_opportunist(unit): result["passive_opportunist"] = true
+	if unit.rules_version == 9: result["rules_version"] = 9
 	return result
 
 ## Область — геометрия действия, не обещание попадания по любой цели внутри неё.

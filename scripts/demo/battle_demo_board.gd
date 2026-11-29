@@ -226,6 +226,7 @@ func show_presentation_state(value: Dictionary) -> void:
 		view.balance = row.balance
 		view.balance_max = row.balance_max
 		_view_units.append({"unit": view, "cell": row.cell, "selected": view.id == displayed_selected_id,
+			"rules_version": int(row.get("rules_version", 0)), "recovery": float(row.get("recovery", 0.0)),
 			"attack_range": float(row.get("attack_range", 1.0)),
 			"shield": row.get("shield", {}).duplicate(true), "pending": bool(row.get("pending", false)),
 			"raised_shield": row.get("raised_shield", {}).duplicate(true),
@@ -1862,15 +1863,22 @@ func displayed_unit_details(unit_id: int) -> String:
 			lines.append("Невосприимчив к потере равновесия.")
 		else:
 			lines.append("Полная шкала означает устойчивость. Воздействие тратит запас.")
-			lines.append("После пробоя запас вновь полный.")
-			lines.append("В начале своего командного хода восстанавливается до 1 ед. равновесия.")
-			if value.balance >= value.balance_max:
+			if int(row.get("rules_version", 0)) == 9:
+				lines.append("После срыва — половина обычного максимума с округлением вверх.")
+				lines.append("В начале своего хода восстанавливается до %s равновесия." % BattleEventText.amount_text(row.get("recovery", 0)))
+			else:
+				lines.append("После пробоя запас вновь полный.")
+				lines.append("В начале своего командного хода восстанавливается до 1 ед. равновесия.")
+			if int(row.get("rules_version", 0)) != 9 and value.balance >= value.balance_max:
 				lines.append("Запас исчерпан; пробой проверяется при следующем воздействии. При переполненном нарушении запас может оставаться нулевым.\nСнижение порога само по себе не вызывает сдвиг.")
 		var resources: Dictionary = row.get("resources", {})
 		if not resources.is_empty():
-			lines.append("Действия: основное %d · доп. %d · движение %.1f" % [int(resources.get("main", 0)), int(resources.get("bonus", 0)), float(resources.get("move", 0))])
+			if int(row.get("rules_version", 0)) == 9:
+				lines.append("Основное %d · движение %s" % [int(resources.get("main", 0)), BattleEventText.amount_text(resources.get("move", 0))])
+			else:
+				lines.append("Действия: основное %d · доп. %d · движение %.1f" % [int(resources.get("main", 0)), int(resources.get("bonus", 0)), float(resources.get("move", 0))])
 		lines.append(BattleStatusPresentation.details(row.get("statuses", [])))
-		if bool(row.get("raised_shield", {}).get("active", false)): lines.append("Поднять щиты: блок 90% прямого урона первой атаки; до следующего своего хода.")
+		if int(row.get("rules_version", 0)) != 9 and bool(row.get("raised_shield", {}).get("active", false)): lines.append("Поднять щиты: блок 90% прямого урона первой атаки; до следующего своего хода.")
 		var reaction_details := BattleReactionPresentation.details(row.get("reaction_view", {}), displayed_names())
 		if not reaction_details.is_empty(): lines.append(reaction_details)
 		return "\n".join(lines)
@@ -2551,19 +2559,22 @@ func _capture_board_view(board: BattleBoard) -> void:
 		if unit.armor != null:
 			var owner := session.state.get_owner(unit.id)
 			if owner != null: armor = ArmorRuntime.totals(ArmorRuntime.capture(owner))
+		var status_row := {
+			"shield": unit.armor.shield.duplicate(true) if unit.armor != null else {},
+			"bleeding": unit.bleeding.to_dict() if unit.bleeding != null else {},
+			"elemental": unit.elemental.to_dict() if unit.elemental != null else {},
+			"control": unit.control.to_dict() if unit.control != null else {}}
+		status_row.merge(ActionPresentationState.capture_v09_view(session.state, unit))
 		_view_units.append({
 			"unit": value, "cell": unit.cell, "selected": unit.id == selected_id,
+			"rules_version": unit.rules_version, "recovery": float(status_row.get("recovery", 0.0)),
 			"inspected": unit.id == inspected_id,
 			"show_rear": session is BattleControlSession or (session is BattleCoreCombinationSession and not session is BattleCoreReactionsSession),
 			"armor": armor.duplicate(true),
 			"shield": unit.armor.shield.duplicate(true) if unit.armor != null else {}, "pending": session.state.is_summon_pending(unit.id),
 			"raised_shield": unit.armor.raised_shield.duplicate(true) if unit.armor != null else {},
 			"reaction_view": ActionPresentationState.capture_reaction_view(session.state, unit),
-			"statuses": BattleStatusPresentation.entries({
-				"shield": unit.armor.shield.duplicate(true) if unit.armor != null else {},
-				"bleeding": unit.bleeding.to_dict() if unit.bleeding != null else {},
-				"elemental": unit.elemental.to_dict() if unit.elemental != null else {},
-				"control": unit.control.to_dict() if unit.control != null else {}}),
+			"statuses": BattleStatusPresentation.entries(status_row),
 			"resources": {"main": unit.action_resources.get_main_left() if unit.action_resources != null else 0,
 				"bonus": unit.action_resources.get_bonus_left() if unit.action_resources != null else 0,
 				"move": unit.move_points_left, "reaction": MeleeThreat.reaction_points(unit)},

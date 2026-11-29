@@ -54,6 +54,16 @@ JSON записывается в `user://balance-v09-full-battles.json` прив
 Подготовка комнаты синтетическая, измеряемый бой исполняется целиком.
 Для12 боёв timeout600s;3–5 ходов — измерение, а не обязательный assert.
 
+Осмотр9: `--check --only balance_v09_inspection hub_v09_ui` и
+`--render-check --only balance_v09_inspection`. Второй маршрут сохраняет
+live/published PNG в `user://v09-inspection-captures`; проверить читаемость
+прямых параметров, состояний, сумм/сроков слоёв и отсутствие «доп. действия».
+Тест также исполняет настоящие Attack/Move/Guard/Raise previews, проверяет
+отсоединение опубликованных данных и прогноз изменения регенерации HP.
+Регрессии форматирования: battle_inspection_text, battle_forecast_text,
+battle_event_text, battle_character_card, status_ui, presentation_reactions;
+оба forecast worker и core — при изменении опубликованных значений.
+
 Толчок на контакте (2026-11-25): `--render-check --only presentation_push_slide
 presentation_contact presentation_consequences presentation_environment
 presentation_ranged presentation_attack_styles battle_presentation_owned death_feedback

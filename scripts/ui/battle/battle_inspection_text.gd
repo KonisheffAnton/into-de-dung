@@ -12,6 +12,7 @@ class Options extends RefCounted:
 	var summon_owner_name: String = ""
 
 static func build_live(unit: UnitState, state: ItemSimulationState, options: Options) -> String:
+	if unit != null and unit.rules_version == 9: return _build_v09(unit, state, options)
 	var text := _base_text(unit, options)
 	var control_text := _control_text(unit, options)
 	var piercing := unit.get_stat(StatTypes.StatType.PHYSICAL_PIERCING_PERCENT)
@@ -34,6 +35,46 @@ static func build_live(unit: UnitState, state: ItemSimulationState, options: Opt
 	if unit.guard_stance:
 		text += "\nОхранная стойка: прямой урон −30%%, воздействие −%d очка (минимум 0) до следующего хода команды; движение и атака снимают стойку." % BalancePoints.GUARD_REDUCTION
 	text += "\nЭффекты: " + ("нет активных." if descriptions.is_empty() else "\n" + "\n".join(descriptions))
+	return text
+
+
+static func _build_v09(unit: UnitState, state: ItemSimulationState, options: Options) -> String:
+	var view: Dictionary = ActionPresentationState.capture_v09_view(state, unit)
+	var owner: ItemOwnerState = state.get_owner(unit.id) if state != null else null
+	var armor: Dictionary = ArmorRuntime.totals(ArmorRuntime.capture(owner)) if owner != null and unit.armor != null else {}
+	var equipped_current: float = float(armor.get("current", 0)) - float(armor.get("extra", 0))
+	var equipped_max: float = float(armor.get("maximum", 0))
+	var shield: Dictionary = view.get("equipment_shield", {})
+	var base_balance: float = unit.stats.snapshot_value_unchecked(StatTypes.StatType.BALANCE_MAX)
+	var effective_balance: float = ControlRules.balance_maximum(unit, base_balance)
+	var hp_max: float = unit.stats.snapshot_value_unchecked(StatTypes.StatType.HP_MAX)
+	var text := "%s · %s · высота %+.1f" % [unit.debug_name, BattleEventText.cell_name(unit.cell), float(options.height_steps) / 2.0]
+	text += "\nHP: %s / %s" % [BattleEventText.amount_text(unit.vitals.get_hp()), BattleEventText.amount_text(hp_max)]
+	text += "\nАтака A: %s · Дальность: %s" % [BattleEventText.amount_text(float(view.get("attack", 0))), BattleEventText.amount_text(float(view.get("attack_range", 0)))]
+	text += "\nДвижение M: %s / %s" % [BattleEventText.amount_text(unit.move_points_left), BattleEventText.amount_text(float(view.get("movement_max", 0)))]
+	if float(view.get("temporary_move", 0)) > 0.0:
+		text += " · из него временно %s" % BattleEventText.amount_text(float(view.temporary_move))
+	text += "\nВоздействие I: %s" % BattleEventText.amount_text(float(view.get("impact", 0)))
+	text += "\nРавновесие B: %s · текущий запас %s" % [BattleEventText.amount_text(base_balance), BattleBalanceDisplay.value_text(unit.vitals.get_balance(), effective_balance)]
+	text += "\nВосстановление R: %s" % BattleEventText.amount_text(float(view.get("recovery", 0)))
+	text += "\nБроня вещей: %s / %s" % [BattleEventText.amount_text(equipped_current), BattleEventText.amount_text(equipped_max)]
+	if float(armor.get("extra", 0)) > 0.0: text += " · временная броня %s" % BattleEventText.amount_text(float(armor.extra))
+	if shield.get("reason", &"invalid") == &"":
+		text += "\nЩит снаряжения: %d / %d (входит в броню вещей)" % [int(shield.remaining), int(shield.maximum)]
+	text += "\nОсновное: %d · Реакций по движению: %d" % [unit.action_resources.get_main_left(), MeleeThreat.reaction_points(unit)]
+	var control_text: String = _control_text(unit, options)
+	if not control_text.is_empty(): text += "\n" + control_text.strip_edges()
+	var row: Dictionary = view.duplicate(true)
+	row["control"] = unit.control.to_dict() if unit.control != null else {}
+	row["elemental"] = unit.elemental.to_dict() if unit.elemental != null else {}
+	row["bleeding"] = unit.bleeding.to_dict() if unit.bleeding != null else {}
+	var status: Array[Dictionary] = BattleStatusPresentation.entries(row)
+	text += "\nСостояния: " + ("нет." if status.is_empty() else "\n" + BattleStatusPresentation.details(status))
+	if state.is_summon(unit.id):
+		text += "\nПомощник: до гибели или конца боя."
+		text += " Действует со следующего хода своей команды." if state.is_summon_pending(unit.id) else " Готов действовать."
+	var descriptions: Array[String] = _item_descriptions_v09(unit, state, options)
+	text += "\nПредметы: " + ("нет активных эффектов." if descriptions.is_empty() else "\n" + "\n".join(descriptions))
 	return text
 
 
@@ -63,6 +104,7 @@ static func _base_text(unit: UnitState, options: Options) -> String:
 	return text
 
 static func _control_text(unit: UnitState, options: Options) -> String:
+	if unit.rules_version == 9: return _control_text_v09(unit)
 	var control_text := ""
 	if options.core_reactions and unit.combat_perks != null:
 		if unit.combat_perks.definition.sneak_attack:
@@ -107,6 +149,26 @@ static func _control_text(unit: UnitState, options: Options) -> String:
 			control_text += "Опутан: движение недоступно; максимум равновесия ×2 = %.1f.\nФактический толчок снимает путы; входящий крит ×2.\n" % maximum
 		if unit.control.stunned_turns > 0 or unit.control.entangled_turns > 0: control_text += "Срок: до конца ближайшего хода этой команды.\n"
 	return control_text
+
+
+static func _control_text_v09(unit: UnitState) -> String:
+	var lines: PackedStringArray = []
+	if unit.guard_stance: lines.append("Охрана: −2 прямого урона и −2 воздействия; урон столкновения не снижается.")
+	if unit.control != null:
+		if unit.control.stunned_turns > 0: lines.append("Оглушён: добровольные действия недоступны; восстановление в начале хода сохраняется.")
+		if unit.control.entangled_turns > 0: lines.append("Путы: нельзя двигаться добровольно; первое наложение удваивает запас равновесия, фактический толчок снимает путы.")
+	if MeleeThreat.has_reactions(unit):
+		lines.append("Реакция: 2 движения за каждое срабатывание, без ограничения числа за раунд.")
+	if MeleeThreat.has_passive_opportunist(unit):
+		lines.append("Оппортунист: при добровольном выходе врага из соседней зоны — физический удар и остановка; без крита, воздействия и классовых добавок. Безопасный отход и принудительное движение не вызывают реакцию.")
+	if unit.combat_perks != null and not unit.combat_perks.cover_v09.is_empty():
+		lines.append("Прикрытие: текущая готовность показана в состояниях; при попадании атакой тратит 2 движения и поглощает до 3 урона.")
+	match unit.archetype_id:
+		&"fighter": lines.append("Воин: обычное лечение и ремонт брони получают +1 до ограничения недостачей; естественное восстановление не усиливается.")
+		&"rogue": lines.append("Разбойник: +2 к урону, если другой живой союзник рядом с целью угрожает ей.")
+		&"archer": lines.append("Лучник: +1 только к обычной атаке, пока не перемещался после своего пополнения; принудительное перемещение тоже считается.")
+		&"mage": lines.append("Маг: +2 огненного урона к положительной огненной части по уже горящей цели.")
+	return "\n".join(lines)
 
 static func _append_status_and_armor(text: String, unit: UnitState, state: ItemSimulationState, options: Options) -> String:
 	if unit.bleeding != null:
@@ -195,6 +257,28 @@ static func _item_descriptions(unit: UnitState, state: ItemSimulationState, opti
 						elif modifier.get_operation() == StatModifier.Operation.MULTIPLY: amount = "×%.2f" % modifier.get_value()
 						descriptions.append("%s %s; пока предмет активен." % [stat_name(modifier.get_stat_type()), amount])
 					else: descriptions.append("Неизвестный активный эффект; описание недоступно.")
+	return descriptions
+
+
+static func _item_descriptions_v09(unit: UnitState, state: ItemSimulationState, options: Options) -> Array[String]:
+	var descriptions: Array[String] = []
+	if state == null: return descriptions
+	var owner: ItemOwnerState = state.get_owner(unit.id)
+	if owner == null: return descriptions
+	for item: ItemInstance in owner._items.values():
+		if not item.is_active(): continue
+		var action: ItemUseAction = item.get_use_action()
+		if action == null: continue
+		if action.get_target_mode() == ItemUseAction.TargetMode.ADJACENT_CELL:
+			if not options.summoning_supported: continue
+			descriptions.append("%s: призыв помощника за %s; зарядов %d/%d. Действует со следующего своего хода." % [
+				item.get_definition().display_name, item_cost_text(action), item.get_charges_left(), action.get_max_charges()])
+		elif action.get_heal_amount() > 0.0:
+			var amount: float = action.get_heal_amount()
+			if unit.archetype_id == &"fighter": amount += 1.0
+			descriptions.append("%s: лечение себя до +%s HP за %s; зарядов %d/%d." % [
+				item.get_definition().display_name, BattleEventText.amount_text(amount), item_cost_text(action),
+				item.get_charges_left(), action.get_max_charges()])
 	return descriptions
 
 static func stat_name(type: StatTypes.StatType) -> String:

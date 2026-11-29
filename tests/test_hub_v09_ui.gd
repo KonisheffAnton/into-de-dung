@@ -46,6 +46,7 @@ func _run() -> void:
 	for index: int in 3:
 		var button := merc._action_button("development_choose_%d" % index)
 		check(button.is_visible_in_tree() and not button.disabled and button.text.contains("→"), "three concrete choices")
+		check(button.tooltip_text == HubCardStats.direct_improvement_note(hero, hero.current_offer()[index]), "choice shows exact regeneration consequence")
 	for pass_index: int in 3: hub._render()
 	merc._on_action("development_close"); merc._on_action("development_open")
 	check(hub.run.heroes[hero_id].to_dict() == original and FileAccess.get_file_as_bytes(path) == bytes, "render reopen preserves offer RNG and file")

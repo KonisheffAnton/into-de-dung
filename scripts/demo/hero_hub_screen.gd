@@ -637,7 +637,8 @@ func _allocation_controls() -> void:
 		var values := hero.combat_values()
 		for param: StringName in hero.current_offer():
 			var gain := BalanceV09Rules.improvement(hero.class_id, param)
-			_button_for(_content, "%s +%d · %d → %d" % [HubHeroDevelopment.DIRECT_NAMES[param], gain, values[param], int(values[param]) + gain], "direct_%s" % param, _direct_choice.bind(hero.id, param, hero.to_dict()))
+			var choice := _button_for(_content, "%s +%d · %d → %d" % [HubHeroDevelopment.DIRECT_NAMES[param], gain, values[param], int(values[param]) + gain], "direct_%s" % param, _direct_choice.bind(hero.id, param, hero.to_dict()))
+			choice.tooltip_text = HubCardStats.direct_improvement_note(hero, param)
 		if run.phase == "hub":
 			var reset := _button_for(_content, "Перераспределить · 1 осколок (есть %d)" % run.memory_shards, "direct_respec", _direct_choice.bind(hero.id, &"respec", hero.to_dict()))
 			reset.disabled = hero.level() <= 1 or run.memory_shards < 1

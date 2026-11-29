@@ -23,4 +23,8 @@ static func hp_gain(unit: UnitState) -> float:
 	if unit == null or unit.vitals == null or not unit.is_alive(): return 0.0
 	var hp_max := _value(unit, StatTypes.StatType.HP_MAX)
 	if not is_finite(hp_max) or hp_max < 0.0: return 0.0
-	return minf(maxf(0.0, amount(unit) - maximum(unit)), maxf(0.0, hp_max - unit.vitals.get_hp()))
+	return minf(potential_hp(amount(unit), maximum(unit)), maxf(0.0, hp_max - unit.vitals.get_hp()))
+
+## Общая формула для боя и показа последствий выбора прямого улучшения.
+static func potential_hp(recovery: float, balance_max: float) -> float:
+	return maxf(0.0, recovery - balance_max)

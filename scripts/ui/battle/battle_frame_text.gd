@@ -54,7 +54,7 @@ static func card(deck: Dictionary, id: int) -> CardText:
 		if int(definition_row.id) == id:
 			type_id = String(definition_row.type_id)
 			break
-	var definition := MageCardCatalog.get_card(type_id)
+	var definition := MageCardCatalog.get_card(type_id, int(deck.get("catalog_version", MageCardCatalog.VERSION)))
 	var result := CardText.new()
 	if definition != null:
 		result.text = "%s\n%d маны" % [definition.name, definition.mana_cost]

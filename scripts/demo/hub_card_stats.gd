@@ -35,6 +35,15 @@ static func direct_summary(hero: HeroProgression) -> String:
 		number_text(hero.hp_current), int(values.hp), int(values.attack), int(values.movement),
 		int(values.impact), int(values.balance), int(values.recovery)]
 
+static func direct_improvement_note(hero: HeroProgression, param: StringName) -> String:
+	if hero == null or hero.direct == null or param not in [&"balance", &"recovery"]: return ""
+	var before := hero.combat_values()
+	var after := before.duplicate()
+	after[param] = int(after[param]) + BalanceV09Rules.improvement(hero.class_id, param)
+	return "Регенерация HP за свой ход: %d → %d.\nРавна восстановлению сверх максимума равновесия, минимум 0; фактическое лечение ограничено недостающим HP." % [
+		int(BalanceV09Recovery.potential_hp(before.recovery, before.balance)),
+		int(BalanceV09Recovery.potential_hp(after.recovery, after.balance))]
+
 static func _weapon_damage(key: String, fallback: int) -> float:
 	var definition := HeroGearCatalog.definition(key)
 	if definition == null:

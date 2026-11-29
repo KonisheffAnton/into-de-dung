@@ -24,7 +24,7 @@
 		"log_heading_visible": true,
 		"log_visible": true,
 		"panel_visible": false,
-		"text": "[font_size=16][color=#f7c97d]Астра → Страж[/color][/font_size]\n[color=#f29b9b]Прогноз недоступен[/color]\nЭта комбинация пока не поддерживается: attack/out_of_range"
+		"text": "[font_size=16][color=#f7c97d]Астра → Страж[/color][/font_size]\n[color=#f29b9b]Прогноз недоступен[/color]\nцель вне досягаемости прямого удара."
 	},
 	{
 		"heading": "unchanged heading",
@@ -419,7 +419,7 @@
 	},
 	{
 		"label": "_reason_text false unlisted/reason",
-		"text": "Эта комбинация пока не поддерживается: unlisted/reason"
+		"text": "Действие сейчас недоступно; попробуйте другую цель или действие."
 	},
 	{
 		"label": "_control_skip_text false control/dead_target",
@@ -478,7 +478,7 @@
 		"log_heading_visible": true,
 		"log_visible": true,
 		"panel_visible": false,
-		"text": "[font_size=16][color=#f7c97d]Астра → Страж[/color][/font_size]\n[color=#f29b9b]Прогноз недоступен[/color]\nЭта комбинация пока не поддерживается: attack/out_of_range"
+		"text": "[font_size=16][color=#f7c97d]Астра → Страж[/color][/font_size]\n[color=#f29b9b]Прогноз недоступен[/color]\nцель вне досягаемости прямого удара."
 	},
 	{
 		"heading": "unchanged heading",
@@ -873,7 +873,7 @@
 	},
 	{
 		"label": "_reason_text true unlisted/reason",
-		"text": "Эта комбинация пока не поддерживается: unlisted/reason"
+		"text": "Действие сейчас недоступно; попробуйте другую цель или действие."
 	},
 	{
 		"label": "_control_skip_text true control/dead_target",
@@ -1211,7 +1211,7 @@
 		"log_heading_visible": false,
 		"log_visible": false,
 		"panel_visible": true,
-		"text": "[font_size=16][color=#f7c97d]Поднятие тела · C4[/color][/font_size]\n[color=#f29b9b]Прогноз недоступен[/color]\nЭта комбинация пока не поддерживается: raise/no_corpse"
+		"text": "[font_size=16][color=#f7c97d]Поднятие тела · C4[/color][/font_size]\n[color=#f29b9b]Прогноз недоступен[/color]\nнет доступного гуманоида на соседней свободной клетке."
 	},
 	{
 		"heading": "ПРОГНОЗ · КОЛЕСО НА ЦЕЛИ",
@@ -1229,7 +1229,7 @@
 		"log_heading_visible": false,
 		"log_visible": false,
 		"panel_visible": true,
-		"text": "[font_size=16][color=#f7c97d]Восстановление брони · Астра[/color][/font_size]\nПрогноз недоступен: Эта комбинация пока не поддерживается: "
+		"text": "[font_size=16][color=#f7c97d]Восстановление брони · Астра[/color][/font_size]\nПрогноз недоступен: Действие сейчас недоступно; попробуйте другую цель или действие."
 	},
 	{
 		"heading": "ПРОГНОЗ · КОЛЕСО НА ПАНЕЛИ",
@@ -1382,7 +1382,7 @@
 		"log_heading_visible": false,
 		"log_visible": false,
 		"panel_visible": true,
-		"text": "[font_size=16][color=#f7c97d]Поднятие → C4[/color][/font_size]\nПрогноз недоступен: Заклинание восстанавливается до конца следующих своих ходов."
+		"text": "[font_size=16][color=#f7c97d]Поднять мертвеца → C4[/color][/font_size]\nПрогноз недоступен: Заклинание восстанавливается до конца следующих своих ходов."
 	},
 	{
 		"heading": "ПРОГНОЗ · КАРТА МАГА",
@@ -1391,7 +1391,7 @@
 		"log_heading_visible": false,
 		"log_visible": false,
 		"panel_visible": true,
-		"text": "[font_size=16][color=#f7c97d]Поднятие → C4[/color][/font_size]\nМана 6 → 6 · карта #17 уйдёт в сыгранные.\n• Цепь: Астра → Страж, сила 4.5 — цепь остановлена.\n• Астра атакует Страж. Скрытая атака +50% физической базы (угроза: Страж, Астра). Крит ×2.\n• Страж: попадание завершено, HP 12 → 0.\n• Окружение 3: E4 обрушится в следующую фазу окружения.\n• Обвал: E4 стала пропастью.\n"
+		"text": "[font_size=16][color=#f7c97d]Поднять мертвеца → C4[/color][/font_size]\nМана 6 → 6 · карта #17 уйдёт в сыгранные.\n• Цепь: Астра → Страж, сила 4.5 — цепь остановлена.\n• Астра атакует Страж. Скрытая атака +50% физической базы (угроза: Страж, Астра). Крит ×2.\n• Страж: попадание завершено, HP 12 → 0.\n• Окружение 3: E4 обрушится в следующую фазу окружения.\n• Обвал: E4 стала пропастью.\n"
 	},
 	{
 		"heading": "ПРОГНОЗ · КАРТА МАГА",
@@ -1400,7 +1400,7 @@
 		"log_heading_visible": false,
 		"log_visible": false,
 		"panel_visible": true,
-		"text": "[font_size=16][color=#f7c97d]Поднятие → C4[/color][/font_size]\nПрогноз недоступен: данные маны повреждены."
+		"text": "[font_size=16][color=#f7c97d]Поднять мертвеца → C4[/color][/font_size]\nПрогноз недоступен: данные маны повреждены."
 	},
 	{
 		"heading": "ПРОГНОЗ · КАРТА МАГА",
@@ -1409,7 +1409,7 @@
 		"log_heading_visible": false,
 		"log_visible": false,
 		"panel_visible": true,
-		"text": "[font_size=16][color=#f7c97d]Поднятие → C4[/color][/font_size]\nПрогноз недоступен: данные маны повреждены."
+		"text": "[font_size=16][color=#f7c97d]Поднять мертвеца → C4[/color][/font_size]\nПрогноз недоступен: данные маны повреждены."
 	},
 	{
 		"heading": "ПРОГНОЗ · КАРТА МАГА",
@@ -1418,7 +1418,7 @@
 		"log_heading_visible": false,
 		"log_visible": false,
 		"panel_visible": true,
-		"text": "[font_size=16][color=#f7c97d]Поднятие → C4[/color][/font_size]\nПрогноз недоступен: данные маны повреждены."
+		"text": "[font_size=16][color=#f7c97d]Поднять мертвеца → C4[/color][/font_size]\nПрогноз недоступен: данные маны повреждены."
 	},
 	{
 		"heading": "ПРОГНОЗ · КАРТА МАГА",
@@ -1427,7 +1427,7 @@
 		"log_heading_visible": false,
 		"log_visible": false,
 		"panel_visible": true,
-		"text": "[font_size=16][color=#f7c97d]Поднятие → C4[/color][/font_size]\nПрогноз недоступен: данные маны повреждены."
+		"text": "[font_size=16][color=#f7c97d]Поднять мертвеца → C4[/color][/font_size]\nПрогноз недоступен: данные маны повреждены."
 	},
 	{
 		"heading": "ПРОГНОЗ · ОКРУЖЕНИЕ",
@@ -1445,7 +1445,7 @@
 		"log_heading_visible": false,
 		"log_visible": false,
 		"panel_visible": true,
-		"text": "[font_size=16][color=#f7c97d]Фаза окружения[/color][/font_size]\nЕсли она начнётся при нынешней расстановке. Будущие действия могут изменить результат.\n\nПрогноз недоступен: Эта комбинация пока не поддерживается: "
+		"text": "[font_size=16][color=#f7c97d]Фаза окружения[/color][/font_size]\nЕсли она начнётся при нынешней расстановке. Будущие действия могут изменить результат.\n\nПрогноз недоступен: Действие сейчас недоступно; попробуйте другую цель или действие."
 	},
 	{
 		"heading": "ПРОГНОЗ · ОКРУЖЕНИЕ",
@@ -1472,7 +1472,7 @@
 		"log_heading_visible": false,
 		"log_visible": false,
 		"panel_visible": true,
-		"text": "[font_size=16][color=#f7c97d]Завершение командного хода[/color][/font_size]\nДо первого действия противника.\n[color=#f29b9b]Прогноз недоступен[/color]\nЭта комбинация пока не поддерживается: "
+		"text": "[font_size=16][color=#f7c97d]Завершение командного хода[/color][/font_size]\nДо первого действия противника.\n[color=#f29b9b]Прогноз недоступен[/color]\nДействие сейчас недоступно; попробуйте другую цель или действие."
 	},
 	{
 		"heading": "ПРОГНОЗ · КОНЕЦ ХОДА",

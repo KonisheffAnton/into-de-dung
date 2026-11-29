@@ -42,7 +42,12 @@ static func control_skip_text(reason: StringName) -> String:
 
 static func reason_text(reason: StringName, tactical_mode: bool) -> String:
 	match reason:
-		&"class/not_owned", &"balance/legacy_ability": return "У бойца нет этой способности."
+		&"class/not_owned", &"cover/not_owned", &"balance/legacy_ability": return "У бойца нет этой способности."
+		&"cover/already_active": return "Прикрытие уже действует до следующего своего хода."
+		&"class/targets_not_adjacent": return "Две выбранные цели должны соседствовать по стороне."
+		&"class/stale_revision": return "Состояние боя изменилось; выберите цель заново."
+		&"class/not_admitted": return "Сейчас этот персонаж не может действовать."
+		&"summon/pending": return "Помощник сможет действовать со следующего своего хода."
 		&"class/cooldown", &"cover/cooldown": return "Способность ещё восстанавливается."
 		&"class/insufficient_main": return "Нужно 1 основное действие."
 		&"class/not_active_turn", &"cover/wrong_turn": return "Дождитесь хода своей команды."
@@ -89,6 +94,7 @@ static func reason_text(reason: StringName, tactical_mode: bool) -> String:
 		&"control/stunned": return "персонаж оглушён и не может выполнять добровольные действия."
 		&"control/frozen": return "персонаж заморожен и не может выполнять добровольные действия."
 		&"status/insufficient_main": return "для этого действия нужно 1 основное действие."
+		&"status/armor_gate": return "для этого эффекта обычная броня цели должна быть строго ниже половины максимума."
 		&"status/dead_target": return "живой цели больше нет на поле."
 		&"status/not_admitted": return "сейчас этот персонаж не может действовать."
 		&"status/stale_revision": return "состояние боя изменилось; наведите курсор заново."
@@ -104,12 +110,13 @@ static func reason_text(reason: StringName, tactical_mode: bool) -> String:
 		&"battle/input_locked": return "сейчас нельзя действовать."
 		&"battle/friendly_target": return "выберите противника."
 		&"move/insufficient_move": return "не хватает очков движения."
+		&"attack/insufficient_move": return "для этого приёма нужно 2 очка движения."
 		&"move/insufficient_main": return "для безопасного отхода нужно 1 основное действие."
 		&"move/actor_dead": return "персонаж погибнет на пути."
 		&"move/actor_displaced": return "персонаж будет смещён с маршрута."
 		&"move/path_blocked": return "продолжение пути будет перекрыто."
 		&"move/budget_exhausted": return "очки движения закончатся на пути."
-		&"attack/out_of_reach", &"attack/not_aligned": return "цель вне досягаемости прямого удара."
+		&"attack/out_of_reach", &"attack/not_aligned", &"attack/out_of_range": return "цель вне досягаемости прямого удара."
 		&"move/unreachable": return "нет проходимого маршрута к этой клетке."
 		&"move/no_selected_unit", &"attack/no_selected_unit": return "выберите живого персонажа."
 		&"attack/self_target": return "нельзя атаковать самого себя."
@@ -122,7 +129,7 @@ static func reason_text(reason: StringName, tactical_mode: bool) -> String:
 		&"guard/already_active": return "охранная стойка уже активна."
 		&"summon/active_helper": return "у этого владельца уже есть живой помощник."
 		&"summon/invalid_cell": return "нужна соседняя свободная безопасная клетка той же высоты."
-		&"environment/no_corpse": return "нет доступного гуманоида на соседней свободной клетке."
+		&"environment/no_corpse", &"raise/no_corpse": return "нет доступного гуманоида на соседней свободной клетке."
 		&"environment/invalid_raise_cell": return "тело нельзя поднять на клетке с шипами, занятой или другой высоты."
 		&"summon/helper_cannot_summon": return "помощник не может поднимать другие тела."
 		&"item/full_hp": return "здоровье уже полное."
@@ -152,7 +159,8 @@ static func reason_text(reason: StringName, tactical_mode: bool) -> String:
 		&"turn/faulted": return "переход хода не завершится; точный итог недоступен."
 		&"preview/worker_unavailable": return "расчёт временно недоступен; наведите курсор ещё раз."
 		&"command_limit", &"event_limit", &"depth_limit", &"sequence_exhausted": return "цепь последствий не завершилась; точный итог недоступен."
-	return "Эта комбинация пока не поддерживается: " + String(reason)
+	# Техническая причина остаётся в receipt и диагностике, а не в игровом сообщении.
+	return "Действие сейчас недоступно; попробуйте другую цель или действие."
 
 static func bleeding_skip_text(reason: StringName) -> String:
 	match reason:
@@ -171,6 +179,8 @@ static func attack(
 	var text := "[font_size=16][color=#f7c97d]%s → %s[/color][/font_size]\n" % [actor_name, target_name]
 	if status != &"APPLIED":
 		return text + "[color=#f29b9b]Прогноз недоступен[/color]\n" + reason_text(reason, tactical_mode)
+	if _forecast_v09(forecast.units, target_id):
+		return _attack_v09(forecast, text, target_id, names, event_lines)
 	# Краткий итог цепи виден до подробных строк брони и HP.
 	var chain_links: PackedStringArray = []
 	for event: Dictionary in forecast.events:
@@ -279,6 +289,72 @@ static func attack(
 			text += "• " + event_lines[event_index] + "\n"
 	return text
 
+
+static func _forecast_v09(units: Dictionary, id: int) -> bool:
+	return units.get(id, {}).get("before", {}).get("rules_version", 0) == 9
+
+
+static func _attack_v09(forecast: AttackForecast, text: String, target_id: int,
+		names: Dictionary[int, String], event_lines: PackedStringArray) -> String:
+	for event: Dictionary in forecast.events:
+		if event.get("kind") == &"chain_link":
+			text += "Цепь: %s · импульс %s%s\n" % [_name_for(names, int(event.get("target_unit_id", 0))),
+				str(event.get("impulse", 0)), " · равновесие сорвано" if bool(event.get("broke", false)) else " · удержал"]
+		if event.get("kind") != &"attacked" or not event.has("modifiers"): continue
+		var modifiers: Dictionary = event.modifiers
+		if modifiers.get("rules_version", 0) != 9: continue
+		var bonuses: PackedStringArray = []
+		if bool(modifiers.get("critical", false)): text += "Крит ×2 к базе и воздействию.\n"
+		if int(modifiers.get("height_bonus", 0)) > 0: bonuses.append("высота +%d" % int(modifiers.height_bonus))
+		if int(modifiers.get("surround_bonus", 0)) > 0: bonuses.append("окружение +%d" % int(modifiers.surround_bonus))
+		if int(modifiers.get("class_bonus", 0)) > 0: bonuses.append("класс +%d" % int(modifiers.class_bonus))
+		if not bonuses.is_empty(): text += "Плоские добавки после крита: %s.\n" % ", ".join(bonuses)
+	for event: Dictionary in forecast.events:
+		if event.get("kind") != &"hit_resolved": continue
+		var hit: Dictionary = event.get("hit", {})
+		var calculation: Dictionary = hit.get("calculation", {})
+		if calculation.is_empty(): continue
+		text += "%s: вход %d → после защит %d; броня −%d, HP −%d.\n" % [
+			_name_for(names, int(event.get("target_unit_id", target_id))), int(calculation.get("raw_before", 0)),
+			int(calculation.get("sum_after_protection", 0)), int(calculation.get("armor_spent", 0)), int(calculation.get("hp_loss", 0))]
+		if int(calculation.get("type_absorbed", 0)) + int(calculation.get("common_absorbed", 0)) > 0:
+			text += "Постоянные защиты: −%d по типу, −%d общая.\n" % [int(calculation.get("type_absorbed", 0)), int(calculation.get("common_absorbed", 0))]
+		if int(calculation.get("raised_absorbed", 0)) > 0: text += "Поднять щиты: −%d из запаса 6.\n" % int(calculation.raised_absorbed)
+		for cover: Dictionary in calculation.get("covers", []):
+			text += "Прикрытие %s: −%d урона за 2 движения.\n" % [_name_for(names, int(cover.get("unit_id", 0))), int(cover.get("absorbed", 0))]
+		for layer: Dictionary in calculation.get("shield_changes", []):
+			text += "Магический щит #%d: %d → %d.\n" % [int(layer.get("id", 0)), int(layer.get("before", 0)), int(layer.get("after", 0))]
+		if int(calculation.get("natural_piercing", 0)) + int(calculation.get("fixed_piercing", 0)) > 0:
+			text += "Пробивание: естественное %d, фиксированное %d; урон не создаётся.\n" % [
+				int(calculation.get("natural_piercing", 0)), int(calculation.get("fixed_piercing", 0))]
+	var ids: Array = forecast.units.keys()
+	ids.sort()
+	for id: int in ids:
+		var pair: Dictionary = forecast.units[id]
+		var before: Dictionary = pair.get("before", {})
+		var after: Dictionary = pair.get("after", {})
+		if before == after: continue
+		if before.get("hp") != after.get("hp") or id == target_id:
+			text += "%s: HP %s → %s%s\n" % [_name_for(names, id), BattleEventText.amount_text(before.get("hp", 0)),
+				BattleEventText.amount_text(after.get("hp", 0)), " · ГИБЕЛЬ" if not bool(after.get("alive", true)) else ""]
+		if before.get("armor_current") != after.get("armor_current") and before.has("armor_current"):
+			text += "%s: броня %s → %s / %s\n" % [_name_for(names, id), BattleEventText.amount_text(before.armor_current),
+				BattleEventText.amount_text(after.get("armor_current", 0)), BattleEventText.amount_text(after.get("armor_max", 0))]
+		if before.get("balance") != after.get("balance") or before.get("balance_max") != after.get("balance_max"):
+			text += "%s: запас равновесия %s → %s\n" % [_name_for(names, id),
+				BattleBalanceDisplay.value_text(float(before.get("balance", 0)), float(before.get("balance_max", 0))),
+				BattleBalanceDisplay.value_text(float(after.get("balance", 0)), float(after.get("balance_max", 0)))]
+		if before.get("main") != after.get("main") or before.get("move") != after.get("move"):
+			text += "%s: основное %d → %d · движение %s → %s\n" % [_name_for(names, id), int(before.get("main", 0)), int(after.get("main", 0)),
+				BattleEventText.amount_text(before.get("move", 0)), BattleEventText.amount_text(after.get("move", 0))]
+		var status_before: String = BattleStatusPresentation.summary(BattleStatusPresentation.entries(before))
+		var status_after: String = BattleStatusPresentation.summary(BattleStatusPresentation.entries(after))
+		if status_before != status_after: text += "%s: состояния %s → %s\n" % [_name_for(names, id), status_before, status_after]
+	if forecast.events.is_empty(): return text + "Событий последствий нет.\n"
+	text += "\n[color=#a5b3c5]Последствия:[/color]\n"
+	for line: String in event_lines: text += "• " + line + "\n"
+	return text
+
 static func move(
 	forecast: MoveForecast, cell: Vector2i, retreat: bool, pending: bool,
 	has_pending_path: bool, names: Dictionary[int, String],
@@ -294,7 +370,9 @@ static func move(
 		text += "[color=#f29b9b]Маршрут прервётся: %s[/color]\n" % reason_text(forecast.reason, tactical_mode)
 		var stop_positions := move_stop_positions(forecast)
 		if not stop_positions.is_empty(): text += stop_positions + ".\n"
-		if forecast.reason == &"perks/opportunist_stopped": text += "Оппортунист остановит движение до выхода на следующую клетку; будет потрачено 1 дополнительное действие.\n"
+		if forecast.reason == &"perks/opportunist_stopped":
+			var stopped_before: Dictionary = forecast.units.get(forecast.actor_id, {}).get("before", {})
+			text += "Оппортунист остановит движение до выхода на следующую клетку; реакция стоит 2 движения.\n" if stopped_before.get("rules_version", 0) == 9 else "Оппортунист остановит движение до выхода на следующую клетку; будет потрачено 1 дополнительное действие.\n"
 	for id: int in forecast.units:
 		var row: Dictionary = forecast.units[id]
 		var before: Dictionary = row["before"]
@@ -304,7 +382,10 @@ static func move(
 		text += "HP %.1f → %.1f%s\n" % [before["hp"], after["hp"], " · ГИБЕЛЬ" if not after["alive"] else ""]
 		if id == forecast.actor_id:
 			text += "Движение %.1f → %.1f · расход %.1f ОД\n" % [before["move"], after["move"], float(before["move"]) - float(after["move"])]
-			text += "Основные %d → %d · бонусные %d → %d\n" % [before["main"], after["main"], before["bonus"], after["bonus"]]
+			if before.get("rules_version", 0) == 9:
+				text += "Основное %d → %d\n" % [before["main"], after["main"]]
+			else:
+				text += "Основные %d → %d · бонусные %d → %d\n" % [before["main"], after["main"], before["bonus"], after["bonus"]]
 		if before.has("armor_current") and before["armor_current"] != after["armor_current"]:
 			text += "Броня %s → %s / %s\n" % [BattleEventText.amount_text(before["armor_current"]), BattleEventText.amount_text(after["armor_current"]), BattleEventText.amount_text(after["armor_max"])]
 		if before["guard_stance"] and not after["guard_stance"]: text += "Стойка будет снята.\n"
@@ -330,6 +411,12 @@ static func guard(forecast: GuardForecast, actor_name: String, action_kind: Stri
 	var row: Dictionary = forecast.units[forecast.actor_id]
 	var before: Dictionary = row["before"]
 	var after: Dictionary = row["after"]
+	if before.get("rules_version", 0) == 9:
+		text += "Основное: %d → %d · движение: %s → %s\n" % [int(before.get("main", 0)), int(after.get("main", 0)),
+			BattleEventText.amount_text(before.get("move", 0)), BattleEventText.amount_text(after.get("move", 0))]
+		if action_kind == &"raise_shields":
+			return text + "Поднять щиты: запас 6 на первое положительное попадание и его серию; неиспользованный остаток сбрасывается в начале следующего своего хода. Откат: следующий свой ход."
+		return text + "Охрана: прямой урон −2 и воздействие −2; столкновение не ослабляет. Добровольные движение и атака снимают стойку."
 	text += "Основные: %d → %d (расход %d)\nБонусные: %d → %d\nДвижение: %.1f → %.1f\n" % [
 		before["main"], after["main"], int(before["main"]) - int(after["main"]),
 		before["bonus"], after["bonus"], before["move"], after["move"],
@@ -349,6 +436,12 @@ static func reaction_guard(forecast: GuardForecast, actor_id: int, actor_name: S
 	var row: Dictionary = forecast.units.get(actor_id, {})
 	var before: Dictionary = row.get("before", {})
 	var after: Dictionary = row.get("after", {})
+	if before.get("rules_version", 0) == 9:
+		text += "Основное: %d → %d · движение: %s → %s\n" % [int(before.get("main", 0)), int(after.get("main", 0)),
+			BattleEventText.amount_text(before.get("move", 0)), BattleEventText.amount_text(after.get("move", 0))]
+		text += "Реакция при подходящем событии стоит 2 движения; доступное число зависит от остатка движения, без ограничения за раунд."
+		if mode == CombatPerksState.Mode.COVER: text += " Прикрытие поглощает до 3 урона атаки и требует текущего соседства с союзником."
+		return text
 	text += "Основные: %d → %d (расход 1)\n" % [before.get("main", 0), after.get("main", 0)]
 	var perks: Dictionary = after.get("combat_perks", {})
 	if bool(perks.get("uses_bonus_actions", false)) and not bool(perks.get("definition", {}).get("passive_opportunist", false)):
@@ -386,10 +479,13 @@ static func item(forecast: ItemUseForecast, kind: StringName, cell: Vector2i, co
 				label, int(after.get("id", id)), BattleEventText.cell_name(after_cell),
 				int(after.get("owner_unit_id", 0)), helper_status,
 			]
-			text += "HP: %.1f / %.1f\nДействия: %d основных, %d бонусных, %.1f движения\n" % [
-				float(after.get("hp", 0.0)), float(after.get("hp_max", 0.0)),
-				int(after.get("main", 0)), int(after.get("bonus", 0)), float(after.get("move", 0.0)),
-			]
+			if after.get("rules_version", 0) == 9:
+				text += _v09_helper_text(after)
+			else:
+				text += "HP: %.1f / %.1f\nДействия: %d основных, %d бонусных, %.1f движения\n" % [
+					float(after.get("hp", 0.0)), float(after.get("hp_max", 0.0)),
+					int(after.get("main", 0)), int(after.get("bonus", 0)), float(after.get("move", 0.0)),
+				]
 		else:
 			var before: Dictionary = before_value
 			text += "%s: HP %.1f → %.1f / %.1f\n" % [label, float(before.get("hp", 0.0)), float(after.get("hp", 0.0)), float(after.get("hp_max", 0.0))]
@@ -420,17 +516,33 @@ static func raise_corpse(forecast: RaiseCorpseForecast, cell: Vector2i, tactical
 			text += "%s · ID %d · помощник\nКлетка: %s · владелец: %d\n" % [
 				after["name"], id, BattleEventText.cell_name(after["cell"]), after["owner_unit_id"],
 			]
-			text += "HP: %.1f / %.1f\nДействия: %d основных, %d бонусных, %.1f движения\n" % [
-				after["hp"], after["hp_max"], after["main"], after["bonus"], after["move"],
-			]
+			if after.get("rules_version", 0) == 9:
+				text += _v09_helper_text(after)
+			else:
+				text += "HP: %.1f / %.1f\nДействия: %d основных, %d бонусных, %.1f движения\n" % [
+					after["hp"], after["hp_max"], after["main"], after["bonus"], after["move"],
+				]
 			text += "Статус: %s\n" % ("ожидает следующего хода" if after["pending"] else "готов")
 		elif id == forecast.actor_id:
 			var before: Dictionary = row["before"]
-			text += "%s: основные %d → %d (расход %d)\nБонус: %d → %d · Движение: %.1f → %.1f\n" % [
-				after["name"], before["main"], after["main"], before["main"] - after["main"],
-				before["bonus"], after["bonus"], before["move"], after["move"],
-			]
+			if after.get("rules_version", 0) == 9:
+				text += "%s: основное %d → %d · движение %s → %s\n" % [after["name"], before["main"], after["main"],
+					BattleEventText.amount_text(before["move"]), BattleEventText.amount_text(after["move"])]
+			else:
+				text += "%s: основные %d → %d (расход %d)\nБонус: %d → %d · Движение: %.1f → %.1f\n" % [
+					after["name"], before["main"], after["main"], before["main"] - after["main"],
+					before["bonus"], after["bonus"], before["move"], after["move"],
+				]
 	return text
+
+
+static func _v09_helper_text(after: Dictionary) -> String:
+	return "HP: %s / %s\nАтака A: %s · Движение M: %s / %s · Воздействие I: %s\nРавновесие B: %s · Восстановление R: %s\nОсновное: %d\n" % [
+		BattleEventText.amount_text(after.get("hp", 0)), BattleEventText.amount_text(after.get("hp_max", 0)),
+		BattleEventText.amount_text(after.get("attack", 0)), BattleEventText.amount_text(after.get("move", 0)),
+		BattleEventText.amount_text(after.get("movement_max", 0)), BattleEventText.amount_text(after.get("impact", 0)),
+		BattleEventText.amount_text(after.get("balance_max", 0)), BattleEventText.amount_text(after.get("recovery", 0)),
+		int(after.get("main", 0))]
 
 static func armor(forecast: ForecastSimulation, actor_id: int, actor_name: String, tactical_mode: bool) -> String:
 	var text := "[font_size=16][color=#f7c97d]Восстановление брони · %s[/color][/font_size]\n" % actor_name
@@ -533,7 +645,9 @@ static func turn(forecast: TurnForecast, pending: bool, names: Dictionary[int, S
 		var after: Dictionary = forecast.units_after.get(id, {})
 		if after.is_empty(): continue
 		var changes: PackedStringArray = []
-		for pair: Array in [["hp", "HP"], ["armor_current", "Броня"], ["main", "Основные"], ["bonus", "Бонусные"], ["move", "Движение"]]:
+		var resource_pairs: Array[Array] = [["hp", "HP"], ["armor_current", "Броня"], ["main", "Основные"], ["move", "Движение"]]
+		if before.get("rules_version", 0) != 9: resource_pairs.insert(3, ["bonus", "Бонусные"])
+		for pair: Array in resource_pairs:
 			var key: String = pair[0]
 			if before.has(key) and after.has(key) and before[key] != after[key]: changes.append("%s: %s → %s" % [pair[1], str(before[key]), str(after[key])])
 		if before.get("alive", true) and not after.get("alive", true): changes.append("Погибнет")
@@ -547,11 +661,17 @@ static func turn(forecast: TurnForecast, pending: bool, names: Dictionary[int, S
 			var status_before := BattleEventText.elemental_summary(before.get("elemental", {}))
 			var status_after := BattleEventText.elemental_summary(after.get("elemental", {}))
 			changes.append("Статусы: %s → %s" % [status_before, status_after])
-		for entry: Array in [["control", "stunned_turns", "Оглушение, ходов"], ["control", "entangled_turns", "Путы, ходов"], ["combat_perks", "reaction_left", "Общий заряд реакции"]]:
+		var state_pairs: Array[Array] = [["control", "stunned_turns", "Оглушение, ходов"], ["control", "entangled_turns", "Путы, ходов"]]
+		if before.get("rules_version", 0) != 9: state_pairs.append(["combat_perks", "reaction_left", "Общий заряд реакции"])
+		for entry: Array in state_pairs:
 			var old_value: int = before.get(entry[0], {}).get(entry[1], 0)
 			var new_value: int = after.get(entry[0], {}).get(entry[1], 0)
 			if old_value != new_value: changes.append("%s: %d → %d" % [entry[2], old_value, new_value])
 		if before.get("combat_perks", {}).get("movement_stopped", false) and not after.get("combat_perks", {}).get("movement_stopped", false): changes.append("Остановка движения снята")
+		if before.get("rules_version", 0) == 9:
+			var old_status: String = BattleStatusPresentation.summary(BattleStatusPresentation.entries(before))
+			var new_status: String = BattleStatusPresentation.summary(BattleStatusPresentation.entries(after))
+			if old_status != new_status: changes.append("Состояния: %s → %s" % [old_status, new_status])
 		if not changes.is_empty(): text += "\n[color=#f7c97d]%s[/color]\n%s\n" % [before.get("name", _name_for(names, id)), "\n".join(changes)]
 	return text
 

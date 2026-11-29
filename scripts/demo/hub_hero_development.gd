@@ -193,10 +193,12 @@ func _render_direct(page: HubSectionPage, profile: HeroHubState, hero: HeroProgr
 		if button == null: continue
 		button.disabled = profile.phase != "hub" or index >= offer.size()
 		button.text = "—"
+		button.tooltip_text = ""
 		if index < offer.size():
 			var param: StringName = offer[index]
 			var gain := BalanceV09Rules.improvement(hero.class_id, param)
 			button.text = "%s +%d\n%d → %d" % [DIRECT_NAMES[param], gain, int(values[param]), int(values[param]) + gain]
+			button.tooltip_text = HubCardStats.direct_improvement_note(hero, param)
 	var reset := page._action_button("development_respec")
 	if reset != null:
 		reset.text = "Перераспределить · 1 осколок"

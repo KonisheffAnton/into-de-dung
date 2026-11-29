@@ -17,6 +17,7 @@ static func live(unit: UnitState, state: ItemSimulationState, loadout: Dictionar
 		"raised_shield": unit.armor.raised_shield if unit.armor != null else {},
 		"reaction_view": ActionPresentationState.capture_reaction_view(state, unit),
 	}
+	row.merge(ActionPresentationState.capture_v09_view(state, unit))
 	var class_id := StringName(loadout.get("class_id", &""))
 	var definition := HeroCatalog.class_definition(class_id) if class_id != &"" else null
 	var is_troglodyte := unit.archetype_id == &"tamed_troglodyte" or class_id == &"tamed_troglodyte"
@@ -31,7 +32,7 @@ static func live(unit: UnitState, state: ItemSimulationState, loadout: Dictionar
 	for type: StatTypes.StatType in [StatTypes.StatType.POWER, StatTypes.StatType.DEXTERITY, StatTypes.StatType.ENDURANCE, StatTypes.StatType.INTELLECT, StatTypes.StatType.MASTERY]:
 		attributes.append("%s  %s" % [StatTypes.to_display_name(type), _amount(unit.get_stat(type)) if unit.stats.has_stat(type) else "—"])
 	attributes.append("Оружие  %s  ·  Дальность  %s" % [_amount(unit.get_stat(StatTypes.StatType.WEAPON_DAMAGE)), _amount(unit.get_stat(StatTypes.StatType.ATTACK_RANGE))])
-	data.attributes_text = "\n".join(attributes)
+	if unit.rules_version != 9: data.attributes_text = "\n".join(attributes)
 	var details: PackedStringArray = []
 	if is_troglodyte:
 		details.append("Плотный воин ближнего боя")
@@ -43,7 +44,7 @@ static func live(unit: UnitState, state: ItemSimulationState, loadout: Dictionar
 			if item.is_active(): details.append(item.get_definition().display_name)
 	var properties := BattleInspectionText._control_text(unit, options).strip_edges()
 	if not properties.is_empty(): details.append(properties)
-	details.append_array(BattleInspectionText._item_descriptions(unit, state, options))
+	details.append_array(BattleInspectionText._item_descriptions_v09(unit, state, options) if unit.rules_version == 9 else BattleInspectionText._item_descriptions(unit, state, options))
 	data.details_text = "\n\n".join(details) if not details.is_empty() else "Нет снаряжения и дополнительных свойств."
 	return data
 
@@ -91,6 +92,18 @@ static func frame(row: Dictionary, identity: Dictionary) -> Dictionary:
 	var details_text := "Снаряжение и свойства доступны после действия."
 	if is_troglodyte:
 		details_text = "Плотный воин ближнего боя\n\nТолстая кожа — прямой урон меньше на 2 (один раз за попадание); не действует на периодический урон, падения и ловушки.\n\nКаннибализм — 1 основное действие; пожирает свежий труп на своей или соседней по стороне клетке, восстанавливая 50% недостающего здоровья. Кости не подходят."
+	var actions_text := "Основное  %d   ·   Доп.  %d\nДвижение  %s" % [int(row.get("main", 0)), int(row.get("bonus", 0)), _amount(float(row.get("move", 0.0)))]
+	var attributes_text := "Характеристики доступны после действия."
+	if int(row.get("rules_version", 0)) == 9:
+		actions_text = "Основное  %d\nДвижение  %s / %s" % [int(row.get("main", 0)), _amount(float(row.get("move", 0.0))), _amount(float(row.get("movement_max", 0.0)))]
+		if float(row.get("temporary_move", 0.0)) > 0.0: actions_text += "  (+%s врем.)" % _amount(row.temporary_move)
+		attributes_text = "Атака  %s\nДвижение  %s\nВоздействие  %s\nРавновесие  %s\nВосстановление  %s\nДальность  %s" % [
+			_amount(float(row.get("attack", 0.0))), _amount(float(row.get("movement_max", 0.0))),
+			_amount(float(row.get("impact", 0.0))), _amount(balance_max),
+			_amount(float(row.get("recovery", 0.0))), _amount(float(row.get("attack_range", 0.0)))]
+		var equipment_shield: Dictionary = row.get("equipment_shield", {})
+		if equipment_shield.get("reason", &"missing") == &"":
+			attributes_text += "\nЩит  %d / %d" % [equipment_shield.remaining, equipment_shield.maximum]
 	return {
 		"id": int(row.get("id", 0)), "name": String(row.get("name", "")),
 		"class_label": String(identity.get("class_label", "Боец")), "portrait": identity.get("portrait"),
@@ -99,16 +112,16 @@ static func frame(row: Dictionary, identity: Dictionary) -> Dictionary:
 		"armor_text": "%s / %s" % [_amount(armor_current), _amount(armor_capacity)] + ("  (+%s врем.)" % _amount(extra) if extra > 0.0 else ""),
 		"armor_ratio": _ratio(armor_current, armor_capacity),
 		"balance_text": BattleBalanceDisplay.value_text(balance, balance_max), "balance_ratio": BattleBalanceDisplay.ratio(balance, balance_max),
-		"actions_text": "Основное  %d   ·   Доп.  %d\nДвижение  %s" % [int(row.get("main", 0)), int(row.get("bonus", 0)), _amount(float(row.get("move", 0.0)))],
-		"attributes_text": "Характеристики доступны после действия.", "status_text": statuses, "status_bbcode": status_bbcode,
+		"actions_text": actions_text,
+		"attributes_text": attributes_text, "status_text": statuses, "status_bbcode": status_bbcode,
 		"details_text": details_text, "published": true,
 	}
 
 static func _extra_statuses(row: Dictionary) -> Array[Dictionary]:
 	var extras: Array[Dictionary] = []
-	if bool(row.get("guard", false)): extras.append({"id": &"", "title": "Охранная стойка"})
+	if bool(row.get("guard", false)): extras.append({"id": &"", "title": "Охранная стойка: −2 урона, −2 воздействия" if int(row.get("rules_version", 0)) == 9 else "Охранная стойка"})
 	if bool(row.get("pending", false)): extras.append({"id": &"pending", "title": "Действия со следующего хода команды"})
-	if bool(row.get("raised_shield", {}).get("active", false)): extras.append({"id": &"raised_shield", "title": "Поднятые щиты: −90% первой атаки"})
+	if int(row.get("rules_version", 0)) != 9 and bool(row.get("raised_shield", {}).get("active", false)): extras.append({"id": &"raised_shield", "title": "Поднятые щиты: −90% первой атаки"})
 	return extras
 
 static func _amount(value: float) -> String:

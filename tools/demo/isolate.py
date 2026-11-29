@@ -878,6 +878,7 @@ def main():
         run("battle_v09_ai", ["--script", "tests/test_battle_v09_ai.gd"])
         run("battle_v09_session", ["--script", "tests/test_battle_v09_session.gd"])
         run("balance_v09_full_battles", ["--script", "tests/test_balance_v09_full_battles.gd", "--", "--report=user://balance-v09-full-battles.json"])
+        run("balance_v09_inspection", ["--script", "tests/test_balance_v09_inspection.gd", "--", "--captures=user://v09-inspection-captures"], headless=not args.render_check)
         run("battle_v09_ui", ["--script", "tests/test_battle_v09_ui.gd"], headless=not args.render_check)
         run("expedition_v09_plan", ["--script", "tests/test_expedition_v09_plan.gd"])
         run("expedition_v09_roster", ["--script", "tests/test_expedition_v09_roster.gd"])

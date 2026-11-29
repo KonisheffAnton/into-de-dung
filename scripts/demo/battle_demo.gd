@@ -555,6 +555,12 @@ func _card_imbue_text(unit_id: int) -> String:
 	if unit_id <= 0 or session == null or session.state == null or session.state.card_effects == null or session.state.abilities == null: return ""
 	var unit := session.board.get_unit_by_id(unit_id)
 	if unit == null or unit.faction not in [Faction.Type.PLAYER, Faction.Type.ENEMY]: return ""
+	if unit.rules_version == 9:
+		var values := BattleStatusPresentation.entries(ActionPresentationState.capture_v09_view(session.state, unit))
+		var imbues: Array[Dictionary] = []
+		for value: Dictionary in values:
+			if value.id == "fire_imbue": imbues.append(value)
+		return "\n" + BattleStatusPresentation.details(imbues) if not imbues.is_empty() else ""
 	for effect: Dictionary in session.state.card_effects.fire_imbues:
 		if effect.unit_id != unit_id: continue
 		var serial: int = session.state.abilities.serials[unit.faction]
@@ -1578,7 +1584,7 @@ func _finish_refresh(followup: Dictionary) -> void:
 		# Постоянная инструкция убрана; слот остаётся для отказов/результатов без сдвига поля.
 		_status.text = ""
 	if attack_mode and session is BattleCoreReactionsSession and (session as BattleCoreReactionsSession).warrior_selected == WarriorKit.KICK:
-		_status.text = "Пинок ногой: щёлкните по соседнему врагу. Расход — 1 дополнительное действие."
+		_status.text = "Пинок ногой: щёлкните по соседнему врагу. Расход — 2 движения." if session.selected_unit().rules_version == 9 else "Пинок ногой: щёлкните по соседнему врагу. Расход — 1 дополнительное действие."
 	if session is BattleCoreReactionsSession and (session as BattleCoreReactionsSession).elemental_selected != &"":
 		_status.text = "%s: наведите курсор на цель для прогноза, щёлкните для применения." % _elemental_effect_label((session as BattleCoreReactionsSession).elemental_selected)
 	if inspected_id != UnitId.NONE:
@@ -1587,7 +1593,7 @@ func _finish_refresh(followup: Dictionary) -> void:
 		if ControlRules.action_reason(enemy, true) != &"": _status.text = "Осмотр: %s · движение в ближайший ход недоступно из-за состояния.\nEsc или клик по пустой клетке — закрыть." % enemy.debug_name
 	if summoning_mode: _status.text = "Призыв: выберите подсвеченную соседнюю клетку. 1 основное + 1 заряд. Esc — отмена."
 	if raising_mode: _status.text = "Поднять тело: выберите подсвеченную соседнюю свободную клетку без шипов. 1 основное. Esc — отмена."
-	if retreat_mode: _status.text = "Безопасный отход: выберите клетку. 1 основное + пройденное движение. Оппортунист не срабатывает; опасности сохраняются. Esc — отмена."
+	if retreat_mode: _status.text = "Безопасный отход: выберите клетку. Пройденное движение +2. Оппортунист не срабатывает; опасности сохраняются. Esc — отмена." if session.selected_unit().rules_version == 9 else "Безопасный отход: выберите клетку. 1 основное + пройденное движение. Оппортунист не срабатывает; опасности сохраняются. Esc — отмена."
 	if session.context.is_faulted(): _status.text = "Исполнение остановлено из-за ошибки. Выполненные последствия сохранены; сбросьте бой."
 	if locked: _status.text = _battle.phase_text() + (" · Можно начать заново: R." if _battle.phase != BattleTacticalSession.Phase.ENEMY_TURN else " · Противник выполняет действия.")
 	if _is_deploying():
@@ -1597,7 +1603,7 @@ func _finish_refresh(followup: Dictionary) -> void:
 		_instructions.text += " · 8: печать призыва"
 	if session is BattleCoreReactionsSession and not _is_deploying():
 		_instructions.text = "1–4: способности слева · маг: снизу · зелёная зона: союзник, красная: враг · контур: область выбранного действия"
-	if _cover_guard_mode: _status.text = "Прикрытие: выберите подсвеченного союзника. 1 основное действие, дополнительное действие тратится при срабатывании. Esc — отмена."
+	if _cover_guard_mode: _status.text = "Прикрытие: выберите подсвеченного союзника. 1 основное; 2 движения за каждое срабатывание. Esc — отмена." if session.selected_unit().rules_version == 9 else "Прикрытие: выберите подсвеченного союзника. 1 основное действие, дополнительное действие тратится при срабатывании. Esc — отмена."
 	_hover(board_view.hover_cell)
 	_log.text = "\n".join(_journal)
 	if refresh_armor and _battle != null and _battle.can_player_act(): _action_bar_hovered(&"restore_armor")
@@ -1642,6 +1648,15 @@ func _before_staged_refresh() -> void:
 
 func _perk_status_text(unit: UnitState) -> String:
 	if not session is BattleCoreReactionsSession or unit.combat_perks == null: return ""
+	if unit.rules_version == 9:
+		var labels: PackedStringArray = []
+		match unit.archetype_id:
+			&"fighter": labels.append("лечение и ремонт +1")
+			&"rogue": labels.append("атака с союзником +2")
+			&"archer": labels.append("обычная атака без движения +1")
+			&"mage": labels.append("огонь по горящей цели +2")
+		if MeleeThreat.has_reactions(unit): labels.append("реакция: 2 движения")
+		return " · " + " · ".join(labels) if not labels.is_empty() else ""
 	var parts: PackedStringArray = []
 	if unit.combat_perks.definition.sneak_attack: parts.append("Скрытая атака")
 	if WarriorKit.enabled(unit): parts.append("Выносливость: +20% к получаемому исцелению и броне")
@@ -2760,7 +2775,8 @@ func _render_elemental_forecast_panel() -> void:
 	)
 
 func _render_card_forecast_panel() -> void:
-	var definition := MageCardCatalog.get_card(String(_action_forecast_effect), session.state.deck.catalog_version)
+	var catalog_version: int = session.state.deck.catalog_version if session != null and session.state != null and session.state.deck != null else MageCardCatalog.VERSION
+	var definition := MageCardCatalog.get_card(String(_action_forecast_effect), catalog_version)
 	if definition == null: return
 	_forecast_panel.visible = true
 	_forecast_heading.visible = true

@@ -211,6 +211,7 @@ static func unit_values(board: BattleBoard, state: ItemSimulationState = null, i
 		if unit.control != null:
 			result[unit.id]["control"] = unit.control.to_dict()
 			result[unit.id]["balance_max"] = ControlRules.balance_maximum(unit, unit.get_stat(StatTypes.StatType.BALANCE_MAX))
+		result[unit.id].merge(ActionPresentationState.capture_v09_view(state, unit))
 	return result
 
 static func close(state: ItemSimulationState) -> void:

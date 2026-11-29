@@ -5,6 +5,18 @@ static func format_event(event: Dictionary, names: Dictionary[int, String], core
 	var actor := _name_for(names, int(event.get("actor_unit_id", 0)))
 	var target := _name_for(names, int(event.get("target_unit_id", 0)))
 	match StringName(event.get("kind", &"")):
+		&"reaction_v09_used":
+			return "%s: %s по %s; движение %s → %s." % [actor, BattleReactionPresentation.mode_name(int(event.mode)), target, amount_text(event.move_before), amount_text(event.move_after)]
+		&"cover_v09_used":
+			return "%s прикрывает %s: поглощено %d урона; движение %s → %s." % [actor, target, event.absorbed, amount_text(event.move_before), amount_text(event.move_after)]
+		&"cover_v09_changed":
+			return "%s прикрывает %s до следующего своего хода." % [actor, target] if event.operation == &"activate" else "%s: срок прикрытия истёк." % actor
+		&"protection_v09_changed":
+			if event.operation == &"raise_activate": return "%s: подняты щиты, запас 6 на первое применение атаки." % target
+			if event.operation == &"raised_hit": return "%s: поднятые щиты поглотили %d урона." % [target, int(event.parameters.spent)]
+			var total: int = 0
+			for layer: Dictionary in event.after.get("shield_layers", []): total += int(layer.remaining)
+			return "%s: магический щит, осталось %d HP в %d слоях." % [target, total, event.after.get("shield_layers", []).size()]
 		&"class_ability_used":
 			return "%s: %s → %s; основные действия %d → %d." % [actor, BattleV09Actions.label(StringName(event.ability_id)), target, event.main_before, event.main_after]
 		&"class_effects_changed":
@@ -40,7 +52,7 @@ static func format_event(event: Dictionary, names: Dictionary[int, String], core
 				event.mana_before, event.mana_after, event.cooldown_after,
 			]
 		&"mage_card_played":
-			var definition := MageCardCatalog.get_card(String(event.type_id))
+			var definition := MageCardCatalog.get_card(String(event.type_id), int(event.get("catalog_version", MageCardCatalog.VERSION)))
 			var destination := cell_name(event.target_cell) if definition != null and definition.target_policy in ["valid_cell", "corpse_cell"] else target
 			return "Маг разыграл «%s» (#%d) → %s; мана %d → %d." % [
 				definition.name if definition != null else String(event.type_id),
@@ -179,6 +191,8 @@ static func format_event(event: Dictionary, names: Dictionary[int, String], core
 
 static func surround_suffix(event: Dictionary, names: Dictionary[int, String]) -> String:
 	var modifiers: Dictionary = event.get("modifiers", {})
+	if modifiers.get("rules_version", 0) == 9:
+		return " Окружение +%d урона." % int(modifiers.surround_bonus) if int(modifiers.get("surround_bonus", 0)) > 0 else ""
 	var percent: int = int(modifiers.get("surround_percent", 0))
 	if percent <= 0: return ""
 	var attributes: Dictionary = modifiers.get("character_attributes", {})
@@ -191,6 +205,7 @@ static func surround_suffix(event: Dictionary, names: Dictionary[int, String]) -
 static func critical_detail(event: Dictionary) -> String:
 	var modifiers: Dictionary = event.get("modifiers", {})
 	if not modifiers.get("critical", false): return ""
+	if modifiers.get("rules_version", 0) == 9: return "Крит ×2: база и воздействие; плоские добавки после крита"
 	var attributes: Dictionary = modifiers.get("character_attributes", {})
 	if attributes.is_empty(): return "Крит ×2: прямой урон и воздействие"
 	var multiplier := CharacterAttributeRules.critical_multiplier(float(attributes.get("mastery", 10.0)))
@@ -201,6 +216,7 @@ static func critical_suffix(event: Dictionary) -> String:
 	var detail := critical_detail(event)
 	if detail.is_empty(): return ""
 	var modifiers: Dictionary = event.get("modifiers", {})
+	if modifiers.get("rules_version", 0) == 9: return " " + detail + "."
 	if modifiers.get("character_attributes", {}).is_empty():
 		# Legacy attacked-событие сохраняет прежнюю короткую подпись byte-for-byte.
 		return " Крит ×2." if event.get("kind", &"") == &"attacked" else ""
