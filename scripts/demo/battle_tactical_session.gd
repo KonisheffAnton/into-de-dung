@@ -277,7 +277,7 @@ func step_enemy() -> ActionReceipt:
 			flow_log.append("Раунд %d. Ваш ход." % round_number)
 		return null
 	var actor := board.get_unit_by_id(_enemy_ids[_enemy_index])
-	if actor == null or not actor.is_alive() or _enemy_actions >= 2:
+	if actor == null or not actor.is_alive() or (actor.rules_version != 9 and _enemy_actions >= 2):
 		_next_enemy()
 		return null
 	var intent := BattleDemoBT.new().decide(self, actor)
@@ -296,6 +296,11 @@ func step_enemy() -> ActionReceipt:
 		command = CannibalizeCommand.new(actor.id, intent.corpse_id, context.get_revision())
 	elif intent.kind == BattleAIIntent.Kind.MOVE:
 		command = MoveCommand.new(actor.id, intent.path, context.get_revision())
+	elif intent.kind == BattleAIIntent.Kind.CLASS_ACTION:
+		command = BattleV09Actions.command(context, actor.id, intent.ability_id, intent.target_ids, intent.path)
+		if command == null:
+			_next_enemy()
+			return null
 	else:
 		var target := board.get_unit_by_id(intent.target_id)
 		if target == null or not target.is_alive() or not actor.is_hostile_to(target):
@@ -303,7 +308,10 @@ func step_enemy() -> ActionReceipt:
 			return null
 		command = AttackCommand.new(actor.id, target.id, actor.cell, target.cell, intent.attack_definition_id, context.get_revision())
 	var receipt := _submit(command)
-	if receipt.status != ActionReceipt.APPLIED or intent.kind in [BattleAIIntent.Kind.ATTACK, BattleAIIntent.Kind.SUMMON, BattleAIIntent.Kind.GUARD, BattleAIIntent.Kind.RAISE_SHIELDS, BattleAIIntent.Kind.CANNIBALIZE]: _next_enemy()
+	if receipt.status != ActionReceipt.APPLIED:
+		_next_enemy()
+	elif intent.kind in [BattleAIIntent.Kind.SUMMON, BattleAIIntent.Kind.GUARD, BattleAIIntent.Kind.RAISE_SHIELDS, BattleAIIntent.Kind.CANNIBALIZE] or (actor.rules_version != 9 and intent.kind == BattleAIIntent.Kind.ATTACK):
+		_next_enemy()
 	return receipt
 
 func _next_enemy() -> void:

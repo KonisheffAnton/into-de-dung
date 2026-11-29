@@ -8,9 +8,11 @@ var _nodes: Array[Callable] = []
 var _session: BattleDemoSession
 var _actor: UnitState
 var _troglodyte_target_id: int = 0
+var _v09_policy: BattleV09BT.Policy = BattleV09BT.Policy.BALANCED
 
 
-func _init() -> void:
+func _init(v09_policy: BattleV09BT.Policy = BattleV09BT.Policy.BALANCED) -> void:
+	_v09_policy = v09_policy
 	_nodes = [_escape_collapse, _class_guard, _reaction_guard, _attack, _summon, _advance, _wait]
 
 func _class_loadout() -> Dictionary:
@@ -111,6 +113,8 @@ func decide(session: BattleDemoSession, actor: UnitState) -> BattleAIIntent:
 	_troglodyte_target_id = _nearest_enemy_id() if TroglodyteKit.owns(actor) else 0
 	var nodes: Array[Callable] = [_cannibalize, _attack, _advance, _wait]
 	if not TroglodyteKit.owns(actor): nodes = _nodes
+	if actor != null and actor.rules_version == 9 and not BattleV09Actions.ids(actor).is_empty():
+		nodes = [_escape_collapse, _v09_action, _summon, _advance, _wait]
 	for node in nodes:
 		var candidate: BattleAIIntent = node.call()
 		if candidate != null:
@@ -120,6 +124,10 @@ func decide(session: BattleDemoSession, actor: UnitState) -> BattleAIIntent:
 	_session = null
 	_actor = null
 	return BattleAIIntent.new()
+
+
+func _v09_action() -> BattleAIIntent:
+	return BattleV09BT.choose(_session, _actor, _v09_policy)
 
 
 func _attack() -> BattleAIIntent:

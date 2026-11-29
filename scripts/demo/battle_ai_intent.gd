@@ -12,6 +12,7 @@ enum Kind {
 	GUARD,
 	RAISE_SHIELDS,
 	CANNIBALIZE,
+	CLASS_ACTION,
 }
 
 var kind: Kind = Kind.WAIT
@@ -23,6 +24,8 @@ var corpse_id: int = 0
 var cell: Vector2i = Vector2i.ZERO
 var path: Array[Vector2i] = []
 var reaction_mode: int = CombatPerksState.Mode.NONE
+var ability_id: StringName = &""
+var target_ids: Array[int] = []
 
 
 static func from_utility(actor: UnitState, action: AIAction, utility_path: Array[Vector2i] = []) -> BattleAIIntent:
@@ -48,6 +51,9 @@ static func from_utility(actor: UnitState, action: AIAction, utility_path: Array
 
 func get_ability_definition(context: ActionContext) -> AbilityDefinition:
 	if context == null: return null
+	if kind == Kind.CLASS_ACTION:
+		var command: Command = BattleV09Actions.command(context, actor_id, ability_id, target_ids, path)
+		return command.get_ability_definition(context) if command != null else null
 	if kind == Kind.ATTACK:
 		var rules := context.get_attack_rules()
 		var definition := rules.get_definition(attack_definition_id) if rules != null else null

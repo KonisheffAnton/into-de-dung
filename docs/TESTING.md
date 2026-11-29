@@ -36,7 +36,12 @@ status_contributions, acid/poison/hazards/bleeding и worker/restore suites.
 `integer_balance control_package push_chain push_chain_reactions
 current_schema_boundary forecast_restore_isolation spatial_guard_stats core`.
 Один isolated runner; root project не импортировать. Эти проверки не включают
-новые профили/миграцию или ручную игровую приёмку.
+ручную игровую приёмку. Профили/миграция/начало похода и карты9 доступны
+отдельными labels: `--list-checks` показывает все зарегистрированные наборы
+`balance_v09_*`, `hero_hub_v09_*`, `hero_v09_*`, `expedition_v09_*`,
+`battle_v09_*`. Для BT9: `--check --only battle_v09_ai tactical_battle
+battle_execution_worker battle_v09_session` одной строкой. UI9 дополнительно
+проверяется `--render-check --only battle_v09_ui` и осмотром двух PNG.
 
 Толчок на контакте (2026-11-25): `--render-check --only presentation_push_slide
 presentation_contact presentation_consequences presentation_environment

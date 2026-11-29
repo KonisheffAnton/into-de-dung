@@ -1,5 +1,16 @@
 # История и свидетельства проверок
 
+## Баланс v0.9: выбор классовых действий ИИ — 2026-11-29
+
+[Контракт](BALANCE_V09.md): допустимые команды, прогноз на checked clone,
+CLASS_ACTION intent, продолжение хода по ресурсам9; legacy BT сохранён.
+Устранён пропуск удара по конечному щиту: red10/1 до правки, AI176 PASS после.
+Import/execution313/session137 PASS; 9-file review APPROVE. Tactical274 PASS,
+3 проверки scroll FAIL headless/hiddenGL; тот же результат воспроизведён
+на basea4404e29. Full3v3, нагрузка большого поля и целевые3–5ходов впереди.
+Launcher дополнен20 наборами. stage28-*-validation.json в retained report;
+SHA/closeout — test_reports/balance-v09. [Прежний HANDOFF побайтно](CODEX_HANDOFF.history-20261129-15.md).
+
 ## Баланс v0.9: классовые действия на экране боя — 2026-11-29
 
 [Контракт](BALANCE_V09.md): canonical mapper, два классовых слота, серия1–2,
