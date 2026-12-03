@@ -469,11 +469,6 @@ func set_reaction_guard(mode: int, cover_id: int = 0) -> ActionReceipt:
 	if reason != &"": return _reject(reason)
 	return _submit(GuardCommand.new(selected_id, context.get_revision(), mode, cover_id))
 
-func preview_reaction_guard(mode: int, cover_id: int = 0) -> GuardForecast:
-	var reason := reaction_reason(mode, cover_id)
-	if reason != &"": return GuardForecast.rejected(reason)
-	return GuardForecast.build(context, _queue, GuardCommand.new(selected_id, context.get_revision(), mode, cover_id))
-
 func cover_targets() -> Array[int]:
 	var result: Array[int] = []
 	var actor := selected_unit()
