@@ -12,6 +12,7 @@ Enter подтверждает расстановку; колесо меняет
 
 | Что нужно | Где смотреть |
 |---|---|
+| Модели персонажей для референсов: PNG и ZIP | [ART_REFERENCES](docs/ART_REFERENCES.md) |
 | Запуск, профиль и игровые входы | [REPOSITORY_STATE](docs/REPOSITORY_STATE.md) |
 | Текущая работа, результат и остаток | [CODEX_HANDOFF](docs/CODEX_HANDOFF.md) |
 | Выбрать контракт или код | [PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md) |

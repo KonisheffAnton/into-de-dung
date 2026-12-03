@@ -22,6 +22,7 @@ export.cfg
 # ---------------------------------------------------------------------------
 *.pck
 *.zip
+!/docs/art/web-reference-pack-20261203/character-references.zip
 *.exe
 *.apk
 *.aab
