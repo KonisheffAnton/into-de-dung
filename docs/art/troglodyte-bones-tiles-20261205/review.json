@@ -1,0 +1,11 @@
+{
+  "status": "APPROVE for showing",
+  "reviewer": "game_reviewer /root/review_bone_selection",
+  "both_projections_visually_checked": true,
+  "russian_labels_readable": true,
+  "source_order_and_relative_scale_correct": true,
+  "no_sprite_or_label_clipping": true,
+  "browser_button_check": "lead CDP capture, not repeated by reviewer",
+  "runtime": "not modified or tested",
+  "user_art_acceptance": "open"
+}

@@ -1,0 +1,26 @@
+{
+  "base": "7f92b703ae594c1e6c8fd3f7c144d57a02eff51b",
+  "new_generations": 0,
+  "game_modified": false,
+  "review": "APPROVE for showing",
+  "files_sha256": {
+    "README.md": "1514b788493dd448b1ab851d67efa814bc7816ba698ecb29dd216dba2e2551a8",
+    "index.html": "cf72b68dd5264c5bab10912d30ea386d7f6e257c693aa8bed809bceef4f48f10",
+    "capture_preview.py": "57c0a12df164b820dfffd88113a0fb52cb8b173f78bf14963a5704ff093d18a6",
+    "capture_browser.mjs": "bcbb48dd1d2b06c084b5b9ae4bbf5943509a6398fc291e50eeff87b2c45f3b17",
+    "sources.json": "117be3258b6480f6ee5e26ea422263a0f7fc6b95a5906ae59dc73b1cbf60a06e",
+    "capture.json": "5d90fd3e54bdadaec2cabd4b15f15c3395eef6cbe3eb6ea17df008b143d86f8c",
+    "browser-capture.json": "5e3045736d595179bbfff3ad241d1452f60b3f216e5943af051614ddb2416759",
+    "map-2x1.png": "a2be057320871483028e561179a29e3d09d562bce1af766b9341fd12940827b6",
+    "map-4x3.png": "d27742e3c3efd4f79fe19fafec923cea0d60ef3ff439a3a8593478ea8645f4c6",
+    "switch-check.png": "a2be057320871483028e561179a29e3d09d562bce1af766b9341fd12940827b6",
+    "sources/A1.png": "5c0ecb91eec0ae62389c7a8b5ad08225cc0b623609c2bd51d4de10fc9a0209fb",
+    "sources/B3.png": "8d896413d87e701396424a24e451a2da191140eda8ca05b74ab2a29400790c3c",
+    "sources/C1.png": "ed242628898850c5039540cd3d02ede92b2ba9f5504e39a72afd67b71e958340",
+    "sources/normal.png": "8660923d70296b0f836dbed9506098575f94cdba5c3ce0caf3b8b7a36444a345",
+    "sources/warrior.png": "d8117c67d3b59c5943ea850b8802ff1ce895ef919ad65c06d730d0716b6146a8",
+    "sources/floor.png": "2767414bd92f53d87839b2bdeb7d1e6d73d16d4c363876b50b3f658f8f5b6a7b",
+    "sources/masonry.png": "eeaebc5dce213cb55156a81ac50f2f697db5b00e55f5d2ad3e28b6bf47aea0c0",
+    "review.json": "04214588ddbd4b67a2ce76007f0fcf0b8417d0cc48680e4463f9fada71068804"
+  }
+}

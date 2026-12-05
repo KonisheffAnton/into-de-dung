@@ -1,0 +1,63 @@
+{
+  "base": "7f92b703ae594c1e6c8fd3f7c144d57a02eff51b",
+  "sources": {
+    "A1": {
+      "repo_path": "docs/art/troglodyte-bones-selected-20261205/equipped/A1.png",
+      "copy": "sources/A1.png",
+      "sha256": "5c0ecb91eec0ae62389c7a8b5ad08225cc0b623609c2bd51d4de10fc9a0209fb"
+    },
+    "B3": {
+      "repo_path": "docs/art/troglodyte-bones-selected-20261205/equipped/B3.png",
+      "copy": "sources/B3.png",
+      "sha256": "8d896413d87e701396424a24e451a2da191140eda8ca05b74ab2a29400790c3c"
+    },
+    "C1": {
+      "repo_path": "docs/art/troglodyte-bones-selected-20261205/equipped/C1.png",
+      "copy": "sources/C1.png",
+      "sha256": "ed242628898850c5039540cd3d02ede92b2ba9f5504e39a72afd67b71e958340"
+    },
+    "normal": {
+      "repo_path": "assets/art_presets/approved/character_skins_v1/sick_hobgoblin/still.png",
+      "copy": "sources/normal.png",
+      "sha256": "8660923d70296b0f836dbed9506098575f94cdba5c3ce0caf3b8b7a36444a345"
+    },
+    "warrior": {
+      "repo_path": "assets/art_presets/approved/character_skins_v1/red_bastion/still.png",
+      "copy": "sources/warrior.png",
+      "sha256": "d8117c67d3b59c5943ea850b8802ff1ce895ef919ad65c06d730d0716b6146a8"
+    },
+    "floor": {
+      "repo_path": "assets/art_presets/trials/dungeon_room_v2/floor.png",
+      "copy": "sources/floor.png",
+      "sha256": "2767414bd92f53d87839b2bdeb7d1e6d73d16d4c363876b50b3f658f8f5b6a7b"
+    },
+    "masonry": {
+      "repo_path": "assets/art_presets/trials/dungeon_room_v2/masonry.png",
+      "copy": "sources/masonry.png",
+      "sha256": "eeaebc5dce213cb55156a81ac50f2f697db5b00e55f5d2ad3e28b6bf47aea0c0"
+    }
+  },
+  "native_canvas": [
+    256,
+    256
+  ],
+  "native_anchor": [
+    128,
+    200
+  ],
+  "unit_scale": {
+    "warrior": 0.4,
+    "normal": 0.3,
+    "A1": 0.3,
+    "B3": 0.3,
+    "C1": 0.3
+  },
+  "preview_zoom": 2.5,
+  "tile_native_width": 128,
+  "tile_native_heights": {
+    "2:1": 64,
+    "4:3": 96
+  },
+  "runtime_modified": false,
+  "new_generations": 0
+}
