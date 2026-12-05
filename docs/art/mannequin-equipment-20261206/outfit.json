@@ -1,0 +1,109 @@
+{
+  "character": "Red Bastion, the exact male warrior in the supplied sprite: stocky compact heroic proportions, short spiky orange brown hair, red scarf, silver shoulder plates, brown leather straps, cream tunic tails, brown boots, sword held downward. Preserve the reference identity, face, painted pixel style, palette and proportions. No redesign. Equipment compatibility test copy. (paperdoll)",
+  "canvas": {
+    "width": 232,
+    "height": 232
+  },
+  "directions": [
+    "south",
+    "south-east",
+    "east",
+    "north-east",
+    "north",
+    "north-west",
+    "west",
+    "south-west"
+  ],
+  "draw_order": [
+    "top",
+    "head"
+  ],
+  "slot_order_reference": [
+    "bottoms",
+    "shoes",
+    "knees",
+    "top",
+    "dress",
+    "waist",
+    "back",
+    "hands",
+    "arms",
+    "shoulders",
+    "hair",
+    "head",
+    "held",
+    "legwear",
+    "barding",
+    "saddle",
+    "tack"
+  ],
+  "files": {
+    "dressed": "dressed/rotations/<direction>.png and dressed/animations/<animation>/<direction>/frame_NNN.png: the character wearing the worn items",
+    "bare": "bare/...: the same without any item",
+    "items": "items/<slot>-<name>-<id>/rotations/<direction>.png and .../animations/<animation>/<direction>/frame_NNN.png: one item alone, aligned with the bare pictures; stack them bottom to top in draw_order"
+  },
+  "items": [
+    {
+      "item_id": "3735b06f-0bab-41d5-9817-4cbf7b3f90a1",
+      "slot": "head",
+      "name": "H1 Open steel helmet",
+      "description": "Open-faced silver steel kettle helmet with a modest wide rim, plain metal, small brown leather chin strap, no horns, no plume, no hair. The face remains blank and featureless underneath. Compact readable silhouette, match the characters crisp pixel illustration style. Helmet only.",
+      "worn": false,
+      "folder": "items/head-h1-open-steel-helmet-8a2cbf91",
+      "covers_hair": true
+    },
+    {
+      "item_id": "89728813-d69d-4686-8473-3ac716aeff9b",
+      "slot": "top",
+      "name": "A1 Silver breastplate",
+      "description": "Silver steel breastplate covering the torso over a crimson red sleeveless padded vest, compact broad chest, simple two broad metal plates, narrow brown waist belt. No shoulder pauldrons, no cape, no helmet, no gloves, no boots, no pants. Chest armor only, strong readable shapes, match the characters crisp pixel illustration style.",
+      "worn": false,
+      "folder": "items/top-a1-silver-breastplate-4965d76d",
+      "covers_hair": false
+    },
+    {
+      "item_id": "43d6f552-fce8-485f-9055-8550ab9c69f2",
+      "slot": "head",
+      "name": "H2 Closed visored helmet",
+      "description": "Closed dark steel great helm, narrow horizontal black visor slit, angular compact crown, small warm brass rivets, no horns, no plume, no hair. Clearly different from an open kettle helmet. Match the characters crisp pixel illustration style. Helmet only, no face or neck armor.",
+      "worn": true,
+      "folder": "items/head-h2-closed-visored-helmet-137bebaa",
+      "covers_hair": true
+    },
+    {
+      "item_id": "a5cf3a86-c708-4732-9160-21db3e4cb88f",
+      "slot": "top",
+      "name": "A2 Leather and mail",
+      "description": "Warm dark brown leather brigandine vest, sparse brass rivets, charcoal chainmail visible at the collar and short hem, narrow brown waist belt. Clearly brown leather and mail rather than silver plate. No shoulder pauldrons, no cape, no helmet, no gloves, no boots, no pants. Chest armor only, match the characters crisp pixel illustration style.",
+      "worn": true,
+      "folder": "items/top-a2-leather-and-mail-a7377ce1",
+      "covers_hair": false
+    }
+  ],
+  "animations": [
+    {
+      "animation_group_id": "ca2e1731-a4e7-422b-a986-0ec46e690170",
+      "name": "Faceless mannequin gentle idle",
+      "folder": "faceless-mannequin-gentle-idle-ca2e1731",
+      "framing": {
+        "south-east": {
+          "dx": -32,
+          "dy": -12,
+          "width": 168,
+          "height": 208
+        }
+      },
+      "directions": {
+        "south-east": {
+          "frames": 17,
+          "items_on": [
+            "3735b06f-0bab-41d5-9817-4cbf7b3f90a1",
+            "43d6f552-fce8-485f-9055-8550ab9c69f2",
+            "89728813-d69d-4686-8473-3ac716aeff9b",
+            "a5cf3a86-c708-4732-9160-21db3e4cb88f"
+          ]
+        }
+      }
+    }
+  ]
+}

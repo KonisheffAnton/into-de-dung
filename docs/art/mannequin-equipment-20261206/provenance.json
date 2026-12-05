@@ -1,0 +1,137 @@
+{
+  "base": "ba14c2fc03e6f03497f79a952df9b68b8c075dc2",
+  "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+  "animation_group_id": "ca2e1731-a4e7-422b-a986-0ec46e690170",
+  "same_animation_source": "../mannequin-base-20261206/frames",
+  "new_body_animation_generated": false,
+  "jobs": {
+    "h1": {
+      "request": {
+        "slot": "head",
+        "name": "H1 Open steel helmet",
+        "description": "Open-faced silver steel kettle helmet with a modest wide rim, plain metal, small brown leather chin strap, no horns, no plume, no hair. The face remains blank and featureless underneath. Compact readable silhouette, match the characters crisp pixel illustration style. Helmet only."
+      },
+      "admission": {
+        "job_id": "7820eda7-9a96-4e45-865b-d9a3acae41c2",
+        "generations": 9,
+        "status": "processing",
+        "item_id": "3735b06f-0bab-41d5-9817-4cbf7b3f90a1",
+        "canvas_grown": {
+          "from": {
+            "width": 168,
+            "height": 168
+          },
+          "to": {
+            "width": 232,
+            "height": 232
+          }
+        }
+      }
+    },
+    "h1-dress": {
+      "request": {
+        "item_ids": [
+          "3735b06f-0bab-41d5-9817-4cbf7b3f90a1"
+        ]
+      },
+      "admission": {
+        "job_id": "aa0ce7f8-b785-4b0e-81a2-836534e69de3",
+        "generations": 0,
+        "status": "processing",
+        "animation_group_id": "ca2e1731-a4e7-422b-a986-0ec46e690170",
+        "item_ids": [
+          "3735b06f-0bab-41d5-9817-4cbf7b3f90a1"
+        ]
+      }
+    },
+    "h2": {
+      "request": {
+        "slot": "head",
+        "name": "H2 Closed visored helmet",
+        "description": "Closed dark steel great helm, narrow horizontal black visor slit, angular compact crown, small warm brass rivets, no horns, no plume, no hair. Clearly different from an open kettle helmet. Match the characters crisp pixel illustration style. Helmet only, no face or neck armor."
+      },
+      "admission": {
+        "job_id": "800fb102-d54a-4fdb-bfe9-4182dd603e33",
+        "generations": 9,
+        "status": "processing",
+        "item_id": "43d6f552-fce8-485f-9055-8550ab9c69f2"
+      }
+    },
+    "h2-dress": {
+      "request": {
+        "item_ids": [
+          "43d6f552-fce8-485f-9055-8550ab9c69f2"
+        ]
+      },
+      "admission": {
+        "job_id": "9dac9caf-d8a2-404f-8500-533e7ab34d99",
+        "generations": 0,
+        "status": "processing",
+        "animation_group_id": "ca2e1731-a4e7-422b-a986-0ec46e690170",
+        "item_ids": [
+          "43d6f552-fce8-485f-9055-8550ab9c69f2"
+        ]
+      }
+    },
+    "a1": {
+      "request": {
+        "slot": "top",
+        "name": "A1 Silver breastplate",
+        "description": "Silver steel breastplate covering the torso over a crimson red sleeveless padded vest, compact broad chest, simple two broad metal plates, narrow brown waist belt. No shoulder pauldrons, no cape, no helmet, no gloves, no boots, no pants. Chest armor only, strong readable shapes, match the characters crisp pixel illustration style."
+      },
+      "admission": {
+        "job_id": "2abe1bed-dd30-4af3-86f2-70b6a720d4dd",
+        "generations": 9,
+        "status": "processing",
+        "item_id": "89728813-d69d-4686-8473-3ac716aeff9b"
+      }
+    },
+    "a1-dress": {
+      "request": {
+        "item_ids": [
+          "89728813-d69d-4686-8473-3ac716aeff9b"
+        ]
+      },
+      "admission": {
+        "job_id": "3b88460d-20f9-4d17-9479-f64b6d04ad3e",
+        "generations": 26,
+        "status": "processing",
+        "animation_group_id": "ca2e1731-a4e7-422b-a986-0ec46e690170",
+        "item_ids": [
+          "89728813-d69d-4686-8473-3ac716aeff9b"
+        ]
+      }
+    },
+    "a2": {
+      "request": {
+        "slot": "top",
+        "name": "A2 Leather and mail",
+        "description": "Warm dark brown leather brigandine vest, sparse brass rivets, charcoal chainmail visible at the collar and short hem, narrow brown waist belt. Clearly brown leather and mail rather than silver plate. No shoulder pauldrons, no cape, no helmet, no gloves, no boots, no pants. Chest armor only, match the characters crisp pixel illustration style."
+      },
+      "admission": {
+        "job_id": "fbd24af4-9de4-4b3f-ab65-1c52978e48fc",
+        "generations": 9,
+        "status": "processing",
+        "item_id": "a5cf3a86-c708-4732-9160-21db3e4cb88f"
+      }
+    },
+    "a2-dress": {
+      "request": {
+        "item_ids": [
+          "a5cf3a86-c708-4732-9160-21db3e4cb88f"
+        ]
+      },
+      "admission": {
+        "job_id": "bf7a26b0-3d85-492a-b29b-acd2f7f7c496",
+        "generations": 26,
+        "status": "processing",
+        "animation_group_id": "ca2e1731-a4e7-422b-a986-0ec46e690170",
+        "item_ids": [
+          "a5cf3a86-c708-4732-9160-21db3e4cb88f"
+        ]
+      }
+    }
+  },
+  "raw_receipts": "D:\\Codex\\home\\generated_images\\mannequin-equipment-20261206",
+  "integration": false
+}

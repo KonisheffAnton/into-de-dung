@@ -1,0 +1,18 @@
+{
+  "admission_generations": 88,
+  "balance_before": 2873.0,
+  "balance_after": 2410.0,
+  "account_delta": 463.0,
+  "per_job_admissions": {
+    "h1": 9,
+    "h1-dress": 0,
+    "h2": 9,
+    "h2-dress": 0,
+    "a1": 9,
+    "a1-dress": 26,
+    "a2": 9,
+    "a2-dress": 26
+  },
+  "note": "Admission totals and account delta are reported separately; job status usage fields report USD0 and do not provide generation receipts.",
+  "equipment_running": []
+}
