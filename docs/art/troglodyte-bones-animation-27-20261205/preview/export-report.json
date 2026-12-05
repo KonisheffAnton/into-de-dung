@@ -1,0 +1,22 @@
+{
+  "expected_jobs": 27,
+  "exported_jobs": 27,
+  "pending_jobs": [],
+  "comparison_groups": [
+    "A1-death",
+    "A1-dig",
+    "A1-idle",
+    "B3-death",
+    "B3-dig",
+    "B3-idle",
+    "C1-death",
+    "C1-dig",
+    "C1-idle"
+  ],
+  "preview_index": "preview/index.html",
+  "ordinary_reference_actions": [
+    "death",
+    "dig",
+    "idle"
+  ]
+}

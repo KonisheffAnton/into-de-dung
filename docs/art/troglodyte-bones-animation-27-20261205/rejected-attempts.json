@@ -1,0 +1,46 @@
+{
+  "A1-idle-1": {
+    "reason": "Unwanted red effects and/or eye blinking; replaced by positive-motion r2 request.",
+    "selected": false
+  },
+  "A1-idle-2": {
+    "reason": "Unwanted red effects and/or eye blinking; replaced by positive-motion r2 request.",
+    "selected": false
+  },
+  "A1-idle-3": {
+    "reason": "Unwanted red effects and/or eye blinking; replaced by positive-motion r2 request.",
+    "selected": false
+  },
+  "B3-idle-1": {
+    "reason": "Unwanted red effects and/or eye blinking; replaced by positive-motion r2 request.",
+    "selected": false
+  },
+  "B3-idle-2": {
+    "reason": "Unwanted red effects and/or eye blinking; replaced by positive-motion r2 request.",
+    "selected": false
+  },
+  "B3-idle-3": {
+    "reason": "Unwanted red effects and/or eye blinking; replaced by positive-motion r2 request.",
+    "selected": false
+  },
+  "C1-idle-1": {
+    "reason": "Unwanted red effects and/or eye blinking; replaced by positive-motion r2 request.",
+    "selected": false
+  },
+  "A1-death-2": {
+    "reason": "Final pose remains braced crouch/kneel instead of prone corpse; detached fragments in frames5–7.",
+    "selected": false
+  },
+  "C1-idle-2": {
+    "reason": "Generated dark-centered eye/pupil; replaced whole clip without local face edits.",
+    "selected": false
+  },
+  "B3-death-1": {
+    "reason": "Final pose reclined and propped on arm rather than fully collapsed corpse.",
+    "selected": false
+  },
+  "B3-dig-3": {
+    "reason": "A second bright ivory fang appears on viewer-left cheek during low crouch; rejected to preserve original face.",
+    "selected": false
+  }
+}

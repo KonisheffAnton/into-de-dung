@@ -1,0 +1,10 @@
+{
+  "job_id": "062cd7ac-f5d4-4459-94fa-cb738eb362ee",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "changed_pixels": 553,
+  "outside_mask_exact": true,
+  "source_sha256": "31fd191505690c427f98368954385a30d323b3ec349c6d1c8831e81caa91624e"
+}

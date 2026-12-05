@@ -1,0 +1,1108 @@
+{
+  "base": "07c46031d83bbbed584a1208e90524df33f221e6",
+  "selected_candidates": 27,
+  "preparation_jobs": 5,
+  "rejected_attempts": 11,
+  "client_rejections": [
+    {
+      "provider_key": "prepare-corner-clean",
+      "http_status": 422,
+      "request_sha256": "96d99d9312f237127fcbde33cc269682d112425c98966bfa6a3e90c8a4605e97",
+      "response_sha256": "732355bde249e034f80e4892d064d0422a563a5edf643588c652e0fe90c48ae7",
+      "job_admitted": false,
+      "reason": "Missing nested image/size wrappers; corrected in separate -r2 request."
+    }
+  ],
+  "actual_usage_generations": 315.0,
+  "external_workspace": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205",
+  "jobs": [
+    {
+      "provider_key": "A1-death-1",
+      "canonical_key": "A1-death-1",
+      "purpose": "candidate",
+      "job_id": "bf6eb4bf-73cc-42ae-ab3a-5993fa1d6477",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "26ab85556dadbd40e80635f0067dc6921f5803ecd887e079925dc9fa0363d4ac",
+      "raw_response_sha256": "356af772ae766dd325deb9fc70503b47220af360cb6dad1f7cdcbf2787716c9c",
+      "request_settings": {
+        "description": "A hard fatal collapse: the knees abruptly buckle, the heavy body drops forward and onto its side in one clear weighted fall, lands firmly with a small settle, then lies completely motionless. Strong impact but readable timing, no instantaneous teleport. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors.",
+        "frame_count": 32,
+        "seed": 2026121010,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte, original stern face and solid yellow eyes without pupils, brown loincloth, no armor, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\A1-death-1\\job-latest.json"
+    },
+    {
+      "provider_key": "A1-death-2",
+      "canonical_key": null,
+      "purpose": "rejected_attempt",
+      "job_id": "585cfbe6-cabf-4fd7-9339-b0b8084968b2",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "43b4520bbc470ff1111f4a6ef5052ae3e5b4e169af2027f3b61637777ae3175e",
+      "raw_response_sha256": "d3890c44865d45ba5c45eec8cd4fcf5b2abed6446402c4ba3dec801720ad4cf7",
+      "request_settings": {
+        "description": "A hard fatal collapse: a brief recoil, legs give way, the body drops onto the knees and immediately collapses sideways with a heavy shoulder impact, then settles and remains motionless. Brutal weight, no repeated bouncing. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors.",
+        "frame_count": 32,
+        "seed": 2026121011,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte, original stern face and solid yellow eyes without pupils, brown loincloth, no armor, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\A1-death-2\\job-latest.json"
+    },
+    {
+      "provider_key": "A1-death-2-r2",
+      "canonical_key": "A1-death-2",
+      "purpose": "candidate",
+      "job_id": "446de868-e467-4b43-9cbb-fcbb46a5d078",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "f135af1b502e5afc77c6a8812a9c85032b2c5200c7dae780c09447183f1b6f5f",
+      "raw_response_sha256": "20fc07faf2c209bdbe156181cf2031ef9d77350011913a177e8e318e348faa3f",
+      "request_settings": {
+        "description": "A hard fatal collapse: a brief recoil, legs give way, the body drops onto the knees and immediately collapses sideways with a heavy shoulder impact, then settles and remains motionless. Brutal weight, no repeated bouncing. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors. End exactly in the supplied fully prone motionless corpse pose.",
+        "frame_count": 32,
+        "seed": 2026121011,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte, original stern face and solid yellow eyes without pupils, brown loincloth, no armor, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\A1-death-2-r2\\job-latest.json"
+    },
+    {
+      "provider_key": "A1-death-3",
+      "canonical_key": "A1-death-3",
+      "purpose": "candidate",
+      "job_id": "fa702c8d-25ec-4c5a-b582-a8b0d9d01399",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "4a92ddf05890543af0d04965ac7843f966cdcaa1b61912ed97ff6a336da0b6fb",
+      "raw_response_sha256": "5a07ee9eb60c401c1f13bc34131246c4cb73e3f3a2ed3ce29f9a4888046c0894",
+      "request_settings": {
+        "description": "A hard fatal collapse: one knee gives way first, the hunched torso pitches down and sideways, the full body lands hard and settles into a compact dead pose. One forceful fall, then absolute stillness. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors.",
+        "frame_count": 32,
+        "seed": 2026121012,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte, original stern face and solid yellow eyes without pupils, brown loincloth, no armor, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\A1-death-3\\job-latest.json"
+    },
+    {
+      "provider_key": "A1-dig-1",
+      "canonical_key": "A1-dig-1",
+      "purpose": "candidate",
+      "job_id": "fde2f9af-97ec-4cbc-87e5-6976bd2f1a3e",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "4b8b0885a83ede094bd48602ff13efac53b6374394d5aed9c6c84e2f43a63e4f",
+      "raw_response_sha256": "a4b3435de6e1fd4f478c4cb512d18245b0dfa435bb91d0d14680f6d4fb7d153f",
+      "request_settings": {
+        "description": "Drop into a very deep squat with belly and chest close to invisible ground. Stay low, greedily alternate forceful empty-hand raking and scooping strokes close to the feet, pulling inward and urgently reaching again. Briefly inspect empty palms, recover to the starting hunched stance. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. Both hands stay visibly empty throughout. Only the character performs the searching gesture in empty space. The original worn armor and helmet remain firmly attached.",
+        "frame_count": 32,
+        "seed": 2026121019,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte, original stern face and solid yellow eyes without pupils, brown loincloth, no armor, both hands empty",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; both hands empty"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\A1-dig-1\\job-latest.json"
+    },
+    {
+      "provider_key": "A1-dig-2",
+      "canonical_key": "A1-dig-2",
+      "purpose": "candidate",
+      "job_id": "21328d5e-3bf3-44ee-9a24-79d233efdb29",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "114fa4b4cccc7a2a2df6531ad80492bb415180a70336e8e83f79d10b16e6cb96",
+      "raw_response_sha256": "61d3e37031a4228b8e94e7c229514fedf05c2bb7afa9d76e2850a0b264927c81",
+      "request_settings": {
+        "description": "Sink very low with knees wide and torso nearly touching invisible ground. Greedily rake with both empty hands together, pull toward the body, then make quick alternating short scoops. Stay low for most of the motion; recover naturally to the starting hunched stance. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. Both hands stay visibly empty throughout. Only the character performs the searching gesture in empty space. The original worn armor and helmet remain firmly attached.",
+        "frame_count": 32,
+        "seed": 2026121020,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte, original stern face and solid yellow eyes without pupils, brown loincloth, no armor, both hands empty",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; both hands empty"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\A1-dig-2\\job-latest.json"
+    },
+    {
+      "provider_key": "A1-dig-3",
+      "canonical_key": "A1-dig-3",
+      "purpose": "candidate",
+      "job_id": "cab8de54-cd02-41b2-b1b3-353455e5ce25",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "15455006271d63d7d229747f7264feb6a77c80fbdf8112cd12aef9344935a2ac",
+      "raw_response_sha256": "cdad7369ba03377aa985e761c04b7650e465593549425e0cbb2a4b912ad89107",
+      "request_settings": {
+        "description": "Lower into a deep stable crouch, chest close to invisible ground. One empty hand braces while the other greedily makes two short scoops inward; switch hands and repeat impatiently. Stay low, then recover to the original hunched standing pose. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. Both hands stay visibly empty throughout. Only the character performs the searching gesture in empty space. The original worn armor and helmet remain firmly attached.",
+        "frame_count": 32,
+        "seed": 2026121021,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte, original stern face and solid yellow eyes without pupils, brown loincloth, no armor, both hands empty",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; both hands empty"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\A1-dig-3\\job-latest.json"
+    },
+    {
+      "provider_key": "A1-idle-1",
+      "canonical_key": null,
+      "purpose": "rejected_attempt",
+      "job_id": "2884887e-a71c-4443-a6aa-ceb2fc394e8e",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "2be008bdb878d6eb9147a1fc0b178eb23f54fbfcd2a752f513a1ba031a91b89e",
+      "raw_response_sha256": "755ffdc3c7c488fcec4790e355d8373536b4a174db6c6738362934ae99a4dc46",
+      "request_settings": {
+        "description": "Subtle impatient idle: a shallow breath, a tiny weight shift and one small twitch of the free fingers, then return exactly to the starting hunched pose. Feet planted; no steps or large gestures. Keep the original face, muzzle, tusk and solid yellow eyes exactly in character: no pupils, irises, blinking, eye closures, mouth movement or new expression. Treat the head as an unchanged rigid shape; no head turn. Preserve warm-grey skin, coarse pixel clusters, thin outline, proportions, loincloth and all worn equipment. Fixed three-quarter-left view and canvas; no camera motion, stretching, extra limbs or detached pixels. Keep the massive femur and leather straps in the original hand; armor and helmet stay attached. No blood, gore, puddle, fragments, particles, dust, ground, shadow or effects.",
+        "frame_count": 32,
+        "seed": 2026121001,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte, original stern face and solid yellow eyes without pupils, brown loincloth, no armor, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\A1-idle-1\\job-latest.json"
+    },
+    {
+      "provider_key": "A1-idle-1-r2",
+      "canonical_key": "A1-idle-1",
+      "purpose": "candidate",
+      "job_id": "ba4c2749-be28-4789-9cc9-b9c515665c27",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "17a17564d83134eb529d5c28e728ed42732448b8b97d9ce6efb359a0c7e76270",
+      "raw_response_sha256": "6af3c07b1fd7f2f846cac36749b7aae669b25647d7b080d746c62d5211eed83c",
+      "request_settings": {
+        "description": "Subtle impatient idle: a shallow breath, a tiny weight shift and one small twitch of the free fingers, then return exactly to the starting hunched pose. Feet planted; no steps or large gestures. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors.",
+        "frame_count": 32,
+        "seed": 2026121001,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte, original stern face and solid yellow eyes without pupils, brown loincloth, no armor, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\A1-idle-1-r2\\job-latest.json"
+    },
+    {
+      "provider_key": "A1-idle-2",
+      "canonical_key": null,
+      "purpose": "rejected_attempt",
+      "job_id": "79f05076-753a-4068-910c-18732e108672",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "f4d678f22b2d10b42e165427d910366723b01e2b89345840007ccf9a93ddb4d0",
+      "raw_response_sha256": "fc6a12711c14da812c0d1f95a924cb1b9030405092a8d49990bfcc2fe79440a4",
+      "request_settings": {
+        "description": "Alert impatient idle: lean the upper torso slightly forward, gently shift weight on planted feet, briefly flex the free fingers, then settle back. The heavy weapon hand follows by only a few pixels. Keep the original face, muzzle, tusk and solid yellow eyes exactly in character: no pupils, irises, blinking, eye closures, mouth movement or new expression. Treat the head as an unchanged rigid shape; no head turn. Preserve warm-grey skin, coarse pixel clusters, thin outline, proportions, loincloth and all worn equipment. Fixed three-quarter-left view and canvas; no camera motion, stretching, extra limbs or detached pixels. Keep the massive femur and leather straps in the original hand; armor and helmet stay attached. No blood, gore, puddle, fragments, particles, dust, ground, shadow or effects.",
+        "frame_count": 32,
+        "seed": 2026121002,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte, original stern face and solid yellow eyes without pupils, brown loincloth, no armor, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\A1-idle-2\\job-latest.json"
+    },
+    {
+      "provider_key": "A1-idle-2-r2",
+      "canonical_key": "A1-idle-2",
+      "purpose": "candidate",
+      "job_id": "77e688eb-9715-4ed9-a14e-42660ac1c498",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "812ae644c43ec8c9f19d1e1e6aae531c8fba38e23c92c325b8ae188752cad99e",
+      "raw_response_sha256": "825052456aaab9f2991099a7e399bf3fad90dc64b8c2c56619e7896ca354f6ba",
+      "request_settings": {
+        "description": "Alert impatient idle: lean the upper torso slightly forward, gently shift weight on planted feet, briefly flex the free fingers, then settle back. The heavy weapon hand follows by only a few pixels. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors.",
+        "frame_count": 32,
+        "seed": 2026121002,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte, original stern face and solid yellow eyes without pupils, brown loincloth, no armor, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\A1-idle-2-r2\\job-latest.json"
+    },
+    {
+      "provider_key": "A1-idle-3",
+      "canonical_key": null,
+      "purpose": "rejected_attempt",
+      "job_id": "25c9361b-3e19-48da-acd5-e743423955c7",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "34b9ca19aed75f26ab6738d128aad0b7db8607104e3331d3266b31b654eaf752",
+      "raw_response_sha256": "842e999c855cc619407d168582fb8f9b8b1f4c150b55e040b2661ebb65ec47ec",
+      "request_settings": {
+        "description": "Heavy impatient idle: a small shoulder jerk, slight knee flex and subtle breathing, then recover to the starting hunched stance. Feet remain planted, weapon stays in its original hand; no walking or weapon swing. Keep the original face, muzzle, tusk and solid yellow eyes exactly in character: no pupils, irises, blinking, eye closures, mouth movement or new expression. Treat the head as an unchanged rigid shape; no head turn. Preserve warm-grey skin, coarse pixel clusters, thin outline, proportions, loincloth and all worn equipment. Fixed three-quarter-left view and canvas; no camera motion, stretching, extra limbs or detached pixels. Keep the massive femur and leather straps in the original hand; armor and helmet stay attached. No blood, gore, puddle, fragments, particles, dust, ground, shadow or effects.",
+        "frame_count": 32,
+        "seed": 2026121003,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte, original stern face and solid yellow eyes without pupils, brown loincloth, no armor, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\A1-idle-3\\job-latest.json"
+    },
+    {
+      "provider_key": "A1-idle-3-r2",
+      "canonical_key": "A1-idle-3",
+      "purpose": "candidate",
+      "job_id": "74e95d99-60ac-4877-b537-5a684bdb4f8d",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "3e7a4ccd5e9b5055d11e8421b2a8126c7bfdd75b60db18a269b69e899328e8d6",
+      "raw_response_sha256": "e09fd27f5f3801031a8f4eb3c0893a31ef717ab2a3df7fc763023a9de5b83aab",
+      "request_settings": {
+        "description": "Heavy impatient idle: a small shoulder jerk, slight knee flex and subtle breathing, then recover to the starting hunched stance. Feet remain planted, weapon stays in its original hand; no walking or weapon swing. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors.",
+        "frame_count": 32,
+        "seed": 2026121003,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte, original stern face and solid yellow eyes without pupils, brown loincloth, no armor, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\A1-idle-3-r2\\job-latest.json"
+    },
+    {
+      "provider_key": "B3-death-1",
+      "canonical_key": null,
+      "purpose": "rejected_attempt",
+      "job_id": "1fff43e8-eb6a-4e3c-970a-565f0cd0ca28",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "9af9e549c30e42d95893a6034365420b67e247931d7ffc4c5658f7aafb93a326",
+      "raw_response_sha256": "fe93df5fac082a0dc9911d233b93be45e744b274ab32d88d1384041833c6c817",
+      "request_settings": {
+        "description": "A hard fatal collapse: the knees abruptly buckle, the heavy body drops forward and onto its side in one clear weighted fall, lands firmly with a small settle, then lies completely motionless. Strong impact but readable timing, no instantaneous teleport. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors.",
+        "frame_count": 32,
+        "seed": 2026121013,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, skull shoulder armor, rib and waist bone armor, brown loincloth, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\B3-death-1\\job-latest.json"
+    },
+    {
+      "provider_key": "B3-death-1-r2",
+      "canonical_key": "B3-death-1",
+      "purpose": "candidate",
+      "job_id": "ad962e89-1109-4295-af20-9f9642d65919",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "4a39313a0e78cb00fc7bffdff4d1ac37df32448b2cb8069f91a517b07412d649",
+      "raw_response_sha256": "28c3038c2a72f072f776dc4627ab6b6228eca9793c3a10190264890671425234",
+      "request_settings": {
+        "description": "A hard fatal collapse: the knees abruptly buckle, the heavy body drops forward and onto its side in one clear weighted fall, lands firmly with a small settle, then lies completely motionless. Strong impact but readable timing, no instantaneous teleport. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors. End exactly in the supplied fully prone motionless corpse pose.",
+        "frame_count": 32,
+        "seed": 2026121013,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, skull shoulder armor, rib and waist bone armor, brown loincloth, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\B3-death-1-r2\\job-latest.json"
+    },
+    {
+      "provider_key": "B3-death-2",
+      "canonical_key": "B3-death-2",
+      "purpose": "candidate",
+      "job_id": "9edcc941-e058-42b9-b4f7-30c9cdfc5c21",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "19cd5f9a3ce49ffd5e0db5b9b8c6683e96c3cd1774204a720271ae7df497f4a3",
+      "raw_response_sha256": "14bd42b8b90610e35ac39d45b3a499dc3548f87363f6b59e5fcbe8e25256f492",
+      "request_settings": {
+        "description": "A hard fatal collapse: a brief recoil, legs give way, the body drops onto the knees and immediately collapses sideways with a heavy shoulder impact, then settles and remains motionless. Brutal weight, no repeated bouncing. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors. End exactly in the supplied fully prone motionless corpse pose.",
+        "frame_count": 32,
+        "seed": 2026121014,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, skull shoulder armor, rib and waist bone armor, brown loincloth, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\B3-death-2\\job-latest.json"
+    },
+    {
+      "provider_key": "B3-death-3",
+      "canonical_key": "B3-death-3",
+      "purpose": "candidate",
+      "job_id": "afdaa1d5-b32f-4825-b271-31b0870c5353",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "b4373cef0c89b5e01436832c0e978d35037f870856116134cdf1fc1171c77861",
+      "raw_response_sha256": "c6603fc55a70050ecd7e9b2e14ba038299cfbd22f063e6699b3251dd84a52407",
+      "request_settings": {
+        "description": "A hard fatal collapse: one knee gives way first, the hunched torso pitches down and sideways, the full body lands hard and settles into a compact dead pose. One forceful fall, then absolute stillness. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors. End exactly in the supplied fully prone motionless corpse pose.",
+        "frame_count": 32,
+        "seed": 2026121015,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, skull shoulder armor, rib and waist bone armor, brown loincloth, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\B3-death-3\\job-latest.json"
+    },
+    {
+      "provider_key": "B3-dig-1",
+      "canonical_key": "B3-dig-1",
+      "purpose": "candidate",
+      "job_id": "4b230844-deaa-4a76-ae13-def634d98bb9",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "c859c0ef28452a4b0d40541dababba83665856555b29ed219a1a90348b3a76de",
+      "raw_response_sha256": "b24f22d78d80b536e2a38173ddc29048fbfe066a3753f1acaf32c5c8c2ee9ba2",
+      "request_settings": {
+        "description": "Drop into a very deep squat with belly and chest close to invisible ground. Stay low, greedily alternate forceful empty-hand raking and scooping strokes close to the feet, pulling inward and urgently reaching again. Briefly inspect empty palms, recover to the starting hunched stance. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. Both hands stay visibly empty throughout. Only the character performs the searching gesture in empty space. The original worn armor and helmet remain firmly attached.",
+        "frame_count": 32,
+        "seed": 2026121022,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, skull shoulder armor, rib and waist bone armor, brown loincloth, both hands empty",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; both hands empty"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\B3-dig-1\\job-latest.json"
+    },
+    {
+      "provider_key": "B3-dig-2",
+      "canonical_key": "B3-dig-2",
+      "purpose": "candidate",
+      "job_id": "8d345df6-4271-49cc-81c4-6e60b974c388",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "bc5b0437537f12f75ac4f908b9bf75a7178ee4643cdeba446f6eb335824e2c77",
+      "raw_response_sha256": "3dee9af5e30d3b3d99a373c13e2f1d8c3ba83249151b77ae43c58952cbb2d109",
+      "request_settings": {
+        "description": "Sink very low with knees wide and torso nearly touching invisible ground. Greedily rake with both empty hands together, pull toward the body, then make quick alternating short scoops. Stay low for most of the motion; recover naturally to the starting hunched stance. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. Both hands stay visibly empty throughout. Only the character performs the searching gesture in empty space. The original worn armor and helmet remain firmly attached.",
+        "frame_count": 32,
+        "seed": 2026121023,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, skull shoulder armor, rib and waist bone armor, brown loincloth, both hands empty",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; both hands empty"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\B3-dig-2\\job-latest.json"
+    },
+    {
+      "provider_key": "B3-dig-3",
+      "canonical_key": null,
+      "purpose": "rejected_attempt",
+      "job_id": "1cf88279-2327-4a5b-9985-ea4e4779f5c7",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "e8c6e09734f3de1f0752025603fc7469d6830902838d198a3db21571f09b39d0",
+      "raw_response_sha256": "424775077e61db0f0f7124bd1bd18602d1c84dbe2033ab0fa7274e62a7fa78d7",
+      "request_settings": {
+        "description": "Lower into a deep stable crouch, chest close to invisible ground. One empty hand braces while the other greedily makes two short scoops inward; switch hands and repeat impatiently. Stay low, then recover to the original hunched standing pose. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. Both hands stay visibly empty throughout. Only the character performs the searching gesture in empty space. The original worn armor and helmet remain firmly attached.",
+        "frame_count": 32,
+        "seed": 2026121024,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, skull shoulder armor, rib and waist bone armor, brown loincloth, both hands empty",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; both hands empty"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\B3-dig-3\\job-latest.json"
+    },
+    {
+      "provider_key": "B3-dig-3-r2",
+      "canonical_key": "B3-dig-3",
+      "purpose": "candidate",
+      "job_id": "e621798b-ad0d-4875-88d6-d60fcb5026c2",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "8b1504b7ad3ef66a646b878a9f4c259b9536a5abf53967ed4fe78ab17e63990e",
+      "raw_response_sha256": "cd17001c1cf01dfefd60a8305843ac7bf4abf33648c963cccae3c63dbdfeed80",
+      "request_settings": {
+        "description": "Greedy searching gesture with EMPTY HANDS. Lower into a deep stable crouch with chest close to invisible ground. One empty hand braces while the other makes two short scoops inward; switch hands and repeat, then recover to the supplied standing pose. The head and entire original face remain ONE RIGID UNCHANGED DRAWING that only moves with the body. Preserve exactly the original muzzle outline, original stern mouth and the SOLE existing visible ivory tusk in its original viewer-right mouth position. Original narrow eyes stay filled edge to edge with flat solid yellow. Keep the original skull shoulder armor, rib armor, loincloth, warm-grey skin, coarse pixel shapes and body proportions. Only the complete character with empty hands is visible in clear transparent surrounding space.",
+        "frame_count": 32,
+        "seed": 2026125003,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "Original hunched warm-grey B3 troglodyte in skull shoulder and rib armor. Empty hands. Unchanged original stern face, narrow solid yellow eyes and single visible original ivory tusk.",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; both hands empty"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\B3-dig-3-r2\\job-latest.json"
+    },
+    {
+      "provider_key": "B3-idle-1",
+      "canonical_key": null,
+      "purpose": "rejected_attempt",
+      "job_id": "26397bdb-59ea-44b5-8069-e5f8678d44be",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "ac8761f30da6125e214f0b86222bd710becb8c7956df84ca4204768cac028248",
+      "raw_response_sha256": "b250e0d1c7bf59f5df741692378be288c63d51f0198ad40627eb182f6d18475c",
+      "request_settings": {
+        "description": "Subtle impatient idle: a shallow breath, a tiny weight shift and one small twitch of the free fingers, then return exactly to the starting hunched pose. Feet planted; no steps or large gestures. Keep the original face, muzzle, tusk and solid yellow eyes exactly in character: no pupils, irises, blinking, eye closures, mouth movement or new expression. Treat the head as an unchanged rigid shape; no head turn. Preserve warm-grey skin, coarse pixel clusters, thin outline, proportions, loincloth and all worn equipment. Fixed three-quarter-left view and canvas; no camera motion, stretching, extra limbs or detached pixels. Keep the massive femur and leather straps in the original hand; armor and helmet stay attached. No blood, gore, puddle, fragments, particles, dust, ground, shadow or effects.",
+        "frame_count": 32,
+        "seed": 2026121004,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, skull shoulder armor, rib and waist bone armor, brown loincloth, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\B3-idle-1\\job-latest.json"
+    },
+    {
+      "provider_key": "B3-idle-1-r2",
+      "canonical_key": "B3-idle-1",
+      "purpose": "candidate",
+      "job_id": "83adfc26-a447-474b-98c6-19139d6b5025",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "f48ee1476a8e6413722aa885b46b8e9e40cec5b1ea5862e75c71c4025ebbbcc9",
+      "raw_response_sha256": "28f0f78814df6856c5edba04e8f37ed2a8bacfc5f2a36679ebb836e0b044480b",
+      "request_settings": {
+        "description": "Subtle impatient idle: a shallow breath, a tiny weight shift and one small twitch of the free fingers, then return exactly to the starting hunched pose. Feet planted; no steps or large gestures. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors.",
+        "frame_count": 32,
+        "seed": 2026121004,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, skull shoulder armor, rib and waist bone armor, brown loincloth, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\B3-idle-1-r2\\job-latest.json"
+    },
+    {
+      "provider_key": "B3-idle-2",
+      "canonical_key": null,
+      "purpose": "rejected_attempt",
+      "job_id": "41dcc44d-fc60-4743-a240-de3e86ab4b4a",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "68863b00e8c8b174b38e0a998457325f24ca5103e601e4d668e6dd4ecf4f4401",
+      "raw_response_sha256": "a49da6d5cfeb7f4319e589c91d94df7588ec9b04770532711ebadcc7803932d5",
+      "request_settings": {
+        "description": "Alert impatient idle: lean the upper torso slightly forward, gently shift weight on planted feet, briefly flex the free fingers, then settle back. The heavy weapon hand follows by only a few pixels. Keep the original face, muzzle, tusk and solid yellow eyes exactly in character: no pupils, irises, blinking, eye closures, mouth movement or new expression. Treat the head as an unchanged rigid shape; no head turn. Preserve warm-grey skin, coarse pixel clusters, thin outline, proportions, loincloth and all worn equipment. Fixed three-quarter-left view and canvas; no camera motion, stretching, extra limbs or detached pixels. Keep the massive femur and leather straps in the original hand; armor and helmet stay attached. No blood, gore, puddle, fragments, particles, dust, ground, shadow or effects.",
+        "frame_count": 32,
+        "seed": 2026121005,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, skull shoulder armor, rib and waist bone armor, brown loincloth, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\B3-idle-2\\job-latest.json"
+    },
+    {
+      "provider_key": "B3-idle-2-r2",
+      "canonical_key": "B3-idle-2",
+      "purpose": "candidate",
+      "job_id": "ebc4a5fc-ab80-499f-93e4-1434dcff6765",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "8fce213e6651d7968988cb999f8e4dbf20d28caff2915d31bcab6dc96e65699e",
+      "raw_response_sha256": "a4f30e2099e99ef647669460990960eff11616f7b4df42e9b0379e7da56d4de5",
+      "request_settings": {
+        "description": "Alert impatient idle: lean the upper torso slightly forward, gently shift weight on planted feet, briefly flex the free fingers, then settle back. The heavy weapon hand follows by only a few pixels. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors.",
+        "frame_count": 32,
+        "seed": 2026121005,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, skull shoulder armor, rib and waist bone armor, brown loincloth, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\B3-idle-2-r2\\job-latest.json"
+    },
+    {
+      "provider_key": "B3-idle-3",
+      "canonical_key": null,
+      "purpose": "rejected_attempt",
+      "job_id": "4f8e9024-7d36-4210-aa55-63e7cc41f8c6",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "f0509276c9348d696bf4d5d47c87be4c6548d34e32691d1383756f210b56b3f1",
+      "raw_response_sha256": "d69e78e4e4758437cc3ca371ad084d0d6baa7c3dac3783f251bacb286e46b8b4",
+      "request_settings": {
+        "description": "Heavy impatient idle: a small shoulder jerk, slight knee flex and subtle breathing, then recover to the starting hunched stance. Feet remain planted, weapon stays in its original hand; no walking or weapon swing. Keep the original face, muzzle, tusk and solid yellow eyes exactly in character: no pupils, irises, blinking, eye closures, mouth movement or new expression. Treat the head as an unchanged rigid shape; no head turn. Preserve warm-grey skin, coarse pixel clusters, thin outline, proportions, loincloth and all worn equipment. Fixed three-quarter-left view and canvas; no camera motion, stretching, extra limbs or detached pixels. Keep the massive femur and leather straps in the original hand; armor and helmet stay attached. No blood, gore, puddle, fragments, particles, dust, ground, shadow or effects.",
+        "frame_count": 32,
+        "seed": 2026121006,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, skull shoulder armor, rib and waist bone armor, brown loincloth, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\B3-idle-3\\job-latest.json"
+    },
+    {
+      "provider_key": "B3-idle-3-r2",
+      "canonical_key": "B3-idle-3",
+      "purpose": "candidate",
+      "job_id": "ebfdb88c-6a36-4a6c-b08d-3c13745825a3",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "4d7991517de2483d347775038427cb8b0703fce3ec410b73a116cfe6db4abcd0",
+      "raw_response_sha256": "9ab3d87dfab8694dac1ece3b271cecedd14ec10a917dd9cfcaaea95512574357",
+      "request_settings": {
+        "description": "Heavy impatient idle: a small shoulder jerk, slight knee flex and subtle breathing, then recover to the starting hunched stance. Feet remain planted, weapon stays in its original hand; no walking or weapon swing. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors.",
+        "frame_count": 32,
+        "seed": 2026121006,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, skull shoulder armor, rib and waist bone armor, brown loincloth, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\B3-idle-3-r2\\job-latest.json"
+    },
+    {
+      "provider_key": "C1-death-1",
+      "canonical_key": "C1-death-1",
+      "purpose": "candidate",
+      "job_id": "caadc301-272c-41d5-b92a-3e4cbbecfe3f",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "6bfd02c2bf4936f1481197ce179ba61ef87b5c58b53bedab3635e3b4b39e88ea",
+      "raw_response_sha256": "d6ec00d881042a238eff951c1145a373cb03b46a0adb5ddd9fee36055a832700",
+      "request_settings": {
+        "description": "A hard fatal collapse: the knees abruptly buckle, the heavy body drops forward and onto its side in one clear weighted fall, lands firmly with a small settle, then lies completely motionless. Strong impact but readable timing, no instantaneous teleport. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors.",
+        "frame_count": 32,
+        "seed": 2026121016,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, unchanged skull helmet and bone armor, brown loincloth, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\C1-death-1\\job-latest.json"
+    },
+    {
+      "provider_key": "C1-death-2",
+      "canonical_key": "C1-death-2",
+      "purpose": "candidate",
+      "job_id": "4b2d8f90-468e-403a-9370-7ef7188622ab",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "a62154738c5ebeea5d559942bfd2dd2cb9e8e1008b5d3ef899de34999e20c377",
+      "raw_response_sha256": "5719e52a834988445631d6406cf2677e43fd32f0c4ab35e6ba72463f1dfc2cf6",
+      "request_settings": {
+        "description": "A hard fatal collapse: a brief recoil, legs give way, the body drops onto the knees and immediately collapses sideways with a heavy shoulder impact, then settles and remains motionless. Brutal weight, no repeated bouncing. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors. End exactly in the supplied fully prone motionless corpse pose.",
+        "frame_count": 32,
+        "seed": 2026121017,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, unchanged skull helmet and bone armor, brown loincloth, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\C1-death-2\\job-latest.json"
+    },
+    {
+      "provider_key": "C1-death-3",
+      "canonical_key": "C1-death-3",
+      "purpose": "candidate",
+      "job_id": "0e361880-f105-409c-b9b1-c1ad163fcb50",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "16dfb2fcc87a7b9f03e98f1f881c257a7400716edd8028994fa277851b2d0630",
+      "raw_response_sha256": "7ace5ad5d12d5dc48bee7691736a18b55fa2558df12be8f825c01d9bd67d2a41",
+      "request_settings": {
+        "description": "A hard fatal collapse: one knee gives way first, the hunched torso pitches down and sideways, the full body lands hard and settles into a compact dead pose. One forceful fall, then absolute stillness. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors. End exactly in the supplied fully prone motionless corpse pose.",
+        "frame_count": 32,
+        "seed": 2026121018,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, unchanged skull helmet and bone armor, brown loincloth, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\C1-death-3\\job-latest.json"
+    },
+    {
+      "provider_key": "C1-dig-1",
+      "canonical_key": "C1-dig-1",
+      "purpose": "candidate",
+      "job_id": "0a323521-94e8-4d7c-b8b0-cc32a36eadf4",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "5ca0c4207dce8e2a6d56bca7a3e94ac4423ddef1ae2c899622f931b0a1aa9bfd",
+      "raw_response_sha256": "83fd4f314494a702048e3b962a3a42352938c42f21bc806c08dc5eca6469acb9",
+      "request_settings": {
+        "description": "Drop into a very deep squat with belly and chest close to invisible ground. Stay low, greedily alternate forceful empty-hand raking and scooping strokes close to the feet, pulling inward and urgently reaching again. Briefly inspect empty palms, recover to the starting hunched stance. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. Both hands stay visibly empty throughout. Only the character performs the searching gesture in empty space. The original worn armor and helmet remain firmly attached.",
+        "frame_count": 32,
+        "seed": 2026121025,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, unchanged skull helmet and bone armor, brown loincloth, both hands empty",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; both hands empty"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\C1-dig-1\\job-latest.json"
+    },
+    {
+      "provider_key": "C1-dig-2",
+      "canonical_key": "C1-dig-2",
+      "purpose": "candidate",
+      "job_id": "c20bea3f-9bf8-4185-930b-f187f4f54749",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "c925d23a8b3358831f1b4717f2be607d02b9fc2d67c8f3674a865a076d27d6ab",
+      "raw_response_sha256": "fb76cdf01ee17176b40b9831d69063aa4828fa097546af9d077acadd7d99c2f5",
+      "request_settings": {
+        "description": "Sink very low with knees wide and torso nearly touching invisible ground. Greedily rake with both empty hands together, pull toward the body, then make quick alternating short scoops. Stay low for most of the motion; recover naturally to the starting hunched stance. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. Both hands stay visibly empty throughout. Only the character performs the searching gesture in empty space. The original worn armor and helmet remain firmly attached.",
+        "frame_count": 32,
+        "seed": 2026121026,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, unchanged skull helmet and bone armor, brown loincloth, both hands empty",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; both hands empty"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\C1-dig-2\\job-latest.json"
+    },
+    {
+      "provider_key": "C1-dig-3",
+      "canonical_key": "C1-dig-3",
+      "purpose": "candidate",
+      "job_id": "ad21d94e-ff2a-4620-973e-0e50947413da",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "9867339553c70efb4c4135c31642ee8a6f578a7360e1812a58afe3daf8906ecd",
+      "raw_response_sha256": "8fdb7bb36fc7ab7c77ad1144e8f4171d682855e6c6deaa3ef8232a73a0af8727",
+      "request_settings": {
+        "description": "Lower into a deep stable crouch, chest close to invisible ground. One empty hand braces while the other greedily makes two short scoops inward; switch hands and repeat impatiently. Stay low, then recover to the original hunched standing pose. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. Both hands stay visibly empty throughout. Only the character performs the searching gesture in empty space. The original worn armor and helmet remain firmly attached.",
+        "frame_count": 32,
+        "seed": 2026121027,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, unchanged skull helmet and bone armor, brown loincloth, both hands empty",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; both hands empty"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\C1-dig-3\\job-latest.json"
+    },
+    {
+      "provider_key": "C1-idle-1",
+      "canonical_key": null,
+      "purpose": "rejected_attempt",
+      "job_id": "c6d36428-9ba6-45ce-a5b9-474d03834041",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "ac27cca8431266957b06071756e9454bef47b4cbd621963f52d280df70335f5f",
+      "raw_response_sha256": "afbc739bc6cac3a81d625fec0d4e1effed660611e9c2422d157204aa406ce2ae",
+      "request_settings": {
+        "description": "Subtle impatient idle: a shallow breath, a tiny weight shift and one small twitch of the free fingers, then return exactly to the starting hunched pose. Feet planted; no steps or large gestures. Keep the original face, muzzle, tusk and solid yellow eyes exactly in character: no pupils, irises, blinking, eye closures, mouth movement or new expression. Treat the head as an unchanged rigid shape; no head turn. Preserve warm-grey skin, coarse pixel clusters, thin outline, proportions, loincloth and all worn equipment. Fixed three-quarter-left view and canvas; no camera motion, stretching, extra limbs or detached pixels. Keep the massive femur and leather straps in the original hand; armor and helmet stay attached. No blood, gore, puddle, fragments, particles, dust, ground, shadow or effects.",
+        "frame_count": 32,
+        "seed": 2026121007,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, unchanged skull helmet and bone armor, brown loincloth, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\C1-idle-1\\job-latest.json"
+    },
+    {
+      "provider_key": "C1-idle-1-r2",
+      "canonical_key": "C1-idle-1",
+      "purpose": "candidate",
+      "job_id": "e8f9e4c2-642c-4ac8-8176-67e3d101ffdf",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "a5db2a4c67ae963446ae121a1e1f74a4d85d22c0c9554b91bf9279512a869bc9",
+      "raw_response_sha256": "9462e399acdb408bddb06e756158fe18836c22a8cd5dec2fd52bc34dbf72085f",
+      "request_settings": {
+        "description": "Subtle impatient idle: a shallow breath, a tiny weight shift and one small twitch of the free fingers, then return exactly to the starting hunched pose. Feet planted; no steps or large gestures. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors.",
+        "frame_count": 32,
+        "seed": 2026121007,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, unchanged skull helmet and bone armor, brown loincloth, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\C1-idle-1-r2\\job-latest.json"
+    },
+    {
+      "provider_key": "C1-idle-2",
+      "canonical_key": null,
+      "purpose": "rejected_attempt",
+      "job_id": "91649418-99cb-498a-9268-5ae5e0590108",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "6d753e7f51ffe44fdac9de0cf60727ac5e5693412fe53e1d3159af45dbc49a5d",
+      "raw_response_sha256": "6710511f5edf5da8d81f92de59ba77e5d134a08bb9801795bab397822b1a1762",
+      "request_settings": {
+        "description": "Alert impatient idle: lean the upper torso slightly forward, gently shift weight on planted feet, briefly flex the free fingers, then settle back. The heavy weapon hand follows by only a few pixels. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors.",
+        "frame_count": 32,
+        "seed": 2026121008,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, unchanged skull helmet and bone armor, brown loincloth, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\C1-idle-2\\job-latest.json"
+    },
+    {
+      "provider_key": "C1-idle-2-r2",
+      "canonical_key": "C1-idle-2",
+      "purpose": "candidate",
+      "job_id": "a3002e4c-2c84-4c8e-973f-7a85d4bd71da",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "239f9f0f69aef78e2f72db83290219cbe9c044df15871854035f7b0b58281817",
+      "raw_response_sha256": "2f7b7296a3e398cd5a7d1283df1e78474d57f62fafe0fb51614315db99f348bd",
+      "request_settings": {
+        "description": "A subtle impatient idle. The chest takes one small breath and the knees flex slightly; the free fingers twitch once. The entire original head, muzzle, tusk and skull helmet remain absolutely steady with exactly the original facial expression. The original narrow eyes remain filled edge to edge with one single flat solid yellow color at every moment. Maintain their original outline and size. The massive leather-wrapped femur stays in the same hand. Feet stay planted. Recover to the exact original stance. Keep the original coarse pixel art, warm-grey skin, armor and body proportions. Only the complete character occupies the canvas; the surrounding space is empty transparent background.",
+        "frame_count": 32,
+        "seed": 2026122108,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "Original hunched warm-grey troglodyte wearing the unchanged skull helmet and bone armor, original narrow flat solid yellow eyes, same huge wrapped femur in hand",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\C1-idle-2-r2\\job-latest.json"
+    },
+    {
+      "provider_key": "C1-idle-3",
+      "canonical_key": "C1-idle-3",
+      "purpose": "candidate",
+      "job_id": "78817091-ffdf-4341-b900-28a1e5bc9383",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "0cf030234cf05748b7a63ef0ee7126b20fd8e50f84d3b6ba9a4a276c9f8b4c86",
+      "raw_response_sha256": "bf7026c4b6d179f2b20d1c3e7184ed825f720aa67b6673b8fa41d3c002129f7e",
+      "request_settings": {
+        "description": "Heavy impatient idle: a small shoulder jerk, slight knee flex and subtle breathing, then recover to the starting hunched stance. Feet remain planted, weapon stays in its original hand; no walking or weapon swing. The original facial expression and muzzle stay fixed. Both eyes remain continuously OPEN as uninterrupted SOLID YELLOW shapes throughout. Keep the original tusk and rigid head shape. Maintain the original warm-grey palette, coarse pixel shapes, thin outline, body proportions and clothing. Fixed three-quarter-left camera. Clean empty transparent space surrounds the character in every frame. The massive femur with leather wraps stays in the original hand. Armor and helmet remain attached. The entire body stays intact and clean, with only the original character colors.",
+        "frame_count": 32,
+        "seed": 2026121009,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "A hunched warm-grey troglodyte with original stern face and solid yellow pupil-less eyes, unchanged skull helmet and bone armor, brown loincloth, holding the same massive leather-wrapped femur",
+        "initial_pose": "Original hunched standing pose, feet planted, head in unchanged three-quarter-left view, original face and eyes; same weapon in the same hand"
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\C1-idle-3\\job-latest.json"
+    },
+    {
+      "provider_key": "prepare-corner-clean-r2",
+      "canonical_key": null,
+      "purpose": "preparation",
+      "job_id": "658f608c-898c-4bb7-879f-56db74895e8e",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "bc628111b513d4064804c505b6aae0b267562aff92caf4ca9b3510576e0955d1",
+      "raw_response_sha256": "8a5ff4be57559718d7db9834e0b76c49fa4fd0afe4c3b5b872a69393e20314ad",
+      "request_settings": {
+        "description": "Keep the four existing pixel art characters exactly as supplied. The tiny masked squares in the upper-left canvas corners of the two top panels are entirely empty transparent background, continuous with the surrounding clear transparent space. Only empty alpha-zero space belongs inside each mask. Preserve all character pixels and all other space.",
+        "seed": 2026120538,
+        "no_background": true,
+        "crop_to_mask": false
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\prepare-corner-clean-r2\\job-latest.json"
+    },
+    {
+      "provider_key": "prepare-death-targets",
+      "canonical_key": null,
+      "purpose": "preparation",
+      "job_id": "06058133-7068-4ea4-b890-44047314dc5c",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "0b5403acafb613cd913466f3d03273f4188ccbc998e3c3f92d2673de0440341e",
+      "raw_response_sha256": "29229004dcc51411b68e64b57e63a70a8d76b2a3aa8c1e296eaed744175c5e81",
+      "request_settings": {
+        "description": "Four independent 256x256 panels. Edit ONLY the masked TOP-LEFT panel: pose its original armored troglodyte as a fully collapsed dead body, lying flat and horizontal like the three other reference corpses. Head, cheek, chest and shoulder rest very low at foot level; arms and legs lie limp along the body. Upper body is fully down. Preserve the original skull shoulder and rib armor, original stern muzzle, tusk and flat solid yellow eye shapes. Keep its massive leather-wrapped femur lying horizontally beside the limp hand, within the panel. Keep all body parts, armor and weapon inside the top-left 256x256 panel with a transparent margin. Same warm-grey coarse pixel art. Transparent empty space surrounds the complete body. The other three panels stay exactly unchanged.",
+        "seed": 2026120542,
+        "no_background": true,
+        "crop_to_mask": false
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\prepare-death-targets\\job-latest.json"
+    },
+    {
+      "provider_key": "prepare-empty",
+      "canonical_key": null,
+      "purpose": "preparation",
+      "job_id": "1e9a7159-7bc4-4adb-8aac-d93b6e62a49b",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "1dac78f08c77f412e274a0defbcfe82ed15668a57b20d9a14aba99c98ad2c8b5",
+      "raw_response_sha256": "f3b9e7355d29214d376023191491c1be4c2ca92f6de1f8f3f47e441982207eff",
+      "request_settings": {
+        "description": "Remove ONLY the held femur weapon and its attached leather wraps from the upper-left, upper-right and lower-left characters. Make these three characters empty-handed for a digging animation. Keep every unmasked pixel unchanged. Lower-right is an empty-handed reference, not a replacement character. Erase the entire handheld bone and weapon straps into transparency, reconstruct only any tiny hidden body edge behind it. Open the former weapon-gripping hand slightly into an empty relaxed hand at exactly the same position; maintain anatomy and all other hand/arm pixels. Both hands are empty. Preserve the upper-right bone ARMOR and the lower-left bone ARMOR and skull HELMET exactly; do NOT remove or redesign armor bones. Keep the same warm-grey skin, coarse pixel clusters and thin dark outline. Absolutely preserve faces, solid yellow eyes without pupils, tusks, head, body pose, feet and brown loincloth. No new objects, dirt, particles, ground, shadows or effects. Transparent background. Never move a hand to the opposite side.",
+        "seed": 2026120701,
+        "no_background": true,
+        "crop_to_mask": true
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\prepare-empty\\job-latest.json"
+    },
+    {
+      "provider_key": "prepare-empty-edgefix",
+      "canonical_key": null,
+      "purpose": "preparation",
+      "job_id": "e665781a-0604-4b0d-a728-8737aebca67b",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "e7c66344a47cc7fb97733cd98dafc41ebf46cc9e5c70e3760128ed77ecaedd9c",
+      "raw_response_sha256": "8f96a614f5afe775a94680d1730578268dde802b41f290d4fcae4dd7e4a958d1",
+      "request_settings": {
+        "description": "Remove the tiny remaining ivory weapon fragments at the outer foot/shin edges in the two WHITE masked areas of the upper two characters. These are empty-handed characters: no handheld weapon and no loose piece of weapon beside their feet. Restore the natural warm-grey shin/foot silhouette where needed, and clear the rest to transparency. Preserve all bone ARMOR and skull HELMET. Preserve every black-mask pixel exactly, especially face and solid yellow eyes. No change in pose, scale or proportions. Pixel art matching the same coarse pixel clusters and thin dark outline. Bottom two characters are references for clean empty-handed leg silhouettes. No objects, dirt, particles, ground or shadows.",
+        "seed": 2026120702,
+        "no_background": true,
+        "crop_to_mask": true
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\prepare-empty-edgefix\\job-latest.json"
+    },
+    {
+      "provider_key": "prepare-empty-foot-final",
+      "canonical_key": null,
+      "purpose": "preparation",
+      "job_id": "062cd7ac-f5d4-4459-94fa-cb738eb362ee",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "db098030fb0c9f9da7cbef96f6305668395b9a1df3a446999cc979e24f5037fd",
+      "raw_response_sha256": "387fd06cf44477a0d3f7e6dc4851291958944879ef51ed13410b6f3263e23e65",
+      "request_settings": {
+        "description": "In the tiny white mask on the upper-left character, complete a CLEAN continuous warm-grey outer calf, ankle and foot contour matching its original anatomy, with empty transparent space immediately outside it. There is a leftover ivory sliver beside the outer shin which must be fully replaced by warm-grey leg edge or transparency. Keep the existing foot planted in the exact same position. The result is a clean empty-handed character. Other three characters show clean leg outlines for reference. Preserve every black-mask pixel exactly, all faces, eyes, armor and helmet. Only this small lower-leg edge is editable. Coarse pixel-art clusters, same thin dark outline, transparent background.",
+        "seed": 2026120703,
+        "no_background": true,
+        "crop_to_mask": true
+      },
+      "raw_response_external": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-animation-27-20261205\\pixellab\\prepare-empty-foot-final\\job-latest.json"
+    }
+  ]
+}

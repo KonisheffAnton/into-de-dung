@@ -1,0 +1,21 @@
+{
+  "job_id": "e665781a-0604-4b0d-a728-8737aebca67b",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "results": [
+    {
+      "name": "B3",
+      "changed_pixels": 117,
+      "outside_edge_mask_exact": true,
+      "sha256": "e55fbfeae61194481fdf5469f8946dde139cf0645f0318598342177cd6f22e12"
+    },
+    {
+      "name": "C1",
+      "changed_pixels": 272,
+      "outside_edge_mask_exact": true,
+      "sha256": "0f6f018465000c8b00d6d4dc9df9f11d7c6c180ad977c0727eed89785a9c8143"
+    }
+  ]
+}

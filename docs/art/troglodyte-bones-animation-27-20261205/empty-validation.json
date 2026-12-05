@@ -1,0 +1,48 @@
+{
+  "job_id": "1e9a7159-7bc4-4adb-8aac-d93b6e62a49b",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "results": [
+    {
+      "name": "A1",
+      "sha256": "719cb310d7887c85f7378e2c923973614154cd155bb69ec7d6a7e08ab015ecc3",
+      "changed_pixels": 3241,
+      "outside_mask_exact": true,
+      "face_eyes_and_protected_equipment_exact": true,
+      "alpha_bbox": [
+        62,
+        48,
+        204,
+        200
+      ]
+    },
+    {
+      "name": "B3",
+      "sha256": "262357ad84f693b23e98f41ffc662beecea5e7fcbdcfb2e77b64c53299dd134e",
+      "changed_pixels": 4347,
+      "outside_mask_exact": true,
+      "face_eyes_and_protected_equipment_exact": true,
+      "alpha_bbox": [
+        50,
+        48,
+        200,
+        200
+      ]
+    },
+    {
+      "name": "C1",
+      "sha256": "2957fcea85242b961b8de356dacfdadece5e6eb6cc29a65fef879709ded5a965",
+      "changed_pixels": 5112,
+      "outside_mask_exact": true,
+      "face_eyes_and_protected_equipment_exact": true,
+      "alpha_bbox": [
+        55,
+        42,
+        196,
+        202
+      ]
+    }
+  ]
+}

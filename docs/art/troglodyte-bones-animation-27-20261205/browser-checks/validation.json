@@ -1,0 +1,465 @@
+{
+  "title": "Костяные комплекты · анимационные пробы",
+  "groups": [
+    {
+      "model": "A1",
+      "action": "idle",
+      "variants": 3,
+      "images": [
+        {
+          "src": "compare/A1-idle.webp",
+          "width": 1024,
+          "height": 290
+        },
+        {
+          "src": "../clips/A1-idle-1/animation.webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "../clips/A1-idle-2/animation.webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "../clips/A1-idle-3/animation.webp",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "headings": [
+        "A1 · вариант 1",
+        "A1 · вариант 2",
+        "A1 · вариант 3"
+      ],
+      "links": [
+        "compare/A1-idle.gif",
+        "../references/ordinary/idle/atlas.png",
+        "../references/ordinary/idle/frames/000.png",
+        "../clips/A1-idle-1/animation.gif",
+        "../clips/A1-idle-1/contact.png",
+        "../clips/A1-idle-1/face-contact.png",
+        "../clips/A1-idle-1/clip.json",
+        "../clips/A1-idle-2/animation.gif",
+        "../clips/A1-idle-2/contact.png",
+        "../clips/A1-idle-2/face-contact.png",
+        "../clips/A1-idle-2/clip.json",
+        "../clips/A1-idle-3/animation.gif",
+        "../clips/A1-idle-3/contact.png",
+        "../clips/A1-idle-3/face-contact.png",
+        "../clips/A1-idle-3/clip.json"
+      ],
+      "overflow": false,
+      "animated_pixels_changed": true
+    },
+    {
+      "model": "A1",
+      "action": "death",
+      "variants": 3,
+      "images": [
+        {
+          "src": "compare/A1-death.webp",
+          "width": 1024,
+          "height": 290
+        },
+        {
+          "src": "../clips/A1-death-1/animation.webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "../clips/A1-death-2/animation.webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "../clips/A1-death-3/animation.webp",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "headings": [
+        "A1 · вариант 1",
+        "A1 · вариант 2",
+        "A1 · вариант 3"
+      ],
+      "links": [
+        "compare/A1-death.gif",
+        "../references/ordinary/death/atlas.png",
+        "../references/ordinary/death/frames/000.png",
+        "../clips/A1-death-1/animation.gif",
+        "../clips/A1-death-1/contact.png",
+        "../clips/A1-death-1/face-contact.png",
+        "../clips/A1-death-1/clip.json",
+        "../clips/A1-death-2/animation.gif",
+        "../clips/A1-death-2/contact.png",
+        "../clips/A1-death-2/face-contact.png",
+        "../clips/A1-death-2/clip.json",
+        "../clips/A1-death-3/animation.gif",
+        "../clips/A1-death-3/contact.png",
+        "../clips/A1-death-3/face-contact.png",
+        "../clips/A1-death-3/clip.json"
+      ],
+      "overflow": false,
+      "animated_pixels_changed": true
+    },
+    {
+      "model": "A1",
+      "action": "dig",
+      "variants": 3,
+      "images": [
+        {
+          "src": "compare/A1-dig.webp",
+          "width": 1024,
+          "height": 290
+        },
+        {
+          "src": "../clips/A1-dig-1/animation.webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "../clips/A1-dig-2/animation.webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "../clips/A1-dig-3/animation.webp",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "headings": [
+        "A1 · вариант 1",
+        "A1 · вариант 2",
+        "A1 · вариант 3"
+      ],
+      "links": [
+        "compare/A1-dig.gif",
+        "../references/ordinary/dig/atlas.png",
+        "../references/ordinary/dig/frames/000.png",
+        "../clips/A1-dig-1/animation.gif",
+        "../clips/A1-dig-1/contact.png",
+        "../clips/A1-dig-1/face-contact.png",
+        "../clips/A1-dig-1/clip.json",
+        "../clips/A1-dig-2/animation.gif",
+        "../clips/A1-dig-2/contact.png",
+        "../clips/A1-dig-2/face-contact.png",
+        "../clips/A1-dig-2/clip.json",
+        "../clips/A1-dig-3/animation.gif",
+        "../clips/A1-dig-3/contact.png",
+        "../clips/A1-dig-3/face-contact.png",
+        "../clips/A1-dig-3/clip.json"
+      ],
+      "overflow": false,
+      "animated_pixels_changed": true
+    },
+    {
+      "model": "B3",
+      "action": "idle",
+      "variants": 3,
+      "images": [
+        {
+          "src": "compare/B3-idle.webp",
+          "width": 1024,
+          "height": 290
+        },
+        {
+          "src": "../clips/B3-idle-1/animation.webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "../clips/B3-idle-2/animation.webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "../clips/B3-idle-3/animation.webp",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "headings": [
+        "B3 · вариант 1",
+        "B3 · вариант 2",
+        "B3 · вариант 3"
+      ],
+      "links": [
+        "compare/B3-idle.gif",
+        "../references/ordinary/idle/atlas.png",
+        "../references/ordinary/idle/frames/000.png",
+        "../clips/B3-idle-1/animation.gif",
+        "../clips/B3-idle-1/contact.png",
+        "../clips/B3-idle-1/face-contact.png",
+        "../clips/B3-idle-1/clip.json",
+        "../clips/B3-idle-2/animation.gif",
+        "../clips/B3-idle-2/contact.png",
+        "../clips/B3-idle-2/face-contact.png",
+        "../clips/B3-idle-2/clip.json",
+        "../clips/B3-idle-3/animation.gif",
+        "../clips/B3-idle-3/contact.png",
+        "../clips/B3-idle-3/face-contact.png",
+        "../clips/B3-idle-3/clip.json"
+      ],
+      "overflow": false,
+      "animated_pixels_changed": true
+    },
+    {
+      "model": "B3",
+      "action": "death",
+      "variants": 3,
+      "images": [
+        {
+          "src": "compare/B3-death.webp",
+          "width": 1024,
+          "height": 290
+        },
+        {
+          "src": "../clips/B3-death-1/animation.webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "../clips/B3-death-2/animation.webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "../clips/B3-death-3/animation.webp",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "headings": [
+        "B3 · вариант 1",
+        "B3 · вариант 2",
+        "B3 · вариант 3"
+      ],
+      "links": [
+        "compare/B3-death.gif",
+        "../references/ordinary/death/atlas.png",
+        "../references/ordinary/death/frames/000.png",
+        "../clips/B3-death-1/animation.gif",
+        "../clips/B3-death-1/contact.png",
+        "../clips/B3-death-1/face-contact.png",
+        "../clips/B3-death-1/clip.json",
+        "../clips/B3-death-2/animation.gif",
+        "../clips/B3-death-2/contact.png",
+        "../clips/B3-death-2/face-contact.png",
+        "../clips/B3-death-2/clip.json",
+        "../clips/B3-death-3/animation.gif",
+        "../clips/B3-death-3/contact.png",
+        "../clips/B3-death-3/face-contact.png",
+        "../clips/B3-death-3/clip.json"
+      ],
+      "overflow": false,
+      "animated_pixels_changed": true
+    },
+    {
+      "model": "B3",
+      "action": "dig",
+      "variants": 3,
+      "images": [
+        {
+          "src": "compare/B3-dig.webp",
+          "width": 1024,
+          "height": 290
+        },
+        {
+          "src": "../clips/B3-dig-1/animation.webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "../clips/B3-dig-2/animation.webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "../clips/B3-dig-3/animation.webp",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "headings": [
+        "B3 · вариант 1",
+        "B3 · вариант 2",
+        "B3 · вариант 3"
+      ],
+      "links": [
+        "compare/B3-dig.gif",
+        "../references/ordinary/dig/atlas.png",
+        "../references/ordinary/dig/frames/000.png",
+        "../clips/B3-dig-1/animation.gif",
+        "../clips/B3-dig-1/contact.png",
+        "../clips/B3-dig-1/face-contact.png",
+        "../clips/B3-dig-1/clip.json",
+        "../clips/B3-dig-2/animation.gif",
+        "../clips/B3-dig-2/contact.png",
+        "../clips/B3-dig-2/face-contact.png",
+        "../clips/B3-dig-2/clip.json",
+        "../clips/B3-dig-3/animation.gif",
+        "../clips/B3-dig-3/contact.png",
+        "../clips/B3-dig-3/face-contact.png",
+        "../clips/B3-dig-3/clip.json"
+      ],
+      "overflow": false,
+      "animated_pixels_changed": true
+    },
+    {
+      "model": "C1",
+      "action": "idle",
+      "variants": 3,
+      "images": [
+        {
+          "src": "compare/C1-idle.webp",
+          "width": 1024,
+          "height": 290
+        },
+        {
+          "src": "../clips/C1-idle-1/animation.webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "../clips/C1-idle-2/animation.webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "../clips/C1-idle-3/animation.webp",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "headings": [
+        "C1 · вариант 1",
+        "C1 · вариант 2",
+        "C1 · вариант 3"
+      ],
+      "links": [
+        "compare/C1-idle.gif",
+        "../references/ordinary/idle/atlas.png",
+        "../references/ordinary/idle/frames/000.png",
+        "../clips/C1-idle-1/animation.gif",
+        "../clips/C1-idle-1/contact.png",
+        "../clips/C1-idle-1/face-contact.png",
+        "../clips/C1-idle-1/clip.json",
+        "../clips/C1-idle-2/animation.gif",
+        "../clips/C1-idle-2/contact.png",
+        "../clips/C1-idle-2/face-contact.png",
+        "../clips/C1-idle-2/clip.json",
+        "../clips/C1-idle-3/animation.gif",
+        "../clips/C1-idle-3/contact.png",
+        "../clips/C1-idle-3/face-contact.png",
+        "../clips/C1-idle-3/clip.json"
+      ],
+      "overflow": false,
+      "animated_pixels_changed": true
+    },
+    {
+      "model": "C1",
+      "action": "death",
+      "variants": 3,
+      "images": [
+        {
+          "src": "compare/C1-death.webp",
+          "width": 1024,
+          "height": 290
+        },
+        {
+          "src": "../clips/C1-death-1/animation.webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "../clips/C1-death-2/animation.webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "../clips/C1-death-3/animation.webp",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "headings": [
+        "C1 · вариант 1",
+        "C1 · вариант 2",
+        "C1 · вариант 3"
+      ],
+      "links": [
+        "compare/C1-death.gif",
+        "../references/ordinary/death/atlas.png",
+        "../references/ordinary/death/frames/000.png",
+        "../clips/C1-death-1/animation.gif",
+        "../clips/C1-death-1/contact.png",
+        "../clips/C1-death-1/face-contact.png",
+        "../clips/C1-death-1/clip.json",
+        "../clips/C1-death-2/animation.gif",
+        "../clips/C1-death-2/contact.png",
+        "../clips/C1-death-2/face-contact.png",
+        "../clips/C1-death-2/clip.json",
+        "../clips/C1-death-3/animation.gif",
+        "../clips/C1-death-3/contact.png",
+        "../clips/C1-death-3/face-contact.png",
+        "../clips/C1-death-3/clip.json"
+      ],
+      "overflow": false,
+      "animated_pixels_changed": true
+    },
+    {
+      "model": "C1",
+      "action": "dig",
+      "variants": 3,
+      "images": [
+        {
+          "src": "compare/C1-dig.webp",
+          "width": 1024,
+          "height": 290
+        },
+        {
+          "src": "../clips/C1-dig-1/animation.webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "../clips/C1-dig-2/animation.webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "../clips/C1-dig-3/animation.webp",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "headings": [
+        "C1 · вариант 1",
+        "C1 · вариант 2",
+        "C1 · вариант 3"
+      ],
+      "links": [
+        "compare/C1-dig.gif",
+        "../references/ordinary/dig/atlas.png",
+        "../references/ordinary/dig/frames/000.png",
+        "../clips/C1-dig-1/animation.gif",
+        "../clips/C1-dig-1/contact.png",
+        "../clips/C1-dig-1/face-contact.png",
+        "../clips/C1-dig-1/clip.json",
+        "../clips/C1-dig-2/animation.gif",
+        "../clips/C1-dig-2/contact.png",
+        "../clips/C1-dig-2/face-contact.png",
+        "../clips/C1-dig-2/clip.json",
+        "../clips/C1-dig-3/animation.gif",
+        "../clips/C1-dig-3/contact.png",
+        "../clips/C1-dig-3/face-contact.png",
+        "../clips/C1-dig-3/clip.json"
+      ],
+      "overflow": false,
+      "animated_pixels_changed": true
+    }
+  ],
+  "all_nine_groups_passed": true
+}

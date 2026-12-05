@@ -1,0 +1,19 @@
+{
+  "selected_clips": 27,
+  "raw_frames": 891,
+  "comparison_groups": 9,
+  "source_hashes_and_raw_png_bytes_exact": true,
+  "spritesheet_and_lossless_webp_pixel_parity": true,
+  "gif_duration_rounding_verified": true,
+  "browser_choices_local_links_animation_delta_passed": true,
+  "browser_russian_labels_visually_readable": true,
+  "corrected_corner_frames": 33,
+  "whole_frame_selection_clips": 5,
+  "replaced_presentation_slots": 12,
+  "runtime_hashes_unchanged": 24,
+  "generations_before": 4244.0,
+  "generations_after": 3929.0,
+  "generations_used": 315.0,
+  "runtime_F5_import_GPU_projection_tests_run": false,
+  "user_art_acceptance": false
+}

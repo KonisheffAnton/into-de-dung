@@ -1,0 +1,29 @@
+{
+  "A1": {
+    "source_provider_key": "A1-death-1",
+    "raw_frame": 32,
+    "sha256": "42552bdf3bc7454b390c506cfb8f52903baeae02f136b5efc794c7c73f2fe268"
+  },
+  "C1": {
+    "source_provider_key": "C1-death-1",
+    "raw_frame": 32,
+    "sha256": "7b03ec76db562bc2f8a20079028fdcce22d10281e5c0f9f14f0d732e95a058c7"
+  },
+  "B3": {
+    "source_provider_key": "prepare-death-targets",
+    "crop_xyxy": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "masked_panel_only": true,
+    "bbox": [
+      22,
+      106,
+      242,
+      216
+    ],
+    "sha256": "d5c40ed6d41ccf0d41077f6ee5169951002ed7799d7bf1b6f86c2c5d4b103801"
+  }
+}
