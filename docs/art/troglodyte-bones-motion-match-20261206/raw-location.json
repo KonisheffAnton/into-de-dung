@@ -1,0 +1,8 @@
+{
+  "external_root": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-motion-match-20261206",
+  "raw_provider_responses": "pixellab/<job>/job-latest.json",
+  "exact_requests": "pixellab/<job>/request-sent.json (when available) or request.json",
+  "selected_individual_png": "clips/<key>/frames",
+  "retention": "All rejected/intermediate raw outputs retained; no automatic deletion",
+  "note": "Scripts run from external_root containing references and raw jobs; committed package is standalone for viewing."
+}

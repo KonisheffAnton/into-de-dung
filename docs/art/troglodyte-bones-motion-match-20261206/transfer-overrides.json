@@ -1,0 +1,40 @@
+[
+  {
+    "key": "repair-B3-idle-04-05",
+    "clip": "B3-idle",
+    "model": "B3",
+    "action": "idle",
+    "source_indices": [
+      4,
+      5
+    ],
+    "reference": "pixellab/B3-idle-batch-01/output-0.png",
+    "reason": "Original transfer frames4/5 moved club to wrong hand; keep exact source poses, fix equipment only."
+  },
+  {
+    "key": "repair-C1-idle-00-02",
+    "clip": "C1-idle",
+    "model": "C1",
+    "action": "idle",
+    "source_indices": [
+      0,
+      1,
+      2
+    ],
+    "reference": "pixellab/C1-idle-batch-01/output-0.png",
+    "reason": "Original0-2 club horizontal versus upright3-32; preserve exact ordinary poses and use adjacent accepted equipment orientation."
+  },
+  {
+    "key": "repair-B3-death-weapon-05-06-09",
+    "clip": "B3-death",
+    "model": "B3",
+    "action": "death",
+    "source_indices": [
+      5,
+      6,
+      9
+    ],
+    "reference": "clips/B3-death/frames/07.png",
+    "reason": "Original weapon clipped at left/bottom edges; preserve input body poses, fit complete dropped weapon inside canvas."
+  }
+]

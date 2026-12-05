@@ -1,0 +1,11 @@
+{
+  "reviewer": "/root/review_animation_tiles",
+  "verdict": "REQUEST_CHANGES",
+  "clip": "B3-idle",
+  "frames": [
+    4,
+    5
+  ],
+  "finding": "Club moved from left/vertical to right/horizontal on frames4/5. Other31 frames reviewed without separate blocking issue.",
+  "repair_job": "repair-B3-idle-04-05"
+}

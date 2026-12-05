@@ -1,0 +1,21 @@
+{
+  "reviewer": "/root/review_animation_tiles",
+  "verdict": "APPROVE",
+  "clips": [
+    "A1-idle",
+    "A1-dig"
+  ],
+  "checks": [
+    "all33 idle source/output pose pairs",
+    "consistent weapon angle across transfer batches",
+    "face/eyes follow ordinary frames",
+    "no detached artifacts",
+    "duplicate holds match ordinary",
+    "A1 dig33 cells pixel-identical to ordinary",
+    "timed WebP samples and2739/3256ms totals"
+  ],
+  "limits": [
+    "user art acceptance",
+    "other7 clips"
+  ]
+}

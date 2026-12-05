@@ -1,0 +1,39 @@
+{
+  "commit_base": "ef0a51cc2417698c2d04fa154940348fde3f6cc0",
+  "task_base": "cd7bf457ae5c1db3c3d9d299ad3be4d947363e30",
+  "archive": "docs/CODEX_HANDOFF.history-20261206-3.md",
+  "archive_sha256": "de6e845a205bf6413ee149afa796541a0cf61190ebeae38967294693ba5ff2ae",
+  "archive_exact_worktree_bytes": true,
+  "input_doc_sizes": [
+    {
+      "path": "AGENTS.md",
+      "before_chars": 4822,
+      "after_chars": 4822,
+      "changed": false
+    },
+    {
+      "path": "docs/CODEX_HANDOFF.md",
+      "before_chars": 1856,
+      "after_chars": 1990,
+      "changed": true
+    },
+    {
+      "path": "docs/PROJECT_CONTEXT.md",
+      "before_chars": 3793,
+      "after_chars": 3793,
+      "changed": false
+    },
+    {
+      "path": "docs/CODEX_WORKFLOW.md",
+      "before_chars": 4482,
+      "after_chars": 4482,
+      "changed": false
+    }
+  ],
+  "foreign_untracked_at_closeout": [
+    "docs/art/mannequin-attacks-20261206/"
+  ],
+  "runtime_mutation": false,
+  "push": false,
+  "checks": "targeted art/browser/media and independent review; no Godot/full/F5"
+}

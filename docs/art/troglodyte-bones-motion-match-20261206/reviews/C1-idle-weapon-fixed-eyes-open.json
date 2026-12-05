@@ -1,0 +1,17 @@
+{
+  "reviewer": "/root/review_animation_tiles",
+  "verdict": "REQUEST_CHANGES",
+  "clip": "C1-idle",
+  "weapon_correction": "APPROVE",
+  "finding": "Source eyelids nearly closed29-32, output eyes wide open. Enlarged face-contact exposed mismatch not visible in older motion sheets.",
+  "repair_job": "patch-C1-idle-eyelids-29-30",
+  "target_source_indices": [
+    29,
+    30
+  ],
+  "repeated_indices": [
+    31,
+    32
+  ],
+  "package_recheck": "Added exact original frame29/30 as paired visual eyelid references inside inpaint context; tiny eye masks only, unchanged surrounding RGBA required."
+}

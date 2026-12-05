@@ -1,0 +1,9 @@
+{
+  "completed_jobs": 79,
+  "confirmed_job_generations": 1945.0,
+  "account_balance_before": 3929.0,
+  "account_balance_after": 1788.0,
+  "account_difference": 2141.0,
+  "unattributed_account_difference": 196.0,
+  "note": "Shared account had concurrent work. Only saved job billing is attributed to this package. No active jobs remain."
+}

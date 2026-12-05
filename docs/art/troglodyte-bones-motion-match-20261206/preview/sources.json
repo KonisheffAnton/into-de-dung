@@ -1,0 +1,77 @@
+[
+  {
+    "source": "D:\\Games\\into-de-dung\\assets\\art_presets\\trials\\dungeon_room_v2\\floor.png",
+    "copy": "assets/floor.png",
+    "sha256": "2767414bd92f53d87839b2bdeb7d1e6d73d16d4c363876b50b3f658f8f5b6a7b"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\assets\\art_presets\\trials\\dungeon_room_v2\\masonry.png",
+    "copy": "assets/masonry.png",
+    "sha256": "eeaebc5dce213cb55156a81ac50f2f697db5b00e55f5d2ad3e28b6bf47aea0c0"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\assets\\art_presets\\approved\\character_skins_v1\\red_bastion\\still.png",
+    "copy": "assets/warrior.png",
+    "sha256": "d8117c67d3b59c5943ea850b8802ff1ce895ef919ad65c06d730d0716b6146a8"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-motion-match-20261206\\references\\idle\\atlas.png",
+    "copy": "assets/ordinary/idle.png",
+    "sha256": "a2cd34223ff9d35d50d802072a02cda3b5e5d69649d3a3b7ca957fee93daa5b2"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-motion-match-20261206\\clips\\A1-idle\\spritesheet.png",
+    "copy": "assets/candidates/A1-idle.png",
+    "sha256": "0d84427e1a4d76b809f6f1d25f6ae1a8b508fe132a85c0a31e78a4b14610c19b"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-motion-match-20261206\\clips\\B3-idle\\spritesheet.png",
+    "copy": "assets/candidates/B3-idle.png",
+    "sha256": "0b2e2dbcc913a21ab0032a1db57a5131424f2a4443495adbb6b913832e090a59"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-motion-match-20261206\\clips\\C1-idle\\spritesheet.png",
+    "copy": "assets/candidates/C1-idle.png",
+    "sha256": "443dd11acffb365c68c90104f410df591c21aecabb8e544f2c166866e3558d49"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-motion-match-20261206\\references\\death\\atlas.png",
+    "copy": "assets/ordinary/death.png",
+    "sha256": "45b907c058ea8a5b451fb0043304e03e34eea49e88bbda1e07371c1c19a36f89"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-motion-match-20261206\\clips\\A1-death\\spritesheet.png",
+    "copy": "assets/candidates/A1-death.png",
+    "sha256": "8fe489d277185f29ed8ce03bf522ad2b2d263e069719b752eff15887954e3847"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-motion-match-20261206\\clips\\B3-death\\spritesheet.png",
+    "copy": "assets/candidates/B3-death.png",
+    "sha256": "2afc7fce6ee91c4e08f8380660fabe02ac5ea322f3249d53aa91c5e21cc3c3bd"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-motion-match-20261206\\clips\\C1-death\\spritesheet.png",
+    "copy": "assets/candidates/C1-death.png",
+    "sha256": "83bb8d1456479cf283bb270c881dc4447d167324968951e2985861d3b1c4043e"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-motion-match-20261206\\references\\dig\\atlas.png",
+    "copy": "assets/ordinary/dig.png",
+    "sha256": "3393e299abe169a434dfb413c3e7e7911b8ecfa3e9fe9c5d0658104d94d5cf9b"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-motion-match-20261206\\clips\\A1-dig\\spritesheet.png",
+    "copy": "assets/candidates/A1-dig.png",
+    "sha256": "3393e299abe169a434dfb413c3e7e7911b8ecfa3e9fe9c5d0658104d94d5cf9b"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-motion-match-20261206\\clips\\B3-dig\\spritesheet.png",
+    "copy": "assets/candidates/B3-dig.png",
+    "sha256": "387a5ba55e569ccf17ace3ba4d1706b2f04ef479070e230eee65d462666ae33d"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-motion-match-20261206\\clips\\C1-dig\\spritesheet.png",
+    "copy": "assets/candidates/C1-dig.png",
+    "sha256": "2c75400b78573dc9b9d333ef1dc7a94bcfca8f06c4ff589023979a28dc173cff"
+  }
+]

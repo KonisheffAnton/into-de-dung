@@ -1,0 +1,22 @@
+{
+  "reviewer": "/root/review_animation_tiles",
+  "verdict": "APPROVE",
+  "clips": [
+    "B3-idle"
+  ],
+  "partial_assets": [
+    "corrected/C1-death-12.png"
+  ],
+  "checks": [
+    "weapon held vertically on left for3-4-5-6",
+    "loop30-31-32-0 continuous",
+    "selected repair outputs only forframes4/5",
+    "all33 WebP intervals match atlas;2739ms",
+    "C1 closed eyelids match ordinary death12",
+    "233 changed pixels strictly inside masks;zero outside differences"
+  ],
+  "limits": [
+    "full C1-death not reviewed",
+    "other clips not covered"
+  ]
+}

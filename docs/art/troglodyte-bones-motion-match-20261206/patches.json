@@ -1,0 +1,336 @@
+[
+  {
+    "key": "patch-C1-death-eyes",
+    "clip": "C1-death",
+    "model": "C1",
+    "action": "death",
+    "source_frame": 12,
+    "source": "pixellab/C1-death-batch-04/output-1.png",
+    "mask": "patches/C1-death-eyes-mask.png",
+    "corrected": "corrected/C1-death-12.png"
+  },
+  {
+    "key": "patch-C1-idle-eyelids-29-30",
+    "clip": "C1-idle",
+    "model": "C1",
+    "action": "idle",
+    "source_frame": 29,
+    "source": "pixellab/C1-idle-batch-09/output-0.png",
+    "mask": "patches/C1-idle-29-eyes-mask.png",
+    "generated_crop": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "corrected": "corrected/C1-idle-29.png"
+  },
+  {
+    "key": "patch-C1-idle-eyelids-29-30",
+    "clip": "C1-idle",
+    "model": "C1",
+    "action": "idle",
+    "source_frame": 30,
+    "source": "pixellab/C1-idle-batch-09/output-1.png",
+    "mask": "patches/C1-idle-30-eyes-mask.png",
+    "generated_crop": [
+      256,
+      0,
+      512,
+      256
+    ],
+    "corrected": "corrected/C1-idle-30.png"
+  },
+  {
+    "key": "patch-B3-death-border-fragments",
+    "clip": "B3-death",
+    "model": "B3",
+    "action": "death",
+    "source_frame": 4,
+    "source": "pixellab/B3-death-batch-01/output-1.png",
+    "mask": "patches/B3-death-4-border-mask.png",
+    "generated_crop": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "corrected": "corrected/B3-death-4.png"
+  },
+  {
+    "key": "patch-B3-death-border-fragments",
+    "clip": "B3-death",
+    "model": "B3",
+    "action": "death",
+    "source_frame": 8,
+    "source": "pixellab/B3-death-batch-02/output-2.png",
+    "mask": "patches/B3-death-8-border-mask.png",
+    "generated_crop": [
+      256,
+      0,
+      512,
+      256
+    ],
+    "corrected": "corrected/B3-death-8.png"
+  },
+  {
+    "key": "patch-C1-death-shoulder-00-02",
+    "clip": "C1-death",
+    "model": "C1",
+    "action": "death",
+    "source_frame": 0,
+    "source": "pixellab/C1-death-batch-00/output-0.png",
+    "mask": "patches/C1-death-0-shoulder-mask.png",
+    "generated_crop": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "corrected": "corrected/C1-death-0.png"
+  },
+  {
+    "key": "patch-C1-death-shoulder-00-02",
+    "clip": "C1-death",
+    "model": "C1",
+    "action": "death",
+    "source_frame": 1,
+    "source": "pixellab/C1-death-batch-00/output-1.png",
+    "mask": "patches/C1-death-1-shoulder-mask.png",
+    "generated_crop": [
+      256,
+      0,
+      512,
+      256
+    ],
+    "corrected": "corrected/C1-death-1.png"
+  },
+  {
+    "key": "patch-C1-death-shoulder-00-02",
+    "clip": "C1-death",
+    "model": "C1",
+    "action": "death",
+    "source_frame": 2,
+    "source": "pixellab/C1-death-batch-00/output-2.png",
+    "mask": "patches/C1-death-2-shoulder-mask.png",
+    "generated_crop": [
+      0,
+      256,
+      256,
+      512
+    ],
+    "corrected": "corrected/C1-death-2.png"
+  },
+  {
+    "key": "patch-B3-death-remove-stone-05",
+    "clip": "B3-death",
+    "model": "B3",
+    "action": "death",
+    "source_frame": 5,
+    "source": "pixellab/repair-B3-death-weapon-05-06-09/output-0.png",
+    "mask": "patches/B3-death-05-stone-mask.png",
+    "corrected": "corrected/B3-death-5-empty-hand.png"
+  },
+  {
+    "key": "patch-B3-dig-pose-25-28",
+    "clip": "B3-dig",
+    "model": "B3",
+    "action": "dig",
+    "source_frame": 25,
+    "source": "references/dig/25.png",
+    "mask": "patches/B3-dig-25-armor-mask.png",
+    "generated_crop": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "corrected": "corrected/B3-dig-25-source-pose.png"
+  },
+  {
+    "key": "patch-B3-dig-pose-25-28",
+    "clip": "B3-dig",
+    "model": "B3",
+    "action": "dig",
+    "source_frame": 28,
+    "source": "references/dig/28.png",
+    "mask": "patches/B3-dig-28-armor-mask.png",
+    "generated_crop": [
+      256,
+      0,
+      512,
+      256
+    ],
+    "corrected": "corrected/B3-dig-28-source-pose.png"
+  },
+  {
+    "key": "patch-death-eyelids-01-03",
+    "clip": "B3-death",
+    "model": "B3",
+    "action": "death",
+    "source_frame": 1,
+    "source": "pixellab/B3-death-batch-00/output-1.png",
+    "mask": "patches/B3-death-1-eyelids-mask.png",
+    "generated_crop": [
+      128,
+      0,
+      256,
+      128
+    ],
+    "generated_destination": [
+      40,
+      32
+    ],
+    "corrected": "corrected/B3-death-1-eyelids.png"
+  },
+  {
+    "key": "patch-death-eyelids-01-03",
+    "clip": "B3-death",
+    "model": "B3",
+    "action": "death",
+    "source_frame": 2,
+    "source": "pixellab/B3-death-batch-00/output-2.png",
+    "mask": "patches/B3-death-2-eyelids-mask.png",
+    "generated_crop": [
+      384,
+      0,
+      512,
+      128
+    ],
+    "generated_destination": [
+      40,
+      32
+    ],
+    "corrected": "corrected/B3-death-2-eyelids.png"
+  },
+  {
+    "key": "patch-death-eyelids-01-03",
+    "clip": "B3-death",
+    "model": "B3",
+    "action": "death",
+    "source_frame": 3,
+    "source": "pixellab/B3-death-batch-01/output-0.png",
+    "mask": "patches/B3-death-3-eyelids-mask.png",
+    "generated_crop": [
+      128,
+      128,
+      256,
+      256
+    ],
+    "generated_destination": [
+      40,
+      32
+    ],
+    "corrected": "corrected/B3-death-3-eyelids.png"
+  },
+  {
+    "key": "patch-death-eyelids-01-03",
+    "clip": "C1-death",
+    "model": "C1",
+    "action": "death",
+    "source_frame": 1,
+    "source": "corrected/C1-death-1.png",
+    "mask": "patches/C1-death-1-eyelids-mask.png",
+    "generated_crop": [
+      384,
+      128,
+      512,
+      256
+    ],
+    "generated_destination": [
+      40,
+      32
+    ],
+    "corrected": "corrected/C1-death-1-eyelids.png"
+  },
+  {
+    "key": "patch-death-eyelids-01-03",
+    "clip": "C1-death",
+    "model": "C1",
+    "action": "death",
+    "source_frame": 2,
+    "source": "corrected/C1-death-2.png",
+    "mask": "patches/C1-death-2-eyelids-mask.png",
+    "generated_crop": [
+      128,
+      256,
+      256,
+      384
+    ],
+    "generated_destination": [
+      40,
+      32
+    ],
+    "corrected": "corrected/C1-death-2-eyelids.png"
+  },
+  {
+    "key": "patch-death-eyelids-01-03",
+    "clip": "C1-death",
+    "model": "C1",
+    "action": "death",
+    "source_frame": 3,
+    "source": "pixellab/C1-death-batch-01/output-0.png",
+    "mask": "patches/C1-death-3-eyelids-mask.png",
+    "generated_crop": [
+      384,
+      256,
+      512,
+      384
+    ],
+    "generated_destination": [
+      40,
+      32
+    ],
+    "corrected": "corrected/C1-death-3-eyelids.png"
+  },
+  {
+    "key": "patch-B3-death-final-weapon",
+    "clip": "B3-death",
+    "model": "B3",
+    "action": "death",
+    "source_frame": 12,
+    "source": "pixellab/B3-death-batch-04/output-1.png",
+    "mask": "patches/B3-death-final-weapon-composite-mask.png",
+    "generated_crop": [
+      256,
+      0,
+      512,
+      256
+    ],
+    "corrected": "corrected/B3-death-12-weapon.png",
+    "request_mask": "patches/B3-death-final-weapon-mask.png",
+    "composition_note": "Compositing mask extended by 330 pixels to include the complete provider-drawn right weapon knob above y215, only over originally transparent input pixels. Submitted request/mask preserved verbatim. No pixels painted locally; body alpha protected."
+  },
+  {
+    "key": "patch-B3-dig-ribs-25-28",
+    "clip": "B3-dig",
+    "model": "B3",
+    "action": "dig",
+    "source_frame": 25,
+    "source": "corrected/B3-dig-25-source-pose.png",
+    "mask": "patches/B3-dig-25-ribs-mask.png",
+    "generated_crop": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "corrected": "corrected/B3-dig-25-ribs.png"
+  },
+  {
+    "key": "patch-B3-dig-ribs-25-28",
+    "clip": "B3-dig",
+    "model": "B3",
+    "action": "dig",
+    "source_frame": 28,
+    "source": "corrected/B3-dig-28-source-pose.png",
+    "mask": "patches/B3-dig-28-ribs-mask.png",
+    "generated_crop": [
+      256,
+      0,
+      512,
+      256
+    ],
+    "corrected": "corrected/B3-dig-28-ribs.png"
+  }
+]

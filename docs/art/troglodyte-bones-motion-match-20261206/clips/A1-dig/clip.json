@@ -1,0 +1,553 @@
+{
+  "key": "A1-dig",
+  "model": "A1",
+  "action": "dig",
+  "frame_count": 33,
+  "durations_ms": [
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    600
+  ],
+  "source_index_by_frame": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    25,
+    25,
+    28,
+    29,
+    30,
+    31,
+    32
+  ],
+  "method": "source_copy",
+  "batches": [],
+  "reason": "A1 has no worn armor/helmet; without the held bone during digging its appearance is the ordinary troglodyte.",
+  "signature": "092ad157bc4cfff03239257b4384fb03b5554d991d54f5d2cd2da9c10ee9864b",
+  "frame_size": [
+    256,
+    256
+  ],
+  "columns": 8,
+  "total_duration_ms": 3256,
+  "frames": [
+    {
+      "frame": 0,
+      "source_frame": 0,
+      "source_file": "references/dig/00.png",
+      "png_sha256": "3420c11ce11b705cf57f3828beb2506713dcb00016ff6d45be6d3804d44b690e",
+      "rgba_sha256": "f0862d5c14391b1438d20e39fb8fed4bd60a864f2e04b9387e8f690f1d5ebcd0",
+      "alpha_bbox": [
+        66,
+        48,
+        198,
+        200
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 1,
+      "source_frame": 1,
+      "source_file": "references/dig/01.png",
+      "png_sha256": "867319939a2f33abe1188b7b520387007d180b5ba71eef95cd4dca6a63800447",
+      "rgba_sha256": "e2ce29178b03db24812d5ef010053f6523e245a26a38b8c561a9d53df4b37a66",
+      "alpha_bbox": [
+        65,
+        51,
+        196,
+        200
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 2,
+      "source_frame": 2,
+      "source_file": "references/dig/02.png",
+      "png_sha256": "7661a5d1d4faa58429f84a74d6b2319dfed3c128343b189be81b90f8f7515887",
+      "rgba_sha256": "1dbd3f619461ac29dcc624d7aecbef1abef77c8a58c124a0ae44ace6d18b3c67",
+      "alpha_bbox": [
+        63,
+        56,
+        187,
+        200
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 3,
+      "source_frame": 3,
+      "source_file": "references/dig/03.png",
+      "png_sha256": "76ac4472a5128b24fb22fe96dec2f9675c168491525c86d538f4390e4f7dc701",
+      "rgba_sha256": "1705756b0f2b0a42b0919eb897c50a6caa33c1819424d6d8bd7e41e195fe32d9",
+      "alpha_bbox": [
+        62,
+        66,
+        176,
+        200
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 4,
+      "source_frame": 4,
+      "source_file": "references/dig/04.png",
+      "png_sha256": "0c199d427ab01168f5f335811781b7c8b12c5a3de8e0aaa8ae1d475db0e79a7b",
+      "rgba_sha256": "f20ccaba17f001f4ef28a86fab920267c1d6023380447ba2ecf1fe85b4c24bf5",
+      "alpha_bbox": [
+        66,
+        79,
+        171,
+        200
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 5,
+      "source_frame": 5,
+      "source_file": "references/dig/05.png",
+      "png_sha256": "940ea25e98a509dabb669a62b0ef57e2655c3ade7f4222dfdc73958c11b36a59",
+      "rgba_sha256": "fee7ea2bd52f5d3a4d3c65faa5dd740d121fd17c8a41da2e51673b14998d88d3",
+      "alpha_bbox": [
+        66,
+        85,
+        171,
+        206
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 6,
+      "source_frame": 6,
+      "source_file": "references/dig/06.png",
+      "png_sha256": "728b3e28a01c661bfbefcd6b0ae18914683a87ce904c65b10669dd0d2fcda170",
+      "rgba_sha256": "1b318ecd0a4250c7f3f913f645695e399f50bf3838020d1867e4c36a99643e68",
+      "alpha_bbox": [
+        62,
+        85,
+        171,
+        207
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 7,
+      "source_frame": 7,
+      "source_file": "references/dig/07.png",
+      "png_sha256": "12cc53216fe03c70a52f43d3b9b1d04e62ea57713396a1a7db4dbece1565054d",
+      "rgba_sha256": "6d3266bef2d6d4cfdcf14ccdfaa6cd55a233c0cd729b5d6e596101d4b70d0282",
+      "alpha_bbox": [
+        57,
+        85,
+        171,
+        207
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 8,
+      "source_frame": 8,
+      "source_file": "references/dig/08.png",
+      "png_sha256": "5ca2eef69bdae01df1e4768931242833958835fdd46cdb199a91306a02d16c19",
+      "rgba_sha256": "cd2864229582b5ea6d1a8bd563ec5590b7beec1e2ddab268adccdac73f1e38c1",
+      "alpha_bbox": [
+        48,
+        85,
+        171,
+        204
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 9,
+      "source_frame": 9,
+      "source_file": "references/dig/09.png",
+      "png_sha256": "c669c75045533263f49a0fd8934a3b2b147a40a0b8fa94f53f236e903516504d",
+      "rgba_sha256": "b15b1ec4e112d3ee4bda03fd4d656f14e4cf8caecd848806be262bd8c23d9f12",
+      "alpha_bbox": [
+        49,
+        85,
+        172,
+        202
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 10,
+      "source_frame": 10,
+      "source_file": "references/dig/10.png",
+      "png_sha256": "719f56384f98627d1b911463a2fbd2b7da3371601388f84b70121bed9f8f3040",
+      "rgba_sha256": "ac038da3e6a2daedf6ddc2a264faf1078694d14a4280ec1d5bc78e31419070b9",
+      "alpha_bbox": [
+        58,
+        85,
+        172,
+        206
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 11,
+      "source_frame": 11,
+      "source_file": "references/dig/11.png",
+      "png_sha256": "95a2ce0e3e378bec2834d3877b0b0392881c5d2ea5412d2c6f960d06935f892a",
+      "rgba_sha256": "f8c26cfe42918d03b5d8bbf715f8cf08ce2f39c7a0ca312b1915d16cf90d567a",
+      "alpha_bbox": [
+        68,
+        85,
+        173,
+        207
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 12,
+      "source_frame": 12,
+      "source_file": "references/dig/12.png",
+      "png_sha256": "fbb89a08a89b0f560fab8f7a9f81236cb959c50ae023ed8a27aadbfce6682a4b",
+      "rgba_sha256": "b5d3d8bae9d875318f98078b82bb3c046377d26a44e601296724c6ff6c7ab24a",
+      "alpha_bbox": [
+        68,
+        85,
+        172,
+        202
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 13,
+      "source_frame": 13,
+      "source_file": "references/dig/13.png",
+      "png_sha256": "9ae6328d5ffcedf49a34a5ee308654a6179d4f967dc208e84752a326da584c8b",
+      "rgba_sha256": "5dff3dc6807288f07057942323cf96f63b5f00fea075c9aeb410bafc84f20401",
+      "alpha_bbox": [
+        66,
+        85,
+        171,
+        206
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 14,
+      "source_frame": 14,
+      "source_file": "references/dig/14.png",
+      "png_sha256": "cf6104ed22dfdf2c13069df0f498334e754405c75b8c1b1b12afc425bebec998",
+      "rgba_sha256": "279ee11e28ca62c333c8b094948eaa20671092c501f115e894c9c482aebe0bc4",
+      "alpha_bbox": [
+        62,
+        85,
+        171,
+        207
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 15,
+      "source_frame": 15,
+      "source_file": "references/dig/15.png",
+      "png_sha256": "59572ebbbd08cecbf199ba592c5b79a6b44b7ca140045d9ee7401418090a74d3",
+      "rgba_sha256": "a09551c90f34b4e34061404125f6a10daff5c79e0e9228722c070a8d3e0d6669",
+      "alpha_bbox": [
+        58,
+        85,
+        171,
+        207
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 16,
+      "source_frame": 16,
+      "source_file": "references/dig/16.png",
+      "png_sha256": "5311b82b4b62d184a1eebed3016cc396bb61733008019bffbffe94fc6799ae36",
+      "rgba_sha256": "4ef4840175bf664daaa1d2ee2facdf7e4e587cc222d2b6539601821370c39913",
+      "alpha_bbox": [
+        48,
+        85,
+        171,
+        204
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 17,
+      "source_frame": 17,
+      "source_file": "references/dig/17.png",
+      "png_sha256": "8bfc2b61282ca8ea888a8b09eda48db0555bae37297450572506d6d99b6df5d5",
+      "rgba_sha256": "a72041d7bfad349c276a37d325cabe58811584b49f7fefbd6ac20d4d20cf13ec",
+      "alpha_bbox": [
+        49,
+        85,
+        172,
+        202
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 18,
+      "source_frame": 18,
+      "source_file": "references/dig/18.png",
+      "png_sha256": "1f256fdb9bba691fa1a103988ad239a117b95d6b422d3983fdbe71ccf70b2807",
+      "rgba_sha256": "9c1fb82a36870b73fc5e6f8bdc38e3956c249d105c722763f81f9edb1b3d00d8",
+      "alpha_bbox": [
+        58,
+        85,
+        173,
+        206
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 19,
+      "source_frame": 19,
+      "source_file": "references/dig/19.png",
+      "png_sha256": "3474d4d18e5a29135ccaf0f68b7c10d03b5de61000d4b8b334ddaaeb373da5f4",
+      "rgba_sha256": "fda8d0ed23cc1a292afcbf87131de0672e97cdfb15bbec4b006eb5ef1771dcdd",
+      "alpha_bbox": [
+        68,
+        85,
+        173,
+        207
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 20,
+      "source_frame": 20,
+      "source_file": "references/dig/20.png",
+      "png_sha256": "06968532fb06fcfe4b56f6206eec120c7f18ddbcd3e4397b4464699e1b0404b8",
+      "rgba_sha256": "2a71b4cb6c6f74e62cc3c475ef09aad84e15438605e27283b06a83dbb1552e6a",
+      "alpha_bbox": [
+        68,
+        85,
+        172,
+        202
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 21,
+      "source_frame": 21,
+      "source_file": "references/dig/21.png",
+      "png_sha256": "7c62f52438dbe363c6bf577edb09843e1099203886d934308711aa0e29b58b0f",
+      "rgba_sha256": "473d2c61ab4ea2cf099748edde92eac82277f0312dc77931de3e76cb962036bb",
+      "alpha_bbox": [
+        66,
+        85,
+        171,
+        206
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 22,
+      "source_frame": 22,
+      "source_file": "references/dig/22.png",
+      "png_sha256": "298ca8aea50c0ed42a8d0b7c2a1268555bf4e087b3ca3e7f59e54f1683372349",
+      "rgba_sha256": "53adeea786e09274f5cf786b9414ecccf136cde3ed869fec021e0cdc8ea51b18",
+      "alpha_bbox": [
+        62,
+        85,
+        171,
+        207
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 23,
+      "source_frame": 23,
+      "source_file": "references/dig/23.png",
+      "png_sha256": "2995b82ab84e53a6732d8a6f989e8983e20b466ef3afcd1181c8cc2d7deb0624",
+      "rgba_sha256": "b8830fadd240f93860b5ce1bcf4b0f1e220c7a511f007f39e5739476add304f8",
+      "alpha_bbox": [
+        62,
+        85,
+        171,
+        204
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 24,
+      "source_frame": 24,
+      "source_file": "references/dig/24.png",
+      "png_sha256": "f42471fc2735f7f2e161d96292ddd5effe767b6e5387da095d632a67478fe39b",
+      "rgba_sha256": "18f9a97eea6f72e37f2ca4d187affc88c90a8543b1c461465669ccb182e7efb4",
+      "alpha_bbox": [
+        64,
+        85,
+        171,
+        200
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 25,
+      "source_frame": 25,
+      "source_file": "references/dig/25.png",
+      "png_sha256": "7fde4833b9eff5dae77e14db38080d59b79a3111aa40e3e7740b7eabaa67e904",
+      "rgba_sha256": "9c921512d669518f7f4ac620475e6c19e0b51c0e092df1b71fe34645ff2ed3fe",
+      "alpha_bbox": [
+        58,
+        85,
+        172,
+        200
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 26,
+      "source_frame": 25,
+      "source_file": "references/dig/25.png",
+      "png_sha256": "7fde4833b9eff5dae77e14db38080d59b79a3111aa40e3e7740b7eabaa67e904",
+      "rgba_sha256": "9c921512d669518f7f4ac620475e6c19e0b51c0e092df1b71fe34645ff2ed3fe",
+      "alpha_bbox": [
+        58,
+        85,
+        172,
+        200
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 27,
+      "source_frame": 25,
+      "source_file": "references/dig/25.png",
+      "png_sha256": "7fde4833b9eff5dae77e14db38080d59b79a3111aa40e3e7740b7eabaa67e904",
+      "rgba_sha256": "9c921512d669518f7f4ac620475e6c19e0b51c0e092df1b71fe34645ff2ed3fe",
+      "alpha_bbox": [
+        58,
+        85,
+        172,
+        200
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 28,
+      "source_frame": 28,
+      "source_file": "references/dig/28.png",
+      "png_sha256": "edaae18ef6f1745c8ce95ab40c871cab559a611a48895513181999bf0438c0fd",
+      "rgba_sha256": "0bdf596409add697b897dc012f3d51120486534bcf3e8f188aa19b95bdd0f123",
+      "alpha_bbox": [
+        62,
+        82,
+        171,
+        200
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 29,
+      "source_frame": 29,
+      "source_file": "references/dig/29.png",
+      "png_sha256": "7bcf5ee3c0fde4bf7dee6eb09a22c1e903d7f3939874c552c632507f0e94e21c",
+      "rgba_sha256": "57601c570374cb5b50096705412e91d5f33ad387b51a05baace440e40ca88cdb",
+      "alpha_bbox": [
+        62,
+        77,
+        171,
+        200
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 30,
+      "source_frame": 30,
+      "source_file": "references/dig/30.png",
+      "png_sha256": "748acb040d94f40744abc7165b8598ad05e202b5099ef251bf39db1d15790d70",
+      "rgba_sha256": "6c445f06f41e077cd5cd509aad166ab5f4cb551ae307bc7ba57428d562662126",
+      "alpha_bbox": [
+        60,
+        66,
+        176,
+        200
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 31,
+      "source_frame": 31,
+      "source_file": "references/dig/31.png",
+      "png_sha256": "6eecf5b2970d8822ac1ea7f8fcf07e14efb3f917e2051f8ec75fa1f94908e27d",
+      "rgba_sha256": "f3ef571a06cac101a22cf8dcd007a14e00adf4b0f1e819bb7f547901ee7e6cfa",
+      "alpha_bbox": [
+        63,
+        56,
+        187,
+        200
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 32,
+      "source_frame": 32,
+      "source_file": "references/dig/32.png",
+      "png_sha256": "860996c57fe63bfc1d66b9c8353a8f05163800b926b3952defcb783908215a6d",
+      "rgba_sha256": "f9422027ff4aa5deeac1cf69a56307addf99e834e9c1e8229cc5a3a1ba610953",
+      "alpha_bbox": [
+        66,
+        48,
+        198,
+        200
+      ],
+      "edges_with_alpha": 0
+    }
+  ],
+  "preview_loop": true,
+  "motion_generation": false,
+  "input_timing_unchanged": true
+}

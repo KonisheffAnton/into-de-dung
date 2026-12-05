@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Костяные комплекты на плитках</title>
+  <style>
+    :root { color-scheme: dark; font-family: Arial, sans-serif; background: #202127; color: #eee9df; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { position: sticky; z-index: 3; top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 14px 20px; background: #202127f2; border-bottom: 1px solid #494950; }
+    h1 { margin: 0; font-size: 24px; }
+    .subtitle { color: #c4c0b9; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+    button, select { min-height: 36px; border: 1px solid #686873; border-radius: 3px; padding: 6px 12px; color: #eee9df; background: #35363e; font: inherit; }
+    button { cursor: pointer; }
+    button.active { color: #28242a; border-color: #e2c89c; background: #e2c89c; }
+    label { color: #d3cec5; }
+    #status { min-width: 90px; color: #d9c8a9; }
+    #error { display: none; margin: 18px; padding: 12px; color: #ffd2d2; background: #542f34; white-space: pre-wrap; }
+    #boards { padding: 12px; }
+    .board { max-width: 1800px; margin: 0 auto 18px; }
+    .board[hidden] { display: none; }
+    canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; background: #25272d; }
+    @media (max-width: 760px) {
+      header { position: static; }
+      h1 { font-size: 20px; }
+      .controls { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Комплекты на плитках</h1>
+      <div class="subtitle">Сравнение с движением обычного троглодита</div>
+    </div>
+    <div class="controls" aria-label="Управление просмотром">
+      <button id="p21" type="button" class="active" aria-pressed="true">2:1</button>
+      <button id="p43" type="button" aria-pressed="false">4:3</button>
+      <label for="action-filter">Анимация</label>
+      <select id="action-filter"><option value="all">Все</option><option value="idle">Ожидание</option><option value="death">Смерть</option><option value="dig">Копание</option></select>
+      <button id="play-toggle" type="button">Пауза</button>
+      <button id="restart" type="button">С начала</button>
+      <span id="status" role="status">Загрузка…</span>
+    </div>
+  </header>
+  <div id="error" role="alert"></div>
+  <main id="boards"></main>
+  <script src="data.js"></script>
+  <script>
+  "use strict";
+
+  (() => {
+    const data = window.TILE_DATA;
+    const root = document.getElementById("boards");
+    const status = document.getElementById("status");
+    const errorBox = document.getElementById("error");
+    const projectionButtons = { "2:1": document.getElementById("p21"), "4:3": document.getElementById("p43") };
+    const unitCells = [[0, 4], [1, 3], [2, 2], [3, 1], [4, 0]];
+    const unitIds = ["ordinary", "A1", "B3", "C1", "warrior"];
+    const labels = ["Обычный троглодит", "A1 · кость", "B3 · кость и броня", "C1 · броня и шлем", "Воин"];
+    const originX = 900;
+    const tileWidth = 320;
+    const sideDepth = 160;
+    let projection = "2:1";
+    let playing = true;
+    let globalTime = 0;
+    let clockOrigin = performance.now();
+    let lastAnimationTime = null;
+    let frameScheduled = false;
+    let boards = [];
+    let loadedImages = Object.create(null);
+    let groundCache = Object.create(null);
+
+    function assertData() {
+      if (!data || data.frame_size !== 256 || !Array.isArray(data.groups) || data.groups.length !== 3) {
+        throw new Error("TILE_DATA отсутствует или не содержит три группы анимаций.");
+      }
+      if (!data.textures || !data.warrior || !data.ordinary || !data.geometry) {
+        throw new Error("В TILE_DATA отсутствуют текстуры, обычные анимации, геометрия или Воин.");
+      }
+    }
+
+    function imagePaths() {
+      const paths = [data.textures.floor, data.textures.masonry, data.warrior.atlas];
+      for (const action of ["idle", "death", "dig"]) paths.push(data.ordinary[action].atlas);
+      for (const group of data.groups) for (const variant of group.variants) paths.push(variant.atlas);
+      return [...new Set(paths)];
+    }
+
+    function loadImage(path) {
+      return new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => { loadedImages[path] = image; resolve(); };
+        image.onerror = () => reject(new Error(`Не удалось загрузить изображение: ${path}`));
+        image.src = path;
+      });
+    }
+
+    function imgFor(entry) { return loadedImages[entry.atlas]; }
+    function tileHeightFor(mode) { return mode === "2:1" ? 160 : 240; }
+    function baselineFor(mode) { return mode === "2:1" ? 340 : 430; }
+
+    function project(x, y, tileHeight, mode) {
+      return [originX + (x - y) * tileWidth / 2, baselineFor(mode) + (x + y - 4) * tileHeight / 2];
+    }
+
+    function diamond(cx, cy, tileHeight) {
+      return [[cx, cy - tileHeight / 2], [cx + tileWidth / 2, cy], [cx, cy + tileHeight / 2], [cx - tileWidth / 2, cy]];
+    }
+
+    function polygon(ctx, points) {
+      ctx.beginPath();
+      points.forEach((point, index) => index === 0 ? ctx.moveTo(point[0], point[1]) : ctx.lineTo(point[0], point[1]));
+      ctx.closePath();
+    }
+
+    // Такой маппинг сохраняет масштаб стенки: её высота совпадает с заданной глубиной тайла.
+    function drawSide(ctx, start, end, atlasIndex, tint) {
+      const atlas = loadedImages[data.textures.masonry];
+      const sourceTile = atlas.width / 8;
+      const sourceX = (atlasIndex % 8) * sourceTile;
+      const sourceY = Math.floor(atlasIndex / 8) * sourceTile;
+      const sourceDepth = 70;
+      const face = [start, end, [end[0], end[1] + sideDepth], [start[0], start[1] + sideDepth]];
+      ctx.save();
+      polygon(ctx, face);
+      ctx.clip();
+      ctx.transform((end[0] - start[0]) / sourceTile, (end[1] - start[1]) / sourceTile, 0, sideDepth / sourceDepth, start[0], start[1]);
+      ctx.drawImage(atlas, sourceX, sourceY, sourceTile, sourceDepth, 0, 0, sourceTile, sourceDepth);
+      ctx.restore();
+      ctx.save();
+      polygon(ctx, face);
+      ctx.fillStyle = `rgba(0,0,0,${tint})`;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawTop(ctx, x, y, tileHeight, atlasIndex, mode) {
+      const atlas = loadedImages[data.textures.floor];
+      const [cx, cy] = project(x, y, tileHeight, mode);
+      const sourceTile = atlas.width / 8;
+      const sourceX = (atlasIndex % 8) * sourceTile;
+      const sourceY = Math.floor(atlasIndex / 8) * sourceTile;
+      ctx.save();
+      polygon(ctx, diamond(cx, cy, tileHeight));
+      ctx.clip();
+      ctx.transform(tileWidth / (2 * sourceTile), tileHeight / (2 * sourceTile), -tileWidth / (2 * sourceTile), tileHeight / (2 * sourceTile), cx, cy - tileHeight / 2);
+      ctx.drawImage(atlas, sourceX, sourceY, sourceTile, sourceTile, 0, 0, sourceTile, sourceTile);
+      ctx.restore();
+    }
+
+    function getGround(mode) {
+      if (groundCache[mode]) return groundCache[mode];
+      const tileHeight = tileHeightFor(mode);
+      const canvas = document.createElement("canvas");
+      canvas.width = 1800;
+      canvas.height = mode === "2:1" ? 760 : 920;
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
+      ctx.fillStyle = "#25272d";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const cells = [];
+      for (let x = 0; x <= 4; x++) {
+        for (let y = 0; y <= 4; y++) {
+          const sum = x + y;
+          if (sum >= 3 && sum <= 5) cells.push({ x, y, sum, atlasIndex: (x * 13 + y * 7) % 64 });
+        }
+      }
+      cells.sort((a, b) => a.sum - b.sum || a.y - b.y || a.x - b.x);
+      for (const cell of cells) {
+        const points = diamond(...project(cell.x, cell.y, tileHeight, mode), tileHeight);
+        const hasRightNeighbor = cell.x + 1 <= 4 && cell.x + 1 + cell.y <= 5;
+        const hasLeftNeighbor = cell.y + 1 <= 4 && cell.x + cell.y + 1 <= 5;
+        if (!hasLeftNeighbor) drawSide(ctx, points[3], points[2], cell.atlasIndex, 0.22);
+        if (!hasRightNeighbor) drawSide(ctx, points[2], points[1], cell.atlasIndex, 0.05);
+      }
+      for (const cell of cells) drawTop(ctx, cell.x, cell.y, tileHeight, cell.atlasIndex, mode);
+      groundCache[mode] = canvas;
+      return canvas;
+    }
+
+    function entryFor(board, slot) {
+      if (slot === 4) return data.warrior;
+      return slot === 0 ? data.ordinary[board.group.action] : board.group.variants[slot - 1];
+    }
+
+    function totalDuration(entry) {
+      const durations = entry.durations_ms || [];
+      if (!durations.length) return Math.max(1, entry.frame_count) * 100;
+      return durations.reduce((sum, value) => sum + value, 0);
+    }
+
+    function frameAt(entry, timeMs) {
+      const count = entry.frame_count;
+      if (count <= 1) return 0;
+      const durations = entry.durations_ms || [];
+      if (durations.length !== count) return Math.floor(timeMs / 100) % count;
+      const duration = totalDuration(entry);
+      let phase = ((timeMs % duration) + duration) % duration;
+      for (let i = 0; i < durations.length; i++) {
+        if (phase < durations[i]) return i;
+        phase -= durations[i];
+      }
+      return count - 1;
+    }
+
+    function displayFor(slot, mode) {
+      const actorKey = slot === 4 ? "warrior" : "troglodyte";
+      const scale = data.geometry.actor_scales[actorKey] * data.zoom;
+      return { scale, frameSize: 256 * scale };
+    }
+
+    function drawActor(ctx, board, slot, frameIndex) {
+      const entry = entryFor(board, slot);
+      const image = imgFor(entry);
+      const [x, y] = project(...unitCells[slot], tileHeightFor(projection), projection);
+      const { scale, frameSize } = displayFor(slot, projection);
+      const display = [Math.round(x - 128 * scale), Math.round(y - 200 * scale), frameSize, frameSize];
+      const columns = entry.columns || 1;
+      const frameSizeSource = data.frame_size;
+      const sourceRect = [(frameIndex % columns) * frameSizeSource, Math.floor(frameIndex / columns) * frameSizeSource, frameSizeSource, frameSizeSource];
+      if (slot === 0 || slot > 0) {
+        ctx.save();
+        ctx.fillStyle = "rgba(12,13,20,0.22)";
+        ctx.beginPath();
+        ctx.ellipse(x, y + 7, slot === 4 ? 47 : 36, projection === "2:1" ? 9 : 13, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.drawImage(image, ...sourceRect, ...display);
+      return { id: unitIds[slot], anchor: [x, y], scale, display, source_rect: sourceRect, frame_index: frameIndex };
+    }
+
+    function prepareBoard(group) {
+      const section = document.createElement("section");
+      section.className = "board";
+      section.dataset.group = group.id;
+      section.dataset.model = group.model;
+      section.dataset.action = group.action;
+      const canvas = document.createElement("canvas");
+      canvas.dataset.group = group.id;
+      canvas.width = 1800;
+      canvas.height = projection === "2:1" ? 760 : 920;
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", `${group.label}; обычный троглодит, комплекты A1, B3, C1 и воин на каменной плитке`);
+      section.appendChild(canvas);
+      root.appendChild(section);
+      const base = document.createElement("canvas");
+      base.width = canvas.width;
+      base.height = canvas.height;
+      return { group, section, canvas, base, frameIndices: [-1, -1, -1, -1, 0], layout: [] };
+    }
+
+    function drawBoardBase(board) {
+      const { canvas, base, group } = board;
+      const tileHeight = tileHeightFor(projection);
+      const height = projection === "2:1" ? 760 : 920;
+      canvas.height = height;
+      base.width = 1800;
+      base.height = height;
+      const baseCtx = base.getContext("2d");
+      baseCtx.imageSmoothingEnabled = false;
+      baseCtx.drawImage(getGround(projection), 0, 0);
+
+      baseCtx.textAlign = "center";
+      baseCtx.textBaseline = "middle";
+      baseCtx.fillStyle = "#f0e8d9";
+      baseCtx.font = "bold 25px Arial";
+      baseCtx.fillText(group.label, 900, 38);
+      baseCtx.font = "bold 17px Arial";
+      baseCtx.fillStyle = "#f0e8d9";
+      const columnY = projection === "2:1" ? 91 : 119;
+      const footerY = projection === "2:1" ? 662 : 822;
+      for (let i = 0; i < unitCells.length; i++) {
+        const [labelX] = project(...unitCells[i], tileHeight, projection);
+        baseCtx.fillText(labels[i], labelX, columnY);
+        baseCtx.fillText(labels[i], labelX, footerY);
+      }
+      const canvasCtx = canvas.getContext("2d");
+      canvasCtx.imageSmoothingEnabled = false;
+      canvasCtx.clearRect(0, 0, canvas.width, canvas.height);
+      canvasCtx.drawImage(base, 0, 0);
+      board.frameIndices = [-1, -1, -1, -1, 0];
+    }
+
+    function getUnitRect(slot) {
+      const { scale } = displayFor(slot, projection);
+      const [x, y] = project(...unitCells[slot], tileHeightFor(projection), projection);
+      return [Math.round(x - 128 * scale), Math.round(y - 200 * scale), 256 * scale, 256 * scale];
+    }
+
+    function drawGroupAt(board, timeMs, force = false) {
+      const ctx = board.canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
+      const layout = [];
+      for (let slot = 0; slot < unitIds.length; slot++) {
+        const entry = entryFor(board, slot);
+        const index = frameAt(entry, timeMs);
+        if (force || board.frameIndices[slot] !== index) {
+          if (slot !== 4 || force) {
+            const [sx, sy, sw, sh] = getUnitRect(slot);
+            ctx.drawImage(board.base, sx, sy, sw, sh, sx, sy, sw, sh);
+          }
+          const info = drawActor(ctx, board, slot, index);
+          board.frameIndices[slot] = index;
+          layout.push(info);
+        } else {
+          const info = drawActorInfo(board, slot, index);
+          layout.push(info);
+        }
+      }
+      board.layout = layout;
+      return boardState(board, timeMs);
+    }
+
+    function drawActorInfo(board, slot, frameIndex) {
+      const [x, y] = project(...unitCells[slot], tileHeightFor(projection), projection);
+      const { scale, frameSize } = displayFor(slot, projection);
+      const entry = entryFor(board, slot);
+      return { id: unitIds[slot], anchor: [x, y], scale, display: [Math.round(x - 128 * scale), Math.round(y - 200 * scale), frameSize, frameSize], source_rect: [(frameIndex % (entry.columns || 1)) * data.frame_size, Math.floor(frameIndex / (entry.columns || 1)) * data.frame_size, data.frame_size, data.frame_size], frame_index: frameIndex };
+    }
+
+    function boardState(board, timeMs) {
+      return {
+        id: board.group.id,
+        frames: board.layout.map(item => item.frame_index),
+        layout: board.layout,
+        timeMs
+      };
+    }
+
+    function refreshAll(force = false) {
+      const groupStates = [];
+      for (const board of boards) groupStates.push(drawGroupAt(board, globalTime, force));
+      window.previewState = { projection, timeMs: globalTime, playing, groups: groupStates };
+      document.body.dataset.projection = projection;
+    }
+
+    function updateFilters() {
+      const action = document.getElementById("action-filter").value;
+      for (const board of boards) {
+        board.section.hidden = action !== "all" && board.group.action !== action;
+      }
+    }
+
+    function setProjection(next) {
+      if (next !== "2:1" && next !== "4:3") throw new Error(`Неизвестная проекция: ${next}`);
+      if (projection === next) return;
+      projection = next;
+      for (const board of boards) drawBoardBase(board);
+      for (const button of Object.values(projectionButtons)) {
+        const active = button === projectionButtons[projection];
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      }
+      refreshAll(true);
+    }
+
+    function renderAtTime(timeMs) {
+      globalTime = timeMs;
+      refreshAll(false);
+    }
+
+    function setTime(timeMs) {
+      if (!Number.isFinite(timeMs) || timeMs < 0) throw new Error("Время должно быть неотрицательным числом миллисекунд.");
+      playing = false;
+      document.getElementById("play-toggle").textContent = "Воспроизвести";
+      globalTime = timeMs;
+      clockOrigin = performance.now() - globalTime;
+      refreshAll(false);
+    }
+
+    function groupStateFor(board, timeMs) {
+      const layout = unitIds.map((_, slot) => drawActorInfo(board, slot, frameAt(entryFor(board, slot), timeMs)));
+      return { id: board.group.id, frames: layout.map(item => item.frame_index), layout, timeMs };
+    }
+
+    function animate(now) {
+      frameScheduled = false;
+      if (playing) {
+        const nextTime = Math.max(0, now - clockOrigin);
+        if (nextTime !== globalTime) renderAtTime(nextTime);
+      }
+      if (playing) scheduleAnimation();
+    }
+
+    function scheduleAnimation() {
+      if (!frameScheduled) {
+        frameScheduled = true;
+        requestAnimationFrame(animate);
+      }
+    }
+
+    function setPlaying(next) {
+      playing = Boolean(next);
+      if (playing) clockOrigin = performance.now() - globalTime;
+      document.getElementById("play-toggle").textContent = playing ? "Пауза" : "Воспроизвести";
+      refreshAll(false);
+      if (playing) scheduleAnimation();
+    }
+
+    function makeApi() {
+      return {
+        setPlaying,
+        setTime,
+        setProjection,
+        renderGroup(id, timeMs) {
+          const board = boards.find(item => item.group.id === id);
+          if (!board) throw new Error(`Неизвестная группа: ${id}`);
+          if (!Number.isFinite(timeMs) || timeMs < 0) throw new Error("Время должно быть неотрицательным числом миллисекунд.");
+          const state = drawGroupAt(board, timeMs, true);
+          return state;
+        },
+        getState() {
+          return window.previewState;
+        }
+      };
+    }
+
+    function setup() {
+      assertData();
+      const ordinaryActions = new Set(["idle", "death", "dig"]);
+      const sorted = [...data.groups].sort((a, b) => ["idle", "death", "dig"].indexOf(a.action) - ["idle", "death", "dig"].indexOf(b.action));
+      if (sorted.some(group => !ordinaryActions.has(group.action) || group.variants.length !== 3)) throw new Error("В каждом ряду должны быть комплекты A1, B3 и C1 для одного действия.");
+      boards = sorted.map(prepareBoard);
+      Promise.all(imagePaths().map(loadImage)).then(() => {
+        for (const board of boards) drawBoardBase(board);
+        refreshAll(true);
+        updateFilters();
+        document.getElementById("play-toggle").addEventListener("click", () => setPlaying(!playing));
+        document.getElementById("restart").addEventListener("click", () => setTime(0));
+        document.getElementById("action-filter").addEventListener("change", updateFilters);
+        projectionButtons["2:1"].addEventListener("click", () => setProjection("2:1"));
+        projectionButtons["4:3"].addEventListener("click", () => setProjection("4:3"));
+        window.previewApi = makeApi();
+        status.textContent = "9 / 9";
+        document.body.dataset.ready = "true";
+        scheduleAnimation();
+      }).catch(showError);
+    }
+
+    function showError(error) {
+      errorBox.textContent = String(error && error.stack ? error.stack : error);
+      errorBox.style.display = "block";
+      status.textContent = "Ошибка";
+      document.body.dataset.error = String(error);
+    }
+
+    try { setup(); } catch (error) { showError(error); }
+  })();
+  </script>
+</body>
+</html>

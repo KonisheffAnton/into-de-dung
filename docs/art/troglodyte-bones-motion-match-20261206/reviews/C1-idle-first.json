@@ -1,0 +1,13 @@
+{
+  "reviewer": "/root/review_animation_tiles",
+  "verdict": "REQUEST_CHANGES",
+  "clip": "C1-idle",
+  "frames": [
+    0,
+    1,
+    2
+  ],
+  "finding": "Club horizontal in0-2 versus upright3-32; abrupt2-3 and32-0 transitions. No other blocking issues in all33 source/output pairs.",
+  "repair_job": "repair-C1-idle-00-02",
+  "package_recheck": "Source motion frames and adjacent good outfit reference explicitly supplied; correction locks weapon side and upright direction, no changed timing or replacement source poses."
+}

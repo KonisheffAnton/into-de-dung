@@ -1,0 +1,23 @@
+{
+  "verdict": "APPROVE",
+  "scope": "Standalone nine clips and tile showing; not user art acceptance or game integration",
+  "reviewers": [
+    "review_animation_tiles",
+    "review_motion_fixes"
+  ],
+  "fixed_clip_signatures": {
+    "A1-death": "025a80ce5843725bbcd75a7df9aec12848a30fd0b0d8bcf544a7135754e97dbb",
+    "A1-dig": "092ad157bc4cfff03239257b4384fb03b5554d991d54f5d2cd2da9c10ee9864b",
+    "A1-idle": "a53d0b1f8c5ba18b263788b930759fd47fef08085ecbb6191ea7205a7278bdd7",
+    "B3-death": "01a4ac3e123f802f75aa9ca480378705f3a445e28dff29b58f633ebd8c4bc9c8",
+    "B3-dig": "51ed0401b758ce394b4df22ccb63c9016644c7abf83a357b096ffb8337292d2d",
+    "B3-idle": "9432d4bc845993de70b907e275d9e1d03a8cbff0555c6dcc62b8024cec659065",
+    "C1-death": "d2ec82170bca1533d6303b9ac136c0a719a576c1b824e89d496114683a81172a",
+    "C1-dig": "65391f7f99575f84cfee8576ec4be707fcd21e2f7635a6b0ca9c67d769030650",
+    "C1-idle": "d72169f26068f07eea726dc12ce594656445f35807b82fba397e27117932ab72"
+  },
+  "tile_review": "Six rendered scenes, labels, anchors/scales, synchronized source poses, no clipping/overlap; all6 WebP hashes/timings independently checked",
+  "B3_death_5to6": "Abrupt weapon movement during fast group collapse; no obvious broken pattern in rendered frame context. Art acceptance remains with user.",
+  "method_limit": "Reviewer inspected saved rendered frames, not a live human playback session. Automated real browser playback was tested separately.",
+  "architecture_review": "Not needed; no runtime code changes"
+}

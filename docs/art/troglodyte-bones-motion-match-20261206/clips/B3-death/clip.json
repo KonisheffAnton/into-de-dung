@@ -1,0 +1,591 @@
+{
+  "key": "B3-death",
+  "model": "B3",
+  "action": "death",
+  "frame_count": 33,
+  "durations_ms": [
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    1500
+  ],
+  "source_index_by_frame": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "method": "transfer-outfit-v2",
+  "batches": [
+    "B3-death-batch-00",
+    "B3-death-batch-01",
+    "B3-death-batch-02",
+    "B3-death-batch-03",
+    "B3-death-batch-04"
+  ],
+  "signature": "01a4ac3e123f802f75aa9ca480378705f3a445e28dff29b58f633ebd8c4bc9c8",
+  "frame_size": [
+    256,
+    256
+  ],
+  "columns": 8,
+  "total_duration_ms": 3420,
+  "frames": [
+    {
+      "frame": 0,
+      "source_frame": 0,
+      "source_file": "pixellab/B3-death-batch-00/output-0.png",
+      "source_kind": "provider_transfer",
+      "png_sha256": "c355a1a728e7b7de0302848e0a8df74641c454ac1099d28c5a025071050375e1",
+      "rgba_sha256": "f616ed3e70fd6a595886ffbac75a44222ea41004cbb4cbf333d4009df1d96eda",
+      "alpha_bbox": [
+        18,
+        44,
+        200,
+        200
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 1,
+      "source_frame": 1,
+      "source_file": "corrected/B3-death-1-eyelids.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "af8031307830a0dcd62f981d0f1d78b14dc65d828516fc69bc66717c17d308cb",
+      "rgba_sha256": "9a80c31e48638eeca4520ebf58e7f21452e4fed537e3edf2d4ad7603699fd3f1",
+      "alpha_bbox": [
+        18,
+        44,
+        200,
+        200
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 2,
+      "source_frame": 2,
+      "source_file": "corrected/B3-death-2-eyelids.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "e15190a9c7bbd060291c1823fa20385265abeccb6941a188000f47a623d2eb9b",
+      "rgba_sha256": "b0878f9fad711f27dd15b816e7813a6d4b7aab37e3bdfbecdaad63569be8956c",
+      "alpha_bbox": [
+        17,
+        43,
+        200,
+        200
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 3,
+      "source_frame": 3,
+      "source_file": "corrected/B3-death-3-eyelids.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "83cc696869043911436b6bf53c7582f46b6ec3c2d303788003b86131f258edd0",
+      "rgba_sha256": "56df59f059cb99ff0a50cef2801b490b1e58aa0cc5f35fdb8a4fba2043c678d4",
+      "alpha_bbox": [
+        13,
+        41,
+        201,
+        200
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 4,
+      "source_frame": 4,
+      "source_file": "corrected/B3-death-4.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "e04293b80aa54df6a68f5467a1f5ce823e5314a9899e9e403a2d042d0f66efb1",
+      "rgba_sha256": "8ed5ccc892af092d901bcb44f74e247e29408c8436457fd0ceb5a7556518fb80",
+      "alpha_bbox": [
+        15,
+        36,
+        199,
+        200
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 5,
+      "source_frame": 5,
+      "source_file": "corrected/B3-death-5-empty-hand.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "8e0deff8024bcd7f3e6dbc2f9bce1dfe53cdeef77d3404d9e5abb53abbd1eb24",
+      "rgba_sha256": "3823ad19998c18fa71dce882bf0797d1ddcbcd9f1f4fdd456dbd2c6fa42f55a1",
+      "alpha_bbox": [
+        26,
+        62,
+        192,
+        230
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 6,
+      "source_frame": 6,
+      "source_file": "pixellab/repair-B3-death-weapon-05-06-09/output-1.png",
+      "source_kind": "provider_transfer",
+      "png_sha256": "0246ef92d6918c3b651f25d7a3b6eaf63a9e2212abc31579363de29317cf70fe",
+      "rgba_sha256": "e59ac70d02805563be53697ef745c2b9222efbde02df144ecf365999fb2d174a",
+      "alpha_bbox": [
+        26,
+        138,
+        246,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 7,
+      "source_frame": 7,
+      "source_file": "pixellab/B3-death-batch-02/output-1.png",
+      "source_kind": "provider_transfer",
+      "png_sha256": "ffda929b4a052fa915c44536ddc94936d91aec7579d1492a24a3061fe6a59f70",
+      "rgba_sha256": "9d3265b63d27e551e9b68b1cc846aa2103be387ab8679b24607e2b83704a765a",
+      "alpha_bbox": [
+        26,
+        138,
+        246,
+        244
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 8,
+      "source_frame": 8,
+      "source_file": "corrected/B3-death-8.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "1c1f32d327f5cd662235bbc49523c6b2657c662a814f008173ac2f872815f8ab",
+      "rgba_sha256": "c4d94c164c2887a503d062883702faa5119254002478c7730dac644d69764b7c",
+      "alpha_bbox": [
+        26,
+        136,
+        244,
+        244
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 9,
+      "source_frame": 9,
+      "source_file": "pixellab/repair-B3-death-weapon-05-06-09/output-2.png",
+      "source_kind": "provider_transfer",
+      "png_sha256": "f0d42d9ebc0c125b3ccf220b110c764a64170073d1fc595dbb3faec325d16549",
+      "rgba_sha256": "e537ae153bbfec5aeac8ff3bc4de44d47c0273ef4c00ee5080e3b417d0065ed7",
+      "alpha_bbox": [
+        26,
+        138,
+        242,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 10,
+      "source_frame": 10,
+      "source_file": "pixellab/B3-death-batch-03/output-1.png",
+      "source_kind": "provider_transfer",
+      "png_sha256": "81be1bcbfa7269b00a4cdfbfe3f0ff3989d1d7451ce0b9402817a1eab512713c",
+      "rgba_sha256": "f1a5d7b9be78f3af8c632685290c1b7350bf83e3c4cbfc7a80133b31160e683f",
+      "alpha_bbox": [
+        26,
+        140,
+        228,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 11,
+      "source_frame": 11,
+      "source_file": "pixellab/B3-death-batch-03/output-2.png",
+      "source_kind": "provider_transfer",
+      "png_sha256": "05d0a14f7a55625d93e2b083be92858ebfa918ac0d5cba69355bc4405181e4f1",
+      "rgba_sha256": "7e95509908831a6ba17ade665c0dfd2ce624e72b7e289e38a8b66a792d5d6bbf",
+      "alpha_bbox": [
+        26,
+        138,
+        228,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 12,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 13,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 14,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 15,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 16,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 17,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 18,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 19,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 20,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 21,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 22,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 23,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 24,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 25,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 26,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 27,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 28,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 29,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 30,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 31,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    },
+    {
+      "frame": 32,
+      "source_frame": 12,
+      "source_file": "corrected/B3-death-12-weapon.png",
+      "source_kind": "masked_provider_correction",
+      "png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "rgba_sha256": "b2e59e6f29e046723048baab4e6896642ecc5cb828d4c63d66f6504b654b03f7",
+      "alpha_bbox": [
+        26,
+        138,
+        245,
+        246
+      ],
+      "edges_with_alpha": 0
+    }
+  ],
+  "preview_loop": true,
+  "motion_generation": false,
+  "input_timing_unchanged": true
+}

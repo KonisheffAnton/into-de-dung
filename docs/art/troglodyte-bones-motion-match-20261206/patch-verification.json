@@ -1,0 +1,376 @@
+[
+  {
+    "key": "patch-C1-death-eyes",
+    "clip": "C1-death",
+    "model": "C1",
+    "action": "death",
+    "source_frame": 12,
+    "source": "pixellab/C1-death-batch-04/output-1.png",
+    "mask": "patches/C1-death-eyes-mask.png",
+    "corrected": "corrected/C1-death-12.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "5af698682c053974e0ca78a0a17aefe04d74a7747048330453893bd08958b32f"
+  },
+  {
+    "key": "patch-C1-idle-eyelids-29-30",
+    "clip": "C1-idle",
+    "model": "C1",
+    "action": "idle",
+    "source_frame": 29,
+    "source": "pixellab/C1-idle-batch-09/output-0.png",
+    "mask": "patches/C1-idle-29-eyes-mask.png",
+    "generated_crop": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "corrected": "corrected/C1-idle-29.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "1afe87f5e7607292a05d257681d7312d5f1041d1761459f72bc775d40ba4aa3a"
+  },
+  {
+    "key": "patch-C1-idle-eyelids-29-30",
+    "clip": "C1-idle",
+    "model": "C1",
+    "action": "idle",
+    "source_frame": 30,
+    "source": "pixellab/C1-idle-batch-09/output-1.png",
+    "mask": "patches/C1-idle-30-eyes-mask.png",
+    "generated_crop": [
+      256,
+      0,
+      512,
+      256
+    ],
+    "corrected": "corrected/C1-idle-30.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "004c24bffa26169adb4e4298ad317a04020d7327a9255d884441b6389bfb51d2"
+  },
+  {
+    "key": "patch-B3-death-border-fragments",
+    "clip": "B3-death",
+    "model": "B3",
+    "action": "death",
+    "source_frame": 4,
+    "source": "pixellab/B3-death-batch-01/output-1.png",
+    "mask": "patches/B3-death-4-border-mask.png",
+    "generated_crop": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "corrected": "corrected/B3-death-4.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "e04293b80aa54df6a68f5467a1f5ce823e5314a9899e9e403a2d042d0f66efb1"
+  },
+  {
+    "key": "patch-B3-death-border-fragments",
+    "clip": "B3-death",
+    "model": "B3",
+    "action": "death",
+    "source_frame": 8,
+    "source": "pixellab/B3-death-batch-02/output-2.png",
+    "mask": "patches/B3-death-8-border-mask.png",
+    "generated_crop": [
+      256,
+      0,
+      512,
+      256
+    ],
+    "corrected": "corrected/B3-death-8.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "1c1f32d327f5cd662235bbc49523c6b2657c662a814f008173ac2f872815f8ab"
+  },
+  {
+    "key": "patch-C1-death-shoulder-00-02",
+    "clip": "C1-death",
+    "model": "C1",
+    "action": "death",
+    "source_frame": 0,
+    "source": "pixellab/C1-death-batch-00/output-0.png",
+    "mask": "patches/C1-death-0-shoulder-mask.png",
+    "generated_crop": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "corrected": "corrected/C1-death-0.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "7cf053cc6b1f0314bcf5fc5c30ac57561089db14f5ecc6b21c83107f2ad520bf"
+  },
+  {
+    "key": "patch-C1-death-shoulder-00-02",
+    "clip": "C1-death",
+    "model": "C1",
+    "action": "death",
+    "source_frame": 1,
+    "source": "pixellab/C1-death-batch-00/output-1.png",
+    "mask": "patches/C1-death-1-shoulder-mask.png",
+    "generated_crop": [
+      256,
+      0,
+      512,
+      256
+    ],
+    "corrected": "corrected/C1-death-1.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "bfb8f346bb5349e6c12b78d0193b4e40295e1a90a23d9e724384cfb165760717"
+  },
+  {
+    "key": "patch-C1-death-shoulder-00-02",
+    "clip": "C1-death",
+    "model": "C1",
+    "action": "death",
+    "source_frame": 2,
+    "source": "pixellab/C1-death-batch-00/output-2.png",
+    "mask": "patches/C1-death-2-shoulder-mask.png",
+    "generated_crop": [
+      0,
+      256,
+      256,
+      512
+    ],
+    "corrected": "corrected/C1-death-2.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "2034d450d58f88e58307aaa0f94d89fd80d4b83db06c2bcd840c0454ffb58d7f"
+  },
+  {
+    "key": "patch-B3-death-remove-stone-05",
+    "clip": "B3-death",
+    "model": "B3",
+    "action": "death",
+    "source_frame": 5,
+    "source": "pixellab/repair-B3-death-weapon-05-06-09/output-0.png",
+    "mask": "patches/B3-death-05-stone-mask.png",
+    "corrected": "corrected/B3-death-5-empty-hand.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "8e0deff8024bcd7f3e6dbc2f9bce1dfe53cdeef77d3404d9e5abb53abbd1eb24"
+  },
+  {
+    "key": "patch-B3-dig-pose-25-28",
+    "clip": "B3-dig",
+    "model": "B3",
+    "action": "dig",
+    "source_frame": 25,
+    "source": "references/dig/25.png",
+    "mask": "patches/B3-dig-25-armor-mask.png",
+    "generated_crop": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "corrected": "corrected/B3-dig-25-source-pose.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "8d39635a0a1ebd2b012e445438c9acb17ab9016b90449632486a19bbf3af60e5"
+  },
+  {
+    "key": "patch-B3-dig-pose-25-28",
+    "clip": "B3-dig",
+    "model": "B3",
+    "action": "dig",
+    "source_frame": 28,
+    "source": "references/dig/28.png",
+    "mask": "patches/B3-dig-28-armor-mask.png",
+    "generated_crop": [
+      256,
+      0,
+      512,
+      256
+    ],
+    "corrected": "corrected/B3-dig-28-source-pose.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "811267d04a22c963b4af65d9c078b37c2dd636be1cc4f6071f3197905210d8f3"
+  },
+  {
+    "key": "patch-death-eyelids-01-03",
+    "clip": "B3-death",
+    "model": "B3",
+    "action": "death",
+    "source_frame": 1,
+    "source": "pixellab/B3-death-batch-00/output-1.png",
+    "mask": "patches/B3-death-1-eyelids-mask.png",
+    "generated_crop": [
+      128,
+      0,
+      256,
+      128
+    ],
+    "generated_destination": [
+      40,
+      32
+    ],
+    "corrected": "corrected/B3-death-1-eyelids.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "af8031307830a0dcd62f981d0f1d78b14dc65d828516fc69bc66717c17d308cb"
+  },
+  {
+    "key": "patch-death-eyelids-01-03",
+    "clip": "B3-death",
+    "model": "B3",
+    "action": "death",
+    "source_frame": 2,
+    "source": "pixellab/B3-death-batch-00/output-2.png",
+    "mask": "patches/B3-death-2-eyelids-mask.png",
+    "generated_crop": [
+      384,
+      0,
+      512,
+      128
+    ],
+    "generated_destination": [
+      40,
+      32
+    ],
+    "corrected": "corrected/B3-death-2-eyelids.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "e15190a9c7bbd060291c1823fa20385265abeccb6941a188000f47a623d2eb9b"
+  },
+  {
+    "key": "patch-death-eyelids-01-03",
+    "clip": "B3-death",
+    "model": "B3",
+    "action": "death",
+    "source_frame": 3,
+    "source": "pixellab/B3-death-batch-01/output-0.png",
+    "mask": "patches/B3-death-3-eyelids-mask.png",
+    "generated_crop": [
+      128,
+      128,
+      256,
+      256
+    ],
+    "generated_destination": [
+      40,
+      32
+    ],
+    "corrected": "corrected/B3-death-3-eyelids.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "83cc696869043911436b6bf53c7582f46b6ec3c2d303788003b86131f258edd0"
+  },
+  {
+    "key": "patch-death-eyelids-01-03",
+    "clip": "C1-death",
+    "model": "C1",
+    "action": "death",
+    "source_frame": 1,
+    "source": "corrected/C1-death-1.png",
+    "mask": "patches/C1-death-1-eyelids-mask.png",
+    "generated_crop": [
+      384,
+      128,
+      512,
+      256
+    ],
+    "generated_destination": [
+      40,
+      32
+    ],
+    "corrected": "corrected/C1-death-1-eyelids.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "5adc60856a223616c45febf14da5dfb641d4bd27ea4cb4135938a127f865f1a9"
+  },
+  {
+    "key": "patch-death-eyelids-01-03",
+    "clip": "C1-death",
+    "model": "C1",
+    "action": "death",
+    "source_frame": 2,
+    "source": "corrected/C1-death-2.png",
+    "mask": "patches/C1-death-2-eyelids-mask.png",
+    "generated_crop": [
+      128,
+      256,
+      256,
+      384
+    ],
+    "generated_destination": [
+      40,
+      32
+    ],
+    "corrected": "corrected/C1-death-2-eyelids.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "3200aa260a6a36d19641500df77876e5889135de41f9acc165b9c09d2b41ad07"
+  },
+  {
+    "key": "patch-death-eyelids-01-03",
+    "clip": "C1-death",
+    "model": "C1",
+    "action": "death",
+    "source_frame": 3,
+    "source": "pixellab/C1-death-batch-01/output-0.png",
+    "mask": "patches/C1-death-3-eyelids-mask.png",
+    "generated_crop": [
+      384,
+      256,
+      512,
+      384
+    ],
+    "generated_destination": [
+      40,
+      32
+    ],
+    "corrected": "corrected/C1-death-3-eyelids.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "e0bfbf0cfba52b57a46a9a8c1af3457ba130130abc9e892fe035dc2660769e2d"
+  },
+  {
+    "key": "patch-B3-death-final-weapon",
+    "clip": "B3-death",
+    "model": "B3",
+    "action": "death",
+    "source_frame": 12,
+    "source": "pixellab/B3-death-batch-04/output-1.png",
+    "mask": "patches/B3-death-final-weapon-composite-mask.png",
+    "generated_crop": [
+      256,
+      0,
+      512,
+      256
+    ],
+    "corrected": "corrected/B3-death-12-weapon.png",
+    "request_mask": "patches/B3-death-final-weapon-mask.png",
+    "composition_note": "Compositing mask extended by 330 pixels to include the complete provider-drawn right weapon knob above y215, only over originally transparent input pixels. Submitted request/mask preserved verbatim. No pixels painted locally; body alpha protected.",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe"
+  },
+  {
+    "key": "patch-B3-dig-ribs-25-28",
+    "clip": "B3-dig",
+    "model": "B3",
+    "action": "dig",
+    "source_frame": 25,
+    "source": "corrected/B3-dig-25-source-pose.png",
+    "mask": "patches/B3-dig-25-ribs-mask.png",
+    "generated_crop": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "corrected": "corrected/B3-dig-25-ribs.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "87e1e0d0886c219614e5212544212026657101628885d9f2d0e0d93c3f9ebce9"
+  },
+  {
+    "key": "patch-B3-dig-ribs-25-28",
+    "clip": "B3-dig",
+    "model": "B3",
+    "action": "dig",
+    "source_frame": 28,
+    "source": "corrected/B3-dig-28-source-pose.png",
+    "mask": "patches/B3-dig-28-ribs-mask.png",
+    "generated_crop": [
+      256,
+      0,
+      512,
+      256
+    ],
+    "corrected": "corrected/B3-dig-28-ribs.png",
+    "outside_mask_rgba_unchanged": true,
+    "corrected_png_sha256": "92dceb199b25cab1b2f9c32a57daef772cf1c8cbd702b5c56465008fab881a5d"
+  }
+]

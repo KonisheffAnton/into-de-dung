@@ -1,0 +1,5 @@
+{
+  "C1-idle": "APPROVE",
+  "B3-dig": "REQUEST_CHANGES: frame25-28 arms hang instead of floor digging; patch source pose required",
+  "reviewer": "review_animation_tiles"
+}

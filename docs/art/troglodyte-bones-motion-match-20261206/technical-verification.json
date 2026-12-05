@@ -1,0 +1,100 @@
+{
+  "clips": [
+    {
+      "key": "A1-idle",
+      "source_frame_correspondence": true,
+      "rgba_atlas_parity": true,
+      "frame_source_png_verbatim": true,
+      "timing_unchanged": true,
+      "webp_timed_pixels": true,
+      "frame_count": 33,
+      "method": "transfer-outfit-v2"
+    },
+    {
+      "key": "B3-idle",
+      "source_frame_correspondence": true,
+      "rgba_atlas_parity": true,
+      "frame_source_png_verbatim": true,
+      "timing_unchanged": true,
+      "webp_timed_pixels": true,
+      "frame_count": 33,
+      "method": "transfer-outfit-v2"
+    },
+    {
+      "key": "C1-idle",
+      "source_frame_correspondence": true,
+      "rgba_atlas_parity": true,
+      "frame_source_png_verbatim": true,
+      "timing_unchanged": true,
+      "webp_timed_pixels": true,
+      "frame_count": 33,
+      "method": "transfer-outfit-v2"
+    },
+    {
+      "key": "A1-death",
+      "source_frame_correspondence": true,
+      "rgba_atlas_parity": true,
+      "frame_source_png_verbatim": true,
+      "timing_unchanged": true,
+      "webp_timed_pixels": true,
+      "frame_count": 33,
+      "method": "transfer-outfit-v2"
+    },
+    {
+      "key": "B3-death",
+      "source_frame_correspondence": true,
+      "rgba_atlas_parity": true,
+      "frame_source_png_verbatim": true,
+      "timing_unchanged": true,
+      "webp_timed_pixels": true,
+      "frame_count": 33,
+      "method": "transfer-outfit-v2"
+    },
+    {
+      "key": "C1-death",
+      "source_frame_correspondence": true,
+      "rgba_atlas_parity": true,
+      "frame_source_png_verbatim": true,
+      "timing_unchanged": true,
+      "webp_timed_pixels": true,
+      "frame_count": 33,
+      "method": "transfer-outfit-v2"
+    },
+    {
+      "key": "A1-dig",
+      "source_frame_correspondence": true,
+      "rgba_atlas_parity": true,
+      "frame_source_png_verbatim": true,
+      "timing_unchanged": true,
+      "webp_timed_pixels": true,
+      "frame_count": 33,
+      "method": "source_copy"
+    },
+    {
+      "key": "B3-dig",
+      "source_frame_correspondence": true,
+      "rgba_atlas_parity": true,
+      "frame_source_png_verbatim": true,
+      "timing_unchanged": true,
+      "webp_timed_pixels": true,
+      "frame_count": 33,
+      "method": "transfer-outfit-v2"
+    },
+    {
+      "key": "C1-dig",
+      "source_frame_correspondence": true,
+      "rgba_atlas_parity": true,
+      "frame_source_png_verbatim": true,
+      "timing_unchanged": true,
+      "webp_timed_pixels": true,
+      "frame_count": 33,
+      "method": "transfer-outfit-v2"
+    }
+  ],
+  "total_clips": 9,
+  "total_output_frames": 297,
+  "runtime_hashes_unchanged": 24,
+  "batches_completed": 79,
+  "warnings": [],
+  "claim_limit": "This verifies exact input frame correspondence, timing and file integrity. Output pose/art identity requires visual review."
+}

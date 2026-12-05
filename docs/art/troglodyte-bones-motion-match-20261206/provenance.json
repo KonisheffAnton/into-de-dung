@@ -1,0 +1,1552 @@
+{
+  "endpoints": [
+    "inpaint-v3",
+    "transfer-outfit-v2"
+  ],
+  "batches": [
+    {
+      "key": "patch-B3-dig-ribs-25-28",
+      "endpoint": "inpaint-v3",
+      "job_id": "80ecb52c-2f94-4f8b-aeb7-04d730028890",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "3fc9f3079a9c0a21724f57b274b602eece0085e511add4260308d4d034f4331e",
+      "source_indices": [
+        25,
+        28
+      ],
+      "output_sha256": [
+        "511e9ff53f7dbd2dfbe898dd35bb543910f686162ef4ffe2637cd8aa9578a551"
+      ]
+    },
+    {
+      "key": "patch-B3-death-final-weapon",
+      "endpoint": "inpaint-v3",
+      "job_id": "9e0b0097-7f79-4605-839c-2b966f3d2abf",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "a3435053bbf7421b13a5b8354c540719acc8468fd6943bcc05085b7b1ceb7e54",
+      "source_indices": [
+        12
+      ],
+      "output_sha256": [
+        "beb3a9f272a6511fcf404b1c8ab9fd2fffede6209a675e17025376b7e7e6e095"
+      ]
+    },
+    {
+      "key": "patch-death-eyelids-01-03",
+      "endpoint": "inpaint-v3",
+      "job_id": "193c5070-418c-40ee-92da-d3746ffdd531",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "0d5c1d5fa0c5b36efd23b0cb4f05f49e50acb786ce613b1949b2b905bc798aa0",
+      "source_indices": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3
+      ],
+      "output_sha256": [
+        "cbf57adf6f9196256c6d17e7f4ecbf2022e38de8bc9f11661eae1b9a618a6ab6"
+      ]
+    },
+    {
+      "key": "patch-B3-dig-pose-25-28",
+      "endpoint": "inpaint-v3",
+      "job_id": "b6b43fc5-2488-4e2d-9f96-9b7ab44fe919",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "1b2ca03745b253189c8e5dbcbd51c03e6e674206acefd4c2e109a5fe1d91bc80",
+      "source_indices": [
+        25,
+        28
+      ],
+      "output_sha256": [
+        "a5f73cf968cf60c9b5be907584b0dd0f0bfb915f8aae752ec0e7fdc558376fce"
+      ]
+    },
+    {
+      "key": "patch-B3-death-remove-stone-05",
+      "endpoint": "inpaint-v3",
+      "job_id": "14cca9bc-7e1e-426c-851c-1a49ea1594e3",
+      "usage": {
+        "type": "generations",
+        "generations": 10.0
+      },
+      "request_sha256": "f32c6151a492eda57fb51fbdc34a90030a5733785d09c977b307c2927e6d30d1",
+      "source_indices": [
+        5
+      ],
+      "output_sha256": [
+        "8e0deff8024bcd7f3e6dbc2f9bce1dfe53cdeef77d3404d9e5abb53abbd1eb24"
+      ]
+    },
+    {
+      "key": "repair-B3-death-weapon-05-06-09",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "e49e7281-c03c-47dc-b160-3b6b88d558f5",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "96714aae637e67c57936de4cebd50735784ca7cb6faa924d70375d03841f98f8",
+      "source_indices": [
+        5,
+        6,
+        9
+      ],
+      "output_sha256": [
+        "69117f54e46a3fcef616049ac46a47718267f714ba62bd5b867dab6adfd44743",
+        "0246ef92d6918c3b651f25d7a3b6eaf63a9e2212abc31579363de29317cf70fe",
+        "f0d42d9ebc0c125b3ccf220b110c764a64170073d1fc595dbb3faec325d16549"
+      ]
+    },
+    {
+      "key": "patch-B3-death-border-fragments",
+      "endpoint": "inpaint-v3",
+      "job_id": "2b8a645c-554e-4d8a-81ed-ccb55e50c421",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "29a3f3ccdbbb184362130a7615b1236d2289d2b0896aafa52319300b4360ed40",
+      "source_indices": [
+        4,
+        8
+      ],
+      "output_sha256": [
+        "ea41a8c571e35c408aa07a8d2c0edcb59d09b341247158bf0325415ff021bd08"
+      ]
+    },
+    {
+      "key": "patch-C1-death-shoulder-00-02",
+      "endpoint": "inpaint-v3",
+      "job_id": "f94118df-69d6-4500-ace2-776d4f4e3dd2",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "7044f872ab204c96f0cb76d9961b66aa87251437d0a4754eee3ce120cc8473ba",
+      "source_indices": [
+        0,
+        1,
+        2
+      ],
+      "output_sha256": [
+        "adbf7ae94beb3178859b3153f4974fb3a2f68827007b13c0ff4f760338f4e151"
+      ]
+    },
+    {
+      "key": "patch-C1-idle-eyelids-29-30",
+      "endpoint": "inpaint-v3",
+      "job_id": "2cf8b2bd-3817-4dce-91e4-c419b8b20d8f",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "74956a7ab156e160ffdf39f5bbca219006114eb0b1ac8f9a717a5de44496c02e",
+      "source_indices": [
+        29,
+        30
+      ],
+      "output_sha256": [
+        "75d4d5fd5f1869935886d9d180bf90f8f0cbde1e8eea283d9e61ade082d30174"
+      ]
+    },
+    {
+      "key": "repair-C1-idle-00-02",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "6e0a84f7-13c1-4c60-9960-a94c308dd52e",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "08d5b2a1e1afe0117cff8ee5e9ee95de62ed5ffd59e4fc0337e359c6a08d83e0",
+      "source_indices": [
+        0,
+        1,
+        2
+      ],
+      "output_sha256": [
+        "7430a63e97a40f4c07d073356693f12e300cd1edf6f111a42e18a9569abd09f6",
+        "5d545ff3ce8f37f54a03c04152d3b87006f66fb936ae6d0477aefe85ebda33a1",
+        "a23935dd5fc3eb1634415bec84176580211cb6bf573d33025edccf4f49503849"
+      ]
+    },
+    {
+      "key": "repair-B3-idle-04-05",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "56cc2823-dee8-49df-8aca-c07213eb183a",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "f7b315c9d6e32f4672e5ea32b64b7157d84d83963f6a674b31b5994d372cbb18",
+      "source_indices": [
+        4,
+        5
+      ],
+      "output_sha256": [
+        "43f911130a3a66c5e976ba07d85dff9e0b20cf27b59ef0c988281f4d6e2ae976",
+        "2880018abe496298d3ec1530acc687345ad4623658d752f056b05c07a668f47f"
+      ]
+    },
+    {
+      "key": "patch-C1-death-eyes",
+      "endpoint": "inpaint-v3",
+      "job_id": "0d8bbc22-307d-4475-9a00-f14088d29fc0",
+      "usage": {
+        "type": "generations",
+        "generations": 10.0
+      },
+      "request_sha256": "3e809d476dc1d573430299c6b5665112f1d75b480f3da3debb6b276c6921012e",
+      "source_indices": [
+        12
+      ],
+      "output_sha256": [
+        "5af698682c053974e0ca78a0a17aefe04d74a7747048330453893bd08958b32f"
+      ]
+    },
+    {
+      "key": "A1-idle-batch-00",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "2ef9d353-5ce1-48cc-91c5-d473b8459360",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "6b87709a07bce4d885108a6d57935cbe54f1332f1729ee29b0213d75add09a96",
+      "source_indices": [
+        0,
+        1,
+        2
+      ],
+      "output_sha256": [
+        "11179734813e83fe3e4da75c246f4cdc5877bdcd8ab1eed781b9eb1bd242c202",
+        "45d2569f65246786d829b7cd01d268be1f587871f208ed07650d2b3ff3d6879c",
+        "08025cdc5920efb9f87ff1be8dc46e8d95c60ffb1f06a30d0c391efe1c98f0b1"
+      ]
+    },
+    {
+      "key": "A1-idle-batch-01",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "f2ab9dd6-c605-4cf5-9351-db3669c56c9d",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "ebbe7811dc13507ce0dc3e1f152ef3f4880ff860c35fb043857a515564e2e011",
+      "source_indices": [
+        3,
+        4,
+        5
+      ],
+      "output_sha256": [
+        "258d342ffa2219d9dae0e198bfc481f11c6540a525a693b453bef4cfb9763801",
+        "54748634d2838234f7ea480d7fd0f48ae15969d500c5f5d378e6a22528c52d1c",
+        "42536cd10a7be204da4c3ac69f53cff0af6234f415cc370836a59ccda3a11221"
+      ]
+    },
+    {
+      "key": "A1-idle-batch-02",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "0b8ebf19-fcbd-476e-9d5c-5c9c4a612baf",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "126c06d3ab60af9a424625f6be7bb9430306c836efc4a84415ec62b5dd762bab",
+      "source_indices": [
+        6,
+        7,
+        8
+      ],
+      "output_sha256": [
+        "2a0ef3e5c1e744e94d06064179ba5a2f917089fb741c2e0fb71ebbd4702db085",
+        "6b280dc071a90a982ab4e8fe766112c7daff4f620ba29a486dddfc0cb87a0030",
+        "4e74b549a273e6dc19687db65890c8352356135d89f0b060ef9072ad80efcf67"
+      ]
+    },
+    {
+      "key": "A1-idle-batch-03",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "37536515-6d61-4b61-94b7-503b7e3efc72",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "328269cc5fd2a21fc948c227a1202603169920f536e23ab6f08c6f63638255e1",
+      "source_indices": [
+        9,
+        10,
+        11
+      ],
+      "output_sha256": [
+        "d2268a4b15e5a851e068c57f28a9a23091aa52009a9bda42472049c06b05afbe",
+        "8bb964dae793d8870134f8e32c25d9a5f82de19f7b98e1f9fb6736d3c8ccac1c",
+        "e34e0ca55a28cce28b29761fdfa8ea60dc56afb53ad0427b1cb7c308af115f81"
+      ]
+    },
+    {
+      "key": "A1-idle-batch-04",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "bf55ac34-9dae-4401-a4cb-71ea033bd626",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "d658f8cf52b8ad193d91da97dbd96c833017350fe700936eecc7ef25726541ad",
+      "source_indices": [
+        12,
+        13,
+        14
+      ],
+      "output_sha256": [
+        "e1cc42f9e26ac74fe1d11720495a68aa84ed9bedb46c7c4bafc8b0e3484f1071",
+        "cddc6da75b6dbed2ceeb6f9a6b4c421f527ddf61e3137893f072b84b7f1faa28",
+        "bdb1b7339484d7054985bc41d3be5ae8f6882fea62b93c0c9516cad53216689c"
+      ]
+    },
+    {
+      "key": "A1-idle-batch-05",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "67faef40-e457-4fae-9ce4-d1e127a8d114",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "f75a5fa495922ba7e1bade443e70c4c168e69d2153a2b0801b42ed25b8d8ec5d",
+      "source_indices": [
+        17,
+        18,
+        19
+      ],
+      "output_sha256": [
+        "1100da41613f4a9dd8245dff9802dac17693006a63df5d5f1eca4fe49d23b57a",
+        "c6cf83698049cbad893d63885c68963f7434406c5939b85912093758982b0504",
+        "a53f613df17314d2ced31ea11676b9299b5de61ccd747325d05071d7d273fbb5"
+      ]
+    },
+    {
+      "key": "A1-idle-batch-06",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "d2e3213a-c3b7-4a2e-b4b1-39213e2753a2",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "b012337838cd88cad0a8f5359e0df39431e66a8a4997bd95fcf8984c21a7491f",
+      "source_indices": [
+        20,
+        21,
+        22
+      ],
+      "output_sha256": [
+        "c15eac8a278ed030d31c1fb0a11579ffcec4159a9029ab1f9c2580269ad50a2d",
+        "030416736b157549bd488b10ccb9dd0f9857e88afbc463e360db14dd9969bebf",
+        "e8cf41f5ee55a787694af70d17f357790a47c76e75161fa4267ea8294577cc11"
+      ]
+    },
+    {
+      "key": "A1-idle-batch-07",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "1d673ccf-f27d-47e8-91af-a452489e0951",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "3d8659091e3dbe308af378f20714b5a5210ed5ecb67968856c41f326533af8a4",
+      "source_indices": [
+        23,
+        24,
+        25
+      ],
+      "output_sha256": [
+        "14650df867fe800ae6ab7514dac5854c42e96680e0910078d86c075927e77943",
+        "e0369cd14a9f32593ae5ca27b505241c3697bf0c70be63875d877bfc215d97df",
+        "fcfee95951dd0781cf673b0a6cf17151a3cdc16e166d1721b4db4bdfa482428c"
+      ]
+    },
+    {
+      "key": "A1-idle-batch-08",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "4b0e2b7e-bf71-4309-8021-96d96e589186",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "70c26644764e62cd7095beead9a3359f5d7a38d762973a5cc5fd7999a2b4dc36",
+      "source_indices": [
+        26,
+        27,
+        28
+      ],
+      "output_sha256": [
+        "6cc9af182fcbf398f086338101d493cfa56938b89a87d2d7ddfcc9233c0a752d",
+        "f07b32351f43642ea8bde1c9383eb81a44c437cd1665c6a6050e1e0331408ed2",
+        "505d8a2a24ea9ddeccb8aca4c834296f4bbdd934adb6c6d8c16930bec7a4d138"
+      ]
+    },
+    {
+      "key": "A1-idle-batch-09",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "ed7a673f-483d-4fbd-9006-92c38ff52609",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "f30844855c282b179c0bcf0ecdb34c38d956ab0b3d90a601833ced97416182e8",
+      "source_indices": [
+        29,
+        30
+      ],
+      "output_sha256": [
+        "dc4bced68f6fa90d73505f7f41309df50e07f4e29e8678870283ab39bd48f86d",
+        "f8a35e43d38a8cb09e2c6a709bc523cd9958f8d7c26f58a34c549ebbe1341ee7"
+      ]
+    },
+    {
+      "key": "B3-idle-batch-00",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "ded4d630-754f-4bef-8acc-0818f725a25f",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "7e6430470c05800f531d21d1468c1741773decbb7fb889e2a2718345b8184172",
+      "source_indices": [
+        0,
+        1,
+        2
+      ],
+      "output_sha256": [
+        "33b922399521666e5819a798ec528c8df6cc670defc18479d39748fd96f6f59a",
+        "272c2b1b03a887f3b6afd7f53092884e5a36aacf3a0cf8652b285bfdb2eac89a",
+        "afe9aef4396b96edb5ea8f3cb2fac8aaf8ea6719639ef354849b893a8f800762"
+      ]
+    },
+    {
+      "key": "B3-idle-batch-01",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "6ad0537a-f785-4ed6-863b-e035a59df8c8",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "5814eeec8338ca97a0e0e328d0be4e3112bce6913748b67b951c62921c60f579",
+      "source_indices": [
+        3,
+        4,
+        5
+      ],
+      "output_sha256": [
+        "fe4a00472313d55b4d0757ff400f538868fdb147ae88f820be0f6433a0fa8844",
+        "dd38a1b9fb29756fed29dbbefbd8146a0842ddf64e9878f977db3dafd5c04c5a",
+        "08c0fab97c31e405a708c1dbc36c1ce95db6e07684310385e518fa5e5abdfc5f"
+      ]
+    },
+    {
+      "key": "B3-idle-batch-02",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "4b244729-0261-42f7-8f88-f4fafea2d791",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "559be5f9bf9750d5c27eeae0773c101d730ad824347c418bb38eee0460062516",
+      "source_indices": [
+        6,
+        7,
+        8
+      ],
+      "output_sha256": [
+        "af2a02cca7b36426e760fa5b996a01b59b07cce3ea892c435021b85efc453362",
+        "68c11b2e20ee0fa6fcb66d169e925416caca8e20cc4d5523068e00580d5324a2",
+        "b8ca7d61b9e4ee6fc30f5aefc386b4845056ff01de81497f391f1b9ecef7bd14"
+      ]
+    },
+    {
+      "key": "B3-idle-batch-03",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "65471f20-b03f-4f82-9eac-04a92b0d9427",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "756705061dff75ff0a64b28cbbabb5bfdeb885205c0c9ac5838588aabbb708a0",
+      "source_indices": [
+        9,
+        10,
+        11
+      ],
+      "output_sha256": [
+        "a8fef6dba64d74631bebd4fdaf7f9e8c3d36acf8ffd0ffc0c3d9495036d77fae",
+        "b87b34a322ac994d264cc7e16407a36eea82e24aa63b52163a88bcd8a915e9e0",
+        "731c549f68ac7b5b1c647fa4c2a448629036d908ce4d71c4d7436696c2348980"
+      ]
+    },
+    {
+      "key": "B3-idle-batch-04",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "1a9cac51-acb3-45d4-a03f-5bee8bcb3e33",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "3ea1bf9d6b955c6fc18791bc326f08c38c4a2984c88be2a77bea401738f967af",
+      "source_indices": [
+        12,
+        13,
+        14
+      ],
+      "output_sha256": [
+        "63b4ec6c0ac50f1dacae4ee3edc39282b66dc10caa5a32e5d6575f2444119cbe",
+        "b2bfdbeba301531026834174193a6a975b1d349fc5e4b534824f5593784f5070",
+        "5d621f5567500728f9a0ede4814651aad76b1ddd26b6de81f7f928f756d2b296"
+      ]
+    },
+    {
+      "key": "B3-idle-batch-05",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "3e7a8aae-876b-4870-ad5a-b9145e8fbe65",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "703ba77a5f13423dad884568e81191ffb84f18ce7e9752443bd25242885fc663",
+      "source_indices": [
+        17,
+        18,
+        19
+      ],
+      "output_sha256": [
+        "4b499b40849db79af2b4915aa2c1ef730b792bcd40f264fbae5354604866fb8f",
+        "e188c5a97cc0082650cd7fbb621873de9decb75f5eeece33ca715de315d68c34",
+        "597800304d56e2faeb0ba7de20ec6a13dc9324346d56deb32bd1091b29a935fd"
+      ]
+    },
+    {
+      "key": "B3-idle-batch-06",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "98561c5f-5fc2-4e93-bc78-a52b101be88c",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "cb3394198fc95d076c99f51c32a946de6f0be8e6563d9f626d712830e3ca2cce",
+      "source_indices": [
+        20,
+        21,
+        22
+      ],
+      "output_sha256": [
+        "a3343ee6b9a52c30d922e0b5f16925a155071a845b6b838267f0a4f6342dae91",
+        "e361def2f2f699e5530fc9179d0a07b1ddb21b8d2f3a35da272f16480297d59c",
+        "d7dea15b059b9e14c1b3f0696cd9e8abe5edac8586cfdfdca80ffc93b7448177"
+      ]
+    },
+    {
+      "key": "B3-idle-batch-07",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "64f0ed7b-5f5f-42a0-a0d6-385e9117b194",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "78cea62ce7b0a1675ac8d0ca1586527d949c2e32538c39d5940c091e765943cd",
+      "source_indices": [
+        23,
+        24,
+        25
+      ],
+      "output_sha256": [
+        "78a3c81bdc64e3d87b7de05a4c820ec5d74101635391467e4bd782dc5ada64c7",
+        "90bcbae4bb566d1493bc2f1e0890482037b83bf1626790e18ae3076b9e385ead",
+        "27297c506a579fcd91a5fc473b094ecd0e813cf311036ba1e7947a11306be6a5"
+      ]
+    },
+    {
+      "key": "B3-idle-batch-08",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "3d0f1ad9-c8e9-4212-b27f-6cdb58abf1a4",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "6d92485b6ea09353c0413103234035e27e603a16ae013685ab94da27a6d3173b",
+      "source_indices": [
+        26,
+        27,
+        28
+      ],
+      "output_sha256": [
+        "6e673d5503d3c941ff90b1b026781794ee82fa99c9d14c837387016de33170ff",
+        "82e163a24c828c024c3e8ab8f47cd2b0bf5fa32a29a8cf96e569064d2c60f896",
+        "c451398a6f089a7e1267d3291115ab32f5ce7bd181609948707cab309908ec62"
+      ]
+    },
+    {
+      "key": "B3-idle-batch-09",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "e657d789-c355-43f5-91d6-286963a6c7c0",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "d117860609760d792aaa4f6be30ddef50d06496f8a6914cd410031569882938c",
+      "source_indices": [
+        29,
+        30
+      ],
+      "output_sha256": [
+        "37a3ffd33cd2d1b42ae11ec85a6e5f9cfbb3a582ba067278d98fb808e90601c4",
+        "cfc2495a9859e81100fa58937f86ea73c49fd61e14680135634d65daae93a9f4"
+      ]
+    },
+    {
+      "key": "C1-idle-batch-00",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "d4733d8d-5e07-4747-b305-d0b477b06b4e",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "62f2ee4d051a0b69ad83f60b50840662ae8b2c5294e5a745fd04b93ca4225b17",
+      "source_indices": [
+        0,
+        1,
+        2
+      ],
+      "output_sha256": [
+        "6c48b6953b3c73d2bfb2598c7a01ea031f2c74ff5d266d0b4d19c5c1bf79f2bb",
+        "952ff88bd08acf3f5d7f50966a5512da6849f3776774fd68035e48350065ea6b",
+        "7d6c9bba69c8816fb65a7793eb1e13a5de0c6426dbc3c77dd492bcc57fa32923"
+      ]
+    },
+    {
+      "key": "C1-idle-batch-01",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "3d74d160-3b51-47f5-8ea2-e718311d1136",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "23ad23bb432a630f600f5e2c0cdd947f3b4e0e0a6c1628d29714f0fcb8eaf030",
+      "source_indices": [
+        3,
+        4,
+        5
+      ],
+      "output_sha256": [
+        "73d0f3376f7ec07af57f65feaaa73b8173410828fe444a5f39a11a113bc1da5b",
+        "276d490d5aa7136e3456a3e4dcbd9579ce49eb5f72bd9569e6930910e10789ea",
+        "64ed7aea4ddc79c1e96bb1ddeb7d93c8a48dbf2940cd2850cc118339ba24f98f"
+      ]
+    },
+    {
+      "key": "C1-idle-batch-02",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "034d0cf5-e917-434d-982f-0aaf864a2d7e",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "b788dbf9e6cf0872f93177daf816acf8a008bc23cb9b8c413b110bc021a746b9",
+      "source_indices": [
+        6,
+        7,
+        8
+      ],
+      "output_sha256": [
+        "2c3f815a5da335e1367e32d23539f1e588b31ca88f5adc310b221dbbb168bfa8",
+        "53f80c8755fae3f0c3eb855bb5c79be739576d7d46e223a431c33fa092b95626",
+        "ce7b2eaa0ae7bbd9f4bd950f97cddeb4725a9fd4e01675245e7031d10f6097cb"
+      ]
+    },
+    {
+      "key": "C1-idle-batch-03",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "b638d5a6-ccd4-40a5-920e-e4d605a70a03",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "41274074c6935e5a9b5ec16d75f6d6ac24a88cd7b8e2038f2fbac98c84a13f65",
+      "source_indices": [
+        9,
+        10,
+        11
+      ],
+      "output_sha256": [
+        "10f6fec905914dbaa2c7d669f99bd21c22182c22ecc5c24af26916ec008cb6b1",
+        "4db6d3bccfe449609ffaeabde8dc4ff16f97833359e804d9d2c725a9cb046d06",
+        "f0fa803f116a536456365a381a6a4cfbeb3998c983790727b6737423e8e8d148"
+      ]
+    },
+    {
+      "key": "C1-idle-batch-04",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "7ce1fe05-9b27-4904-b77e-24a77513dca4",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "3a0330ed6ef3e8d0674e4f039e9f439c77e20803edbb5ba1124e86c39df54c39",
+      "source_indices": [
+        12,
+        13,
+        14
+      ],
+      "output_sha256": [
+        "92b5b0b868430cc3d01e40bf8163fbb8a6063f99283b55007dc84d61f1eb2a64",
+        "a6bf0827721f712508aa3bf8713c984644b8113b57f0063b7f9dcbd2c7b2e963",
+        "35fcf0daee24a5c97f42a7f1eef8bc73f50b9756e50622e6acae734aa6b2964c"
+      ]
+    },
+    {
+      "key": "C1-idle-batch-05",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "9ecc2d75-11a0-479a-acd9-e95c03e605ea",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "55faadd24faaf4ec05f190269b105335c78fa2dd0b392319239b0c9c4271dfd5",
+      "source_indices": [
+        17,
+        18,
+        19
+      ],
+      "output_sha256": [
+        "3a3fa276f61e0304eae20d4b6f03d622feede001066d3ae56b08c6cea41ba069",
+        "e0d28f6a8881aa31e36a4ea678a136fdf2b3f8a61c4dfc3050b52f5ea795f091",
+        "e1ec456d29f8e0e8030beae2ce810335f73b41ff97c7723e1c6634d6c95afc86"
+      ]
+    },
+    {
+      "key": "C1-idle-batch-06",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "938f07af-023f-4bb9-84f3-a1e5d178af99",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "69cf5c997640af4a7661a183e2d4f22dd7bf3aeae568f664c46f9ab2dbb5111d",
+      "source_indices": [
+        20,
+        21,
+        22
+      ],
+      "output_sha256": [
+        "6b0d47c4b9f69c93c5ce2cd97f7a14bc71209255e5a2ffa78306e5179be1604b",
+        "bde74d57d4829d2e88e24852ef8b4e72d7e3b39b4285781aeed9ec05d5b0a734",
+        "ead5303e494f43edcedfe505be4ee10c13dfee257dcb5e22bef38c57df98ff85"
+      ]
+    },
+    {
+      "key": "C1-idle-batch-07",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "eacffa92-468e-4375-9285-4fd94d2372d2",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "32cbb04131028953cfcb5e9a716648a97f605268c3a2bbe7a753f187ede6320f",
+      "source_indices": [
+        23,
+        24,
+        25
+      ],
+      "output_sha256": [
+        "7ba8b56c0381f68f8e07cb41e8f903a9ec2dabbf2c7a89249abd45243ce8ba70",
+        "e4a6aa84a10413497a9fe66bafd17467add12821dcb421a2eeb512033d339a03",
+        "5b171e34de4d8fa1e55f84d585b5488e20b6973d96d1b670029ee90d2d261611"
+      ]
+    },
+    {
+      "key": "C1-idle-batch-08",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "c1fdbbe2-f641-4941-a030-3a01599f6e6e",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "8f8732923e544cfaf5715a6a9b2f73eb01a218577e103242ccbce7b1d120da27",
+      "source_indices": [
+        26,
+        27,
+        28
+      ],
+      "output_sha256": [
+        "987ad3fa9d270a2d24fb93132e2a211a0c06c23590b4aa4fb204743f722683af",
+        "8db19ff254085931dc26821f114da2f8c4404736f8b8b93f71a3bb087a5d19b1",
+        "45831b987e2d49dda9168805dc994ec148f0a1be6f59fe94b0c0cddc3d1b45d3"
+      ]
+    },
+    {
+      "key": "C1-idle-batch-09",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "e457ac32-91be-4392-8ed8-c7838ac01c0d",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "b5724bbcedbfadbd5a628addc06acf6b6128db7796a6e9014af01b09247f1781",
+      "source_indices": [
+        29,
+        30
+      ],
+      "output_sha256": [
+        "3529aca85c3bd332fe414b4622bae10f83997b7b1b24a533186408f60c5c4b86",
+        "0401d0be833f39831e8984b4295012ee7ea035b39cff057d6a6e4654be3cb675"
+      ]
+    },
+    {
+      "key": "A1-death-batch-00",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "03a6907b-b3f1-4f8a-b29b-8750950e2d6e",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "f0db69492e8b14811c98f75071c5f54337f72c1c26e9b1c46df9f66437efd968",
+      "source_indices": [
+        0,
+        1,
+        2
+      ],
+      "output_sha256": [
+        "93fba028b0342393508057a934d63e6c573c77627e00d0a6b195c44c5df32cc6",
+        "a077bf06c6dbbe81d389bea95f3639a873dc2cfbce93b6641c31e9091db09a4a",
+        "3bc241c852d3b96907db97cf8fc2cee8c352e4ced0d8aca62b9a7191dc7e3c49"
+      ]
+    },
+    {
+      "key": "A1-death-batch-01",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "af2ed7bf-4bb2-4b99-b8c5-21885c1cb2e5",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "944956bd9a5b664b6136cdfbdfac7f4a905029490998b4a21b8fc5f2626f60e9",
+      "source_indices": [
+        3,
+        4,
+        5
+      ],
+      "output_sha256": [
+        "2b6170500821596a07fde51c5961ba14cff6d7feb7114c8c2a30aa0ccf05d751",
+        "c75bf8afffb5c2fa83b5a20f3effb4466ad7949fd69c314ca2a5f1e5b1b360b9",
+        "23f3f8812bbc6426714f48ec176b24de71d65fcd010e39b4594561c26b04bb1c"
+      ]
+    },
+    {
+      "key": "A1-death-batch-02",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "9328f338-9025-464b-b7e9-b1ff18348a3d",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "03e2163e081c479ce39f6db701f8bb1cdb04dd3ebd0eaeef94ccb14eea422434",
+      "source_indices": [
+        6,
+        7,
+        8
+      ],
+      "output_sha256": [
+        "7c7e4626bfe2a70c99e8961c0e6d952c5e688d634930b8a2479ac4bb9b0cfb54",
+        "f18fbc021d339d71a1ab33d217ed64b7c0c9387dda886e433f3247e233194578",
+        "cf58a29d38f2db6b94d3b594a04658d77c9950c5a0b386832983fbf6d2d2f5ca"
+      ]
+    },
+    {
+      "key": "A1-death-batch-03",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "79bb2100-d8b6-4089-b5d3-3daa1445215b",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "6ded92c5b6061fbc72c809b246e8c8217c8bf27ef6da540ff083206a422c5e1c",
+      "source_indices": [
+        9,
+        10,
+        11
+      ],
+      "output_sha256": [
+        "c9973eeab77798b7048262943bb82f7b38abd88ce8f09bbca4e90dcc0628db16",
+        "5e38ff9ab773b8bfc55013ff0cad9df7c30de7f63f3a4b94333d9b4dda734602",
+        "bb3d1de82ac6e8f594958bdf780c579630f537bdfd28a9b153ec95841190a6af"
+      ]
+    },
+    {
+      "key": "A1-death-batch-04",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "8287ba1f-7b68-4ac3-83f3-b4943703e03f",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "1ca57eaa4d380e31bc35dcada3e140b1c1b53fc9d49653374cfa86ce900c406e",
+      "source_indices": [
+        12,
+        12
+      ],
+      "output_sha256": [
+        "df118dae9339315672a04d6d8cd5a68ae465f58fa072daeeec52d79b5d92cdf4",
+        "67e7adb54c559e302006a429a00fc291c475b365d8b5e3951f39ce2b887764d3"
+      ]
+    },
+    {
+      "key": "B3-death-batch-00",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "9a652278-d82e-4de4-92a9-c1380a2e1336",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "f526dfa3aa48d4343e5db82678bf28e281f9ad37e8a2907b8c0ac97e35987b09",
+      "source_indices": [
+        0,
+        1,
+        2
+      ],
+      "output_sha256": [
+        "c355a1a728e7b7de0302848e0a8df74641c454ac1099d28c5a025071050375e1",
+        "c0d17a96660841310589fce6e1c5483e4d2910fb3f93e05901ecb2471baaa929",
+        "6a79a00325a4f89741588d76805a136369932ba2dd9704d684e3833154975f07"
+      ]
+    },
+    {
+      "key": "B3-death-batch-01",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "ca1fdd88-e2fd-4559-a049-3f059103f807",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "01aedcc01949d8639d99992ba4a5481350987ce2242e76239c2fbbfc3fb87274",
+      "source_indices": [
+        3,
+        4,
+        5
+      ],
+      "output_sha256": [
+        "fda6e47b7cda1d5c0de57fcaba5197c339fc1212b260bc9aadac8389e84ece88",
+        "eb3fc76619f739740672e780cb40c3a43e51bd3b3702af97ef004e795f91f8bd",
+        "8d480561c6e30a086a6be2ae6c8a7634bd2f0e1128abfe83b0afd21b5c5500d5"
+      ]
+    },
+    {
+      "key": "B3-death-batch-02",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "825002b8-4941-4229-bb41-05424218eaab",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "0c76a4f06b16025093cbdd8d26aaed07c5e9402201c8306dcf3c8a334367f3db",
+      "source_indices": [
+        6,
+        7,
+        8
+      ],
+      "output_sha256": [
+        "4e21d8df58109f118f2356588c03a6475fc353afe132f50d9137b9e3e8fe4ba8",
+        "ffda929b4a052fa915c44536ddc94936d91aec7579d1492a24a3061fe6a59f70",
+        "92eda7d948e9b78f3531380c8b30aad64f3d1e989b20e04730ca0db61da2d59d"
+      ]
+    },
+    {
+      "key": "B3-death-batch-03",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "56a5df22-6197-42be-a86f-13d1216d0b8c",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "e3ebb0265130a90d44ad6486642f1b1bc6f7d541e9dae6c12064e2e334727ef1",
+      "source_indices": [
+        9,
+        10,
+        11
+      ],
+      "output_sha256": [
+        "bfbaa177362363605840e242a956a8ba5b66c5782ad9f9e2bb35ea469ae88f2d",
+        "81be1bcbfa7269b00a4cdfbfe3f0ff3989d1d7451ce0b9402817a1eab512713c",
+        "05d0a14f7a55625d93e2b083be92858ebfa918ac0d5cba69355bc4405181e4f1"
+      ]
+    },
+    {
+      "key": "B3-death-batch-04",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "9d936e9e-01d8-453c-a440-54a5be460510",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "806a030fd0a44bb44f7efd4053ae8b9607c9071eabea703b7f2da715f9f2b1c7",
+      "source_indices": [
+        12,
+        12
+      ],
+      "output_sha256": [
+        "29dd7cb28c2bba668a3ffb3b55237b54521c268aadd2d2d520116de83faa6f56",
+        "f42e0dfa098df2406abdc1842445fad2f3680c3808de20d74cbc011319ac992d"
+      ]
+    },
+    {
+      "key": "C1-death-batch-00",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "6ac4fe64-5bda-497a-ae37-469e41a202bf",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "bd87cfe6ea3a96b56e23176254771e0d1852ef6557f53b504fbca8a07704b897",
+      "source_indices": [
+        0,
+        1,
+        2
+      ],
+      "output_sha256": [
+        "5544c2028c3f4987d9e8b0453a8d200040ad9a5084561e9dc2e0607261edae51",
+        "9e824d565348ba0d71c9b39a62f37c4c46d58cc7a5f71e338567fd73c8da20bb",
+        "3589336ffd6660ae777d5037417578e918a60457f2a1308d892bde5348d7e0f9"
+      ]
+    },
+    {
+      "key": "C1-death-batch-01",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "e35edefd-bd25-4b18-a1a0-b96988848311",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "fb031931a1d7cfb14d47055c72fe062d36e40796e7d9b8814f78a6b2e6ea548d",
+      "source_indices": [
+        3,
+        4,
+        5
+      ],
+      "output_sha256": [
+        "705c45190d0907332389be06c21bf53f58e5504a417dfcb935bd92dc025f93a2",
+        "56f3fc3e9e1df0fb1ece57b4674d556bd65aeb8b0f0e14fe099552d996d1eb99",
+        "0f7c5ca47625532cee82df17cc8e263b5aa01b3e29301aa3b21baaba64a8e7c7"
+      ]
+    },
+    {
+      "key": "C1-death-batch-02",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "daff9643-3aae-4394-9587-e346ff0249d6",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "9ea339b83a9a69c0182e968437c31a25b50f90504c098a5997114d2a942f75a1",
+      "source_indices": [
+        6,
+        7,
+        8
+      ],
+      "output_sha256": [
+        "d676ebba9c56300bb1581f537739010991104a8b837bf74d1c524b4de4fd3432",
+        "0b7cc7f444b379c39905bdadb50d63d1ecc9a1e86e6338af6d90f56f6f1a0f2f",
+        "7c39725fed28287b81343e465fd6b8084002cafb1f1577b94dea7aa7bdd9dd33"
+      ]
+    },
+    {
+      "key": "C1-death-batch-03",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "73bba783-fb82-431c-bb9a-16e784733e85",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "e0363cab260b0afe671f068bdca6610e28cec7a55499b3920ef0c838ea03d53f",
+      "source_indices": [
+        9,
+        10,
+        11
+      ],
+      "output_sha256": [
+        "6ede97027376dd627147599adf25730fc1fd9c7e9c5099507e384d233246bb84",
+        "051389ba655a377923ba2f324773421cb8f5d8c9eb90c83a3b4aa23cb85451ef",
+        "b9525b2661173ec2575f1edd7b8816fabb66616c1285dcf5ab7f927f3489f182"
+      ]
+    },
+    {
+      "key": "C1-death-batch-04",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "9e14f82d-615f-4a2f-b331-7dfe6f34271e",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "860826c2583dae2a993635134f82074daddbbe3ad299345bea03294f8eb36764",
+      "source_indices": [
+        12,
+        12
+      ],
+      "output_sha256": [
+        "62e7d7504fc6e142c6b644b2176e77e3a3d9b75347306947d61b60866410ef1c",
+        "41be3cf7b5bda2b8eaba652702def61e6d3403f3f7eaee7e1e6d7ce7c7b1cb89"
+      ]
+    },
+    {
+      "key": "B3-dig-sample",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "794fd7f1-0786-4967-b6c8-59eacb5b1ef6",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "1e9e867f27a9ce2613d779a923bfbf1840bda91d5030e335bd4a077d1b149559",
+      "source_indices": [
+        0,
+        12,
+        24
+      ],
+      "output_sha256": [
+        "53945c268d28e65bb4c2d45781c6501b2388a4fba96c42154e3931a643b5a8d1",
+        "071dd95db7f0e7bbcf443248be6049cca3299f9d70e3033bfaa05ed19c2e8442",
+        "42117215dd00f8470e6faad0277be04936c0793d41e3c57fdc0846ec06d55451"
+      ]
+    },
+    {
+      "key": "B3-dig-batch-00",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "1276b8a5-94e8-43dc-a6b4-f80e089491c2",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "7836ab0c3fabb87a0303bda8bd454fd6f010a8b8b58955a8914b97001a4f028e",
+      "source_indices": [
+        1,
+        2,
+        3
+      ],
+      "output_sha256": [
+        "af2ff34247f65b15e27ce409ef704464fed5ee3fc0ebb35dcd178dc4870f4aef",
+        "71c9e7155de4ea679ae89cb6ea19b59a4c237f430c1573f375a89da160ed3da3",
+        "e8f2b6fdf8a9dcca24e8f9931d389d2193f839b7306871820e4ad76f735b4a02"
+      ]
+    },
+    {
+      "key": "B3-dig-batch-01",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "da0405ec-6c8a-4c1e-8bb4-c1861c261ea1",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "35edf4d04bd25bb3dcfb82aa0a24aeca0c1de6396af8834c8292e94a6ebd811b",
+      "source_indices": [
+        4,
+        5,
+        6
+      ],
+      "output_sha256": [
+        "0227af3222e44eb39eb5ba0adce4e693a6f47f39340e10e659d89b6e705e16ad",
+        "972af6de62580c77ba613e458b5da073ebb1b121fa6a4146126e1e67289dfbce",
+        "7cce3a9adc7ec759671296486a5e8f167a772490400b597d377397e76b99c0c9"
+      ]
+    },
+    {
+      "key": "B3-dig-batch-02",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "a3f87f7b-e816-4a70-96ca-3be5b093f6ff",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "0c8adf6dee7c861736e36be3477865e5153e34cd821c4046e8eacffdb339809c",
+      "source_indices": [
+        7,
+        8,
+        9
+      ],
+      "output_sha256": [
+        "fef40eb4d8d24761cb3aee5d0810593342ae3fe62e4f9bde873af0545f7c0eac",
+        "8d29ed5f360e9ffb9f8bae3f936ef96b309462af5e0a5f4e83486c04d0e01f76",
+        "d0d261a70cfad85f960ec9b21047b29399bb11f1d1384b9e188ea1a781427581"
+      ]
+    },
+    {
+      "key": "B3-dig-batch-03",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "0bcbf990-04d9-4c81-beec-34b594f1c138",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "684ec51d7e9cd9ed5c92b2d6c95438cf5b2e00c513b40a5b87ab25eb65f1eab0",
+      "source_indices": [
+        10,
+        11,
+        13
+      ],
+      "output_sha256": [
+        "773712b5f864b923a9dd9d53e760ca01619076d115dee9413adce67a663cca6b",
+        "ad5e4aba280f89a1deebf3974c5c4c83f69de1c695c7079d1d3f2fcb1e00d225",
+        "d2b84f23e3efbd3fcb7d0d6b17e6f460416cf50a9026ee31e96e1f0a00cd7ee9"
+      ]
+    },
+    {
+      "key": "B3-dig-batch-04",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "dd36fc71-68f5-4457-9820-703031e7a924",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "eee419c50e9b939f4e79bec13bde77357016d0fb97e265946dc3c20dc02e9f0d",
+      "source_indices": [
+        14,
+        15,
+        16
+      ],
+      "output_sha256": [
+        "2d332f6a889da63d7d0381a512caed4f1ecc5269706af62e823747ec386a4dd5",
+        "3063f8d65b3b008d008ae00fca4f7fe828e96cc2d3d8cf51c1e6bb80bf87c7a6",
+        "630e686996a646a28e925db186e463fc635a138e856f5cc5273c7480dcfecf87"
+      ]
+    },
+    {
+      "key": "B3-dig-batch-05",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "6332c2cb-a9dc-4a30-89f2-20b60efa84f0",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "c4564029a43cd31d2d9de2c67285e312e0b5e6cef37ed93ec700a4aa9edac236",
+      "source_indices": [
+        17,
+        18,
+        19
+      ],
+      "output_sha256": [
+        "b60cd494122d5c50d4bb7e9abc26b11ea2949cd9b5397362b3638278046a2736",
+        "d9aa6bdff7d4dfcb819a63f0772c13b17246ef45707feca8c55a0adab5f1981f",
+        "73ecd78c70be3d4c976bfa3c286ec9e177b23376cfc2a8f48980fcba0260dc07"
+      ]
+    },
+    {
+      "key": "B3-dig-batch-06",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "67443426-0bac-470f-8ad4-3895f81bd3a2",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "c929c9208aeef9a560f4f5a938498e0ed2fd00863fb4c95dd8784a3a10f638f3",
+      "source_indices": [
+        20,
+        21,
+        22
+      ],
+      "output_sha256": [
+        "8a3459b5ef21db4e48a3053b9c25c7dea4f56ff89c47d617759f1125bf08cf86",
+        "d4a5f1ba0e78c6b375b5df485539e4ed7fede68a4973a8d66217a0c7b2b4483c",
+        "8cf364ac8a89710e7149cadc6bbda59240ee88ed0b4054e6fe5db5309db0f5e7"
+      ]
+    },
+    {
+      "key": "B3-dig-batch-07",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "9dd256fe-0bc1-41bd-b8c0-b21722b04293",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "ea6110dbcd050fa57075be3db603911df1faf67c40e4702ff23d64b775984d27",
+      "source_indices": [
+        23,
+        25,
+        28
+      ],
+      "output_sha256": [
+        "9df024d046fca2c1782406f25c1a16e47ef996746b876bc7197857c9aa78b106",
+        "be917685f39bfbbf3f9e6f093659656d7cbd672dd66e33d78210f1f0f6b4b34f",
+        "f8487e415d7da88a44ddaa078e61b35f4041c6a14df0f8d56fe1e4668236d727"
+      ]
+    },
+    {
+      "key": "B3-dig-batch-08",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "e7dcd080-6dfe-474f-b5df-480f8735a61d",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "7aac63b9ebbfc488a190f8d75a2c14efd1427fe852050a293e17e078bcfa25d0",
+      "source_indices": [
+        29,
+        30,
+        31
+      ],
+      "output_sha256": [
+        "0db09e248d731cf7c4ba6a4b4b13cd23a0e5ff9e3288dfcd6c8265369d7c70c9",
+        "eed0f7f5445c9375e5dd5ab3525eb9133577c8d5098d2569bb34cadcdabac821",
+        "30581b8e48abdaa149d02ee591837138c74ad56305880c34b3f40ceb9b922617"
+      ]
+    },
+    {
+      "key": "B3-dig-batch-09",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "5af0bd34-644b-416d-b0b3-98428a0a8184",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "338000c2761907c0545b79448d0890440dc05205b1ec37cbf04e9253b3849f0a",
+      "source_indices": [
+        32,
+        32
+      ],
+      "output_sha256": [
+        "9dfd495f75ea28b15dd77ddce9909c9c45b23fddad676b431e7127be8537869b",
+        "42b96720884333089f8ed64086d0aa4753eddc41ff88bfb00da4b62a5e336b7c"
+      ]
+    },
+    {
+      "key": "C1-dig-batch-00",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "4a5b15cc-6d9f-453c-9d29-ee078d78336e",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "a18fa86afe0aee36d516f5f3095e2b8ba377813a13a470f3e6d97061493abb59",
+      "source_indices": [
+        0,
+        1,
+        2
+      ],
+      "output_sha256": [
+        "2ddf820d78bfed2f8e48eb1ea0f8fb8090cb5270f625f446a3f397c22bf9d9c0",
+        "88e9b87fa8f3e3c7fbd0e6389f5f7cd492a8a6f1c71aa6e879de5fc0f40c1655",
+        "f4cdc401e95435f1eb34f5a5bbb535f4634c54bf4661a7e868ffd57d2e58ad0a"
+      ]
+    },
+    {
+      "key": "C1-dig-batch-01",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "78f24bd1-ac34-4f42-a667-80e91c70ed24",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "72895a1aefa882bd9a6264aa4c36153dafc11c706d6aeb51f1a1ec209ee8c089",
+      "source_indices": [
+        3,
+        4,
+        5
+      ],
+      "output_sha256": [
+        "a8b05e5a967a04b005b0c3dad67fa865edd4b3803ccb9c0f4e47b21162278df0",
+        "097ef135c88a23f231a952e6689a6717a9ab7276abb073be127c053f72c0c1ec",
+        "dd841fe28619c9eabb899615b0123d3d325861cb2b7c8c21458317aad09ee279"
+      ]
+    },
+    {
+      "key": "C1-dig-batch-02",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "d5febadf-97fe-4c8e-a0f8-da8156609ed8",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "624668d51aec2bac3326b5b57f601523500a9d00ed347495eb123d6333b65b76",
+      "source_indices": [
+        6,
+        7,
+        8
+      ],
+      "output_sha256": [
+        "8789534e85e98fd5da645ced5b686c0feed2914e08998f45fd3984cb76693134",
+        "5ae1ac8353aa55246e2309092e39e91109a15fd219cab042b0e08456ef041b08",
+        "977d4bdb0f7ce27cdab3573b83f833508756c3937c1530b4c85dfac8beaf7533"
+      ]
+    },
+    {
+      "key": "C1-dig-batch-03",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "21b9d054-3721-4cf0-ad82-a0126eb10a17",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "0c49b2cedc28ff2d5648b98bc4536a6eb8f5ffd1109b754038574682de34074e",
+      "source_indices": [
+        9,
+        10,
+        11
+      ],
+      "output_sha256": [
+        "800c315d22e936b6270c9630420d8048242ec8816df2ccc1356f4d8aec604d18",
+        "651a3fd756c8b93c55001bef341a7c460c5fee038ac3a3e372fdae7d14fa2d05",
+        "95e37c72cb90b977a6d5a6c64e9fa428d3db41fc84d4cbf31310884dab7c2bbc"
+      ]
+    },
+    {
+      "key": "C1-dig-batch-04",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "ba1016e4-6adb-4dff-a98a-e85ddc968334",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "f35b714a2c93330276b7f58adc15146e07c4eeab291957705d32fbd79c871770",
+      "source_indices": [
+        12,
+        13,
+        14
+      ],
+      "output_sha256": [
+        "f5600bb2916a10fcff8febecfd12b883920f276c57516cc08e702633c57960bd",
+        "e805625ac1da4c9a896b8c685c3002f6036e101353355be45798ff055a4084a1",
+        "b1d297d94cbfb4e1cf00e215d58e9f768790e64d2bce5d709fe3829a589c2d30"
+      ]
+    },
+    {
+      "key": "C1-dig-batch-05",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "b0622321-1a4e-4377-8fc2-b1ae31ca45f1",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "72ba5c6e1e1d5c91d48c811ba34fb0ff00999dd219f9b497571c47151051169e",
+      "source_indices": [
+        15,
+        16,
+        17
+      ],
+      "output_sha256": [
+        "4a420bcadfe40f5216aa0fb05b06d847c1616c55354dde436554a85288243b6e",
+        "3038e5fd9f5f6787cc29f89f6e184a4bbac1dd4fcd662b715d8bfad62a1104b8",
+        "959e1485a2195807ec3450b603e3e450d5b05a7feae006d6a0c2f375c9b9c0c0"
+      ]
+    },
+    {
+      "key": "C1-dig-batch-06",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "a7d620b8-d582-47f4-956e-2ed4aa3e753b",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "d5193949b7e7424b0221843c18d967cf50431c940f963c60ef44bb8cbf1c9c1c",
+      "source_indices": [
+        18,
+        19,
+        20
+      ],
+      "output_sha256": [
+        "80562a1a070a28acea25ed6654dc3e0aca82ce3a939ceaed6f821be559b46c03",
+        "06bd30cb42857d555191d1cac5c2d311550c34819ba2a132072157e410189dd3",
+        "fc042469f90feb7a56460f31f795a39b2add819485db3fb15c6bea3187914c88"
+      ]
+    },
+    {
+      "key": "C1-dig-batch-07",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "0b0a8bda-3dc7-4f29-9414-364f85b3d066",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "30000dee86c9007ad34f9b937c0a749edb2e61a3117f3f6527177d183df114db",
+      "source_indices": [
+        21,
+        22,
+        23
+      ],
+      "output_sha256": [
+        "def94b156b0005caa9136a641cde05b48dcf6741aab88b0281ca8b26953cd060",
+        "ada65054f8d68d208925d23a73af3d62a8406e47e2802132aec0ae886d42db0e",
+        "8a9155355afe774dedf1cb3d56089633f6e118dcdd5a5217d9731aa706b86066"
+      ]
+    },
+    {
+      "key": "C1-dig-batch-08",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "74002b42-44d7-4af9-8d4d-567f2db30534",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "634c1c51d4489e7d239f346907ffe857537b1f48cca11fca16a6556cc404584c",
+      "source_indices": [
+        24,
+        25,
+        28
+      ],
+      "output_sha256": [
+        "ca1569ca31790a7fa3e76fec93d580f7e2ddb36adb5572c4f3a6b0ca87edf7f7",
+        "cb3a59117ca2e40ccd035b12853ea9af6f997b922f09ee897c7f2bd510d95d0d",
+        "e9e6432cbe67622ba57913581f418034fa130365594ad6f9fdae4bf236ab9dd8"
+      ]
+    },
+    {
+      "key": "C1-dig-batch-09",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "6920168d-41c5-4b7a-bc96-b017aeafc27d",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "c7a86d74117b375fa70c90317bf98607f3a8d442dda7744cb5bac0f4080d321c",
+      "source_indices": [
+        29,
+        30,
+        31
+      ],
+      "output_sha256": [
+        "b6d9884c2a77a99fd7b378e3fd43551826365a6926b90347497b249f815dba4f",
+        "7efb37fc9ba95547ede2618bac8c6fe271235f00b28b921af4fca877a30e6d05",
+        "77c315e5d4398987276b663d2ac3949c36bed958b1b9b1fd4423ff8c14ce518e"
+      ]
+    },
+    {
+      "key": "C1-dig-batch-10",
+      "endpoint": "transfer-outfit-v2",
+      "job_id": "5fda2a6d-e879-48b7-a892-5e3e5f0068e2",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "2dd9dcdecb3ccaa0ead5ddd25764c6cbd9586272726c746f3c3e041e6c97bcb7",
+      "source_indices": [
+        32,
+        32
+      ],
+      "output_sha256": [
+        "e56b1b03349995b45d047fb94ca27227880b012351f90937e6f5ef3226c2ac56",
+        "bb701f5b4353d0694f664b09729c6f2cd13f12f0f7842993beabbbc02861c3c8"
+      ]
+    }
+  ],
+  "completed_jobs": 79,
+  "generations_used": 1945.0,
+  "motion_source": "approved sick_hobgoblin idle/death/buff atlases, unmodified input frames",
+  "references": "accepted equipped/A1,B3,C1",
+  "A1_dig": "exact ordinary source copy, no equipment to transfer",
+  "variant_count_per_model_action": 1,
+  "game_integration": false
+}

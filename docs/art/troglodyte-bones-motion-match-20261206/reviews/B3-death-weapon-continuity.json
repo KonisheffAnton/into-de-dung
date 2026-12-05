@@ -1,0 +1,5 @@
+{
+  "verdict": "REQUEST_CHANGES",
+  "reviewer": "review_motion_fixes",
+  "finding": "weapon jumps from right in11 to left in12; target final-weapon masked patch follows11 position. Corrected5/6/9 clipping,4/8 fragments and5 stone approved."
+}

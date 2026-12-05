@@ -1,0 +1,18 @@
+{
+  "reviewer": "/root/review_animation_tiles",
+  "verdict": "APPROVE",
+  "clips": [
+    "A1-death"
+  ],
+  "checks": [
+    "all33 source/output fall phases",
+    "eyelids close as in ordinary",
+    "club remains at right hand then lies nearby",
+    "no blood particles or clipped edges",
+    "12..32 pixel-identical final pose",
+    "WebP timed pixels match atlas for3420ms"
+  ],
+  "limits": [
+    "other clips not covered"
+  ]
+}
