@@ -1,0 +1,87 @@
+{
+  "group_id": "eeef4ab5-49c9-4cd7-944e-f2c49f0bf3f1",
+  "states": [
+    {
+      "character": {
+        "id": "9f812360-6c90-4340-8d39-e3ea26702ec5",
+        "name": "Idle",
+        "prompt": "a stocky, compact, adult human male with fair skin, a strong jawline, and a determined expression, completely bald, wearing only plain grey underwear (a fitted sleeveless top and briefs), barefoot, plain skin, relaxed neutral standing pose",
+        "size": {
+          "width": 168,
+          "height": 168
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-05T21:30:58.013143+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "46b88ed9-9987-4d27-b906-2110eb463026",
+        "name": "Faceless mannequin - plain underwear",
+        "prompt": "a stocky, compact, adult human male with fair skin, a strong jawline, and a blank smooth featureless skin-colored mannequin face, completely bald, wearing only plain grey underwear (a fitted sleeveless top and briefs), barefoot, plain skin, relaxed neutral standing pose",
+        "size": {
+          "width": 168,
+          "height": 168
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-05T21:37:47.000869+00:00"
+      },
+      "folder": "Faceless_mannequin_-_plain_underwear",
+      "frames": {
+        "rotations": {
+          "south": "Faceless_mannequin_-_plain_underwear/rotations/south.png",
+          "south-east": "Faceless_mannequin_-_plain_underwear/rotations/south-east.png",
+          "east": "Faceless_mannequin_-_plain_underwear/rotations/east.png",
+          "north-east": "Faceless_mannequin_-_plain_underwear/rotations/north-east.png",
+          "north": "Faceless_mannequin_-_plain_underwear/rotations/north.png",
+          "north-west": "Faceless_mannequin_-_plain_underwear/rotations/north-west.png",
+          "west": "Faceless_mannequin_-_plain_underwear/rotations/west.png",
+          "south-west": "Faceless_mannequin_-_plain_underwear/rotations/south-west.png"
+        },
+        "animations": {
+          "Faceless_mannequin_gentle_idle": {
+            "south-east": [
+              "Faceless_mannequin_-_plain_underwear/animations/Faceless_mannequin_gentle_idle/south-east/frame_000.png",
+              "Faceless_mannequin_-_plain_underwear/animations/Faceless_mannequin_gentle_idle/south-east/frame_001.png",
+              "Faceless_mannequin_-_plain_underwear/animations/Faceless_mannequin_gentle_idle/south-east/frame_002.png",
+              "Faceless_mannequin_-_plain_underwear/animations/Faceless_mannequin_gentle_idle/south-east/frame_003.png",
+              "Faceless_mannequin_-_plain_underwear/animations/Faceless_mannequin_gentle_idle/south-east/frame_004.png",
+              "Faceless_mannequin_-_plain_underwear/animations/Faceless_mannequin_gentle_idle/south-east/frame_005.png",
+              "Faceless_mannequin_-_plain_underwear/animations/Faceless_mannequin_gentle_idle/south-east/frame_006.png",
+              "Faceless_mannequin_-_plain_underwear/animations/Faceless_mannequin_gentle_idle/south-east/frame_007.png",
+              "Faceless_mannequin_-_plain_underwear/animations/Faceless_mannequin_gentle_idle/south-east/frame_008.png",
+              "Faceless_mannequin_-_plain_underwear/animations/Faceless_mannequin_gentle_idle/south-east/frame_009.png",
+              "Faceless_mannequin_-_plain_underwear/animations/Faceless_mannequin_gentle_idle/south-east/frame_010.png",
+              "Faceless_mannequin_-_plain_underwear/animations/Faceless_mannequin_gentle_idle/south-east/frame_011.png",
+              "Faceless_mannequin_-_plain_underwear/animations/Faceless_mannequin_gentle_idle/south-east/frame_012.png",
+              "Faceless_mannequin_-_plain_underwear/animations/Faceless_mannequin_gentle_idle/south-east/frame_013.png",
+              "Faceless_mannequin_-_plain_underwear/animations/Faceless_mannequin_gentle_idle/south-east/frame_014.png",
+              "Faceless_mannequin_-_plain_underwear/animations/Faceless_mannequin_gentle_idle/south-east/frame_015.png",
+              "Faceless_mannequin_-_plain_underwear/animations/Faceless_mannequin_gentle_idle/south-east/frame_016.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-05T21:41:34.196144"
+}

@@ -1,0 +1,10 @@
+{
+  "faceless_receipt_generations": 25,
+  "idle_receipt_generations": 1,
+  "current_job_receipt_sum": 26,
+  "balance_before": 3234.0,
+  "balance_after": 3023.0,
+  "account_balance_delta": 211,
+  "account_delta_fully_attributed_to_current_jobs": false,
+  "note": "The balance change exceeds current job receipts. Earlier cancelled extraction and other account-side billing are not attributed without evidence. Earlier extraction status failed/cancelled; equipment running=[] and items=[] on final read."
+}

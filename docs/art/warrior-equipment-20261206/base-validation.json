@@ -1,0 +1,120 @@
+{
+  "export_byte_parity": true,
+  "rotations": [
+    {
+      "file": "east.png",
+      "sha256": "1e78ee840ebfed3670da486ac0f42146da3b62d3705190368ae129a32e293f3d",
+      "size": [
+        168,
+        168
+      ],
+      "alpha_bbox": [
+        54,
+        13,
+        112,
+        158
+      ]
+    },
+    {
+      "file": "north-east.png",
+      "sha256": "dec24ef3886c385f15401e8c857858c54273a0feb23351c060ad3c16113bc2de",
+      "size": [
+        168,
+        168
+      ],
+      "alpha_bbox": [
+        29,
+        13,
+        141,
+        158
+      ]
+    },
+    {
+      "file": "north-west.png",
+      "sha256": "5dfb0c46c84ad7baa8ba895fb34aba4cb71d118dfdf2fed5b3cd2811b13ee68c",
+      "size": [
+        168,
+        168
+      ],
+      "alpha_bbox": [
+        27,
+        13,
+        140,
+        158
+      ]
+    },
+    {
+      "file": "north.png",
+      "sha256": "c101b1eb75e358e83fd261bf26dfe000504a92c63276504061e2241d65cab54a",
+      "size": [
+        168,
+        168
+      ],
+      "alpha_bbox": [
+        27,
+        13,
+        142,
+        158
+      ]
+    },
+    {
+      "file": "south-east.png",
+      "sha256": "1de5365bc466f925cf1acc43441708366f87cff90d69e4680e64cfd6d47cce65",
+      "size": [
+        168,
+        168
+      ],
+      "alpha_bbox": [
+        29,
+        14,
+        139,
+        158
+      ]
+    },
+    {
+      "file": "south-west.png",
+      "sha256": "301b5394d2cea1e137aabcdab45054b0be5c0819d0787bf1d5a63c0f8fa273b7",
+      "size": [
+        168,
+        168
+      ],
+      "alpha_bbox": [
+        29,
+        14,
+        140,
+        158
+      ]
+    },
+    {
+      "file": "south.png",
+      "sha256": "3b5cef90eecde658eb521bb2f3b03beeef7b6936356a2a0067d7007d24a59fe1",
+      "size": [
+        168,
+        168
+      ],
+      "alpha_bbox": [
+        29,
+        16,
+        142,
+        156
+      ]
+    },
+    {
+      "file": "west.png",
+      "sha256": "b016ff6b79b0dafb82a5173c5b1f7a9ad674e415c16859068d714239873c0f6c",
+      "size": [
+        168,
+        168
+      ],
+      "alpha_bbox": [
+        59,
+        13,
+        117,
+        158
+      ]
+    }
+  ],
+  "animation_count": 0,
+  "items_made": 0,
+  "runtime_changed": false
+}

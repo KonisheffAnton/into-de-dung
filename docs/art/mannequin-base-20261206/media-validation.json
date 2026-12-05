@@ -1,0 +1,14 @@
+[
+  {
+    "projection": "2x1",
+    "frames": 17,
+    "gif_duration_ms": 1700,
+    "lossless_webp_matches_browser_pixels": true
+  },
+  {
+    "projection": "4x3",
+    "frames": 17,
+    "gif_duration_ms": 1700,
+    "lossless_webp_matches_browser_pixels": true
+  }
+]

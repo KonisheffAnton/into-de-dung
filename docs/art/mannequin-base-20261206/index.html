@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Болванчик для экипировки</title>
+  <style>
+    :root { color-scheme: dark; font-family: Arial, sans-serif; background: #17191f; color: #eee8dc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+    header { position: sticky; z-index: 3; top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 14px 20px; background: #20232af2; border-bottom: 1px solid #494b52; }
+    h1 { margin: 0; font-size: 24px; }
+    .subtitle { margin-top: 5px; max-width: 700px; color: #c4c0b9; font-size: 14px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+    button, select { min-height: 36px; border: 1px solid #686873; border-radius: 4px; padding: 6px 12px; color: #eee9df; background: #35363e; font: inherit; }
+    button { cursor: pointer; }
+    button.active { color: #28242a; border-color: #e2c89c; background: #e2c89c; }
+    button:focus-visible, select:focus-visible { outline: 2px solid #f4c97d; outline-offset: 2px; }
+    #status { min-width: 76px; color: #d9c8a9; }
+    #error { display: none; margin: 18px; padding: 14px; border: 1px solid #a95055; color: #ffd2d2; background: #542f34; white-space: pre-wrap; }
+    main { padding: 14px; }
+    #gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 1800px; margin: auto; }
+    .card { position: relative; min-width: 0; overflow: hidden; border: 1px solid #444750; border-radius: 6px; background: #22252c; }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-height: 62px; padding: 12px 14px 8px; }
+    h2 { margin: 0; color: #f0dfc0; font-size: 18px; line-height: 1.25; }
+    .note { margin-top: 5px; color: #b8b7b2; font-size: 12px; line-height: 1.35; }
+    .enlarge { flex: 0 0 auto; padding: 4px 8px; min-height: 30px; font-size: 12px; }
+    canvas { display: block; width: 100%; height: auto; aspect-ratio: 1.5; background: #292c33; image-rendering: pixelated; }
+    .card[data-expanded="true"] { position: fixed; z-index: 10; inset: 4vh 5vw; display: flex; flex-direction: column; box-shadow: 0 0 0 100vmax #08090bd9; }
+    .card[data-expanded="true"] canvas { width: 100%; height: auto; aspect-ratio: 1.5; }
+    @media (max-width: 900px) { #gallery { grid-template-columns: 1fr; max-width: 680px; } }
+    @media (max-width: 620px) { header { position: static; } h1 { font-size: 20px; } .controls { margin-left: 0; } main { padding: 8px; } #gallery { gap: 10px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>Болванчик для экипировки</h1><div id="subtitle" class="subtitle">Базовые пропорции без снаряжения</div></div>
+    <div class="controls" aria-label="Управление просмотром">
+      <button id="play-toggle" type="button" aria-pressed="false">Пауза</button>
+      <button id="restart" type="button">С начала</button>
+      <label for="speed">Скорость</label><select id="speed" aria-label="Скорость"><option value="0.5">0.5×</option><option value="1" selected>1×</option></select>
+      <button id="p21" type="button" class="active" aria-pressed="true">2:1</button>
+      <button id="p43" type="button" aria-pressed="false">4:3</button>
+      <span id="status" role="status">Загрузка…</span>
+    </div>
+  </header>
+  <div id="error" role="alert"></div>
+  <main><div id="gallery"></div></main>
+  <script src="preview-data.js"></script>
+  <script>
+  "use strict";
+  (() => {
+    const data = window.PREVIEW_DATA;
+    const status = document.getElementById("status"), errorBox = document.getElementById("error");
+    const projectionButtons = { "2:1": document.getElementById("p21"), "4:3": document.getElementById("p43") };
+    const gallery = document.getElementById("gallery");
+    let projection = "2:1", paused = false, speed = 1, seconds = 0, last = null, raf = 0;
+    let cards = [], images = new Map();
+
+    function validate() {
+      if (!data || !Array.isArray(data.items) || data.items.length !== 3 || !data.tile || typeof data.tile.image !== "string")
+        throw new Error("PREVIEW_DATA отсутствует: ожидаются три состояния болванчика и PNG текстуры тайла.");
+      if (!data.items.every(item => Number.isInteger(item.frameWidth) && item.frameWidth > 0 && Number.isInteger(item.frameHeight) && item.frameHeight > 0 && Number.isInteger(item.columns) && item.columns > 0 && Number.isInteger(item.frameCount) && item.frameCount > 0 && Array.isArray(item.anchor) && item.anchor.length === 2 && item.anchor.every(Number.isFinite) && Number.isFinite(item.scale) && item.scale > 0))
+        throw new Error("PREVIEW_DATA содержит неверные размеры, число кадров, якорь или масштаб.");
+    }
+    function loadImage(source) {
+      return new Promise((resolve, reject) => { const image = new Image(); image.onload = () => resolve(image); image.onerror = () => reject(new Error("Не удалось загрузить встроенное изображение PNG.")); image.src = source; });
+    }
+    function duration(item, frame) { const value = item.durationsMs && item.durationsMs[frame]; return Number.isFinite(value) && value > 0 ? value : 100; }
+    function frameAt(item, timeSeconds) {
+      const total = Array.from({length:item.frameCount}, (_,i)=>duration(item,i)).reduce((a,b)=>a+b,0);
+      let phase = ((timeSeconds*1000)%total+total)%total;
+      for (let i=0;i<item.frameCount;i++) { const span=duration(item,i); if(phase<span) return i; phase-=span; }
+      return 0;
+    }
+    function makeCard(item) {
+      const card = document.createElement("section"); card.className="card";
+      const head=document.createElement("div"); head.className="card-head";
+      const title=document.createElement("div"), heading=document.createElement("h2"); heading.textContent=item.label; title.appendChild(heading);
+      if(item.note) { const note=document.createElement("div"); note.className="note"; note.textContent=item.note; title.appendChild(note); }
+      const enlarge=document.createElement("button"); enlarge.type="button"; enlarge.className="enlarge"; enlarge.textContent="Увеличить"; enlarge.setAttribute("aria-label",`Увеличить: ${item.label}`);
+      enlarge.addEventListener("click",()=>{const expanded=card.dataset.expanded!=="true"; card.dataset.expanded=String(expanded); enlarge.textContent=expanded?"Закрыть":"Увеличить"; refresh();});
+      head.append(title,enlarge);
+      const canvas=document.createElement("canvas"); canvas.width=720; canvas.height=480; canvas.setAttribute("role","img"); canvas.setAttribute("aria-label",`${item.label} на каменной плитке`);
+      card.append(head,canvas); gallery.appendChild(card); cards.push({item,card,canvas});
+    }
+    function polygon(ctx,points) { ctx.beginPath(); points.forEach((point,index)=>index?ctx.lineTo(point[0],point[1]):ctx.moveTo(point[0],point[1])); ctx.closePath(); }
+    function syncCanvasSize(canvas) {
+      const width=Math.max(1,Math.round(canvas.clientWidth)), height=Math.max(1,Math.round(canvas.clientHeight));
+      if(canvas.width!==width||canvas.height!==height) { canvas.width=width; canvas.height=height; }
+    }
+    function draw(card,time) {
+      const {item,canvas}=card; syncCanvasSize(canvas); const ctx=canvas.getContext("2d"); ctx.imageSmoothingEnabled=false;
+      ctx.clearRect(0,0,canvas.width,canvas.height); ctx.fillStyle="#292c33"; ctx.fillRect(0,0,canvas.width,canvas.height);
+      const tile=images.get("tile"), baseTileWidth=Number.isFinite(data.tile.width)&&data.tile.width>0?data.tile.width:128;
+      const normalCards=cards.filter(entry=>entry.card.dataset.expanded!=="true");
+      const commonWidth=card.card.dataset.expanded==="true"?canvas.clientWidth:Math.min(...normalCards.map(entry=>entry.canvas.clientWidth||1));
+      const tileW=Math.min(card.card.dataset.expanded==="true"?400:300,commonWidth*.62), worldZoom=tileW/baseTileWidth;
+      const tileH=tileW*(projection==="2:1"?.5:.75), cx=canvas.width/2, cy=canvas.height*.64;
+      polygon(ctx,[[cx,cy-tileH/2],[cx+tileW/2,cy],[cx,cy+tileH/2],[cx-tileW/2,cy]]); ctx.save(); ctx.clip();
+      // Квадратную текстуру атласа переводим в проекционный ромб, чтобы плитка совпадала с обоими режимами поля.
+      const sourceTile=tile.width/8;
+      ctx.transform(tileW/(2*sourceTile),tileH/(2*sourceTile),-tileW/(2*sourceTile),tileH/(2*sourceTile),cx,cy-tileH/2);
+      ctx.drawImage(tile,0,0,sourceTile,sourceTile,0,0,sourceTile,sourceTile); ctx.restore();
+      polygon(ctx,[[cx,cy-tileH/2],[cx+tileW/2,cy],[cx,cy+tileH/2],[cx-tileW/2,cy]]); ctx.strokeStyle="#d1bc94"; ctx.lineWidth=2; ctx.stroke();
+      const frame=frameAt(item,time), fw=item.frameWidth, fh=item.frameHeight, col=frame%item.columns, row=Math.floor(frame/item.columns);
+      const scale=item.scale*worldZoom, anchorX=cx, anchorY=cy;
+      ctx.drawImage(images.get(item.id),col*fw,row*fh,fw,fh,anchorX-item.anchor[0]*scale,anchorY-item.anchor[1]*scale,fw*scale,fh*scale);
+      return {id:item.id,frame_index:frame,anchor:[anchorX,anchorY],scale,world_zoom:worldZoom,source_rect:[col*fw,row*fh,fw,fh]};
+    }
+    function refresh() { const rendered=cards.map(card=>draw(card,seconds)); window.previewState={projection,seconds,paused,items:rendered}; document.body.dataset.projection=projection; }
+    function setProjection(next) {
+      if(next!=="2:1"&&next!=="4:3") throw new Error(`Неизвестная проекция: ${next}`);
+      projection=next; for(const [mode,button] of Object.entries(projectionButtons)) { const active=mode===projection; button.classList.toggle("active",active); button.setAttribute("aria-pressed",String(active)); } refresh();
+    }
+    function setPaused(next) { paused=Boolean(next); last=null; document.getElementById("play-toggle").textContent=paused?"Воспроизвести":"Пауза"; document.getElementById("play-toggle").setAttribute("aria-pressed",String(paused)); if(!paused)schedule(); refresh(); }
+    function setTime(next) { if(!Number.isFinite(next)||next<0) throw new Error("Время должно быть неотрицательным числом секунд."); seconds=next; last=null; refresh(); }
+    function schedule() { if(!raf) raf=requestAnimationFrame(tick); }
+    function tick(now) { raf=0; if(!paused) { if(last!==null) seconds+=Math.max(0,now-last)/1000*speed; last=now; refresh(); } else last=null; if(!paused)schedule(); }
+    function getState() { return window.previewState||null; }
+    function setup() {
+      validate(); if(typeof data.subtitle==="string") document.getElementById("subtitle").textContent=data.subtitle;
+      data.items.forEach(makeCard);
+      Promise.all([loadImage(data.tile.image),...data.items.map(item=>loadImage(item.atlas))]).then(loaded=>{
+        images.set("tile",loaded[0]); data.items.forEach((item,index)=>images.set(item.id,loaded[index+1]));
+        if(typeof ResizeObserver!=="undefined") { const observer=new ResizeObserver(()=>refresh()); cards.forEach(card=>observer.observe(card.canvas)); } else window.addEventListener("resize",refresh);
+        document.getElementById("play-toggle").addEventListener("click",()=>setPaused(!paused));
+        document.getElementById("restart").addEventListener("click",()=>setTime(0));
+        document.getElementById("speed").addEventListener("change",event=>{speed=Number(event.target.value); last=null;});
+        projectionButtons["2:1"].addEventListener("click",()=>setProjection("2:1")); projectionButtons["4:3"].addEventListener("click",()=>setProjection("4:3"));
+        window.previewApi.ready=true; refresh(); status.textContent="3 / 3"; document.body.dataset.ready="true"; schedule();
+      }).catch(showError);
+    }
+    function showError(error) { errorBox.textContent=String(error&&error.stack?error.stack:error); errorBox.style.display="block"; status.textContent="Ошибка"; document.body.dataset.error=String(error); }
+    window.previewApi={ready:false,setPaused,setTime,setProjection,getState};
+    try { setup(); } catch(error) { showError(error); }
+  })();
+  </script>
+</body>
+</html>

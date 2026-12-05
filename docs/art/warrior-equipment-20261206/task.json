@@ -1,0 +1,24 @@
+{
+  "base": "cd7bf457ae5c1db3c3d9d299ad3be4d947363e30",
+  "integration": false,
+  "provider": "PixelLab",
+  "requested": "2 helmets x 2 armors, all four combinations animated on accepted Warrior model11",
+  "source_character_id": null,
+  "trial_character_id": "d92fa5ea-14c5-4514-b235-8b60fa36e130",
+  "reference": "assets/art_presets/approved/character_skins_v1/red_bastion/still.png",
+  "provider_reference_crop": [
+    44,
+    40,
+    212,
+    208
+  ],
+  "crop_resampled": false,
+  "raw_receipts": "D:/Codex/home/generated_images/warrior-equipment-20261206",
+  "status": "superseded_by_approved_mannequin_base",
+  "base_character_id": "9f812360-6c90-4340-8d39-e3ea26702ec5",
+  "equipment_generation_started": false,
+  "animation_generation_started": false,
+  "extraction_cancelled_job": "6e71792e-f114-4e18-95b6-60d326ca5dc0",
+  "base_rotation_count": 8,
+  "continuation": "../mannequin-base-20261206/README.md"
+}

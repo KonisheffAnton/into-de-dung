@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "id": "accepted",
+      "label": "Выбранные пропорции",
+      "note": "Исходная основа до удаления лица",
+      "frameWidth": 168,
+      "frameHeight": 168,
+      "columns": 1,
+      "frameCount": 1,
+      "durationsMs": [
+        1000
+      ],
+      "anchor": [
+        84,
+        154
+      ],
+      "scale": 0.4
+    },
+    {
+      "id": "faceless",
+      "label": "Безликий болванчик",
+      "note": "Лысый, без черт лица, в простом белье",
+      "frameWidth": 168,
+      "frameHeight": 168,
+      "columns": 1,
+      "frameCount": 1,
+      "durationsMs": [
+        1000
+      ],
+      "anchor": [
+        84,
+        154
+      ],
+      "scale": 0.4
+    },
+    {
+      "id": "idle",
+      "label": "Анимация ожидания",
+      "note": "PixelLab · лёгкое дыхание · без снаряжения",
+      "frameWidth": 168,
+      "frameHeight": 208,
+      "columns": 8,
+      "frameCount": 17,
+      "durationsMs": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "anchor": [
+        84,
+        174
+      ],
+      "scale": 0.4
+    }
+  ],
+  "tile": {
+    "width": 128,
+    "height": 96
+  },
+  "subtitle": "Выбранная основа, безликая версия и анимация. Отдельная проба без внедрения в игру."
+}
