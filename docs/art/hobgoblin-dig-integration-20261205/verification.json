@@ -1,0 +1,38 @@
+{
+  "candidate_sha256": "3393e299abe169a434dfb413c3e7e7911b8ecfa3e9fe9c5d0658104d94d5cf9b",
+  "runtime_buff_sha256": "3393e299abe169a434dfb413c3e7e7911b8ecfa3e9fe9c5d0658104d94d5cf9b",
+  "protected_files_unchanged": 2473,
+  "other_hob_files_unchanged": 7,
+  "gpu_images": 203,
+  "non_buff_gpu_images_pixel_exact": 137,
+  "changed_buff_frames": 64,
+  "all_changes_inside_hob_crop": true,
+  "pixel_exact_projection_return": true,
+  "import_and_targeted_checks": {
+    "import": {
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.27
+    },
+    "startup": {
+      "passed": true,
+      "returncode": 0,
+      "seconds": 4.16
+    },
+    "character_skins": {
+      "passed": true,
+      "returncode": 0,
+      "seconds": 20.97
+    },
+    "sick_hobgoblin": {
+      "passed": true,
+      "returncode": 0,
+      "seconds": 5.14
+    },
+    "capture": {
+      "passed": true,
+      "returncode": 0,
+      "seconds": 54.6
+    }
+  }
+}

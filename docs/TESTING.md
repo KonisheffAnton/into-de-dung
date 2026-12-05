@@ -199,7 +199,12 @@ class_showcase_ui --screen 0`. Существующие проверки lifecyc
 [Отчёт](art/unit-letter-removal-20261115/README.md).
 
 Замена модели хоб-гоблина (2026-12-05):
-Для последующей очистки копания сначала
+Для выбранного заново копания:
+`python tools/art/build_hobgoblin_skin.py --check`, изолированные import/startup,
+GPU `character_skins`/`sick_hobgoblin` и `capture_hobgoblin_motion.gd` ниже.
+[Текущий отчёт](art/hobgoblin-dig-integration-20261205/README.md) проверяет точный
+перенос кандидата, неизменность прочих ресурсов и оба ракурса с переключением.
+Для воспроизведения исторической очистки прежнего клипа сначала
 `python docs/art/hobgoblin-dig-cleanup-20261205/prepare_repairs.py --check`.
 Затем подготовка источников/builder ниже, изолированные import/startup,
 `character_skins`/`sick_hobgoblin` и полный capture обоих ракурсов.
