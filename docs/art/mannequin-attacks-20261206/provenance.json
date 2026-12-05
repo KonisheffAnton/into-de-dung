@@ -1,0 +1,172 @@
+{
+  "base": "ef0a51cc2417698c2d04fa154940348fde3f6cc0",
+  "provider": "PixelLab",
+  "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+  "same_equipment_ids": {
+    "h1": "3735b06f-0bab-41d5-9817-4cbf7b3f90a1",
+    "h2": "43d6f552-fce8-485f-9055-8550ab9c69f2",
+    "a1": "89728813-d69d-4686-8473-3ac716aeff9b",
+    "a2": "a5cf3a86-c708-4732-9160-21db3e4cb88f"
+  },
+  "weapons": "Embedded in two new body animations, not separate swappable held items; current API make_item exposes no held slot.",
+  "jobs": {
+    "sword": {
+      "pose": {
+        "request": {
+          "image": {
+            "path": "reference/mannequin-256.png",
+            "sha256": "25a369c13bd30119aaa44be76529b82f369644df9baac9fe17928d72874650db"
+          },
+          "description": "Give this exact faceless bald mannequin a plain steel one-handed arming sword with a straight blade and simple crossguard, firmly gripped in the right hand (on the left of the picture), blade held diagonally forward and down. Left hand empty. Preserve stocky proportions, blank featureless face, grey underwear, bare feet, skin palette, camera and placement. No armor, no helmet, no hair, no effects. Keep full weapon inside canvas, at least 12px clear of borders.",
+          "width": 256,
+          "height": 256,
+          "no_background": true,
+          "seed": 612070
+        },
+        "admission": {
+          "usage": null,
+          "background_job_id": "e6e7ce77-9000-4c1b-9be7-1d7d9591259e",
+          "status": "processing"
+        }
+      },
+      "attack": {
+        "request": {
+          "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+          "animation_name": "Equipment test - sword attack",
+          "mode": "pixminimax",
+          "directions": [
+            "south-east"
+          ],
+          "frame_count": 32,
+          "keep_first_frame": true,
+          "custom_start_frame": {
+            "path": "poses/sword-image.png",
+            "sha256": "2d3d853b3cc37385e28f038ec469a03fcc0ba7319a6151855030c76350672529"
+          },
+          "end_frame": {
+            "path": "poses/sword-image.png",
+            "sha256": "2d3d853b3cc37385e28f038ec469a03fcc0ba7319a6151855030c76350672529"
+          },
+          "action_description": "One clear energetic one-handed sword attack. Begin in this ready pose, draw the right hand and sword back with a brief torso twist, step slightly forward and perform one broad decisive diagonal slash forward, follow through, then recover to exactly the initial stance. The left hand remains empty and balances the movement. Keep the same single straight steel sword firmly gripped in the right hand at all times. Natural joint motion and weight transfer; clear anticipation, strike and recovery. No spin, no jumping, no extra sword, no trails, no flashes, no effects. Fixed camera, same south-east three-quarter view. Full body and sword remain visible with margin. The face remains completely blank and bald in every frame. Preserve the stocky proportions and plain grey underwear; no armor or headwear.",
+          "subject_description": "A stocky bald completely faceless mannequin in plain grey underwear wielding one steel one-handed arming sword",
+          "seed": 612072
+        },
+        "admission": {
+          "background_job_ids": [
+            "beb25508-168e-46e8-8ef1-49a2f301b3c7"
+          ],
+          "directions": [
+            "south-east"
+          ],
+          "animation_group_id": "269bd3d8-3b4c-4cbd-8c66-c2dad3340fdc",
+          "status": "processing",
+          "enhanced_prompt": null,
+          "enhance_usage": null,
+          "note": null
+        }
+      },
+      "dress": {
+        "request": {
+          "item_ids": [
+            "3735b06f-0bab-41d5-9817-4cbf7b3f90a1",
+            "43d6f552-fce8-485f-9055-8550ab9c69f2",
+            "89728813-d69d-4686-8473-3ac716aeff9b",
+            "a5cf3a86-c708-4732-9160-21db3e4cb88f"
+          ]
+        },
+        "admission": {
+          "job_id": "0a9091c9-bd49-4076-aea7-303910f9f6ab",
+          "generations": 118,
+          "status": "processing",
+          "animation_group_id": "269bd3d8-3b4c-4cbd-8c66-c2dad3340fdc",
+          "item_ids": [
+            "3735b06f-0bab-41d5-9817-4cbf7b3f90a1",
+            "43d6f552-fce8-485f-9055-8550ab9c69f2",
+            "89728813-d69d-4686-8473-3ac716aeff9b",
+            "a5cf3a86-c708-4732-9160-21db3e4cb88f"
+          ]
+        }
+      }
+    },
+    "greatsword": {
+      "pose": {
+        "request": {
+          "image": {
+            "path": "reference/mannequin-256.png",
+            "sha256": "25a369c13bd30119aaa44be76529b82f369644df9baac9fe17928d72874650db"
+          },
+          "description": "This exact faceless bald mannequin holds one long steel two-handed greatsword, both hands firmly gripping the same long hilt near the waist. Blade rises diagonally toward upper right, full sword visible. Preserve stocky proportions, blank featureless face, grey underwear, bare feet, skin palette, camera and feet placement. Adjust forearms for a believable two-hand grip. No armor, helmet, hair or effects. Keep full sword inside canvas with at least 12px margin.",
+          "width": 256,
+          "height": 256,
+          "no_background": true,
+          "seed": 612071
+        },
+        "admission": {
+          "usage": null,
+          "background_job_id": "9c78a2d2-7a51-4fab-8d8b-24269c243019",
+          "status": "processing"
+        }
+      },
+      "attack": {
+        "request": {
+          "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+          "animation_name": "Equipment test - greatsword attack",
+          "mode": "pixminimax",
+          "directions": [
+            "south-east"
+          ],
+          "frame_count": 32,
+          "keep_first_frame": true,
+          "custom_start_frame": {
+            "path": "poses/greatsword-image.png",
+            "sha256": "c66146132dc371b02ab683a605053342b2bd2c455308588b14f403a29214937c"
+          },
+          "end_frame": {
+            "path": "poses/greatsword-image.png",
+            "sha256": "c66146132dc371b02ab683a605053342b2bd2c455308588b14f403a29214937c"
+          },
+          "action_description": "One clear powerful TWO-HANDED greatsword attack. Both hands hold the SAME long hilt throughout. Begin in this ready pose, raise the greatsword with both hands above and behind one shoulder, turn the torso and put weight into one strong descending diagonal cleave, follow through low, then recover to exactly the initial ready stance with both hands on the hilt. Natural coordinated arms and weight transfer, clear wind-up, strike and recovery. Never release either hand, no one-handed swing. Keep the same single long straight steel blade. No spin, jumping, extra swords, trails, flashes or effects. Fixed camera and south-east three-quarter view. Full blade and body always inside frame. The face remains completely blank and bald, preserve stocky proportions and plain grey underwear; no armor or headwear.",
+          "subject_description": "A stocky bald completely faceless mannequin in plain grey underwear wielding one steel two-handed greatsword",
+          "seed": 612073
+        },
+        "admission": {
+          "background_job_ids": [
+            "eaf630c4-ef5c-4588-acc4-7a0cfc08a24a"
+          ],
+          "directions": [
+            "south-east"
+          ],
+          "animation_group_id": "1d8e06d3-7180-4ad5-be7d-dac151b38ce3",
+          "status": "processing",
+          "enhanced_prompt": null,
+          "enhance_usage": null,
+          "note": null
+        }
+      },
+      "dress": {
+        "request": {
+          "item_ids": [
+            "3735b06f-0bab-41d5-9817-4cbf7b3f90a1",
+            "43d6f552-fce8-485f-9055-8550ab9c69f2",
+            "89728813-d69d-4686-8473-3ac716aeff9b",
+            "a5cf3a86-c708-4732-9160-21db3e4cb88f"
+          ]
+        },
+        "admission": {
+          "job_id": "927814cb-d3fc-4344-af61-055b8abb7d04",
+          "generations": 164,
+          "status": "processing",
+          "animation_group_id": "1d8e06d3-7180-4ad5-be7d-dac151b38ce3",
+          "item_ids": [
+            "3735b06f-0bab-41d5-9817-4cbf7b3f90a1",
+            "43d6f552-fce8-485f-9055-8550ab9c69f2",
+            "89728813-d69d-4686-8473-3ac716aeff9b",
+            "a5cf3a86-c708-4732-9160-21db3e4cb88f"
+          ]
+        }
+      }
+    }
+  },
+  "raw_receipts": "D:\\Codex\\home\\generated_images\\mannequin-attacks-20261206",
+  "integration": false
+}

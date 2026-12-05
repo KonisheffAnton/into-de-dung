@@ -1,0 +1,44 @@
+{
+  "verdict": "APPROVE_FOR_STANDALONE_TEST_DISPLAY",
+  "production_art_accepted": false,
+  "reviewer_role": "game_reviewer",
+  "agent": "/root/mannequin_review",
+  "finding": {
+    "priority": "P2",
+    "group": "greatsword",
+    "frame_zero_based": 3,
+    "combinations": [
+      "h1-a1",
+      "h1-a2",
+      "h2-a1",
+      "h2-a2"
+    ],
+    "description": "Blade crosses in front of face in the original frame, but head-last composition covers the middle of the blade. Needs occlusion mask or separate foreground weapon layer before production use. Preserved intentionally as diagnostic evidence."
+  },
+  "independently_checked": {
+    "contact_pages": 24,
+    "base_frames_sha_rgba_provider_parity": 66,
+    "provider_layer_png_byte_parity": 264,
+    "same_four_item_ids": true,
+    "both_projection_screenshots_readable": true,
+    "other_obvious_gear_drift_or_arm_torso_clipping_found": false
+  },
+  "browser_report_inspected_not_rerun": {
+    "snapshots": 132,
+    "normal_bounds_checks": 660,
+    "enlargement_trials": 12,
+    "enlarged_bounds_checks": 60,
+    "synchronization_projection_return_playback": "PASS"
+  },
+  "phase1_notes": [
+    "sword frames 11-12 pale slash smears",
+    "greatsword frame 10 broad white smear, frame 11 tip streak",
+    "greatsword frames 22-32 final-pose hold"
+  ],
+  "reviewed_code_sha256": {
+    "index.html": "a9261877810c429cf7872024abdbc974cfa6f60bf74fdf0d6271845dee7f491e",
+    "build_preview.py": "dd332e5d7a49d0e2ae0895c03d0a35ab72f7d3993f37ac3f3ade7382cdb94c16",
+    "capture_browser.mjs": "6798802234f049b717f5638c9ec138c3fe99cdaec3ad2ccc9ad212adff2707b4",
+    "export_media.py": "456a9b91f1da69622247aadf3c65f1a90f9311dee2294fd86c4eb3e29cfaa65a"
+  }
+}
