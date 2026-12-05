@@ -1,0 +1,1030 @@
+{
+  "batches": [
+    {
+      "key": "A1-idle",
+      "endpoint": "animate-pixminimax",
+      "provider_key": "A1-idle",
+      "job_id": "444583c7-0704-4cf5-ac8a-92530d8c094d",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "599fdeab03e807f8cd99cd266da69ea9be750cd0cce900e2cd98f7d27a7a1013",
+      "source_sha256": "5c0ecb91eec0ae62389c7a8b5ad08225cc0b623609c2bd51d4de10fc9a0209fb",
+      "end_sha256": "5c0ecb91eec0ae62389c7a8b5ad08225cc0b623609c2bd51d4de10fc9a0209fb",
+      "raw_png_sha256": [
+        "5c0ecb91eec0ae62389c7a8b5ad08225cc0b623609c2bd51d4de10fc9a0209fb",
+        "a16c1838d055fca45825c77638d4f67f32dec6b2d6672b73ee3744ca7025c83a",
+        "de4b2a77441ed14a3d2563255c0f2e0969f028033e197ae8729bd8d8b4484656",
+        "88c6f1c733b2d81a25e922559d292eb04d282a46727492ca841ee0e0ed9fe95a",
+        "b921df1e3ae72b6527b40e226a03589e7c7fdf67ef0ae31372ad23e12de2841b",
+        "5307e7eaca01daff916e1c17df9dd66f2c863551ef3e1ed8cff31fcac090a6cd",
+        "d5d81ce341b7f9f254efc085d68f0a023f9c6be9140688fd725426d961ab34e3",
+        "20f660ce6fd13288cb62b54faf5009e20a08dc79c2f33c89b3b9c6a7dd1c8131",
+        "cdc28182f27f9698ffcafc1a549a0aecbeb71a04ca16a945c68e538f6be7e9e7",
+        "0e62b5adfbb744bdd9b0e13897fb3c48ee48854e0ea05f21ec3214a8bf7584be",
+        "18f3de88f4097c1d213a6ce4708508efe8dd03212909c8fe3fc552add924ed04",
+        "5f5bd4cfe47ac0b811aa0a46c9292a09b8dfa06ee9ac2b19c67028f5026f21dd",
+        "8161ba4b7cc81ed16f60a8fc7d1a2fce6aae44a0d3549c6dc5affa03d92d9779",
+        "c16e651a9c64fb8e770fb4e9238c5e90876d20efc0652b33d0eada7dadccd162",
+        "6c5aaca0b71935bd13d95e85af5b83cd38fd979e59989e3b94a3f9debe0d5346",
+        "a66e7816b13a3833853a818a9d97133398c8045c8f1c936c8ff42213040517ad",
+        "b5d06ee1181be171d97bae00e46a3bdbb25b06ca98cd907489a01168c9163a86",
+        "ab3bc97b97464965066524ce3483eadb937aa63b9d0fbae678d3dcd54b87d3cc",
+        "105d1a94178c195cf9421a87115cb1d4c32f855f321e812fb1c9a831efb99f53",
+        "edcc2b0abaf39810e50666dc69fa6360f8c45d4dc5556fa38c50e3d772d047b5",
+        "8ef49596345b03f0e4f45193997a8130c21e74c206e0405d0914d6e64d0b37d4",
+        "75fca38bd91e00be1a56b51cde3f470588502836a10013e4a88320da79b3e891",
+        "89bd8edaa8dac2f3b68bde272d3bb1115a5c62cf04fde89b740e03108bef9531",
+        "a1fb3fbb0d81cec2a0c538726400b441e843087c8d3ed33654d17301817df837",
+        "ccd8fb5779a01f27dda03def620ebbca852cc0a034e38386eaf2cebb9b2a31bd",
+        "9cba62a48883988e8ca3bc43a929eff4e19b1ec42b6f09b29ad3ca2647d3e311",
+        "ee7aaeaa55b3f1793b6c0387e116e9d24a1a9602f5325d06f32982ab9676ced7",
+        "88cc1afb173eb61f7488aa72b7a4aaf4f7b3a746db810e507abf110968cef87f",
+        "78580a911ba9da4213a25fe39e20046a232099d26c67e47639c545f2057f595e",
+        "9a9efb34ea4bb12f5acb0d79bb3e02f0adda9888140f6b30f5055bd9d465e6b1",
+        "268a6548d432621d593304b2b5b187cd27a805f51bbe05d4af8c3f1b73dddd63",
+        "ee351ed48589187fd85ef6f260151c756725a06557f0671ad278e8f32863327a",
+        "d9e4b8122d62ea466a9e797f14a8bb518087e576a4b4ca4882d714e60e7cb071"
+      ]
+    },
+    {
+      "key": "B3-idle",
+      "endpoint": "animate-pixminimax",
+      "provider_key": "B3-idle",
+      "job_id": "825c3a53-1a87-4643-aa8c-7a57ef615315",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "6d85c9ccb0e393a1e98a5b55e016fd40814c83adc23b174db29ec0fb2e3aee19",
+      "source_sha256": "8d896413d87e701396424a24e451a2da191140eda8ca05b74ab2a29400790c3c",
+      "end_sha256": "8d896413d87e701396424a24e451a2da191140eda8ca05b74ab2a29400790c3c",
+      "raw_png_sha256": [
+        "8d896413d87e701396424a24e451a2da191140eda8ca05b74ab2a29400790c3c",
+        "15e0bc40331875d4c93b96748fa7d2b4930c6e002acb6a933ae046b351170925",
+        "016e2e17eac76375bf98c3f7ce8e3a5aa55bc40b01b128ad8e64dafb50b2fe8e",
+        "74808789c1cedf2a3cc6f3d21b70394d90e203bdeae241e7cd28a289e1b665fc",
+        "fc1e997bac3840aa4f9c1c1b179bf5a036135b63a0220f3cd9413b6ee2fa4b01",
+        "48745058592168a7beb1db6d00ae946c9069d329eb444ee15a0607908082cf97",
+        "f7fb4781c1a8b53b01ee7ff8b9d701064b30cd37768821a1b202c84551469f0c",
+        "67d69bd3012edd8a1cead4af165a1b20c9490aa13df630681034e7dfd1ec37e0",
+        "69247090cd986a75a343e620c7ddd5ac4cc9ac671617aa64e23cd65bdf45aa6d",
+        "b7937f21e0ae5d0195beced550cabacd5001aecf639f9ce5571fb3dcf1ba8d40",
+        "3f5cfe8990cb3361a5201429c2a6e850105be4f29778e77a21a6c41458ff48e4",
+        "27c8df356cf0d1331cd6ddb28c58656b8e658771a0e6d0f926ebb05a14496c14",
+        "db9ee34b6d12b88b57819b2130160c04f0ab2afb751e1b071b67b796787c85df",
+        "5223220dbeee0053331ac6697cbde46dfbffcd1a9e55554e59bcc1fca87c8f62",
+        "ebdc2293626178318b15c58c63c634fc16742f9321a7ef79450d6379fcd2bdfb",
+        "f1102da07ff7e093ef510b3f0f6c010626889ccd13089b1931aee382edc7db6c",
+        "dd05e468e967cdd4b0aec2d9723f0751ac9728cab7540f03cc1723183a1eccd5",
+        "44e1ea093ebe49202c11f278850ce8754f1cb6fe3ccae97f06d8fbba0ec5f42d",
+        "f9e435414909b921539e1f0747c1d1c8a54981744ccd9f6c5400371b03a9e0e3",
+        "e3e805d267caee0b92eefd20b88bfac87a16226197f4433bfe667aaacd16d4cb",
+        "ff383900d0b581aa67a12c1b80b0572f10419eb0a68fddc3101122da2f791ba4",
+        "75ea38ba106440b5e9d76e037244a973e6fba115cb949f9c612f2a327d287090",
+        "4055cce290b7492743f9466c2461eb95a78d512d7a8e94d685b6ae8168dd7ca4",
+        "20554e426b9feba7f4593a8f9dda7905475c2ad619328c290c6c2210cefc03fd",
+        "d807da07311a7f8504b8f54080785ab93a3a4aba2487bb27ce46853d44fba365",
+        "81cb1500b4f3be51eba524cabc8db6a6ff3747d9e7c5ec148fc729e80102beff",
+        "1e94763bdfe40fd9ae079748e7445111b2e464ef069013f2d237cf865383f2ed",
+        "be9fd858124496aac6b3bc7b9c47988e63bde2d454245eb0246c06229df98bf1",
+        "a8669945e03c7475da1a6ac331b2162bd84d39ba067e0f556d5eac7608bb0140",
+        "cdcdcdd05fe8ac3a6e591f6bc3185964a1a9c772d0c5a8b5e20348914520fb90",
+        "b9a0674053c06249170f0156720d6467a0705d9f46af6b34c46780b42146300d",
+        "98f5252f56c0cf86c0972dbfd4d09d41a72e5caf37d144f864cdb32a3e5baa1c",
+        "960e2dba934a38f5f541da9d30dc1818b069d91950fe62421bcb054ecf6c5142"
+      ]
+    },
+    {
+      "key": "C1-idle",
+      "endpoint": "animate-pixminimax",
+      "provider_key": "C1-idle",
+      "job_id": "35c7a809-9053-4a52-a0bf-659ae30b0907",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "983c7daa3686cecea80b27c47c8daf30abf0ea6c4331a50289bcc97ad1bdb0a2",
+      "source_sha256": "ed242628898850c5039540cd3d02ede92b2ba9f5504e39a72afd67b71e958340",
+      "end_sha256": "ed242628898850c5039540cd3d02ede92b2ba9f5504e39a72afd67b71e958340",
+      "raw_png_sha256": [
+        "ed242628898850c5039540cd3d02ede92b2ba9f5504e39a72afd67b71e958340",
+        "62989728e97d0bedfc0014c8c3c0559a3fe381f36aaef15602f74a1111170c62",
+        "f13f77072fdbfb90efff47f5e004eb854f84f0cf4c3a92cb117fdebaa15dcf0a",
+        "84b9af0fd6fbc0199212e5a042f95789546d61dcdcfe298d057107c88f278b7e",
+        "eb2c76a1cea4540748424f6a6037ab5b601f678effacb11b95e571b06d12c423",
+        "b2dd1a36486a28b7015d6e232903d0d18ef27712fb9117d79f1c8a52ec71ee75",
+        "6bb3d50db9d98c14c401d3cb6ed71ae4ba35caa7a7b2c1d70a87eb3ce6605ae5",
+        "63549cf6645bff285d34541d8bec930a0c89359cc721821c26ad15cfcccfb557",
+        "57750cb958caf96ed63c1c4f92e86d9e359a3525fdf9df23185efabe39817c8a",
+        "a6846569005fc16316af87c4bd38b58076eab224633266632d906c80e1b5cf8d",
+        "5eb516ffaeb3c6e7ea3c4e05d5494e0aae0a263e76a94882e0ced1dcbfb580b1",
+        "1c40cadf3fda64f86a2a74860f9ecb4b3b3b950bbf8db0127a7805107124c77a",
+        "403ce63d92aa760145c1299a0819550abfec17ea5efd2a70836a68913ddc4a21",
+        "b19320dca90403b4c2d59eb35937dbc3c05b4099fbf5b94a7f2e67c64a9d90a8",
+        "1d99c0e2fbc5e7efd8b4d5431036d705fe4b463ca228d8f7b8cd1e3b65236fdc",
+        "cb25a3c3e75da3c4803da9c7d57c4a4a115815262d30333c9d3f6206b4e9dfae",
+        "31c3359de236ac785c25302c636523611c2e9b0510626a4e7d5a2ea1fb020c7c",
+        "5c521fa9958a1c3a7c2a02d9deabce9fafebc98c7cfa0fdb2e35d44184613eef",
+        "a907abe0d3195debe2c36ac60f3d8e0dd8663ad82c4deae065c0a36315eecf78",
+        "7077be3fc6c7057fabb38598ef71c0a0cd8162b9c3bef72ff6da7601c7b07ee9",
+        "4ffe174cc07e3b03852d06f7660a76fec7efbb30fcdcc80a7a09f59084cb8d0c",
+        "cab5687172dccf79329033624a873f44f37925e5318ef6ea6bc1b31c600e16b7",
+        "8c18206d3ee26bbad99bd21764db40acfb17e8b450254813e0156f53f5da3456",
+        "81cb2318703cd9d8bf67900cc591a4eb2c0ac8610dd8ef02fedfb4be78c7d982",
+        "71dc2ca61a4af7ab930dad79cd30579289ce12fc0aea5cb907a995f6bd63459d",
+        "c91d0ce5a599e809664a63b64ce8a92814ae37aa040d8364b54a9dd7077e2d61",
+        "efbb7f8f6da8dbac06430b0394aa3e4f4f5bc7cf96ed8fb65d77a176823f62eb",
+        "5080f0ced67dcf2d95d7e71ab6f432cb39abac217ff8e1cc7755004c64e2649e",
+        "2437972dbf806b9dc451c820977fcf19aadcd19f41a3affe70808b8449716845",
+        "b1b4fd6f805b799a3945c9f0e52a95a7fd99492aeaac8116d9585ac2850c211e",
+        "f0b678bd5dd0109b404c0673161191dfc2055d1b3601bd550e6634b12a53900e",
+        "4351a61b4580e0fc90a54698cc39e7c677b95e214dd8c4ed1d7000e01f20e998",
+        "fa2f0fe52b327b5472ccff5a46965a498dfa5ee75c97fadac3e16eecc64dc836"
+      ]
+    },
+    {
+      "key": "A1-death",
+      "endpoint": "animate-pixminimax",
+      "provider_key": "A1-death",
+      "job_id": "86a3c29f-0d37-4125-acbd-be82bd46bc08",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "e576b1e56e1dad63a1ce32bb767845c279a2440a7b460b10ebd08b1e60ab4a61",
+      "source_sha256": "5c0ecb91eec0ae62389c7a8b5ad08225cc0b623609c2bd51d4de10fc9a0209fb",
+      "end_sha256": "67e7adb54c559e302006a429a00fc291c475b365d8b5e3951f39ce2b887764d3",
+      "raw_png_sha256": [
+        "5c0ecb91eec0ae62389c7a8b5ad08225cc0b623609c2bd51d4de10fc9a0209fb",
+        "1f145b3fb19c83ab407da3efa7f74e5a776156eaa154cc570af79f327a32e11b",
+        "ec1feba4e0ac48e6dc1c2ad27b7a0a310d1936351c646e434a98630b68d2ba01",
+        "26f2757c2265202dd671d8fa1afc7d8490669b9f608265c3f74f1ceb24a047e4",
+        "1a3bb45872ecf425f81362d414d4013139c22bf686876d8c568b7aaea70c051d",
+        "8d77253ae76d3c4c93b3b82ea586278fd8dceb4981a04f850e410e6bf5fa02ca",
+        "68008ff60b9dd684ff5862c4ce43d898cec77e6358c5bb37f76b6d2e99869ebc",
+        "3ffe2d59afc638827c95cbb652183524bc890b1981ce7cbcbb19487057631ee7",
+        "e0b6e32f2c5799fc9745fbfb2ed9c2530b745b16805901820a710a1b241eebb8",
+        "76f0ae80cfe4a421bf1d33d0b301962443b71e9de56553a6c4907fbc7ba4ae7e",
+        "efcf1d6ff7ce944d8a9810debecdf05778d608cbfe71a7ebc1c6ed7658c766d9",
+        "49e25282379c405bfe0dbb7b1c3d01fafe446bb2e60da222a2867e23ab59ff54",
+        "b58f61a37b6f504b3e7165766e386a6247b1d1314980953900c37eacf9f873fe",
+        "b3b9d1045da7f73d657fc61233952369460fdf0653bcf298d0b8f3a1ac1851ba",
+        "b1189135cab9ba3fdaf461963683769f775edea43cd5db6665524d60f1197645",
+        "20de23edeb968da785ebc5d9adb4adef0cf0712f874a18bf36b6d2fa4d3ddf8b",
+        "bddc8ada18c202211af9ed147a0e46cf6569b1f2e6f5bfad7ad6a1cfaa0a66ce",
+        "d4c584888275586faa4d9096a6408038ee6f77bfc5dcd1733078400830ac1818",
+        "86d333d0bffa1f4e76180b845f93249e353034624a9e50b0b0f87231ebd540a4",
+        "e980e4578685165f19007ebeae611f1f0641327f5521bb82fbca7a2ee1357bf5",
+        "25d5ae65cf2c3eddfbb676e67c08b8d9dcdbc6ec2c3e429d4cbc17516dd4c429",
+        "793adaa7b447a9d338aa58e4691b7a9ab78f332d543372e03a9f9c5391268f14",
+        "169e001f3f2f9956e8c8e9bd2b979c09f6e986b9757b1b616bd525a260b18ea8",
+        "353b65de6566826c0241c661cc298721a64b5c437f2e34f7fe87cd06dc8b7b5c",
+        "06c1ae1d3a0ef8b65d4ad64ec68a5913d71a6a7adddfa61916e3fc13fa7094f9",
+        "590e1f3c36b8186cc2a71d660f3efd1c31aeed9f314078117a01841e285261d0",
+        "20686601e6c4faaa4671a4ceb5f304b4da7575e36f7713c6a10fd4a599fa3470",
+        "95e81b03a6be7338ddc690d7e55cff61f2f47df85b0f69d488db453a5062f63c",
+        "92fb56eb0d0fdc8cac6556ba60537259b964675595796e1eeecfd15e528895c8",
+        "085166123e0d11fef5d6625f21ef4541cf0ae46657f267ce7ae035dccc325862",
+        "adadd291abe978e96a0be8ac944be33b53bf83cc20fed961a9d429ac626acabb",
+        "36edcf677fedc866b50787f36cc7c1e48e7a505776a97234a5d53be42e10e1d3",
+        "e6e68f149381246c70d2283eff374a624bd3018a26320b53665b8a46eecd7006"
+      ]
+    },
+    {
+      "key": "B3-death",
+      "endpoint": "animate-pixminimax",
+      "provider_key": "B3-death-r1",
+      "job_id": "68cd67e3-f3a1-45cc-ba36-922383c69b07",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "33d52f3b12237554e550f13210793f0794c676b301326f4c53e49c782c1349c9",
+      "source_sha256": "8d896413d87e701396424a24e451a2da191140eda8ca05b74ab2a29400790c3c",
+      "end_sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe",
+      "raw_png_sha256": [
+        "8d896413d87e701396424a24e451a2da191140eda8ca05b74ab2a29400790c3c",
+        "b1d5b524f02d4b721d99d722166dd7966bb24352acaaea377b98a951db75e99f",
+        "25eaea54329953e64e82914cbb23b440efe5e22ac625ad83bbbf93ba420aed9c",
+        "cad3f850e8467f388c44ed94bf35d2ff57041329fb7b3eee5e6f8407e66fdf4f",
+        "1da00ea06dba907d498874a788419272eacd60125bf4796418cbf280bf878955",
+        "93a8ccb15bd5e9d6cda1b0c5a191b5762cad6a8f633ab2b34aa15220aee3649c",
+        "0d4847824c0200b5f1540a0c049aa5364f205b11f5d6eef2d85e2b58fc384e41",
+        "0bcbe32e55d850703b596974e85edf7948e3ed53511e27bf40346b43dc22eb6e",
+        "6bc188f44a3b7722c7f26701691e5506d22ac7a35e8f8c31c9c405a5b9225eef",
+        "68ebd3f0219d65b2bb46e980a39b8d8802967dbea18b55fff4795519784d6b9e",
+        "a3bbddf4485ee07fa7fa21a108b79f14e3c4f22c110ea174d2cb7027b880b11f",
+        "b2bc2a5fa1d06768de09b96ec616d05101c4e4d1761ae131df59ae7af444d062",
+        "4a9289261227745d77f521a688567ff93e918665a6cb0c3508907b11454b44f0",
+        "4f174cda346de9f979f7d09f31cfe2da70704b8162875a4ecfa2761d8327a28e",
+        "4c40cfc55dd54f441fc7d59a05e063e1d17fde7bf314ac874d023659728df735",
+        "cbe09d84724ca4a010a08f8a90f331f39620fc4b98881bc77a2c4beeba0302f3",
+        "1a15e130da3216019c022bab905620ca4dce9b6756fa972f4eb9ef3a04c18f42",
+        "8c83f7b5dc9dfade66f97c7e1306a513976c4a2bfaf146507118776dd7dd245f",
+        "d9e56342372fd9bf04e1b2c5dbfb3b99470975aaaee04e786358b6f841560f33",
+        "870a4ee28967443584a6c62b1ce590c14440a0862c49c7e6c1b1c1cc43fb7fe6",
+        "76cec8353f89aa4b4b466ccfd9b00a6999851bd245ed1c625f4e70b82de6bb79",
+        "fe5b74d90d7812b865811698803afbfba7ea979dd79ebe2cda60f07499cafbef",
+        "21b613559a2da5f2dfec5135141e55285b704956253976a60208077cf278b7d1",
+        "b46d6ded9b483a596c9db6a66ce032118dcee555da2dc143e6d0a6ebbfab112b",
+        "f46f61cc5b36684b875946d2f22aca74f01512a17dee322442fda6bf51b5e766",
+        "5bc0997e96978b34010d9626605c0bd91bb0c6b40b46bd69b1d725b24631b589",
+        "29ed30bf89c8632df9def3a2d8b335cc6443d0d61b378abef393a4f72191dbcd",
+        "952d6b570d51f184ba20ea159a4d847a0df258e49e2bd9700df5387af6fc6984",
+        "503d7ba23b8a9e8d54d247ef327ec698293d4b50b71a51b1aadeb9ecb9730977",
+        "ab5dd43fdb56b5883ef6e44cee22caa7fafd01696065b0f53742a6aaa6849d12",
+        "87515f2025a7aa58da049831f8546dbc026c1bfed69364492777d628a86dd521",
+        "a6a80bd3005268196dbf5f8b279093c3cc836d816a2cda4477dd0dd155f39983",
+        "eb3dbb97cc7c8c146d45cd63c9fe8b0db6a6693b5abdd1b50699e9b68688b4ab"
+      ]
+    },
+    {
+      "key": "C1-death",
+      "endpoint": "animate-pixminimax",
+      "provider_key": "C1-death",
+      "job_id": "a0033ef1-3db0-4d63-abe9-48b994297301",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "bba2b0012b0515061a715b0f99f36ab096dd563fad1b2933096e7a9f20b89bdd",
+      "source_sha256": "ed242628898850c5039540cd3d02ede92b2ba9f5504e39a72afd67b71e958340",
+      "end_sha256": "5af698682c053974e0ca78a0a17aefe04d74a7747048330453893bd08958b32f",
+      "raw_png_sha256": [
+        "ed242628898850c5039540cd3d02ede92b2ba9f5504e39a72afd67b71e958340",
+        "3dcf4064385227f9a33abcdb06c6f7f6d9ba481023004dcbe01f98ffb075b879",
+        "7c277b8eb0f23d08941ed2c9b81c37d763c7879e941be0c8b204fbbf4e17e9b1",
+        "8227a39c3f41d404da151d01752014b2db13c65131cef08013ebf5f18da2bc84",
+        "6a66544887ba810449f7e31a4c1883dea6692e79d51aac8bda5fdb9b687648a4",
+        "d5de8bc817090c3f1284c21469b4351fc69fbf6878e8aa9029879838099144e1",
+        "9b6d47568d5ff88e39b0754e8d930b00e76e4cdfd59702218cc71cee8e4e1bd2",
+        "4f3c25483e4dea2020f5b16858a804019ef2d9f02f743ce1008af598bd8139f2",
+        "6a9ffb98925cb6d15cd1c82a2c94151ed99510ac1a2b8e170051000985fe4e8b",
+        "6561c7863261f00bd47d15883cab337cfcd864401a4a9da18c6380d359789e0d",
+        "8db419169e36b9915039b17b9ee0de0c4b66c07df22f297a5120da27ae678aac",
+        "f4379157cb4724ae6c6f981fb367e57d39732352e1d1a53c482731795a69c4a8",
+        "3490ef2bf6e1790ac39a831c137a4e9dd4751403ad6041f9c5ff2629fc08eb0d",
+        "996402b0296cbbd3977d66c1645436cfed4094f16649429e44276c72b9b245f9",
+        "b1ae1821d4bff7e1091d3149eeb5f899c1c19089c05a0f5562059dfa378c9ad0",
+        "ecdaf388ee1898a4f45459a61be18ef5f21e297f740691111624cce211f240fa",
+        "8782459829063862e9a398abb6943c4b584b4a14c318c98d101cbb8063f022c3",
+        "8d74418f2af1cc82be1bccfb5a5d76a17849d90256c2eefd8108843df92d0b74",
+        "5daa7388ff1760f0c42247a8f3cd980bf66b8d1b382c73e318e26f482157d771",
+        "25248c22020ead58af3665a1036df894007762ee79a164a5f1ba09a592f94e7b",
+        "c9edb498680b4e276d2b976fca60b6de17d62c827fb397826317ecdf5c8d715c",
+        "225fd467351ef7f08044b5e5841097ae592392c0aef93b9d8ac0ecddcf63f353",
+        "09a629803caed9c6549f858409f6d9a0b60478bea0e131ce5479bd9c9f6b1176",
+        "450b7c4a067797093d60963c13f5f71709fe1cb4ab396893b4979a974fb2adde",
+        "5c3f5ea8f963d181c089f19de7aa1afb55a29635e5e547bb4e9184cf1100c2ba",
+        "398a730016f6062a34d9b7f300d2712cdcbaef4779ce3df1fa408a4c5b9fbf82",
+        "409f68483d42a852a3cdeab263f006782fa4fe8bd03a99a02bb90f5b008877cc",
+        "d60f6e36beea0d6a14b15a785bce2e1eaf86a4f66c7a87d70df973e937d73bb1",
+        "29eb1b47b43b3cd333de37a1e827f63169e5c7c5f3019ff772f89970efc7ff66",
+        "25781717c4ed719cc31b62ab3a07998db7525beda3b01d010645c50feaf0c839",
+        "271d7adc1f4836ac2d68af4e7ce498ed48cd630126c0603764580a1a8ba3508d",
+        "9b4f33bb08af53cf8af9e0380de5830b6ea563dae9d5fab5154f069bf2b12a83",
+        "9ece393426aaf232224c3093e0f0bbf2f06cfc9354a93568387a34e455727b26"
+      ]
+    },
+    {
+      "key": "A1-dig",
+      "endpoint": "animate-pixminimax",
+      "provider_key": "A1-dig-r1",
+      "job_id": "1cfbfe6f-992e-4bc4-8bef-c298e87c2cac",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "28a42ad3477bef68f71df81c91a9061c4b1e50fcab84afdaac3a54a869592d30",
+      "source_sha256": "719cb310d7887c85f7378e2c923973614154cd155bb69ec7d6a7e08ab015ecc3",
+      "end_sha256": "719cb310d7887c85f7378e2c923973614154cd155bb69ec7d6a7e08ab015ecc3",
+      "raw_png_sha256": [
+        "719cb310d7887c85f7378e2c923973614154cd155bb69ec7d6a7e08ab015ecc3",
+        "d1f5f77b7291cbd203f56dc15edda1200b17d63852dda8ad0c541ca80abb6335",
+        "d1f5f77b7291cbd203f56dc15edda1200b17d63852dda8ad0c541ca80abb6335",
+        "d1f5f77b7291cbd203f56dc15edda1200b17d63852dda8ad0c541ca80abb6335",
+        "e257d472b4e13c8e0dec07f20806a355cb4e04664d089ba63b8ad75ce54026eb",
+        "2b188123777c0780c322addc353227537366891c2a91b61f1a822dbe4ac27718",
+        "1bf6b812da62fe52f394d9ba5e3bb6eda5bee1fde4762df66d703ced801a7111",
+        "5b210bad9f31813d59b6f1b7f2ac7fa7af0f5aea7d3d6efe54265f9045018f4c",
+        "d3f97f695c56423cb1f34090fc5d08042de4aaa882bb42411b28adfa415734e8",
+        "c3c66f238c055f4d645e3b56980743421dd12abe258cca78f470b525de35d3e5",
+        "9534fd24e43ac3ea0b8e6a79eaea196cc1d405ca7dd7fa3f91745b26aec623be",
+        "a78fe7c518093f4e35598ab1f62e47a0c5f0f561ccfbefe8150847aeb860dc22",
+        "79e63ce7d6ea747d7b35bc96c8fa4a2f7b97a2fd301a5650598746312cf66f29",
+        "a05049782c4e4079d8dfeea3b0d87e42989b1a1867e92d1e63c519d7d3db7eb3",
+        "2808d0e56372692819b66475c930bf64fbbf3d078751306f31ad301fad6dc4a4",
+        "bfb7e702a6825288d4bb87e666193ba4cb52c720c88ea8cd3cbbc494c0596591",
+        "2a8d723d4f414a01790812e7cea5196de2121dddfdd9e775b92ad47db386b6a6",
+        "1946f5533525ec429292046d3253b7a6b5b9e5dc2b1dc64f974e9d35e84c09de",
+        "b000f1eadbe102d0b1675c7df4c041a48d122c82b60004388b1043ef658d1e61",
+        "33c2d39ed211ef0651726856948c8ab5cac4f52bb2ae22a0ad8dec2f3d5cf072",
+        "7ecb7448ecf0c9f3245ebf8c18eb47714431ff1eb5e451b3efc475a87a34fae0",
+        "6e5a49acd50711e914fe719c4a8031e4a453bd225af4e2bed121232eafc322f9",
+        "927ee28138b5ba92337ddb86dd02867a0dd78effb2dfb864b83820e37d444278",
+        "d7081de06f53bbb6a168fa3bf16dbcb997c05e8ff4a0564dc140aa574bc34cf5",
+        "dec175588fa231f6f7a8bf6b41fcf54a7d9270250de54cc0195c773c0e7af312",
+        "af48b433330f8c5f5b880434d7effea8ca3a1bfac71fbf5bbb2193e39fc20a79",
+        "349f6bc2a561d05725b1a1da8393b6a3d04579eb81192d50e06a9933ab8d4dcd",
+        "b2e60185ccf68ffa265f555060007182b07e9f8d45f29ccbb92478ca9e7fdac5",
+        "ce9cc502e03daca6b8c606e8bfe69589b03d1d03274f554414856c828387bc96",
+        "b1f89e79de7d32fdf1c53b1cf9940e1434c33892031740c8b02e7003dce424c1",
+        "aaf606be5226babf96abffadf7738433e4e0b9b4620beffc721c333741a4bf8e",
+        "aaf606be5226babf96abffadf7738433e4e0b9b4620beffc721c333741a4bf8e",
+        "aaf606be5226babf96abffadf7738433e4e0b9b4620beffc721c333741a4bf8e"
+      ]
+    },
+    {
+      "key": "B3-dig",
+      "endpoint": "animate-pixminimax",
+      "provider_key": "B3-dig",
+      "job_id": "4b6f2f90-6d4f-45d1-8504-b8ccb711b5fe",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "7ec2ddff4b37e953af2f21a0b1224f081bf95cab0478c8b6245bfc4cfb9b38d2",
+      "source_sha256": "e55fbfeae61194481fdf5469f8946dde139cf0645f0318598342177cd6f22e12",
+      "end_sha256": "e55fbfeae61194481fdf5469f8946dde139cf0645f0318598342177cd6f22e12",
+      "raw_png_sha256": [
+        "e55fbfeae61194481fdf5469f8946dde139cf0645f0318598342177cd6f22e12",
+        "de50c151a3818fa77377cc19cb95669d7fee54475abbfb1cfc22fb410c7c0a27",
+        "c27502d189197bd875fd52ea9bdc41c5073cfe15a2412789783be2de39f0199b",
+        "fcddbb25ab7aae83a765b045daa9963a882acae183c60ef23c3146491ded07b5",
+        "dcae119c56ef9a788263c4067cbb8e1d5db1201c8e337ecb9b6fd3893c549732",
+        "1db18ac751aee5771f5bfc5ba545e5b6781a0ebc06e213a3b936c6790595b0b3",
+        "262722ac6396bbe7046ac102a4e19c3778f0c034143c43ddcb8fdac8356903b1",
+        "10f010cf3315ca897b1c14964e3ecc3cae5115ea4d941867d8aa494501fcaa47",
+        "f77eb963be47b48bc47d9d4234098f9ca0a979df8bbf43b600bb084185f1fa1b",
+        "45ea99771166f858fef364223096a35dc34671205e3d293ea79680a4698bf4e8",
+        "0adb2c895cf0946ec6e42598ce46686775aa2c2274c682d1b54659b5cb3bacc9",
+        "c66a55fda769928da670215abb6568d07c5f1409149c69c7bccbe00e8b4a47b0",
+        "1aaa1f86f12170bd3a27d85a8c7ee92e2b17c0d044345f614dbc8fc26cc3a9cc",
+        "d151b8ca6e218d780a143b79379faf16dfa9076781cb2cbbe02c8421a373c6e6",
+        "9ddb2474b584c16f9362c2f00993947d244d57e1d470b6afe05b581a0b3e2415",
+        "0c187764bf4f8c3e8c13b679f9ccdced6d5820e6cbf50a051dc0bd70e326f3f3",
+        "f49471b2d64a5c0a88ff1280ca00b6b56b630ca57f8c992bbc66f92d23b89173",
+        "576daccae68fd3ed429bddc77e3ba94900bbe8bde9f768fd5dfa121efe2735c3",
+        "7125bddb252cdffd4a0ff518a52c43ca67df15ef823c535760e8c14c9d81918d",
+        "8f714cf0923e08259344c73afc534be24fea8571f46fb52e0767ca3459916153",
+        "efd9ee0b769b5355ce40602dc5c10207d7b2adc44694dc42b8414e3e8da55361",
+        "fee705bda66aa05144cfd2f6ac0ffc15e58536fd45ed59e63bd5585bc0497954",
+        "586e11ade4f022ecf2c9259de9a610ea129b8a3e19aa7304de3fba98947f545b",
+        "c15254689703bcc1cf00fe64066d286cc1554eb7fa4bae354de5181057ce6bb0",
+        "961c1a0026341faea904230cfc7e3ff217ac39025376d2870b4dac54590a99fb",
+        "0f3c65854343d30df3bce1aef186a0eb770b3f53298eaae164f3237277be9c26",
+        "18c59a360486971289807f8241876f0fff80d0c62b096c931bcabe4a2dc88441",
+        "d605765618b23ccf009abb2ef240698a9d9923186b4abaeb4df81531f1524a13",
+        "d605765618b23ccf009abb2ef240698a9d9923186b4abaeb4df81531f1524a13",
+        "d605765618b23ccf009abb2ef240698a9d9923186b4abaeb4df81531f1524a13",
+        "d605765618b23ccf009abb2ef240698a9d9923186b4abaeb4df81531f1524a13",
+        "d605765618b23ccf009abb2ef240698a9d9923186b4abaeb4df81531f1524a13",
+        "d605765618b23ccf009abb2ef240698a9d9923186b4abaeb4df81531f1524a13"
+      ]
+    },
+    {
+      "key": "C1-dig",
+      "endpoint": "animate-pixminimax",
+      "provider_key": "C1-dig-r1",
+      "job_id": "b2fb6182-ff5c-45cb-94b2-3386e5344a19",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "request_sha256": "fc9b8764f75331a8cc2e9a12ad46952c2a7ffea7d9203a9dfadb6d9873806555",
+      "source_sha256": "31fd191505690c427f98368954385a30d323b3ec349c6d1c8831e81caa91624e",
+      "end_sha256": "31fd191505690c427f98368954385a30d323b3ec349c6d1c8831e81caa91624e",
+      "raw_png_sha256": [
+        "31fd191505690c427f98368954385a30d323b3ec349c6d1c8831e81caa91624e",
+        "b9ed5296e37ca63570ee5b106e68330630c1f480bfadfd0ccedeb4e24ef3f101",
+        "4114fd00aec7bdcf209832bf0b4a8b45b3f6add1571588c9911fd70301ab575e",
+        "95494d3ff381fdc7370a394af9241aabd63609cacfae5cf9472c18610d0ab66f",
+        "06bea2d333883e323ae31b7dcfda3172264445302fcc857acf2d16c446e7a6cc",
+        "d5ad9d58ca0796b1f553b845424ca1ca740da356d67c65d0e0f9e1d3778ca264",
+        "6f981ffcfe0606fb2987aa35dd7b2bd926e5f1517ba52c91dbbd65e08432fad5",
+        "866311a7b75c177df4bc4d540ba0512c4e13a13929cf8eaf6a1615d89801eb93",
+        "b18184c2e74f3b992d89d7c48249e0da0db7da91d31c703a4a33f7be32963ab5",
+        "e0d72857313fa9f2b8a139e0ea38d0baec45c755376fadfe3439a91948a7f066",
+        "d55a383619da9ffc11448c82b43bf64e71d23dd4b3c27ff84ed22812505b84f0",
+        "119297be6910758946b5ab396ee46dd170047c8dfd7a25916cb97df71971fe2b",
+        "09deabdf7e9977ee87d9dbb9c615a2234eb9fd16f144423d11e30f397af8604f",
+        "59a316f9270dfac1d2d46d1754589758bde53f3404a0f33a4939e30bc5e74367",
+        "31321956b6bda28d2c27813a35d0b280fbcf46a11c664b902e2dc1b62a84ac5d",
+        "702cd4960a9c56fa5d82c9fae2eab8b41b8fd11fac21a20aec7ed68cd14f3d55",
+        "980b1faa0d103ba1b39b1ba94a2f08ae33f4bd88980a28f203f96674a5b9e766",
+        "1ba0e4b89bcd39fbc1ec756d4f1d455dc28306413e5a19131e44c55722319bba",
+        "55e7205f1706637beeb1bcf8888aed6d5e8201078f9a55542bd7c321004e78e0",
+        "0defb04dc79105bbe685fb56641cc240cc9526eedca1ade83ed6d4d9cb918c68",
+        "bd525d58582f444a20d3ece6dee58c163f45882ec648c50f4435394f5aa4eb5c",
+        "699d35309191fac756f416748fb3a72981ff187d9b10d3ce7a2842fcc2ea1ca1",
+        "50308fb60a328689052b90e112c27f4ebae5c043b0fb03b0954a2fbf1f5aa28d",
+        "e73272b0d80ee6149b3ca1f310abe4f9529824472a53e398076caafaaf7a52e9",
+        "b341a95b9ff1a1d65dca80f55537d0b14ebd1007f3608717be296444d36a2b77",
+        "fcb79029ec8e67186ab6ff48445f1476ad6734a9a9b9031e5e4402e7cc96a4ad",
+        "bb50bd95520e36f631026f08b65fa3d01e8554084337b8bb945e9d8bf31ddd76",
+        "68fd5e1231204e2ef84419929623302f6bec2197d74042e46db6838364fa5966",
+        "35fc60b7353e25c78df528b61d52298b8e5f4f647e331916b44c7d5e3a6939eb",
+        "116ba7087c1c18d2c8ccadbd43b5f7d9308ce61adb942f9f81c1eda36a78921f",
+        "dcbb53202a84a265e6690affba3f7db5e676063eb96330c0e6e52c3721e9885a",
+        "19eac8e39f8a6ff82c355616b30a9d824127f9665f02a514d10443460468cb02",
+        "6ed21e126f62bdda2faddfb08041d0c8640fbe08136de3d47243dbc00ab2b346"
+      ]
+    }
+  ],
+  "completed_jobs": 9,
+  "generations_used": 45.0,
+  "all_attempts": [
+    {
+      "provider_key": "A1-death",
+      "job_id": "86a3c29f-0d37-4125-acbd-be82bd46bc08",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "billing_usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 5
+      },
+      "settings": {
+        "description": "One forceful fatal collapse. The knees buckle, the heavy torso pitches forward, the body drops onto the ground with a firm impact and a tiny settling motion. Finish in the supplied prone corpse pose, completely motionless. The heavy club follows a continuous path with the hand then rests beside the body. The body and clothing remain intact. Keep the same face, muzzle, tusk and solid yellow eyes without pupils. All existing clothing and equipment remain firmly fitted to the body, with stable shapes and attachment points throughout the entire motion. Keep the same proportions, colors and thin pixel outline. Fixed camera and character position, transparent background.",
+        "frame_count": 32,
+        "seed": 202612061003,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "Hunched warm grey troglodyte, stern original face, solid yellow pupil-less eyes, brown loincloth, no armor or helmet, holding the original leather-wrapped massive femur club",
+        "initial_pose": "Original hunched stance on planted feet, three-quarter-left view, original face and eyes; weapon in its original hand and pose"
+      },
+      "request_sha256": "e576b1e56e1dad63a1ce32bb767845c279a2440a7b460b10ebd08b1e60ab4a61"
+    },
+    {
+      "provider_key": "A1-dig",
+      "job_id": "c7c0b0d0-753b-4688-b973-f9fb4e3f0e05",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "billing_usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 5
+      },
+      "settings": {
+        "description": "Keep facing the LEFT edge of the image for the ENTIRE animation, in the same three-quarter view as the starting image. Perform an empty-handed searching mime: sink into a deep squat, chest low between bent knees. Stay low and greedily alternate short inward raking motions with EMPTY hands at ankle height, one hand bracing while the other searches. Then rise to the original pose. The head and torso NEVER turn toward the right. Nothing is picked up, moved or thrown: only the character is visible against transparent empty space. The face, muzzle, tusk and solid yellow eyes keep their original design, without pupils. All existing armor, straps and helmet remain firmly fitted with consistent shapes and attachment points. Same colors, proportions and pixel outline. Fixed camera, no position drift.",
+        "frame_count": 32,
+        "seed": 202612061006,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "Hunched warm grey troglodyte, stern original face, solid yellow pupil-less eyes, brown loincloth, no armor or helmet, both hands empty",
+        "initial_pose": "Original hunched stance on planted feet, three-quarter-left view, original face and eyes; both hands empty"
+      },
+      "request_sha256": "eeb2ffffe5436c4904f4965bbcf18f0e59f8fc952786cdc2819012e692b8dee2"
+    },
+    {
+      "provider_key": "A1-dig-r1",
+      "job_id": "1cfbfe6f-992e-4bc4-8bef-c298e87c2cac",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "billing_usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 5
+      },
+      "settings": {
+        "description": "Keep facing LEFT in the original three-quarter view. The ORIGINAL FACE IS RIGID AND UNCHANGING: mouth stays CLOSED in the exact starting shape, same jaw, muzzle and single visible tusk. Do not animate the mouth or introduce a grin. Solid yellow eyes keep their original shape without pupils. Sink into a deep squat with chest low between bent knees. Stay low and make quick repeated alternating inward raking motions with EMPTY hands at ankle height, one hand bracing while the other searches. The hands move urgently, not the face. Then rise to the original pose. Head and torso never turn right. Nothing is picked up, moved or thrown; only the character is visible against transparent empty space. Loincloth stays fitted. Same colors, proportions and thin pixel outline, fixed camera and position.",
+        "frame_count": 32,
+        "seed": 202612061708,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "Hunched warm grey troglodyte, stern original face, solid yellow pupil-less eyes, brown loincloth, no armor or helmet, both hands empty",
+        "initial_pose": "Original hunched stance on planted feet, three-quarter-left view, original face and eyes; both hands empty"
+      },
+      "request_sha256": "28a42ad3477bef68f71df81c91a9061c4b1e50fcab84afdaac3a54a869592d30"
+    },
+    {
+      "provider_key": "A1-idle",
+      "job_id": "444583c7-0704-4cf5-ac8a-92530d8c094d",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "billing_usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 5
+      },
+      "settings": {
+        "description": "A subtle idle breathing loop. The chest slowly rises and falls once, knees flex a little and weight shifts gently on planted feet, then the original hunched stance returns. The holding hand and heavy club move only slightly with the body. Keep the same face, muzzle, tusk and solid yellow eyes without pupils. All existing clothing and equipment remain firmly fitted to the body, with stable shapes and attachment points throughout the entire motion. Keep the same proportions, colors and thin pixel outline. Fixed camera and character position, transparent background.",
+        "frame_count": 32,
+        "seed": 202612061000,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "Hunched warm grey troglodyte, stern original face, solid yellow pupil-less eyes, brown loincloth, no armor or helmet, holding the original leather-wrapped massive femur club",
+        "initial_pose": "Original hunched stance on planted feet, three-quarter-left view, original face and eyes; weapon in its original hand and pose"
+      },
+      "request_sha256": "599fdeab03e807f8cd99cd266da69ea9be750cd0cce900e2cd98f7d27a7a1013"
+    },
+    {
+      "provider_key": "B3-death",
+      "job_id": "2fec443e-56fe-4d24-95fe-ac8c2d50448a",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "billing_usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 5
+      },
+      "settings": {
+        "description": "One forceful fatal collapse. The knees buckle, the heavy torso pitches forward, the body drops onto the ground with a firm impact and a tiny settling motion. Finish in the supplied prone corpse pose, completely motionless. The heavy club follows a continuous path with the hand then rests beside the body. The body and clothing remain intact. Keep the same face, muzzle, tusk and solid yellow eyes without pupils. All existing clothing and equipment remain firmly fitted to the body, with stable shapes and attachment points throughout the entire motion. Keep the same proportions, colors and thin pixel outline. Fixed camera and character position, transparent background.",
+        "frame_count": 32,
+        "seed": 202612061004,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "Hunched warm grey troglodyte, original face, solid yellow pupil-less eyes, ivory rib armor, bone waist belt, skull shoulder pauldron, brown loincloth, holding the original leather-wrapped massive femur club",
+        "initial_pose": "Original hunched stance on planted feet, three-quarter-left view, original face and eyes; weapon in its original hand and pose"
+      },
+      "request_sha256": "6c8e6ddfd4506d27ca20ea8936058b384990712f000450b25ec51bcc5dd384db"
+    },
+    {
+      "provider_key": "B3-death-r1",
+      "job_id": "68cd67e3-f3a1-45cc-ba36-922383c69b07",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "billing_usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 5
+      },
+      "settings": {
+        "description": "Keep facing LEFT in the original three-quarter view. Perform one quick, heavy forward fall: the knees buckle, the torso pitches down and the entire body drops into the supplied prone resting pose, with a tiny settling motion. Then remain completely motionless. The heavy femur follows the holding hand continuously and comes to rest beside the body. Armor and straps stay firmly attached throughout. Preserve the same face and eye shapes; eyelids close as the body settles. Keep the original skin and equipment colors. Every frame contains ONLY the intact character and its single bone weapon, surrounded by perfectly empty transparent space. Nothing sprays, scatters, breaks off or appears around the character. Fixed camera, no turn, no extra motion.",
+        "frame_count": 32,
+        "seed": 202612061705,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "Hunched warm grey troglodyte, original face, solid yellow pupil-less eyes, ivory rib armor, bone waist belt, skull shoulder pauldron, brown loincloth, holding the original leather-wrapped massive femur club",
+        "initial_pose": "Original hunched stance on planted feet, three-quarter-left view, original face and eyes; weapon in its original hand and pose"
+      },
+      "request_sha256": "33d52f3b12237554e550f13210793f0794c676b301326f4c53e49c782c1349c9"
+    },
+    {
+      "provider_key": "B3-dig",
+      "job_id": "4b6f2f90-6d4f-45d1-8504-b8ccb711b5fe",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "billing_usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 5
+      },
+      "settings": {
+        "description": "Keep facing the LEFT edge of the image for the ENTIRE animation, in the same three-quarter view as the starting image. Perform an empty-handed searching mime: sink into a deep squat, chest low between bent knees. Stay low and greedily alternate short inward raking motions with EMPTY hands at ankle height, one hand bracing while the other searches. Then rise to the original pose. The head and torso NEVER turn toward the right. Nothing is picked up, moved or thrown: only the character is visible against transparent empty space. The face, muzzle, tusk and solid yellow eyes keep their original design, without pupils. All existing armor, straps and helmet remain firmly fitted with consistent shapes and attachment points. Same colors, proportions and pixel outline. Fixed camera, no position drift.",
+        "frame_count": 32,
+        "seed": 202612061007,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "Hunched warm grey troglodyte, original face, solid yellow pupil-less eyes, ivory rib armor, bone waist belt, skull shoulder pauldron, brown loincloth, both hands empty",
+        "initial_pose": "Original hunched stance on planted feet, three-quarter-left view, original face and eyes; both hands empty"
+      },
+      "request_sha256": "7ec2ddff4b37e953af2f21a0b1224f081bf95cab0478c8b6245bfc4cfb9b38d2"
+    },
+    {
+      "provider_key": "B3-idle",
+      "job_id": "825c3a53-1a87-4643-aa8c-7a57ef615315",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "billing_usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 5
+      },
+      "settings": {
+        "description": "A subtle idle breathing loop. The chest slowly rises and falls once, knees flex a little and weight shifts gently on planted feet, then the original hunched stance returns. The holding hand and heavy club move only slightly with the body. Keep the same face, muzzle, tusk and solid yellow eyes without pupils. All existing clothing and equipment remain firmly fitted to the body, with stable shapes and attachment points throughout the entire motion. Keep the same proportions, colors and thin pixel outline. Fixed camera and character position, transparent background.",
+        "frame_count": 32,
+        "seed": 202612061001,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "Hunched warm grey troglodyte, original face, solid yellow pupil-less eyes, ivory rib armor, bone waist belt, skull shoulder pauldron, brown loincloth, holding the original leather-wrapped massive femur club",
+        "initial_pose": "Original hunched stance on planted feet, three-quarter-left view, original face and eyes; weapon in its original hand and pose"
+      },
+      "request_sha256": "6d85c9ccb0e393a1e98a5b55e016fd40814c83adc23b174db29ec0fb2e3aee19"
+    },
+    {
+      "provider_key": "C1-death",
+      "job_id": "a0033ef1-3db0-4d63-abe9-48b994297301",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "billing_usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 5
+      },
+      "settings": {
+        "description": "One forceful fatal collapse. The knees buckle, the heavy torso pitches forward, the body drops onto the ground with a firm impact and a tiny settling motion. Finish in the supplied prone corpse pose, completely motionless. The heavy club follows a continuous path with the hand then rests beside the body. The body and clothing remain intact. Keep the same face, muzzle, tusk and solid yellow eyes without pupils. All existing clothing and equipment remain firmly fitted to the body, with stable shapes and attachment points throughout the entire motion. Keep the same proportions, colors and thin pixel outline. Fixed camera and character position, transparent background.",
+        "frame_count": 32,
+        "seed": 202612061005,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "Hunched warm grey troglodyte, original face, solid yellow pupil-less eyes, ivory rib armor and bone belt, solid bone shoulder plate, skull helmet, brown loincloth, holding the original leather-wrapped massive femur club",
+        "initial_pose": "Original hunched stance on planted feet, three-quarter-left view, original face and eyes; weapon in its original hand and pose"
+      },
+      "request_sha256": "bba2b0012b0515061a715b0f99f36ab096dd563fad1b2933096e7a9f20b89bdd"
+    },
+    {
+      "provider_key": "C1-dig",
+      "job_id": "687b88cc-1d7f-494d-b89d-de192166af70",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "billing_usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 5
+      },
+      "settings": {
+        "description": "Lower into a very deep crouch, chest nearly touching an invisible surface. Stay low and greedily search with quick alternating empty-hand scoops close to the feet, pulling inward and urgently reaching again. One hand briefly braces as the other rakes. Recover to the starting hunched stance. Both hands remain empty; only the character moves in clear empty space. No ground, dirt, particles, splashes or objects appear. Keep the same face, muzzle, tusk and solid yellow eyes without pupils. All existing clothing and equipment remain firmly fitted to the body, with stable shapes and attachment points throughout the entire motion. Keep the same proportions, colors and thin pixel outline. Fixed camera and character position, transparent background.",
+        "frame_count": 32,
+        "seed": 202612061008,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "Hunched warm grey troglodyte, original face, solid yellow pupil-less eyes, ivory rib armor and bone belt, solid bone shoulder plate, skull helmet, brown loincloth, both hands empty",
+        "initial_pose": "Original hunched stance on planted feet, three-quarter-left view, original face and eyes; both hands empty"
+      },
+      "request_sha256": "3884222c64f4e08cab616d6faab82723e26ab3eeb9ae0ea144bd21dbce874b96"
+    },
+    {
+      "provider_key": "C1-dig-r1",
+      "job_id": "b2fb6182-ff5c-45cb-94b2-3386e5344a19",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "billing_usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 5
+      },
+      "settings": {
+        "description": "Keep facing the LEFT edge of the image for the ENTIRE animation, in the same three-quarter view as the starting image. Perform an empty-handed searching mime: sink into a deep squat, chest low between bent knees. Stay low and greedily alternate short inward raking motions with EMPTY hands at ankle height, one hand bracing while the other searches. Then rise to the original pose. The head and torso NEVER turn toward the right. Nothing is picked up, moved or thrown: only the character is visible against transparent empty space. The face, muzzle, tusk and solid yellow eyes keep their original design, without pupils. All existing armor, straps and helmet remain firmly fitted with consistent shapes and attachment points. Same colors, proportions and pixel outline. Fixed camera, no position drift.",
+        "frame_count": 32,
+        "seed": 202612061708,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "Hunched warm grey troglodyte, original face, solid yellow pupil-less eyes, ivory rib armor and bone belt, solid bone shoulder plate, skull helmet, brown loincloth, both hands empty",
+        "initial_pose": "Original hunched stance on planted feet, three-quarter-left view, original face and eyes; both hands empty"
+      },
+      "request_sha256": "fc9b8764f75331a8cc2e9a12ad46952c2a7ffea7d9203a9dfadb6d9873806555"
+    },
+    {
+      "provider_key": "C1-idle",
+      "job_id": "35c7a809-9053-4a52-a0bf-659ae30b0907",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "billing_usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 5
+      },
+      "settings": {
+        "description": "A subtle idle breathing loop. The chest slowly rises and falls once, knees flex a little and weight shifts gently on planted feet, then the original hunched stance returns. The holding hand and heavy club move only slightly with the body. Keep the same face, muzzle, tusk and solid yellow eyes without pupils. All existing clothing and equipment remain firmly fitted to the body, with stable shapes and attachment points throughout the entire motion. Keep the same proportions, colors and thin pixel outline. Fixed camera and character position, transparent background.",
+        "frame_count": 32,
+        "seed": 202612061002,
+        "no_background": true,
+        "drift_threshold": 0.0,
+        "enhance_prompt": false,
+        "direction": "south-west",
+        "view": "low top-down",
+        "subject_description": "Hunched warm grey troglodyte, original face, solid yellow pupil-less eyes, ivory rib armor and bone belt, solid bone shoulder plate, skull helmet, brown loincloth, holding the original leather-wrapped massive femur club",
+        "initial_pose": "Original hunched stance on planted feet, three-quarter-left view, original face and eyes; weapon in its original hand and pose"
+      },
+      "request_sha256": "983c7daa3686cecea80b27c47c8daf30abf0ea6c4331a50289bcc97ad1bdb0a2"
+    },
+    {
+      "provider_key": "clean-B3-death-specks",
+      "job_id": "090d81d8-3ff5-4abb-9022-990582c7aa39",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "billing_usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 25
+      },
+      "settings": {
+        "description": "Remove ONLY the tiny isolated specks selected by the white mask. Every selected speck is unwanted background noise and must become fully TRANSPARENT. The upper-left full character is a context reference, leave it unchanged. The other small tiles are close-up crops from animation frames: erase the masked isolated dots in every crop, leaving completely transparent pixels exactly in the mask. Preserve all unmasked body, equipment, face and weapon pixels. Do not draw any new shapes, colors, shadows, smoke or effects. The goal is clean empty alpha around the character, no visible replacement paint.",
+        "no_background": true,
+        "crop_to_mask": false,
+        "seed": 202612061099
+      },
+      "request_sha256": "9de524bcc18e235a667e35d05ce8a46110b1139406abfc2df5a8a0cf56929957"
+    }
+  ],
+  "generations_used_all_attempts": 85.0,
+  "selected_method": "Each selected motion is one complete animate-pixminimax response. B3death has separately verified deterministic alpha-only export cleanup (provider inpaint attempt rejected); all other frames verbatim, all pose order/timing unchanged.",
+  "selected_signatures": {
+    "A1-idle": "03c0666834ce4d38c3d94f6a3b9d527023b63cf15e292c660c5a4d5a33dbf3cb",
+    "B3-idle": "8783a1e1e9174310650aac96347b596fe47f925b3779275457986e5b68d10ce8",
+    "C1-idle": "79bd89de8f6037972bf660ed49629d65f1e980fbdd4c65c604befdadef257bec",
+    "A1-death": "ea1b1f6b3145e68ff693981a1f90b954713b9e6dd47b2397fc2cd85fee7ad0b9",
+    "B3-death": "92d6660e09937f9bffcd1ff369c60375c3ece0a204315c047860a78b35ac1fc8",
+    "C1-death": "74aa0e69ffb3a54efc0538f286ef1cdfdba5afd6c732b2b53bbedd3897dcd3a9",
+    "A1-dig": "356a6db8e98a32c18231ba8a3b32744409e90e1bc439192959e82be553a68232",
+    "B3-dig": "3ddf7d72fdad0a4f262f63e77380f26e29839c5ad959b5188dbd83c68448e5f0",
+    "C1-dig": "ba3560d0e11a83a8e5bb20119d8306408d454de100f9cdccec26f5bc5968d9b3"
+  },
+  "background_cleanup": {
+    "method": "8-connected alpha>0 components with fewer than32 pixels only",
+    "total_removed_pixels": 413,
+    "provider_erased_all_requested_points": false,
+    "provider_output_applied": false,
+    "failed_provider_points": 411,
+    "alpha_only_cleanup": true,
+    "body_face_weapon_equipment_outside_mask_exact": true,
+    "frames": [
+      {
+        "frame": 0,
+        "removed_isolated_pixels": 0,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "919218e610cb172497769b494e4ca25af5fe853cee5ef375d809bf8be154a30b",
+        "selected_rgba_sha256": "919218e610cb172497769b494e4ca25af5fe853cee5ef375d809bf8be154a30b"
+      },
+      {
+        "frame": 1,
+        "removed_isolated_pixels": 3,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "0555eb5a9b4559497e9ca309c7ac6b8d1d84c3b0f24c965aed155f5c8635c31e",
+        "selected_rgba_sha256": "ca2836a48c7c031f2ac8036c14e317cc7de84573360e52705e034717a4660352"
+      },
+      {
+        "frame": 2,
+        "removed_isolated_pixels": 5,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "21e5930c63e0523fe12cfcba3c00c2c1be2a16fc31e0feb603b4c9c058c8c4e5",
+        "selected_rgba_sha256": "1c396801fc20eedc00c62ad015f9c15a7c233508cc72aee208605f626fd47485"
+      },
+      {
+        "frame": 3,
+        "removed_isolated_pixels": 7,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "b1ecb7d83d2b9ea4e74bbb94b50e68c76c69ebaa48c76cc5bb0bd323010d5ded",
+        "selected_rgba_sha256": "28003b71f3dd2835003730b7206749472581444575e48b301ea8bd892e932542"
+      },
+      {
+        "frame": 4,
+        "removed_isolated_pixels": 7,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "4a307d7e32fb48c37fd84b7cb3d2db1c41a09c8c38aef2431728ae60ab6125dd",
+        "selected_rgba_sha256": "fd7864a8f4d15b27bf1712a6e8bab11e90f9b19d9fc4f595f01fc3348cfe3aea"
+      },
+      {
+        "frame": 5,
+        "removed_isolated_pixels": 13,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "447695c04d3a583e9eaac56df0ede6874f1e04299a3a0a5a7716dbc2ee18bdb3",
+        "selected_rgba_sha256": "79f6bc7eb9327f8ba095c6a1a2c2297f25bba1e97dc3b6c298870b3949cdffb9"
+      },
+      {
+        "frame": 6,
+        "removed_isolated_pixels": 0,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "f913612793744b36d23f1e6cdbba71b9578ffc85bd7ba043699ef34fe24ced69",
+        "selected_rgba_sha256": "f913612793744b36d23f1e6cdbba71b9578ffc85bd7ba043699ef34fe24ced69"
+      },
+      {
+        "frame": 7,
+        "removed_isolated_pixels": 0,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "2a45a157bcfcee28c8412fa4c4164c375875bd67dbb3c917f024dca86a33f4d8",
+        "selected_rgba_sha256": "2a45a157bcfcee28c8412fa4c4164c375875bd67dbb3c917f024dca86a33f4d8"
+      },
+      {
+        "frame": 8,
+        "removed_isolated_pixels": 0,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "710f52b2d8f35147a0059b8d54db049da97f53ddf3438632619dbb51b93fd8d1",
+        "selected_rgba_sha256": "710f52b2d8f35147a0059b8d54db049da97f53ddf3438632619dbb51b93fd8d1"
+      },
+      {
+        "frame": 9,
+        "removed_isolated_pixels": 72,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "58e4ead17d472d896f404b92fcc36acea6bc62f314fa5301f71d5d9628cd4406",
+        "selected_rgba_sha256": "de6a1b9be45c1a11c4ebd3eaaa625cb157a5c37c5920dabbe8e270087f6dc03c"
+      },
+      {
+        "frame": 10,
+        "removed_isolated_pixels": 16,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "ca9ff3276f6d9c6aacaf77e9fb3da8e2f381b2340f5611a600662460759af9f6",
+        "selected_rgba_sha256": "a685eead2cdb05816390b9aad0f87c8a8b072911da00fbffee614302fdca5906"
+      },
+      {
+        "frame": 11,
+        "removed_isolated_pixels": 10,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "7e34abad26b7674fb8d3f592f65be6d5820c752841b3c80c3a8324c7cc5482b3",
+        "selected_rgba_sha256": "c22c17b0b777c840ec97407eb60438780e8628659e52c68c6193a1e5e37de31e"
+      },
+      {
+        "frame": 12,
+        "removed_isolated_pixels": 14,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "536d8401b0663a239b7c44edb74a4398961ae7e557420ad7bb09a6dc89122adb",
+        "selected_rgba_sha256": "a538b648454f72adc34023cfb795506edcd958526021e6cb3133294576964bc2"
+      },
+      {
+        "frame": 13,
+        "removed_isolated_pixels": 15,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "8c1574a21a16b2e7ed56a99605950c5e41115d193729f4955d509e9cc2f8f4f7",
+        "selected_rgba_sha256": "4b3d9139ea99d2c4ce4ade6ab10ad8175bcdb4eae190c03b1539cf1b98d81068"
+      },
+      {
+        "frame": 14,
+        "removed_isolated_pixels": 18,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "327293762dc2c1d3425e5a017735302699277ae479bcc0198965af664604f613",
+        "selected_rgba_sha256": "ec79038cbabcabc45d3f519cd62b6097361da6418b8ad6a94c90b7e1d99d1a44"
+      },
+      {
+        "frame": 15,
+        "removed_isolated_pixels": 7,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "1e4e0bc73395027b552a65fb24b67ca18cc8d4bfb8036b6e26519341d2b2622e",
+        "selected_rgba_sha256": "221d22b058bc98e449b20d932b593fde9d436a9b18abfc461badc8a25f863f35"
+      },
+      {
+        "frame": 16,
+        "removed_isolated_pixels": 2,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "ac5c3cf878840e71046ede03201455e9ffcde178332d7c7264eedc7abe3a6a94",
+        "selected_rgba_sha256": "68abb4807c324072ae944c628d72ed610b4852ffd8eba704064c180c6ab4c72d"
+      },
+      {
+        "frame": 17,
+        "removed_isolated_pixels": 16,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "860179cb0051bbcb785c30831f40a824608813bcafdca3c76e3783f0b6f58fa9",
+        "selected_rgba_sha256": "9b62c2e29ec7d596969f62dc14bfbf7fa3dc63802cd4590dfa5e59cdb58b2f4d"
+      },
+      {
+        "frame": 18,
+        "removed_isolated_pixels": 17,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "f1a8d5f16d3bf3d2dab16f25a9bed985c9d93ab58465ba295235e8a3d2e48442",
+        "selected_rgba_sha256": "042ef808d31c30ff900cfbf76684cdc78a8a3d964b93e6341b7171c70786942d"
+      },
+      {
+        "frame": 19,
+        "removed_isolated_pixels": 15,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "3d7d58d081a26676392c548d0100a2bfe97bf39336399c498de325eb72cc00f8",
+        "selected_rgba_sha256": "f8c7a9ac21e534590ad3e119b4b153ad9fc87af27dc1a5d344fdd2057ec89843"
+      },
+      {
+        "frame": 20,
+        "removed_isolated_pixels": 10,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "7e77ce8c87fff430d7670eef12503aeee7f11264fb6c5811e60ae3bc36709e00",
+        "selected_rgba_sha256": "16a43e71eca0d2444243b9d9f5abacdc59658edde5461894b5083d25bb23a428"
+      },
+      {
+        "frame": 21,
+        "removed_isolated_pixels": 15,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "c651c1b09e20eb27612ab9576322f8e1e1b9ecd2bba8c81cf3730f5649f06318",
+        "selected_rgba_sha256": "c2f1bca0696525ed7abf65ff9e6a837c0df18463f1baa52f60bcadd8ece9a5a9"
+      },
+      {
+        "frame": 22,
+        "removed_isolated_pixels": 12,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "60e0be2ce1b9d939544e6f32715aba8eef06c0ba6ad4ced61f4cc5294d4b4593",
+        "selected_rgba_sha256": "d40dadff475c13d2ae72ece47b92d384093af0239f07e740ef48e172433f0270"
+      },
+      {
+        "frame": 23,
+        "removed_isolated_pixels": 5,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "fadd90ed1944b077157e962a8ddd672e475ca453e64a19a721e4e1bc04ab8fd1",
+        "selected_rgba_sha256": "6b01d365f5564dfc4dbe0afa7693aee22809edbf7775c9076747a16bde85f37d"
+      },
+      {
+        "frame": 24,
+        "removed_isolated_pixels": 1,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "73b8e2d595e475ece90e362b2671a5d01dc298d881b1539967300418f7f0e05b",
+        "selected_rgba_sha256": "21d63b0925c4fdf1d0691e72c835610d7b05beb3e5de4a4477286d563fee5e5a"
+      },
+      {
+        "frame": 25,
+        "removed_isolated_pixels": 14,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "9dc44a777cfd53f5e9655ab46b50ce105d567ab7203cd1a14f1f74299a9a037d",
+        "selected_rgba_sha256": "58f2740ed756b99f415e9dea064b7c83c27164796c314845579336824f337aa8"
+      },
+      {
+        "frame": 26,
+        "removed_isolated_pixels": 17,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "6b50295e50d70ed823573ee762e4b0a7a536fac2ed9875683c850c28e96900c2",
+        "selected_rgba_sha256": "de2b53e92e78cb6634c845b220dbc729068f685689a958821aa8bc41db3eed92"
+      },
+      {
+        "frame": 27,
+        "removed_isolated_pixels": 14,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "2128a487dbeb8a95d9f789db480a986eb2f99d40c52df8a7bc4b0d662282bec9",
+        "selected_rgba_sha256": "9acc89d3c289ee0d100c85c882075e2c46a320e4f8517a290460b54f8e12694f"
+      },
+      {
+        "frame": 28,
+        "removed_isolated_pixels": 6,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "fda3ee0c675bc21f19839636a5556fef963d53f9510187da219756e2f895d7e5",
+        "selected_rgba_sha256": "5feb55ad15dd7c8c1577ca4174577f729e725dfe775a621a27fddca8f0aef379"
+      },
+      {
+        "frame": 29,
+        "removed_isolated_pixels": 10,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "916ec0cac6d3e2e35a61d0d43c7bfed033763829de1e4bfb9d1d60ceebd7870e",
+        "selected_rgba_sha256": "86751fdb7b14e169eaaa1115d33d0a012814af6aa694529cae612c46d7386f8d"
+      },
+      {
+        "frame": 30,
+        "removed_isolated_pixels": 31,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "cb9992d0a1e8b838d0617090a28e956c71c983550bd3e646add930d2f06cf0b2",
+        "selected_rgba_sha256": "6df317e30be8b0bbcbdd7e638b69a770950342c38f831e61a5764616b8c8f26f"
+      },
+      {
+        "frame": 31,
+        "removed_isolated_pixels": 35,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "4f6c88f4ca0211797c35a02ac09b6083b7db292f2109d7fed52edac3edfb4b77",
+        "selected_rgba_sha256": "6f6fe3da19d964e3fa746527b070e35a4392cd9ffa3c4e85010b9e6a0444fe8e"
+      },
+      {
+        "frame": 32,
+        "removed_isolated_pixels": 6,
+        "outside_mask_rgba_exact": true,
+        "raw_rgba_sha256": "e4dbfe44aad33476cbd2016cda6368360e2af215a676905bf88a4fdef5a28aa0",
+        "selected_rgba_sha256": "fcbdb8c0e95dd708679717b2b5cb71e28c115e18ae3d6bcdb3e6b880cdcea598"
+      }
+    ],
+    "rejected_cleanup_job_id": "090d81d8-3ff5-4abb-9022-990582c7aa39",
+    "motion_job_id": "68cd67e3-f3a1-45cc-ba36-922383c69b07"
+  },
+  "art_acceptance": "not accepted; A1-dig face preservation failed"
+}

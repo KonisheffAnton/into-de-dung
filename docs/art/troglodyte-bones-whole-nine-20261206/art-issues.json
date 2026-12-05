@@ -1,0 +1,9 @@
+{
+  "key": "A1-dig",
+  "provider_key": "A1-dig-r1",
+  "verdict": "REQUEST_CHANGES",
+  "signature": "356a6db8e98a32c18231ba8a3b32744409e90e1bc439192959e82be553a68232",
+  "issue": "Mouth broadens and opens during crouch; source face is not preserved. Visible at frames 08/16/24.",
+  "presentation": "Explicit diagnostic warning in HTML and all dig canvas/GIF/WebP titles",
+  "next": "User art review and scoped decision; do not generate or integrate automatically"
+}

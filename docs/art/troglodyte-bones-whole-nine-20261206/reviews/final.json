@@ -1,0 +1,68 @@
+{
+  "verdict": "APPROVE_FOR_DIAGNOSTIC_SHOWING",
+  "art_verdict": "REQUEST_CHANGES",
+  "reviewer": "review_whole_nine (game_reviewer)",
+  "clips": {
+    "A1-idle": "03c0666834ce4d38c3d94f6a3b9d527023b63cf15e292c660c5a4d5a33dbf3cb",
+    "B3-idle": "8783a1e1e9174310650aac96347b596fe47f925b3779275457986e5b68d10ce8",
+    "C1-idle": "79bd89de8f6037972bf660ed49629d65f1e980fbdd4c65c604befdadef257bec",
+    "A1-death": "ea1b1f6b3145e68ff693981a1f90b954713b9e6dd47b2397fc2cd85fee7ad0b9",
+    "B3-death": "92d6660e09937f9bffcd1ff369c60375c3ece0a204315c047860a78b35ac1fc8",
+    "C1-death": "74aa0e69ffb3a54efc0538f286ef1cdfdba5afd6c732b2b53bbedd3897dcd3a9",
+    "A1-dig": "356a6db8e98a32c18231ba8a3b32744409e90e1bc439192959e82be553a68232",
+    "B3-dig": "3ddf7d72fdad0a4f262f63e77380f26e29839c5ad959b5188dbd83c68448e5f0",
+    "C1-dig": "ba3560d0e11a83a8e5bb20119d8306408d454de100f9cdccec26f5bc5968d9b3"
+  },
+  "scope": [
+    "All nine saved frame sequences against source model",
+    "Six rendered stills, idle/death/dig in2:1/4:3",
+    "Nine preview atlas SHA equal selected clip atlases",
+    "Independent exact B3death mask component membership and final pixel diff"
+  ],
+  "issues": [
+    {
+      "key": "A1-dig",
+      "provider_key": "A1-dig-r1",
+      "verdict": "REQUEST_CHANGES",
+      "signature": "356a6db8e98a32c18231ba8a3b32744409e90e1bc439192959e82be553a68232",
+      "issue": "Mouth broadens and opens during crouch; source face is not preserved. Visible at frames 08/16/24.",
+      "presentation": "Explicit diagnostic warning in HTML and all dig canvas/GIF/WebP titles",
+      "next": "User art review and scoped decision; do not generate or integrate automatically"
+    }
+  ],
+  "B3_death_cleanup": {
+    "modified_pixels": 413,
+    "RGB_preserved": true,
+    "outside_mask_RGBA_exact": true,
+    "no_small_detached_alpha_components": true,
+    "same_frame_order_and_durations": true,
+    "visually_inspected_frames": [
+      9,
+      10,
+      11,
+      30,
+      31,
+      32
+    ]
+  },
+  "presentation": "Russian labels and A1dig warning readable in all six final stills; no overlap/crop",
+  "caveats": [
+    "B3/C1 dig raking motion subtle; user judges expressiveness",
+    "No live browser playback by reviewer; root automated Edge playback checks separate",
+    "No art acceptance or import readiness claim"
+  ],
+  "media_review": {
+    "verdict": "APPROVE_FOR_DIAGNOSTIC_SHOWING",
+    "files": 12,
+    "nonempty_SHA256_verified": true,
+    "decoded_frame_count_each": 33,
+    "GIF_totals_independently_verified": true,
+    "dig_warning_visually_checked": [
+      "GIF2:1",
+      "GIF4:3",
+      "WebP2:1",
+      "WebP4:3"
+    ],
+    "limit": "WebP timeline uses root lossless checks; no reviewer live playback"
+  }
+}

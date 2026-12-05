@@ -1,0 +1,31 @@
+{
+  "task_base": "b7b6ce01df738a8da2b02dc1e716b6dc8f6f20b3",
+  "commit_base": "60e15a753fc1044aaef4194fe8d30c96a7f5c42a",
+  "archive": "docs/CODEX_HANDOFF.history-20261206-5.md",
+  "archive_sha256": "d0ffabcf81222cf2d8f01265eaa8406378b762d7434a73c3e16b2201087db20d",
+  "archive_equals_before_bytes": true,
+  "previous_worktree_equals_HEAD_after_EOL_normalization": true,
+  "archive_EOL_note": "One CRLF in old worktree; per-path -text preserves byte-exact archive in Git",
+  "input_sizes": {
+    "AGENTS.md": {
+      "before_chars": 4822,
+      "after_chars": 4822,
+      "changed": false
+    },
+    "docs/CODEX_HANDOFF.md": {
+      "before_chars": 2090,
+      "after_chars": 2147,
+      "changed": true
+    },
+    "docs/PROJECT_CONTEXT.md": {
+      "before_chars": 3793,
+      "after_chars": 3793,
+      "changed": false
+    },
+    "docs/CODEX_WORKFLOW.md": {
+      "before_chars": 4482,
+      "after_chars": 4482,
+      "changed": false
+    }
+  }
+}

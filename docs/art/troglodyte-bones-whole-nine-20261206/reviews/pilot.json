@@ -1,0 +1,14 @@
+{
+  "verdict": "APPROVE_FOR_SHOWING",
+  "reviewer": "review_whole_nine",
+  "clips": {
+    "A1-death": "ea1b1f6b3145e68ff693981a1f90b954713b9e6dd47b2397fc2cd85fee7ad0b9",
+    "B3-idle": "8783a1e1e9174310650aac96347b596fe47f925b3779275457986e5b68d10ce8",
+    "A1-idle": "03c0666834ce4d38c3d94f6a3b9d527023b63cf15e292c660c5a4d5a33dbf3cb",
+    "C1-idle": "79bd89de8f6037972bf660ed49629d65f1e980fbdd4c65c604befdadef257bec",
+    "C1-dig": "ba3560d0e11a83a8e5bb20119d8306408d454de100f9cdccec26f5bc5968d9b3",
+    "C1-death": "74aa0e69ffb3a54efc0538f286ef1cdfdba5afd6c732b2b53bbedd3897dcd3a9"
+  },
+  "scope": "all33 saved frames, source identity, temporal equipment attachment, cleanedges; not live playback or user acceptance",
+  "C1_dig_note": "Correct left-facing low crouch, stable equipment and empty hands; raking motion is relatively subtle, artistic expressiveness remains for user judgment."
+}

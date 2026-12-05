@@ -1,0 +1,82 @@
+{
+  "file_url_assets_loaded": true,
+  "groups": [
+    {
+      "id": "match-idle",
+      "projection": "2:1",
+      "frames_checked": 33,
+      "total_duration_ms": 2739
+    },
+    {
+      "id": "match-death",
+      "projection": "2:1",
+      "frames_checked": 33,
+      "total_duration_ms": 3420
+    },
+    {
+      "id": "match-dig",
+      "projection": "2:1",
+      "frames_checked": 33,
+      "total_duration_ms": 3256
+    },
+    {
+      "id": "match-idle",
+      "projection": "4:3",
+      "frames_checked": 33,
+      "total_duration_ms": 2739
+    },
+    {
+      "id": "match-death",
+      "projection": "4:3",
+      "frames_checked": 33,
+      "total_duration_ms": 3420
+    },
+    {
+      "id": "match-dig",
+      "projection": "4:3",
+      "frames_checked": 33,
+      "total_duration_ms": 3256
+    }
+  ],
+  "projection_return": true,
+  "frame_addressing": true,
+  "playback_all_groups": true,
+  "ui": {
+    "title": "Комплекты на плитках",
+    "canvasCount": 3,
+    "overflow": false,
+    "selects": [
+      {
+        "id": "action-filter",
+        "options": [
+          "all",
+          "idle",
+          "death",
+          "dig"
+        ]
+      }
+    ],
+    "links": []
+  },
+  "filters": [
+    {
+      "group": "match-idle",
+      "visible": [
+        "match-idle"
+      ]
+    },
+    {
+      "group": "match-death",
+      "visible": [
+        "match-death"
+      ]
+    },
+    {
+      "group": "match-dig",
+      "visible": [
+        "match-dig"
+      ]
+    }
+  ],
+  "filters_return_all": true
+}

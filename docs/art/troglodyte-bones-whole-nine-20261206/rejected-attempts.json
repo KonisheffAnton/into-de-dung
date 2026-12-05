@@ -1,0 +1,17 @@
+[
+  {
+    "provider_key": "C1-dig",
+    "selected_replacement": "C1-dig-r1",
+    "reason": "Turns right during frames4-27 and adds tiny particles. Original full clip retained; not selected."
+  },
+  {
+    "provider_key": "B3-death",
+    "selected_replacement": "B3-death-r1",
+    "reason": "Small detached dark impact specks in frames13-15; user previously requested removal of falling artifacts. Full raw clip retained."
+  },
+  {
+    "provider_key": "A1-dig",
+    "selected_replacement": "A1-dig-r1",
+    "reason": "Closed source mouth changes to open grin during digging, frames8-29. Whole replacement requested with fixed original facial expression."
+  }
+]

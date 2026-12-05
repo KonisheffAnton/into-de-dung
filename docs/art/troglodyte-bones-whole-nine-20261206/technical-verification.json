@@ -1,0 +1,122 @@
+{
+  "total_clips": 9,
+  "total_output_frames": 297,
+  "runtime_hashes_unchanged": 24,
+  "clips": [
+    {
+      "key": "A1-idle",
+      "single_provider_job": "444583c7-0704-4cf5-ac8a-92530d8c094d",
+      "frame_count": 33,
+      "selected_png_sequence_exact": true,
+      "background_cleanup": null,
+      "rgba_atlas_parity": true,
+      "timed_webp_parity": true,
+      "first_rgba_equals_input": true,
+      "last_rgba_equals_target": false,
+      "signature": "03c0666834ce4d38c3d94f6a3b9d527023b63cf15e292c660c5a4d5a33dbf3cb"
+    },
+    {
+      "key": "B3-idle",
+      "single_provider_job": "825c3a53-1a87-4643-aa8c-7a57ef615315",
+      "frame_count": 33,
+      "selected_png_sequence_exact": true,
+      "background_cleanup": null,
+      "rgba_atlas_parity": true,
+      "timed_webp_parity": true,
+      "first_rgba_equals_input": true,
+      "last_rgba_equals_target": false,
+      "signature": "8783a1e1e9174310650aac96347b596fe47f925b3779275457986e5b68d10ce8"
+    },
+    {
+      "key": "C1-idle",
+      "single_provider_job": "35c7a809-9053-4a52-a0bf-659ae30b0907",
+      "frame_count": 33,
+      "selected_png_sequence_exact": true,
+      "background_cleanup": null,
+      "rgba_atlas_parity": true,
+      "timed_webp_parity": true,
+      "first_rgba_equals_input": true,
+      "last_rgba_equals_target": false,
+      "signature": "79bd89de8f6037972bf660ed49629d65f1e980fbdd4c65c604befdadef257bec"
+    },
+    {
+      "key": "A1-death",
+      "single_provider_job": "86a3c29f-0d37-4125-acbd-be82bd46bc08",
+      "frame_count": 33,
+      "selected_png_sequence_exact": true,
+      "background_cleanup": null,
+      "rgba_atlas_parity": true,
+      "timed_webp_parity": true,
+      "first_rgba_equals_input": true,
+      "last_rgba_equals_target": false,
+      "signature": "ea1b1f6b3145e68ff693981a1f90b954713b9e6dd47b2397fc2cd85fee7ad0b9"
+    },
+    {
+      "key": "B3-death",
+      "single_provider_job": "68cd67e3-f3a1-45cc-ba36-922383c69b07",
+      "frame_count": 33,
+      "selected_png_sequence_exact": true,
+      "background_cleanup": {
+        "method": "deterministic alpha-only export cleanup",
+        "rejected_cleanup_job_id": "090d81d8-3ff5-4abb-9022-990582c7aa39",
+        "pixels_removed": 413,
+        "scope": "isolated alpha components only; all body/face/equipment and frame order/timing unchanged"
+      },
+      "rgba_atlas_parity": true,
+      "timed_webp_parity": true,
+      "first_rgba_equals_input": true,
+      "last_rgba_equals_target": false,
+      "signature": "92d6660e09937f9bffcd1ff369c60375c3ece0a204315c047860a78b35ac1fc8"
+    },
+    {
+      "key": "C1-death",
+      "single_provider_job": "a0033ef1-3db0-4d63-abe9-48b994297301",
+      "frame_count": 33,
+      "selected_png_sequence_exact": true,
+      "background_cleanup": null,
+      "rgba_atlas_parity": true,
+      "timed_webp_parity": true,
+      "first_rgba_equals_input": true,
+      "last_rgba_equals_target": false,
+      "signature": "74aa0e69ffb3a54efc0538f286ef1cdfdba5afd6c732b2b53bbedd3897dcd3a9"
+    },
+    {
+      "key": "A1-dig",
+      "single_provider_job": "1cfbfe6f-992e-4bc4-8bef-c298e87c2cac",
+      "frame_count": 33,
+      "selected_png_sequence_exact": true,
+      "background_cleanup": null,
+      "rgba_atlas_parity": true,
+      "timed_webp_parity": true,
+      "first_rgba_equals_input": true,
+      "last_rgba_equals_target": false,
+      "signature": "356a6db8e98a32c18231ba8a3b32744409e90e1bc439192959e82be553a68232"
+    },
+    {
+      "key": "B3-dig",
+      "single_provider_job": "4b6f2f90-6d4f-45d1-8504-b8ccb711b5fe",
+      "frame_count": 33,
+      "selected_png_sequence_exact": true,
+      "background_cleanup": null,
+      "rgba_atlas_parity": true,
+      "timed_webp_parity": true,
+      "first_rgba_equals_input": true,
+      "last_rgba_equals_target": false,
+      "signature": "3ddf7d72fdad0a4f262f63e77380f26e29839c5ad959b5188dbd83c68448e5f0"
+    },
+    {
+      "key": "C1-dig",
+      "single_provider_job": "b2fb6182-ff5c-45cb-94b2-3386e5344a19",
+      "frame_count": 33,
+      "selected_png_sequence_exact": true,
+      "background_cleanup": null,
+      "rgba_atlas_parity": true,
+      "timed_webp_parity": true,
+      "first_rgba_equals_input": true,
+      "last_rgba_equals_target": false,
+      "signature": "ba3560d0e11a83a8e5bb20119d8306408d454de100f9cdccec26f5bc5968d9b3"
+    }
+  ],
+  "warnings": [],
+  "claim_limit": "Whole provider motion clips; B3death has separately verified deterministic alpha-only cleanup of detached background pixels. No outfit transfer, frame substitution or pose edits. Temporal equipment and faces require visual review."
+}

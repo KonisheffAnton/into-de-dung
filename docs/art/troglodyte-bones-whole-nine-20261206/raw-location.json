@@ -1,0 +1,7 @@
+{
+  "external_root": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-whole-nine-20261206",
+  "raw_provider_responses": "pixellab/<provider_key>/job-latest.json",
+  "exact_requests": "pixellab/<provider_key>/request-sent.json",
+  "retention": "Rejected whole attempts retained externally; selected PNG33 per clip committed; B3death cleanup recorded separately",
+  "scripts": "Run from external_root containing references and raw jobs; committed preview is standalone."
+}

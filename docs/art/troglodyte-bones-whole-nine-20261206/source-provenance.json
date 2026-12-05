@@ -1,0 +1,47 @@
+[
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-selected-20261205\\equipped\\A1.png",
+    "copy": "sources/A1.png",
+    "sha256": "5c0ecb91eec0ae62389c7a8b5ad08225cc0b623609c2bd51d4de10fc9a0209fb"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-animation-27-20261205\\empty\\A1.png",
+    "copy": "empty/A1.png",
+    "sha256": "719cb310d7887c85f7378e2c923973614154cd155bb69ec7d6a7e08ab015ecc3"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-motion-match-20261206\\clips\\A1-death\\frames\\32.png",
+    "copy": "death-targets/A1.png",
+    "sha256": "67e7adb54c559e302006a429a00fc291c475b365d8b5e3951f39ce2b887764d3"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-selected-20261205\\equipped\\B3.png",
+    "copy": "sources/B3.png",
+    "sha256": "8d896413d87e701396424a24e451a2da191140eda8ca05b74ab2a29400790c3c"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-animation-27-20261205\\empty\\B3.png",
+    "copy": "empty/B3.png",
+    "sha256": "e55fbfeae61194481fdf5469f8946dde139cf0645f0318598342177cd6f22e12"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-motion-match-20261206\\clips\\B3-death\\frames\\32.png",
+    "copy": "death-targets/B3.png",
+    "sha256": "5898d771a6bb6a04614916ce5fb467570241e89e4f2d2c6ead13b6ed8436b3fe"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-selected-20261205\\equipped\\C1.png",
+    "copy": "sources/C1.png",
+    "sha256": "ed242628898850c5039540cd3d02ede92b2ba9f5504e39a72afd67b71e958340"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-animation-27-20261205\\empty\\C1.png",
+    "copy": "empty/C1.png",
+    "sha256": "31fd191505690c427f98368954385a30d323b3ec349c6d1c8831e81caa91624e"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-motion-match-20261206\\clips\\C1-death\\frames\\32.png",
+    "copy": "death-targets/C1.png",
+    "sha256": "5af698682c053974e0ca78a0a17aefe04d74a7747048330453893bd08958b32f"
+  }
+]
