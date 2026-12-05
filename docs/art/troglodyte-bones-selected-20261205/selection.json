@@ -1,0 +1,166 @@
+{
+  "base": "c317828eb1022601c0eaf2cd6b32a14d028a9eb1",
+  "user_selection": {
+    "bone_only": "A1 shape and pose; add weapon leather attachments per follow-up",
+    "bone_armor": "B3 armor with weapon shape B2",
+    "bone_armor_helmet": "C1 armor/helmet with weapon shape B2"
+  },
+  "user_clarification": "Только форма кости, руки и позы сохранить",
+  "provider": "PixelLab inpaint-v3",
+  "request_sha256": "c011c34b12a927cec05fa1aeeb5b9ad0a05b59a85a1e08db6f51383fa08f764d",
+  "sources": {
+    "A1": "25f05832398989f5604f26c94505b6da49f349456ef9c19b3daadadcaf155dc2",
+    "B2": "c23c7d94b4c7c9847579a5fc789d3823e55627bdbf6920b55bfe95874ad2b834",
+    "B3": "5d27c899f01f8a688637868597e404d23b64e0a333e3eabf1e4ca2d2988a64bd",
+    "C1": "8b771526e512bd1c05b29f087c3c43a6e7fb7fbff5d1bd5b599db510b3cf6e00"
+  },
+  "mask_polygons": {
+    "B3": [
+      [
+        [
+          12,
+          40
+        ],
+        [
+          76,
+          40
+        ],
+        [
+          80,
+          88
+        ],
+        [
+          75,
+          117
+        ],
+        [
+          42,
+          117
+        ],
+        [
+          37,
+          91
+        ],
+        [
+          12,
+          90
+        ]
+      ],
+      [
+        [
+          58,
+          140
+        ],
+        [
+          86,
+          140
+        ],
+        [
+          96,
+          182
+        ],
+        [
+          92,
+          199
+        ],
+        [
+          53,
+          199
+        ]
+      ]
+    ],
+    "C1": [
+      [
+        [
+          187,
+          39
+        ],
+        [
+          251,
+          39
+        ],
+        [
+          251,
+          98
+        ],
+        [
+          215,
+          124
+        ],
+        [
+          184,
+          124
+        ]
+      ],
+      [
+        [
+          174,
+          149
+        ],
+        [
+          215,
+          149
+        ],
+        [
+          218,
+          207
+        ],
+        [
+          145,
+          207
+        ],
+        [
+          145,
+          171
+        ]
+      ]
+    ]
+  },
+  "protected_hand_foot_boxes": {
+    "B3": [
+      [
+        47,
+        117,
+        82,
+        147
+      ],
+      [
+        83,
+        182,
+        121,
+        203
+      ]
+    ],
+    "C1": [
+      [
+        180,
+        120,
+        213,
+        155
+      ],
+      [
+        127,
+        180,
+        161,
+        204
+      ],
+      [
+        139,
+        143,
+        161,
+        179
+      ]
+    ]
+  },
+  "runtime_integration": false,
+  "protected_face_box_B3": [
+    76,
+    40,
+    148,
+    108
+  ],
+  "additional_user_request": "не забудьте добавить на кости какие нибудь обвесы вроде ремешков и тд",
+  "straps_scope": "All three selected weapons; preserve their current shapes, hands, poses, faces, armor and helmet.",
+  "final_directory": "equipped",
+  "shape_only_intermediate_directory": "results"
+}

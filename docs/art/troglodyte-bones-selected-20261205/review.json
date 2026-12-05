@@ -1,0 +1,21 @@
+{
+  "status": "APPROVE for showing final equipped candidates",
+  "reviewer": "game_reviewer /root/review_bone_selection",
+  "changed_pixels_from_results": {
+    "A1": 386,
+    "B3": 570,
+    "C1": 740
+  },
+  "outside_union_masks_exact": true,
+  "protected_boxes_exact": true,
+  "one_opaque_component_each": true,
+  "visible_seams_or_detached_pixels": false,
+  "reviewed_final_sha256": {
+    "A1": "5c0ecb91eec0ae62389c7a8b5ad08225cc0b623609c2bd51d4de10fc9a0209fb",
+    "B3": "8d896413d87e701396424a24e451a2da191140eda8ca05b74ab2a29400790c3c",
+    "C1": "ed242628898850c5039540cd3d02ede92b2ba9f5504e39a72afd67b71e958340"
+  },
+  "preview_labels": "separately inspected by exporter and lead",
+  "user_art_acceptance": "pending",
+  "runtime": "unchanged; no Godot/F5/projection tests in this preview stage"
+}

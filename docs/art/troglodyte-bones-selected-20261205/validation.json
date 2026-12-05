@@ -1,0 +1,41 @@
+{
+  "job_id": "f1e3b00e-2f80-4af6-a1de-bb6bee6dc748",
+  "provider_image": "image (raw.png), not quantized_image",
+  "raw_sha256": "5f420ea84b7e25abbf808da001cb264e85c286641a5bd2318ca4ac431b26e375",
+  "A1_byte_exact": true,
+  "results": [
+    {
+      "variant": "B3",
+      "changed_pixels": 3509,
+      "mask": "model/B3-weapon-mask.png",
+      "mask_sha256": "51bd666e8c0e2a3b6fdeafee954ee1e71a47b29b48d08d8878b7aa5e542fbef5",
+      "result_sha256": "8256e4c4c46eecdfecc2ec045281ff9ed59f7a3d6a870510a3344ec1602ca03b",
+      "outside_mask_rgba_exact": true,
+      "protected_hands_feet_exact": true,
+      "protected_face_helmet_exact": true,
+      "alpha_bbox": [
+        18,
+        44,
+        200,
+        200
+      ]
+    },
+    {
+      "variant": "C1",
+      "changed_pixels": 3851,
+      "mask": "model/C1-weapon-mask.png",
+      "mask_sha256": "2f29abb7603c65b9b75a9a1f72d670e0cc3dd1aa4115267f35e3125cfe35ea48",
+      "result_sha256": "b2cf3608bd6cd2145e186ff21aa77af85ffdf3cc7886ee518bd04554899cb734",
+      "outside_mask_rgba_exact": true,
+      "protected_hands_feet_exact": true,
+      "protected_face_helmet_exact": true,
+      "alpha_bbox": [
+        55,
+        42,
+        243,
+        202
+      ]
+    }
+  ],
+  "method": "Only masked weapon pixels copied from PixelLab; all outside-mask RGBA exactly restored from selected originals; no rescale/translation/rotation."
+}

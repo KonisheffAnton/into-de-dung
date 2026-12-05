@@ -1,0 +1,199 @@
+{
+  "job_key": "bone-straps-1",
+  "description": "Add restrained rugged leather attachments ONLY to the masked parts of the three bone weapons: upper-left, upper-right and lower-left. Keep their existing large solid femur shapes, positions, angles and hand grips unchanged. Add one or two narrow dark-brown leather wrap bands around the bone near the grip, with a small tied knot and short loose leather ends hanging naturally. Use the LOWER-RIGHT character weapon as the reference for brown leather bands and coarse pixel-art style. The upper-left weapon is horizontal; wrap bands must go around that horizontal bone. The upper-right and lower-left weapons are upright; wrap bands must go around their shafts above/below the unchanged hands. Loose ends must be short and compact within the masked nearby empty space, not long ribbons. Preserve every original finger, wrist and arm pixel; no moving hands or switching sides. Preserve all bone ends, all body/face/yellow-eye pixels, bone armor, loincloth, skull helmet, feet, silhouette and camera. Do not add armor, skulls, bones, metal chains, gore, glow, floor or effects. Only weathered brown leather wraps, a small knot and short straps on the weapon. Transparent background. Preserve all black-mask pixels exactly.",
+  "request_sha256": "027aefdb02cc2e847756b3573d61d4388be14f26a5817802d35d907f7539a5dd",
+  "edits": [
+    {
+      "name": "A1",
+      "cell_offset": [
+        0,
+        0
+      ],
+      "band_rects": [
+        [
+          162,
+          158,
+          173,
+          174
+        ],
+        [
+          205,
+          145,
+          213,
+          162
+        ]
+      ],
+      "tail_empty_space_polygon": [
+        [
+          209,
+          159
+        ],
+        [
+          215,
+          158
+        ],
+        [
+          223,
+          178
+        ],
+        [
+          216,
+          181
+        ],
+        [
+          212,
+          168
+        ]
+      ],
+      "protected_boxes": [
+        [
+          174,
+          146,
+          204,
+          185
+        ],
+        [
+          135,
+          188,
+          183,
+          204
+        ]
+      ],
+      "mask": "model/A1-straps-mask.png"
+    },
+    {
+      "name": "B3",
+      "cell_offset": [
+        256,
+        0
+      ],
+      "band_rects": [
+        [
+          46,
+          95,
+          71,
+          114
+        ],
+        [
+          59,
+          149,
+          82,
+          163
+        ]
+      ],
+      "tail_empty_space_polygon": [
+        [
+          75,
+          154
+        ],
+        [
+          84,
+          153
+        ],
+        [
+          96,
+          176
+        ],
+        [
+          89,
+          180
+        ],
+        [
+          80,
+          166
+        ]
+      ],
+      "protected_boxes": [
+        [
+          47,
+          117,
+          82,
+          147
+        ],
+        [
+          76,
+          40,
+          148,
+          108
+        ],
+        [
+          83,
+          182,
+          121,
+          203
+        ]
+      ],
+      "mask": "model/B3-straps-mask.png"
+    },
+    {
+      "name": "C1",
+      "cell_offset": [
+        0,
+        256
+      ],
+      "band_rects": [
+        [
+          188,
+          102,
+          216,
+          118
+        ],
+        [
+          177,
+          156,
+          201,
+          170
+        ]
+      ],
+      "tail_empty_space_polygon": [
+        [
+          196,
+          163
+        ],
+        [
+          206,
+          160
+        ],
+        [
+          223,
+          184
+        ],
+        [
+          216,
+          187
+        ],
+        [
+          203,
+          175
+        ]
+      ],
+      "protected_boxes": [
+        [
+          180,
+          120,
+          213,
+          155
+        ],
+        [
+          60,
+          30,
+          181,
+          112
+        ],
+        [
+          127,
+          180,
+          161,
+          204
+        ],
+        [
+          139,
+          143,
+          161,
+          179
+        ]
+      ],
+      "mask": "model/C1-straps-mask.png"
+    }
+  ]
+}

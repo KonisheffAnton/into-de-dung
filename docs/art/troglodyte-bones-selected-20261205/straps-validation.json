@@ -1,0 +1,61 @@
+{
+  "job_id": "4bca2bf2-641c-43b4-b3a1-4c6b28a20a65",
+  "provider_image": "image (raw.png)",
+  "raw_sha256": "5bdc3a1a87878c3f4dd519c5014b6f5a8fb41b911f5e0f846515226a41319005",
+  "final_directory": "equipped",
+  "intermediate_directory": "results",
+  "results": [
+    {
+      "variant": "A1",
+      "changed_pixels_from_shape_stage": 386,
+      "mask": "model/A1-straps-mask.png",
+      "outside_straps_mask_rgba_exact": true,
+      "outside_combined_weapon_masks_rgba_exact_to_original": true,
+      "protected_boxes_rgba_exact_to_original": true,
+      "baseline_sha256": "25f05832398989f5604f26c94505b6da49f349456ef9c19b3daadadcaf155dc2",
+      "mask_sha256": "bcc3bb403de920c652c936c31b39558a1c9cf173086e114390714b70d89e44b7",
+      "result_sha256": "5c0ecb91eec0ae62389c7a8b5ad08225cc0b623609c2bd51d4de10fc9a0209fb",
+      "alpha_bbox": [
+        62,
+        48,
+        234,
+        200
+      ]
+    },
+    {
+      "variant": "B3",
+      "changed_pixels_from_shape_stage": 570,
+      "mask": "model/B3-straps-mask.png",
+      "outside_straps_mask_rgba_exact": true,
+      "outside_combined_weapon_masks_rgba_exact_to_original": true,
+      "protected_boxes_rgba_exact_to_original": true,
+      "baseline_sha256": "8256e4c4c46eecdfecc2ec045281ff9ed59f7a3d6a870510a3344ec1602ca03b",
+      "mask_sha256": "cc962f5a69d6e1eb7351b6d0e273a087cf27ff101e86c1cef9c358ad94a3aca9",
+      "result_sha256": "8d896413d87e701396424a24e451a2da191140eda8ca05b74ab2a29400790c3c",
+      "alpha_bbox": [
+        18,
+        44,
+        200,
+        200
+      ]
+    },
+    {
+      "variant": "C1",
+      "changed_pixels_from_shape_stage": 740,
+      "mask": "model/C1-straps-mask.png",
+      "outside_straps_mask_rgba_exact": true,
+      "outside_combined_weapon_masks_rgba_exact_to_original": true,
+      "protected_boxes_rgba_exact_to_original": true,
+      "baseline_sha256": "b2cf3608bd6cd2145e186ff21aa77af85ffdf3cc7886ee518bd04554899cb734",
+      "mask_sha256": "c33474613eafff3795c4b06fc9742de8907964536dda91152ca0392d84906a50",
+      "result_sha256": "ed242628898850c5039540cd3d02ede92b2ba9f5504e39a72afd67b71e958340",
+      "alpha_bbox": [
+        55,
+        42,
+        243,
+        202
+      ]
+    }
+  ],
+  "method": "Only binary-mask pixels copied from PixelLab. No scaling, pose or hand edits."
+}
