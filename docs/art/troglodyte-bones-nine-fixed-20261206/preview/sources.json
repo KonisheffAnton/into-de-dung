@@ -1,0 +1,77 @@
+[
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\preview\\assets\\floor.png",
+    "copy": "assets/floor.png",
+    "sha256": "2767414bd92f53d87839b2bdeb7d1e6d73d16d4c363876b50b3f658f8f5b6a7b"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\preview\\assets\\masonry.png",
+    "copy": "assets/masonry.png",
+    "sha256": "eeaebc5dce213cb55156a81ac50f2f697db5b00e55f5d2ad3e28b6bf47aea0c0"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\preview\\assets\\warrior.png",
+    "copy": "assets/warrior.png",
+    "sha256": "d8117c67d3b59c5943ea850b8802ff1ce895ef919ad65c06d730d0716b6146a8"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\preview\\assets\\ordinary\\idle.png",
+    "copy": "assets/ordinary/idle.png",
+    "sha256": "a2cd34223ff9d35d50d802072a02cda3b5e5d69649d3a3b7ca957fee93daa5b2"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\A1-idle\\spritesheet.png",
+    "copy": "assets/candidates/A1-idle.png",
+    "sha256": "b524a56324005381c35b72ecf94409d35a38fef7d86546c170303d3dbf4bfe4c"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\B3-idle\\spritesheet.png",
+    "copy": "assets/candidates/B3-idle.png",
+    "sha256": "5d5b44387e09e16a6acd4ff9166670c3b9a6b785272ffd8a397eac3f1d13ec1c"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\C1-idle\\spritesheet.png",
+    "copy": "assets/candidates/C1-idle.png",
+    "sha256": "99c7345cc22f08bc43aec7f996f2951dfd0370c0dc2db3d9e9a4fc53d5b6b25c"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\preview\\assets\\ordinary\\death.png",
+    "copy": "assets/ordinary/death.png",
+    "sha256": "45b907c058ea8a5b451fb0043304e03e34eea49e88bbda1e07371c1c19a36f89"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\A1-death\\spritesheet.png",
+    "copy": "assets/candidates/A1-death.png",
+    "sha256": "494e5f4be0c41ef073dce0e5aea031cbad6f1cd85a4477b4b6faaee20960caa7"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\B3-death\\spritesheet.png",
+    "copy": "assets/candidates/B3-death.png",
+    "sha256": "dbed0ea2912d69fc2c5c309bac0adada9d165c1c433be1a48f976f1ce6bc7428"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\C1-death\\spritesheet.png",
+    "copy": "assets/candidates/C1-death.png",
+    "sha256": "315ac87097d50ba1b86d1776fe941b92c00fe4b5bad3421ac2fd0411896ef197"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\preview\\assets\\ordinary\\dig.png",
+    "copy": "assets/ordinary/dig.png",
+    "sha256": "3393e299abe169a434dfb413c3e7e7911b8ecfa3e9fe9c5d0658104d94d5cf9b"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-a1-mouth-fix-20261206\\after\\spritesheet.png",
+    "copy": "assets/candidates/A1-dig.png",
+    "sha256": "e1b3ff89b36e0fa8a13747cd4b495c417e386a78fdc047afdf5b9988477aa73e"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\B3-dig\\spritesheet.png",
+    "copy": "assets/candidates/B3-dig.png",
+    "sha256": "2091d09ef10454c8251374fe35a842012ba5cd0f52b494eb12c9d84b9354680b"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\C1-dig\\spritesheet.png",
+    "copy": "assets/candidates/C1-dig.png",
+    "sha256": "3c4711880e208621c227e005b5dc6a775c991f1d9c3043dc705ad190a75ff970"
+  }
+]

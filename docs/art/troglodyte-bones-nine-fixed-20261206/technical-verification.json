@@ -1,0 +1,76 @@
+{
+  "clips": [
+    {
+      "key": "A1-idle",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\A1-idle",
+      "signature": "03c0666834ce4d38c3d94f6a3b9d527023b63cf15e292c660c5a4d5a33dbf3cb",
+      "source_atlas_and_all33_cells_exact": true,
+      "durations_exact": true
+    },
+    {
+      "key": "B3-idle",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\B3-idle",
+      "signature": "8783a1e1e9174310650aac96347b596fe47f925b3779275457986e5b68d10ce8",
+      "source_atlas_and_all33_cells_exact": true,
+      "durations_exact": true
+    },
+    {
+      "key": "C1-idle",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\C1-idle",
+      "signature": "79bd89de8f6037972bf660ed49629d65f1e980fbdd4c65c604befdadef257bec",
+      "source_atlas_and_all33_cells_exact": true,
+      "durations_exact": true
+    },
+    {
+      "key": "A1-death",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\A1-death",
+      "signature": "ea1b1f6b3145e68ff693981a1f90b954713b9e6dd47b2397fc2cd85fee7ad0b9",
+      "source_atlas_and_all33_cells_exact": true,
+      "durations_exact": true
+    },
+    {
+      "key": "B3-death",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\B3-death",
+      "signature": "92d6660e09937f9bffcd1ff369c60375c3ece0a204315c047860a78b35ac1fc8",
+      "source_atlas_and_all33_cells_exact": true,
+      "durations_exact": true
+    },
+    {
+      "key": "C1-death",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\C1-death",
+      "signature": "74aa0e69ffb3a54efc0538f286ef1cdfdba5afd6c732b2b53bbedd3897dcd3a9",
+      "source_atlas_and_all33_cells_exact": true,
+      "durations_exact": true
+    },
+    {
+      "key": "A1-dig",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-a1-mouth-fix-20261206\\after",
+      "signature": "a729694910a24a62cad44eefec2c4490e37a714c524789e7ee7dbd725f9837bc",
+      "source_atlas_and_all33_cells_exact": true,
+      "durations_exact": true
+    },
+    {
+      "key": "B3-dig",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\B3-dig",
+      "signature": "3ddf7d72fdad0a4f262f63e77380f26e29839c5ad959b5188dbd83c68448e5f0",
+      "source_atlas_and_all33_cells_exact": true,
+      "durations_exact": true
+    },
+    {
+      "key": "C1-dig",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\C1-dig",
+      "signature": "ba3560d0e11a83a8e5bb20119d8306408d454de100f9cdccec26f5bc5968d9b3",
+      "source_atlas_and_all33_cells_exact": true,
+      "durations_exact": true
+    }
+  ],
+  "total_clips": 9,
+  "total_frames": 297,
+  "copied_assets": 15,
+  "corrected_A1_selected": true,
+  "other8_selection_unchanged": true,
+  "canonical_clip_files_unchanged": 370,
+  "runtime_hashes_unchanged": 24,
+  "no_generation_or_image_edit": true,
+  "scope": "Asset selection and gallery only; not runtime import or user acceptance of all9"
+}

@@ -1,0 +1,6 @@
+{
+  "external_root": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-bones-nine-fixed-20261206",
+  "canonical_sources": "task.json clips[].directory",
+  "reproduction": "Run scripts from external_root containing task.json; source clips are in the two committed original packages. preview is standalone.",
+  "generation_calls": 0
+}

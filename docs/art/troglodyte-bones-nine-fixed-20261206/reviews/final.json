@@ -1,0 +1,22 @@
+{
+  "verdict": "APPROVE_FOR_SHOWING",
+  "reviewer": "nine_fixed_review (game_reviewer)",
+  "task_base": "bac52de16b325c0da023bcb60062c958a0c9606e",
+  "independent_checks": [
+    "9 chosen atlas and copy SHA256",
+    "15 copied asset hashes",
+    "370 protected source clip files and24runtime hashes",
+    "A1-dig uses approved mouth-fix/after",
+    "All6stills and representative0/12/16/32 frames inbothprojections",
+    "12GIF/WebP SHA and33decodedframes each",
+    "WebP durations2739/3420/3256ms and selected captured pixel parity",
+    "Stillframe12 exact match"
+  ],
+  "visual_findings": "Readable labels, consistent scale/placement, all actors visible; A1dig mouth closed in inspected frames",
+  "limits": [
+    "Not a manual continuous playback ofeveryframe",
+    "Browser/media generators not rerun by reviewer; artifacts independently checked read-only",
+    "No Godot/F5/GPU or runtime integration",
+    "User accepted A1 mouthfix; overall9clip art acceptance pending"
+  ]
+}
