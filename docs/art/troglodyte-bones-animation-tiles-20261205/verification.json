@@ -1,0 +1,33 @@
+{
+  "base": "113aa6793a2458f48dd4442275a1b1b79a2a035a",
+  "candidate_clips": 27,
+  "copied_assets": 33,
+  "rgba_cells_verified": 891,
+  "projections": [
+    "2:1",
+    "4:3"
+  ],
+  "canvas_frame_states_checked": 594,
+  "projection_return_frozen_times_ms": [
+    0,
+    997,
+    2000,
+    3000
+  ],
+  "exact_canvas_return": true,
+  "all_groups_live_playback": true,
+  "all_filters_and_return": true,
+  "offline_assets_loaded": true,
+  "lossless_media_timelines_verified": 18,
+  "runtime_files_unchanged": 24,
+  "independent_review": "APPROVE",
+  "not_run": [
+    "Godot import",
+    "F5/runtime",
+    "GPU/game camera",
+    "final user art acceptance"
+  ],
+  "integration": false,
+  "new_generation": false,
+  "art_retouch": false
+}

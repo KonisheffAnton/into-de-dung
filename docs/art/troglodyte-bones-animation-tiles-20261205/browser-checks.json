@@ -1,0 +1,199 @@
+{
+  "file_url_assets_loaded": true,
+  "groups": [
+    {
+      "id": "A1-idle",
+      "projection": "2:1",
+      "frames_checked": 33,
+      "total_duration_ms": 2739
+    },
+    {
+      "id": "A1-death",
+      "projection": "2:1",
+      "frames_checked": 33,
+      "total_duration_ms": 3420
+    },
+    {
+      "id": "A1-dig",
+      "projection": "2:1",
+      "frames_checked": 33,
+      "total_duration_ms": 3256
+    },
+    {
+      "id": "B3-idle",
+      "projection": "2:1",
+      "frames_checked": 33,
+      "total_duration_ms": 2739
+    },
+    {
+      "id": "B3-death",
+      "projection": "2:1",
+      "frames_checked": 33,
+      "total_duration_ms": 3420
+    },
+    {
+      "id": "B3-dig",
+      "projection": "2:1",
+      "frames_checked": 33,
+      "total_duration_ms": 3256
+    },
+    {
+      "id": "C1-idle",
+      "projection": "2:1",
+      "frames_checked": 33,
+      "total_duration_ms": 2739
+    },
+    {
+      "id": "C1-death",
+      "projection": "2:1",
+      "frames_checked": 33,
+      "total_duration_ms": 3420
+    },
+    {
+      "id": "C1-dig",
+      "projection": "2:1",
+      "frames_checked": 33,
+      "total_duration_ms": 3256
+    },
+    {
+      "id": "A1-idle",
+      "projection": "4:3",
+      "frames_checked": 33,
+      "total_duration_ms": 2739
+    },
+    {
+      "id": "A1-death",
+      "projection": "4:3",
+      "frames_checked": 33,
+      "total_duration_ms": 3420
+    },
+    {
+      "id": "A1-dig",
+      "projection": "4:3",
+      "frames_checked": 33,
+      "total_duration_ms": 3256
+    },
+    {
+      "id": "B3-idle",
+      "projection": "4:3",
+      "frames_checked": 33,
+      "total_duration_ms": 2739
+    },
+    {
+      "id": "B3-death",
+      "projection": "4:3",
+      "frames_checked": 33,
+      "total_duration_ms": 3420
+    },
+    {
+      "id": "B3-dig",
+      "projection": "4:3",
+      "frames_checked": 33,
+      "total_duration_ms": 3256
+    },
+    {
+      "id": "C1-idle",
+      "projection": "4:3",
+      "frames_checked": 33,
+      "total_duration_ms": 2739
+    },
+    {
+      "id": "C1-death",
+      "projection": "4:3",
+      "frames_checked": 33,
+      "total_duration_ms": 3420
+    },
+    {
+      "id": "C1-dig",
+      "projection": "4:3",
+      "frames_checked": 33,
+      "total_duration_ms": 3256
+    }
+  ],
+  "projection_return": true,
+  "frame_addressing": true,
+  "playback_all_groups": true,
+  "ui": {
+    "title": "Костяные комплекты на плитках",
+    "canvasCount": 9,
+    "overflow": false,
+    "selects": [
+      {
+        "id": "model-filter",
+        "options": [
+          "all",
+          "A1",
+          "B3",
+          "C1"
+        ]
+      },
+      {
+        "id": "action-filter",
+        "options": [
+          "all",
+          "idle",
+          "death",
+          "dig"
+        ]
+      }
+    ],
+    "links": []
+  },
+  "filters": [
+    {
+      "group": "A1-idle",
+      "visible": [
+        "A1-idle"
+      ]
+    },
+    {
+      "group": "A1-death",
+      "visible": [
+        "A1-death"
+      ]
+    },
+    {
+      "group": "A1-dig",
+      "visible": [
+        "A1-dig"
+      ]
+    },
+    {
+      "group": "B3-idle",
+      "visible": [
+        "B3-idle"
+      ]
+    },
+    {
+      "group": "B3-death",
+      "visible": [
+        "B3-death"
+      ]
+    },
+    {
+      "group": "B3-dig",
+      "visible": [
+        "B3-dig"
+      ]
+    },
+    {
+      "group": "C1-idle",
+      "visible": [
+        "C1-idle"
+      ]
+    },
+    {
+      "group": "C1-death",
+      "visible": [
+        "C1-death"
+      ]
+    },
+    {
+      "group": "C1-dig",
+      "visible": [
+        "C1-dig"
+      ]
+    }
+  ],
+  "filters_return_all": true
+}

@@ -1,0 +1,34 @@
+{
+  "verdict": "APPROVE",
+  "reviewer": "/root/review_animation_tiles",
+  "role": "game_reviewer",
+  "scope": "standalone tile preview only",
+  "blocking_findings": [],
+  "independent_checks": [
+    "33 source asset hashes",
+    "24 runtime hashes unchanged",
+    "891 RGBA cells against presentation_frame_sha256",
+    "9 boards x3 variants",
+    "geometry matches prior tile renderer",
+    "18 stills inspected: readable labels, no clipping",
+    "selected timeline frames 0/16/32 and empty-handed dig frame0",
+    "browser evidence:594 states, projection phase return, all9 filters, live playback",
+    "18 GIF and18 lossless WebP hashes",
+    "independent WebP timed pixel samples"
+  ],
+  "evidence_reviewed": [
+    "index.html",
+    "sources.json",
+    "manifest.json",
+    "browser-checks.json",
+    "media-checks.json",
+    "stills/",
+    "media/"
+  ],
+  "limitations": [
+    "no Godot/import/F5/GPU run",
+    "no user art acceptance",
+    "no other screen sizes or DPI inspection",
+    "GIF256-color palette and10ms timing precision"
+  ]
+}
