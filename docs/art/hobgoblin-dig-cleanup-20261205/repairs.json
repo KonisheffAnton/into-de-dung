@@ -1,0 +1,81 @@
+{
+  "base_commit": "827451f0c6671b8a376292b00a72fd2e4c7424fd",
+  "frames": [
+    {
+      "frame": 5,
+      "file": "repairs/005.png",
+      "file_sha256": "b992db42b163a989486eec3b3b31952d4ca4381947b22148a874ffe70ecc07ce",
+      "allowed_mask": "repairs/005-mask.png",
+      "before_rgba_sha256": "c2e152424e59ad171e0c5979ecbefadcb5a93ffcf560befebb63415f5a996c3b",
+      "after_rgba_sha256": "bc6438e84fc212b39c50b62c727316ab4684984fe2d436dc886dbfdf97f3fd1d",
+      "protected_face_box": [
+        50,
+        55,
+        140,
+        141
+      ],
+      "locked_contact_from_y": 192
+    },
+    {
+      "frame": 6,
+      "file": "repairs/006.png",
+      "file_sha256": "605047eef7978a9cb08540fd6b3e890cbc6af2f874964300772512c0cb6cb619",
+      "allowed_mask": "repairs/006-mask.png",
+      "before_rgba_sha256": "01eefdd8d9d2fdb5f57fcb804aa59962f61b5f4af98a36e439770605c193dc65",
+      "after_rgba_sha256": "2e9f2248f76591d2dbcc0677d645f03286b3f5d5d7960559e4e0d96b878f05bf",
+      "protected_face_box": [
+        50,
+        55,
+        140,
+        143
+      ],
+      "locked_contact_from_y": 192
+    },
+    {
+      "frame": 7,
+      "file": "repairs/007.png",
+      "file_sha256": "841bb010ccfc45a144bdd52fa8937598df71aa4307dab283fd07f272e4ac1c8a",
+      "allowed_mask": "repairs/007-mask.png",
+      "before_rgba_sha256": "3877774fe9cd608990c64c4e1a9ec35e0c1616e87190012eb413882f27ffbefd",
+      "after_rgba_sha256": "d16ff8ba3ec0e7ee7a4ad74b3359477436e9c22111c4a62e8b1a4595a3237df0",
+      "protected_face_box": [
+        50,
+        55,
+        140,
+        145
+      ],
+      "locked_contact_from_y": 192
+    },
+    {
+      "frame": 8,
+      "file": "repairs/008.png",
+      "file_sha256": "7f9a8bff88d401e950273fc32764a36a7024c041757ad4c65a91e01a041ab5a2",
+      "allowed_mask": "repairs/008-mask.png",
+      "before_rgba_sha256": "943ad8a68f56c0041c096075735515ec251e36a9adf93e1d07dacaa411edd0ed",
+      "after_rgba_sha256": "f0d23d87b514cf6184cec3f989265bfc9626d893a6ef93cc929c6e69af602a1b",
+      "protected_face_box": [
+        50,
+        55,
+        140,
+        146
+      ],
+      "locked_contact_from_y": 192
+    },
+    {
+      "frame": 13,
+      "file": "repairs/013.png",
+      "file_sha256": "2a8d7527df94a6363cd088cfcd3d28fd6638fdc13ba4e1b7adf0818c07d5ea16",
+      "allowed_mask": "repairs/013-mask.png",
+      "before_rgba_sha256": "24896887371fc3d5946295dbbad830f951c45c5abac8c8b0745e64755e38db4e",
+      "after_rgba_sha256": "46b923415adde9aeffd1e0c9edc82a25c350cb36b2e4a086370b5334ca2f1c0e",
+      "protected_face_box": [
+        50,
+        55,
+        140,
+        165
+      ],
+      "locked_contact_from_y": 203
+    }
+  ],
+  "provenance": "provenance.json records selected provider patches and exact source-pixel restorations"
+}

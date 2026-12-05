@@ -199,6 +199,13 @@ class_showcase_ui --screen 0`. Существующие проверки lifecyc
 [Отчёт](art/unit-letter-removal-20261115/README.md).
 
 Замена модели хоб-гоблина (2026-12-05):
+Для последующей очистки копания сначала
+`python docs/art/hobgoblin-dig-cleanup-20261205/prepare_repairs.py --check`.
+Затем подготовка источников/builder ниже, изолированные import/startup,
+`character_skins`/`sick_hobgoblin` и полный capture обоих ракурсов.
+[Повторный аудит](art/hobgoblin-dig-cleanup-20261205/README.md) фиксирует
+проверки защитных масок лица, исходных фрагментов и всего33-кадрового цикла.
+
 `python docs/art/hobgoblin-warm-integration-20261205/prepare_sources.py --check`
 сверяет подготовленные атласы с сохранёнными внешними PixelLab-кадрами;
 runtime-сборка `python tools/art/build_hobgoblin_skin.py --check` автономна.

@@ -5,7 +5,7 @@
     200
   ],
   "artifact_sha256": {
-    "buff.png": "87dfbf5da339f453714c2260e3a2a05d1901d443332f1975c4d75762266b5491",
+    "buff.png": "9b88a57c54a0b765c458925c1f9e9d728ad6668e8a94390f40baa8534a82162a",
     "death.png": "45b907c058ea8a5b451fb0043304e03e34eea49e88bbda1e07371c1c19a36f89",
     "frames.tres": "220cedc597f8749f2a0931fb2eeb55b8456228d44ab6ef25d02a097a83b10e0d",
     "idle.png": "a2cd34223ff9d35d50d802072a02cda3b5e5d69649d3a3b7ca957fee93daa5b2",
@@ -13,8 +13,8 @@
     "skin.tres": "81e436f36025cb7efa64dcccad76b9c5be177994d73d6bab0201983d2f0c34c7",
     "still.png": "8660923d70296b0f836dbed9506098575f94cdba5c3ce0caf3b8b7a36444a345"
   },
-  "base_commit": "93054a6065b8b61eafd02e8b76627892d8df6ad2",
-  "buff_provenance": "Selected warm-grey digging clip; cosmetic presentation only, no gameplay ability.",
+  "base_commit": "827451f0c6671b8a376292b00a72fd2e4c7424fd",
+  "buff_provenance": "74 detached alpha pixels removed; selected masked PixelLab cloth, forearm and palette repairs on frames5-8/13; original PixelLab hand fragment and26 source RGB pixels restored. Face/eyes, outside-mask pixels and timing preserved; cosmetic-only behavior. Provenance: docs/art/hobgoblin-dig-cleanup-20261205/.",
   "canvas": [
     256,
     256
@@ -62,7 +62,7 @@
       "source": "docs/art/hobgoblin-warm-integration-20261205/sources/buff/spritesheet.png",
       "source_clip_json": "docs/art/hobgoblin-warm-integration-20261205/sources/buff/clip.json",
       "source_key": "buff",
-      "source_sha256": "87dfbf5da339f453714c2260e3a2a05d1901d443332f1975c4d75762266b5491"
+      "source_sha256": "9b88a57c54a0b765c458925c1f9e9d728ad6668e8a94390f40baa8534a82162a"
     },
     "death": {
       "destination": "death.png",
@@ -223,7 +223,7 @@
     {
       "destination": "buff.png",
       "kind": "buff",
-      "sha256": "87dfbf5da339f453714c2260e3a2a05d1901d443332f1975c4d75762266b5491",
+      "sha256": "9b88a57c54a0b765c458925c1f9e9d728ad6668e8a94390f40baa8534a82162a",
       "source": "docs/art/hobgoblin-warm-integration-20261205/sources/buff/spritesheet.png"
     },
     {

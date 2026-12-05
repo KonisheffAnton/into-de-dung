@@ -54,7 +54,7 @@
     },
     "buff": {
       "source_directory": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-motion-polish-20261205\\dig\\frames",
-      "spritesheet_sha256": "87dfbf5da339f453714c2260e3a2a05d1901d443332f1975c4d75762266b5491",
+      "spritesheet_sha256": "9b88a57c54a0b765c458925c1f9e9d728ad6668e8a94390f40baa8534a82162a",
       "source_mapping": [
         0,
         1,
@@ -91,7 +91,34 @@
         32
       ],
       "duration_ms": 3256,
-      "frames": 33
+      "frames": 33,
+      "cleanup_validation": {
+        "method": "fixed audited detached-pixel alpha removal; RGB channels preserved",
+        "audit": "docs/art/hobgoblin-dig-cleanup-20261205/components.json",
+        "expected_frames": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          27,
+          28
+        ],
+        "removed_pixel_count": 74,
+        "clip_metadata": "buff/clip.json contains per-frame pre/post RGBA hashes and exact removed RGBA values"
+      },
+      "selected_repairs": {
+        "base_commit": "827451f0c6671b8a376292b00a72fd2e4c7424fd",
+        "frames": [
+          5,
+          6,
+          7,
+          8,
+          13
+        ],
+        "metadata": "docs/art/hobgoblin-dig-cleanup-20261205/repairs.json"
+      }
     },
     "death": {
       "source_directory": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-motion-polish-20261205\\death",

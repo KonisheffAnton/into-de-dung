@@ -1,0 +1,295 @@
+{
+  "base_commit": "827451f0c6671b8a376292b00a72fd2e4c7424fd",
+  "external_package": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\hobgoblin-dig-pixellab-repair-20261205",
+  "input": "inputs/buff-cleaned.png",
+  "input_sha256": "7c005685bc9c887e579ef24ca7811150d56adc69163d7e99e43f93756220991b",
+  "patches": [
+    {
+      "frame": 5,
+      "cell": 1,
+      "mode": "rgba",
+      "mask_pixels": 1120,
+      "locked_upper_before_y": 141,
+      "locked_contact_from_y": 192,
+      "key": "cloth56-root",
+      "job_id": "fd79453b-ef51-4c70-ad2a-6cbb3d067a96",
+      "changed_pixels": 907,
+      "cell_size": 256,
+      "source_crop": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "raw_sha256": "253a5cdd849cf150bee798eeb2a07734f418b4747b6fd492d67cff403772d1d2",
+      "mask_sha256": "28854b541c9ecbeaf2d6cf1800e3f21872364f927144720e9502562f0e0a2c54",
+      "pre_rgba_sha256": "c2e152424e59ad171e0c5979ecbefadcb5a93ffcf560befebb63415f5a996c3b",
+      "post_rgba_sha256": "bc6438e84fc212b39c50b62c727316ab4684984fe2d436dc886dbfdf97f3fd1d",
+      "raw": "patches/cloth56-root-raw.png",
+      "mask": "patches/cloth56-root-mask.png"
+    },
+    {
+      "frame": 6,
+      "cell": 2,
+      "mode": "rgba",
+      "mask_pixels": 1013,
+      "locked_upper_before_y": 143,
+      "locked_contact_from_y": 192,
+      "key": "cloth56-root",
+      "job_id": "fd79453b-ef51-4c70-ad2a-6cbb3d067a96",
+      "changed_pixels": 961,
+      "cell_size": 256,
+      "source_crop": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "raw_sha256": "253a5cdd849cf150bee798eeb2a07734f418b4747b6fd492d67cff403772d1d2",
+      "mask_sha256": "28854b541c9ecbeaf2d6cf1800e3f21872364f927144720e9502562f0e0a2c54",
+      "pre_rgba_sha256": "01eefdd8d9d2fdb5f57fcb804aa59962f61b5f4af98a36e439770605c193dc65",
+      "post_rgba_sha256": "2e9f2248f76591d2dbcc0677d645f03286b3f5d5d7960559e4e0d96b878f05bf",
+      "raw": "patches/cloth56-root-raw.png",
+      "mask": "patches/cloth56-root-mask.png"
+    },
+    {
+      "frame": 7,
+      "cell": 1,
+      "mode": "rgba",
+      "mask_pixels": 1002,
+      "locked_upper_before_y": 145,
+      "locked_contact_from_y": 192,
+      "key": "cloth78-root",
+      "job_id": "e5e80623-48d9-4a94-ab11-ae94d33318ef",
+      "changed_pixels": 905,
+      "cell_size": 256,
+      "source_crop": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "raw_sha256": "39643b9bb8ecac92f1a74f68cbcd9b42b4325b4103d78ccc02840f2310e6760a",
+      "mask_sha256": "4fd07f9ac1c63e45543e27e45dfc2e3e9c756135b62a58b3b9366e53b5965d4a",
+      "pre_rgba_sha256": "3877774fe9cd608990c64c4e1a9ec35e0c1616e87190012eb413882f27ffbefd",
+      "post_rgba_sha256": "4978107631cf1b78640f1973e72c593db055230a5b8ffa769f219480e344ea10",
+      "raw": "patches/cloth78-root-raw.png",
+      "mask": "patches/cloth78-root-mask.png"
+    },
+    {
+      "frame": 8,
+      "cell": 2,
+      "mode": "rgba",
+      "mask_pixels": 1037,
+      "locked_upper_before_y": 146,
+      "locked_contact_from_y": 192,
+      "key": "cloth78-root",
+      "job_id": "e5e80623-48d9-4a94-ab11-ae94d33318ef",
+      "changed_pixels": 944,
+      "cell_size": 256,
+      "source_crop": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "raw_sha256": "39643b9bb8ecac92f1a74f68cbcd9b42b4325b4103d78ccc02840f2310e6760a",
+      "mask_sha256": "4fd07f9ac1c63e45543e27e45dfc2e3e9c756135b62a58b3b9366e53b5965d4a",
+      "pre_rgba_sha256": "943ad8a68f56c0041c096075735515ec251e36a9adf93e1d07dacaa411edd0ed",
+      "post_rgba_sha256": "42aa786e924748676a9caf7a76d777f7e0f75ff768ce24ab1c182979cfc1b201",
+      "raw": "patches/cloth78-root-raw.png",
+      "mask": "patches/cloth78-root-mask.png"
+    },
+    {
+      "frame": 13,
+      "cell": 1,
+      "mode": "rgba",
+      "locked_upper_before_y": 126,
+      "locked_contact_from_y": 203,
+      "restore_original_hand_box": [
+        143,
+        162,
+        183,
+        203
+      ],
+      "restore_reference": "inputs/hand13-reference.png",
+      "protected_face_box": [
+        50,
+        55,
+        140,
+        165
+      ],
+      "restore_source_pixels": [
+        [
+          150,
+          126
+        ],
+        [
+          151,
+          126
+        ],
+        [
+          150,
+          127
+        ],
+        [
+          151,
+          127
+        ],
+        [
+          149,
+          128
+        ],
+        [
+          150,
+          128
+        ],
+        [
+          151,
+          128
+        ],
+        [
+          152,
+          128
+        ],
+        [
+          153,
+          128
+        ],
+        [
+          154,
+          128
+        ],
+        [
+          155,
+          128
+        ],
+        [
+          156,
+          128
+        ],
+        [
+          157,
+          128
+        ],
+        [
+          158,
+          128
+        ],
+        [
+          159,
+          128
+        ],
+        [
+          149,
+          129
+        ],
+        [
+          150,
+          129
+        ],
+        [
+          151,
+          129
+        ],
+        [
+          152,
+          129
+        ],
+        [
+          153,
+          129
+        ],
+        [
+          154,
+          129
+        ],
+        [
+          155,
+          129
+        ],
+        [
+          156,
+          129
+        ],
+        [
+          157,
+          129
+        ],
+        [
+          158,
+          129
+        ],
+        [
+          159,
+          129
+        ]
+      ],
+      "source_pixel_restore_reason": "Restore exactly26 source RGB values at provider border artifacts; alpha remains255.",
+      "key": "hand13-bridge",
+      "job_id": "148c19ec-6c65-4ea3-8122-00b119e99cc8",
+      "changed_pixels": 1281,
+      "cell_size": 256,
+      "source_crop": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "raw_sha256": "0a18767d9251cd3a0ba03edd0e21c613ba646f79cddf98c3416ec9beed2a28e0",
+      "mask_sha256": "ec2c76900b3daa7e1c047c7ce132380143959482860a31a369e68d7f265f3017",
+      "pre_rgba_sha256": "59877e96097a0183046218efc1d017a89dc3ec3548370c7c1d74f50c353ad158",
+      "post_rgba_sha256": "46b923415adde9aeffd1e0c9edc82a25c350cb36b2e4a086370b5334ca2f1c0e",
+      "raw": "patches/hand13-bridge-raw.png",
+      "mask": "patches/hand13-bridge-mask.png"
+    },
+    {
+      "frame": 7,
+      "cell": 1,
+      "mode": "rgb",
+      "mask_pixels": 1983,
+      "locked_upper_before_y": 145,
+      "locked_contact_from_y": 192,
+      "key": "palette78-native",
+      "job_id": "d3fa3ef0-43e4-48e5-a4b7-dcee043a1ef0",
+      "changed_pixels": 1983,
+      "cell_size": 128,
+      "source_crop": [
+        56,
+        120,
+        184,
+        248
+      ],
+      "raw_sha256": "534f7e4e09a640e9a6580dbfdd64779e1ee08267aacadccc69e34b27a0aecd1d",
+      "mask_sha256": "588bc4dc5f96d6ff8d1e5235c14d9f92e3981ee17a6685bebb851c17941242ef",
+      "pre_rgba_sha256": "4978107631cf1b78640f1973e72c593db055230a5b8ffa769f219480e344ea10",
+      "post_rgba_sha256": "d16ff8ba3ec0e7ee7a4ad74b3359477436e9c22111c4a62e8b1a4595a3237df0",
+      "raw": "patches/palette78-native-raw.png",
+      "mask": "patches/palette78-native-mask.png"
+    },
+    {
+      "frame": 8,
+      "cell": 2,
+      "mode": "rgb",
+      "mask_pixels": 468,
+      "locked_upper_before_y": 146,
+      "locked_contact_from_y": 192,
+      "key": "palette78-native",
+      "job_id": "d3fa3ef0-43e4-48e5-a4b7-dcee043a1ef0",
+      "changed_pixels": 468,
+      "cell_size": 128,
+      "source_crop": [
+        56,
+        120,
+        184,
+        248
+      ],
+      "raw_sha256": "534f7e4e09a640e9a6580dbfdd64779e1ee08267aacadccc69e34b27a0aecd1d",
+      "mask_sha256": "588bc4dc5f96d6ff8d1e5235c14d9f92e3981ee17a6685bebb851c17941242ef",
+      "pre_rgba_sha256": "42aa786e924748676a9caf7a76d777f7e0f75ff768ce24ab1c182979cfc1b201",
+      "post_rgba_sha256": "f0d23d87b514cf6184cec3f989265bfc9626d893a6ef93cc929c6e69af602a1b",
+      "raw": "patches/palette78-native-raw.png",
+      "mask": "patches/palette78-native-mask.png"
+    }
+  ]
+}

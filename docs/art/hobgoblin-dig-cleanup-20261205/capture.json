@@ -1,0 +1,2448 @@
+{
+	"animation_speed": 1.1,
+	"failed_checks": 0,
+	"frames": [
+		{
+			"clip": "idle",
+			"file": "2x1-roster.png",
+			"frame": 0,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 1.0
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-00.png",
+			"frame": 0,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-01.png",
+			"frame": 1,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-02.png",
+			"frame": 2,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-03.png",
+			"frame": 3,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-04.png",
+			"frame": 4,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-05.png",
+			"frame": 5,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-06.png",
+			"frame": 6,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-07.png",
+			"frame": 7,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-08.png",
+			"frame": 8,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-09.png",
+			"frame": 9,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-10.png",
+			"frame": 10,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-11.png",
+			"frame": 11,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-12.png",
+			"frame": 12,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-13.png",
+			"frame": 13,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-14.png",
+			"frame": 14,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-15.png",
+			"frame": 15,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-16.png",
+			"frame": 16,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-17.png",
+			"frame": 17,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-18.png",
+			"frame": 18,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-19.png",
+			"frame": 19,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-20.png",
+			"frame": 20,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-21.png",
+			"frame": 21,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-22.png",
+			"frame": 22,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-23.png",
+			"frame": 23,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-24.png",
+			"frame": 24,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-25.png",
+			"frame": 25,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-26.png",
+			"frame": 26,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-27.png",
+			"frame": 27,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-28.png",
+			"frame": 28,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-29.png",
+			"frame": 29,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-30.png",
+			"frame": 30,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-31.png",
+			"frame": 31,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "2x1-idle-32.png",
+			"frame": 32,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-00.png",
+			"frame": 0,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-01.png",
+			"frame": 1,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-02.png",
+			"frame": 2,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-03.png",
+			"frame": 3,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-04.png",
+			"frame": 4,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-05.png",
+			"frame": 5,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-06.png",
+			"frame": 6,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-07.png",
+			"frame": 7,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-08.png",
+			"frame": 8,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-09.png",
+			"frame": 9,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-10.png",
+			"frame": 10,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-11.png",
+			"frame": 11,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-12.png",
+			"frame": 12,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-13.png",
+			"frame": 13,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-14.png",
+			"frame": 14,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-15.png",
+			"frame": 15,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-16.png",
+			"frame": 16,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-17.png",
+			"frame": 17,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-18.png",
+			"frame": 18,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-19.png",
+			"frame": 19,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-20.png",
+			"frame": 20,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-21.png",
+			"frame": 21,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-22.png",
+			"frame": 22,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-23.png",
+			"frame": 23,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-24.png",
+			"frame": 24,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-25.png",
+			"frame": 25,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-26.png",
+			"frame": 26,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-27.png",
+			"frame": 27,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-28.png",
+			"frame": 28,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-29.png",
+			"frame": 29,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-30.png",
+			"frame": 30,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-31.png",
+			"frame": 31,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "2x1-buff-32.png",
+			"frame": 32,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-00.png",
+			"frame": 0,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-01.png",
+			"frame": 1,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-02.png",
+			"frame": 2,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-03.png",
+			"frame": 3,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-04.png",
+			"frame": 4,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-05.png",
+			"frame": 5,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-06.png",
+			"frame": 6,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-07.png",
+			"frame": 7,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-08.png",
+			"frame": 8,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-09.png",
+			"frame": 9,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-10.png",
+			"frame": 10,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-11.png",
+			"frame": 11,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-12.png",
+			"frame": 12,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-13.png",
+			"frame": 13,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-14.png",
+			"frame": 14,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-15.png",
+			"frame": 15,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-16.png",
+			"frame": 16,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-17.png",
+			"frame": 17,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-18.png",
+			"frame": 18,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-19.png",
+			"frame": 19,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-20.png",
+			"frame": 20,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-21.png",
+			"frame": 21,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-22.png",
+			"frame": 22,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-23.png",
+			"frame": 23,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-24.png",
+			"frame": 24,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-25.png",
+			"frame": 25,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-26.png",
+			"frame": 26,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-27.png",
+			"frame": 27,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-28.png",
+			"frame": 28,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-29.png",
+			"frame": 29,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-30.png",
+			"frame": 30,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-31.png",
+			"frame": 31,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "2x1-death-32.png",
+			"frame": 32,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-roster.png",
+			"frame": 0,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 1.0
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-00.png",
+			"frame": 0,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-01.png",
+			"frame": 1,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-02.png",
+			"frame": 2,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-03.png",
+			"frame": 3,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-04.png",
+			"frame": 4,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-05.png",
+			"frame": 5,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-06.png",
+			"frame": 6,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-07.png",
+			"frame": 7,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-08.png",
+			"frame": 8,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-09.png",
+			"frame": 9,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-10.png",
+			"frame": 10,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-11.png",
+			"frame": 11,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-12.png",
+			"frame": 12,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-13.png",
+			"frame": 13,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-14.png",
+			"frame": 14,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-15.png",
+			"frame": 15,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-16.png",
+			"frame": 16,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-17.png",
+			"frame": 17,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-18.png",
+			"frame": 18,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-19.png",
+			"frame": 19,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-20.png",
+			"frame": 20,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-21.png",
+			"frame": 21,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-22.png",
+			"frame": 22,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-23.png",
+			"frame": 23,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-24.png",
+			"frame": 24,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-25.png",
+			"frame": 25,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-26.png",
+			"frame": 26,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-27.png",
+			"frame": 27,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-28.png",
+			"frame": 28,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-29.png",
+			"frame": 29,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-30.png",
+			"frame": 30,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-31.png",
+			"frame": 31,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "4x3-idle-32.png",
+			"frame": 32,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-00.png",
+			"frame": 0,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-01.png",
+			"frame": 1,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-02.png",
+			"frame": 2,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-03.png",
+			"frame": 3,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-04.png",
+			"frame": 4,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-05.png",
+			"frame": 5,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-06.png",
+			"frame": 6,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-07.png",
+			"frame": 7,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-08.png",
+			"frame": 8,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-09.png",
+			"frame": 9,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-10.png",
+			"frame": 10,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-11.png",
+			"frame": 11,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-12.png",
+			"frame": 12,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-13.png",
+			"frame": 13,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-14.png",
+			"frame": 14,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-15.png",
+			"frame": 15,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-16.png",
+			"frame": 16,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-17.png",
+			"frame": 17,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-18.png",
+			"frame": 18,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-19.png",
+			"frame": 19,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-20.png",
+			"frame": 20,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-21.png",
+			"frame": 21,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-22.png",
+			"frame": 22,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-23.png",
+			"frame": 23,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-24.png",
+			"frame": 24,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-25.png",
+			"frame": 25,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-26.png",
+			"frame": 26,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-27.png",
+			"frame": 27,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-28.png",
+			"frame": 28,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-29.png",
+			"frame": 29,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-30.png",
+			"frame": 30,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-31.png",
+			"frame": 31,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "buff",
+			"file": "4x3-buff-32.png",
+			"frame": 32,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-00.png",
+			"frame": 0,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-01.png",
+			"frame": 1,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-02.png",
+			"frame": 2,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-03.png",
+			"frame": 3,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-04.png",
+			"frame": 4,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-05.png",
+			"frame": 5,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-06.png",
+			"frame": 6,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-07.png",
+			"frame": 7,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-08.png",
+			"frame": 8,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-09.png",
+			"frame": 9,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-10.png",
+			"frame": 10,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-11.png",
+			"frame": 11,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-12.png",
+			"frame": 12,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-13.png",
+			"frame": 13,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-14.png",
+			"frame": 14,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-15.png",
+			"frame": 15,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-16.png",
+			"frame": 16,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-17.png",
+			"frame": 17,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-18.png",
+			"frame": 18,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-19.png",
+			"frame": 19,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-20.png",
+			"frame": 20,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-21.png",
+			"frame": 21,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-22.png",
+			"frame": 22,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-23.png",
+			"frame": 23,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-24.png",
+			"frame": 24,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-25.png",
+			"frame": 25,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-26.png",
+			"frame": 26,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-27.png",
+			"frame": 27,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-28.png",
+			"frame": 28,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-29.png",
+			"frame": 29,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-30.png",
+			"frame": 30,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-31.png",
+			"frame": 31,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "death",
+			"file": "4x3-death-32.png",
+			"frame": 32,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "switch-before.png",
+			"frame": 0,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "switch-middle.png",
+			"frame": 0,
+			"projection": "4:3",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		},
+		{
+			"clip": "idle",
+			"file": "switch-restored.png",
+			"frame": 0,
+			"projection": "2:1",
+			"shadow": [
+				600.0,
+				435.0
+			],
+			"shadow_visible": true,
+			"zoom": 2.5
+		}
+	],
+	"pixel_exact_projection_return": true,
+	"source": "production board/factory/skins; sampled visual poses, no combat commands",
+	"viewport": [
+		1200,
+		720
+	]
+}
