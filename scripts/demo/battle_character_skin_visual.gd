@@ -66,7 +66,7 @@ func get_unit_art_scale() -> float:
 	return super.get_unit_art_scale()
 
 func get_unit_pick_rect() -> Rect2:
-	if _has_skin() and visual_class_id == &"sick_hobgoblin": return Rect2(-31, -55, 62, 58)
+	if _has_skin() and visual_class_id == &"sick_hobgoblin": return Rect2(-31, -59, 62, 62)
 	if _has_skin() and visual_class_id == &"tamed_troglodyte": return Rect2(-37, -40, 74, 50)
 	if _has_skin() and visual_class_id in [&"mage", &"archer"]: return Rect2(-40, -78, 80, 82)
 	return super.get_unit_pick_rect()
@@ -182,7 +182,7 @@ func _process(delta: float) -> void:
 	skin_clock.advance(delta)
 	var interval := skin_definition.ambient_buff_interval
 	if interval > 0.0 and _skin_clip_available(&"buff"):
-		# Рык — только рисунок: собственные часы не расходуют действия и RNG боя.
+		# Косметический жест не расходует действия и RNG боя.
 		_skin_ambient_wait += delta
 		var delay := minf(6.0, interval) if _skin_ambient_first else interval
 		if _skin_ambient_wait >= delay and not skin_clock.secondary:
@@ -237,7 +237,7 @@ func sample_death(progress: float) -> void:
 	death_progress = progress
 
 func reset_view_pose() -> void:
-	# Refresh/resize сбрасывает только позу: локальный рык и его ожидание принадлежат тому же владельцу.
+	# Refresh/resize сбрасывает только позу: косметический жест и его ожидание принадлежат тому же владельцу.
 	_skin_dying = false
 	_skin_buff_elapsed = -1.0
 	super.reset_view_pose()

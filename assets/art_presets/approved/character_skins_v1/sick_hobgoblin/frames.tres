@@ -573,7 +573,7 @@ animations = [
 ],
 "loop": true,
 "name": &"idle",
-"speed": 11.111111111
+"speed": 12.048192771
 },
 {
 "frames": [
@@ -613,7 +613,7 @@ animations = [
 ],
 "loop": true,
 "name": &"idle_secondary",
-"speed": 11.111111111
+"speed": 12.048192771
 },
 {
 "frames": [
@@ -649,11 +649,11 @@ animations = [
 {"duration": 1.000000000, "texture": SubResource("buff_29")},
 {"duration": 1.000000000, "texture": SubResource("buff_30")},
 {"duration": 1.000000000, "texture": SubResource("buff_31")},
-{"duration": 7.142857143, "texture": SubResource("buff_32")}
+{"duration": 7.228915663, "texture": SubResource("buff_32")}
 ],
 "loop": false,
 "name": &"buff",
-"speed": 14.285714286
+"speed": 12.048192771
 },
 {
 "frames": [
@@ -689,10 +689,10 @@ animations = [
 {"duration": 1.000000000, "texture": SubResource("death_29")},
 {"duration": 1.000000000, "texture": SubResource("death_30")},
 {"duration": 1.000000000, "texture": SubResource("death_31")},
-{"duration": 21.428571429, "texture": SubResource("death_32")}
+{"duration": 25.000000000, "texture": SubResource("death_32")}
 ],
 "loop": false,
 "name": &"death",
-"speed": 14.285714286
+"speed": 16.666666667
 }
 ]

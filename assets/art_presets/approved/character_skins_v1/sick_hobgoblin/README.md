@@ -1,12 +1,12 @@
-# Нездоровый хоб-гоблин
+# Хоб-гоблин
 
-Approved `sick_hobgoblin` enemy skin built from the listed source PNG bytes. All clips use 33 frames, 256×256 cells, anchor (128,200), on 2048×1280 sheets; frames are atlas regions without normalization or editing.
+Обновлённый тёпло-серый облик `sick_hobgoblin`: still и три исходных атласа скопированы без перекраски, обрезки или нормализации PNG. Все клипы используют 33 кадра 256×256 и авторский anchor (128,200); итоговый масштаб 0.375 и facing влево дают размер тела 3/4 от Воина. `idle_secondary.png` — побайтная копия выбранного idle, чтобы редкий слот часов не вводил второй рисунок.
 
-- `idle`: 2970 ms; loop `true`; per-frame durations are in manifest.
-- `idle_secondary`: 2970 ms; loop `true`; per-frame durations are in manifest.
-- `buff`: 2740 ms; loop `false`; per-frame durations are in manifest.
-- `death`: 3740 ms; loop `false`; per-frame durations are in manifest.
+- `idle`: 2739 ms; loop `true`; per-frame durations are in manifest.
+- `idle_secondary`: 2739 ms; loop `true`; per-frame durations are in manifest.
+- `buff`: 3256 ms; loop `false`; per-frame durations are in manifest.
+- `death`: 3420 ms; loop `false`; per-frame durations are in manifest.
 
-`death.png` comes from `rvanoukh-selected-20261115/death-1-closed-eyes`; it is a derived PixelLab patch selection, not raw provider output. Source and destination SHA-256 values are recorded in `manifest.json`.
+`buff` — косметическое копание с интервалом 18 секунд, не новая игровая способность. Смерть сохраняет чистую конечную позу и авторскую паузу. SHA-256 исходников и результатов записаны в `manifest.json`.
 
-Run `python tools/art/build_hobgoblin_skin.py` to build, or `--check` for deterministic no-write validation.
+Запуск: `python tools/art/build_hobgoblin_skin.py`; проверка без записи: `python tools/art/build_hobgoblin_skin.py --check`.

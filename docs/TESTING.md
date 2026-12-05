@@ -198,7 +198,20 @@ class_showcase_ui --screen 0`. Существующие проверки lifecyc
 меню→хаб→поход дают GPU-кадр без букв; имена карточек и полосы остаются прежними.
 [Отчёт](art/unit-letter-removal-20261115/README.md).
 
-Нездоровый хоб-гоблин (2026-11-15):
+Замена модели хоб-гоблина (2026-12-05):
+`python docs/art/hobgoblin-warm-integration-20261205/prepare_sources.py --check`
+сверяет подготовленные атласы с сохранёнными внешними PixelLab-кадрами;
+runtime-сборка `python tools/art/build_hobgoblin_skin.py --check` автономна.
+`python tools/demo/isolate.py --render-check --only sick_hobgoblin character_skins
+class_showcase_ui unit_visual_contract fresh_remains_visual animation_timing
+battle_camera_ui --screen 0 --keep-project` проверяет импорт, запуск,
+новые клипы/масштаб/стороны, отмену жеста и реальный маршрут смерти.
+В той же изолированной копии `tools/demo/capture_hobgoblin_motion.gd` сохраняет
+все кадры трёх клипов на настоящем поле в2:1 и4:3, проверяет возврат проекции
+попиксельно и неизменность state/RNG. Это выборка визуальных поз, не запись боя.
+[Свидетельства и ограничения](art/hobgoblin-warm-integration-20261205/README.md).
+
+Первоначальный состав хоб-гоблина (2026-11-15):
 `python tools/art/build_hobgoblin_skin.py --check`,
 `python tools/art/build_character_skins.py --check`,
 `python tools/demo/test_isolate.py`, затем

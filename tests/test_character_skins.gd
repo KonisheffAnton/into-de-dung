@@ -157,7 +157,7 @@ func _test_rendered_skins() -> void:
 			visual.set_process(false)
 			visual_cells.append({"visual": visual, "anchor": anchor, "label": "%s %d" % [entry.id, column]})
 			var label := Label.new()
-			var action_label: String = {&"short_cape": "ability 3", &"star_hood": "ability 5", &"silver_ranger": "ability 4", &"sick_hobgoblin": "ability 1"}.get(entry.id, "ability 2")
+			var action_label: String = {&"short_cape": "ability 3", &"star_hood": "ability 5", &"silver_ranger": "ability 4", &"sick_hobgoblin": "копание · жест"}.get(entry.id, "ability 2")
 			var death_label := "death 2" if entry.id == &"short_cape" else ("death 1" if entry.id == &"sick_hobgoblin" else "death 3")
 			label.text = "%s · %s" % [entry.id, ["idle PLAYER", "idle ENEMY", action_label, death_label][column]]
 			label.position = anchor + Vector2(-110, 35)
@@ -234,8 +234,9 @@ func _test_skins_and_clock() -> void:
 		check(definition != null and definition.id == skin_id and definition.class_id == class_id,
 			"catalog resolves %s to its class resource" % skin_id)
 		if definition == null: continue
+		var expected_texture_scale := 0.375 if skin_id == &"sick_hobgoblin" else 0.5
 		check(definition.still != null and definition.animations != null and definition.anchor == Vector2(128, 200)
-			and is_equal_approx(definition.texture_scale, 0.5), "%s has approved still, SpriteFrames, anchor and scale" % skin_id)
+			and is_equal_approx(definition.texture_scale, expected_texture_scale), "%s has approved still, SpriteFrames, anchor and scale" % skin_id)
 		var required_clips: Array[StringName] = [&"idle", &"buff", &"death"]
 		if skin_id in [&"watch_shield", &"star_hood", &"silver_ranger", &"sick_hobgoblin"]: required_clips.append(&"idle_secondary")
 		for animation: StringName in required_clips:
@@ -249,10 +250,12 @@ func _test_skins_and_clock() -> void:
 			var atlas_frame := definition.animations.get_frame_texture(animation, 0) as AtlasTexture
 			check(atlas_frame != null and String(atlas_frame.atlas.get_meta("original_texture_path", atlas_frame.atlas.resource_path)).ends_with("/%s/%s.png" % [skin_id, animation]),
 				"%s %s resolves the selected PixelLab sheet" % [skin_id, animation])
-		check(is_equal_approx(definition.clip_duration(&"idle"), 2.97), "%s idle duration is retained" % skin_id)
-		var expected_buff_seconds := 2.74 if skin_id == &"sick_hobgoblin" else (2.94 if skin_id in [&"star_hood", &"silver_ranger"] else 2.31)
+		var expected_idle_seconds := 2.739 if skin_id == &"sick_hobgoblin" else 2.97
+		check(is_equal_approx(definition.clip_duration(&"idle"), expected_idle_seconds), "%s idle duration is retained" % skin_id)
+		var expected_buff_seconds := 3.256 if skin_id == &"sick_hobgoblin" else (2.94 if skin_id in [&"star_hood", &"silver_ranger"] else 2.31)
 		check(is_equal_approx(definition.clip_duration(&"buff"), expected_buff_seconds), "%s selected ability duration is retained" % skin_id)
-		check(is_equal_approx(definition.clip_duration(&"death"), 3.74), "%s retains the selected death timing and final hold" % skin_id)
+		var expected_death_seconds := 3.420 if skin_id == &"sick_hobgoblin" else 3.74
+		check(is_equal_approx(definition.clip_duration(&"death"), expected_death_seconds), "%s retains the selected death timing and final hold" % skin_id)
 		if skin_id in [&"watch_shield", &"star_hood", &"silver_ranger", &"sick_hobgoblin"]:
 			check(definition.clip_valid(&"idle_secondary") and definition.animations.get_animation_loop(&"idle_secondary"),
 				"%s exposes its repeating secondary idle" % skin_id)
@@ -279,14 +282,20 @@ func _test_skins_and_clock() -> void:
 					"Rogue skin hides every legacy body layer")
 			var team_facing := 1 if faction == Faction.Type.PLAYER else -1
 			var mirrored := team_facing != definition.source_facing_x
-			var expected_scale_x := -0.5 if mirrored else 0.5
-			var expected_anchor_x := 64.0 if mirrored else -64.0
+			var expected_scale_x := -expected_texture_scale if mirrored else expected_texture_scale
+			var expected_anchor_x := (128.0 if mirrored else -128.0) * expected_texture_scale
 			check(sprite != null and sprite.texture == definition.animations.get_frame_texture(&"idle", 0) and sprite.visible,
 				"%s %s side draws selected primary idle" % [skin_id, faction])
 			check(sprite != null and is_equal_approx(sprite.scale.x, expected_scale_x)
-				and is_equal_approx(sprite.scale.y, 0.5)
-				and sprite.position.is_equal_approx(Vector2(expected_anchor_x, -100.0)),
+				and is_equal_approx(sprite.scale.y, expected_texture_scale)
+				and sprite.position.is_equal_approx(Vector2(expected_anchor_x, -200.0 * expected_texture_scale)),
 				"%s %s keeps uniform scale and mirrored anchor" % [skin_id, faction])
+			if skin_id == &"sick_hobgoblin":
+				var primary := definition.animations.get_frame_texture(&"idle", 0) as AtlasTexture
+				var secondary := definition.animations.get_frame_texture(&"idle_secondary", 0) as AtlasTexture
+				check(primary != null and secondary != null
+					and primary.atlas.get_image().get_data() == secondary.atlas.get_image().get_data(),
+					"secondary idle uses the byte-identical selected idle atlas")
 			if sprite != null:
 				var material := sprite.material as ShaderMaterial
 				check(material != null and is_equal_approx(float(material.get_shader_parameter(&"shieldbearer_palette_strength")), definition.shieldbearer_palette_strength),
@@ -378,15 +387,16 @@ func _test_skins_and_clock() -> void:
 		check(visual._skin_owner == owner_before and visual.skin_definition == definition_before
 			and is_equal_approx(visual.skin_clock.elapsed, saved_phase),
 			"%s same-ID side swap preserves owner, resource and idle phase" % skin_id)
-		check(is_equal_approx(sprite.scale.x, -0.5 if enemy_mirrored else 0.5)
-			and sprite.position.is_equal_approx(Vector2(64.0 if enemy_mirrored else -64.0, -100.0)),
+		var selected_scale := definition_before.texture_scale
+		check(is_equal_approx(sprite.scale.x, -selected_scale if enemy_mirrored else selected_scale)
+			and sprite.position.is_equal_approx(Vector2(128.0 * selected_scale if enemy_mirrored else -128.0 * selected_scale, -200.0 * selected_scale)),
 			"%s PLAYER-to-ENEMY swap updates team facing" % skin_id)
 		var player_values := _visual_values(owner_before, class_id, Faction.Type.PLAYER, skin_id)
 		visual.apply_view(player_values, config)
 		var player_mirrored := 1 != definition_before.source_facing_x
 		check(is_equal_approx(visual.skin_clock.elapsed, saved_phase)
-			and is_equal_approx(sprite.scale.x, -0.5 if player_mirrored else 0.5)
-			and sprite.position.is_equal_approx(Vector2(64.0 if player_mirrored else -64.0, -100.0)),
+			and is_equal_approx(sprite.scale.x, -selected_scale if player_mirrored else selected_scale)
+			and sprite.position.is_equal_approx(Vector2(128.0 * selected_scale if player_mirrored else -128.0 * selected_scale, -200.0 * selected_scale)),
 			"%s ENEMY-to-PLAYER swap restores team facing without resetting idle" % skin_id)
 	var player_17 := by_skin_and_side["grey_bastion:%d" % int(Faction.Type.PLAYER)] as BattleCharacterSkinVisual
 	var enemy_17 := by_skin_and_side["grey_bastion:%d" % int(Faction.Type.ENEMY)] as BattleCharacterSkinVisual
@@ -425,10 +435,11 @@ func _test_skins_and_clock() -> void:
 		var secondary_visual := by_skin_and_side["%s:%d" % [secondary_skin_id, int(Faction.Type.PLAYER)]] as BattleCharacterSkinVisual
 		var secondary_definition := secondary_visual.skin_definition
 		var secondary_idle_seconds := secondary_definition.clip_duration(&"idle_secondary")
-		check(is_equal_approx(secondary_idle_seconds, 2.97), "%s secondary idle duration is retained" % secondary_skin_id)
-		secondary_visual.skin_clock.configure(130 + String(secondary_skin_id).hash(), 2.97, secondary_idle_seconds)
+		var expected_secondary_seconds := 2.739 if secondary_skin_id == &"sick_hobgoblin" else 2.97
+		check(is_equal_approx(secondary_idle_seconds, expected_secondary_seconds), "%s secondary idle duration is retained" % secondary_skin_id)
+		secondary_visual.skin_clock.configure(130 + String(secondary_skin_id).hash(), expected_secondary_seconds, secondary_idle_seconds)
 		var normal_cycles := secondary_visual.skin_clock._normal_cycles
-		secondary_visual.skin_clock.advance(2.97 * float(normal_cycles) + 0.001)
+		secondary_visual.skin_clock.advance(expected_secondary_seconds * float(normal_cycles) + 0.001)
 		check(secondary_visual.skin_clock.secondary and secondary_visual.skin_clock.elapsed < 0.01,
 			"%s enters its own secondary idle cycle" % secondary_skin_id)
 		secondary_visual.skin_clock.advance(0.37)
@@ -436,7 +447,7 @@ func _test_skins_and_clock() -> void:
 		check(secondary_visual.class_still_sprite().texture
 			== _frame_at(secondary_definition.animations, &"idle_secondary", 0.37),
 			"%s secondary clock advances to its fifth source frame" % secondary_skin_id)
-		secondary_visual.skin_clock.advance(2.60)
+		secondary_visual.skin_clock.advance(secondary_idle_seconds - 0.37)
 		secondary_visual._draw_skin_idle()
 		check(not secondary_visual.skin_clock.secondary and secondary_visual.skin_clock.elapsed < 0.01
 			and secondary_visual.class_still_sprite().texture == secondary_definition.animations.get_frame_texture(&"idle", 0),
@@ -931,7 +942,7 @@ func _test_lethal_skin_deaths() -> void:
 		if frames.is_empty():
 			await _close_battle(fixture)
 			continue
-		var death_seconds := 3.74
+		var death_seconds := 3.420 if skin_id == &"sick_hobgoblin" else 3.74
 		check(is_equal_approx(board._death_seconds(target_id), death_seconds) and visual.can_play_death(),
 			"%s routes its selected death duration" % skin_id)
 		var committed := _snapshot(session)
@@ -983,7 +994,8 @@ func _test_lethal_skin_deaths() -> void:
 		board.execution_pending = true
 		board.refresh()
 		await process_frame
-		check(board._death_playback.records.has(target_id) and is_equal_approx(refresh_elapsed, committed_elapsed + 0.25)
+		check(board._death_playback.records.has(target_id) and is_equal_approx(refresh_elapsed,
+			committed_elapsed + 0.25 * board._death_playback.speed * AnimationTiming.SPEED)
 			and is_equal_approx(float(board._death_playback.records[target_id].elapsed), refresh_elapsed)
 			and board._presentation_visual(target_id) == visual,
 			"%s refresh retains background death progress and renderer identity" % skin_id)
