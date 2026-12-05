@@ -1,0 +1,28 @@
+{
+  "base": "0c6ad55dea6e71b5e97147520637779b19221db1",
+  "archive": "docs/CODEX_HANDOFF.history-20261206-6.md",
+  "archive_sha256": "37e2b8ee23e59c9de5f74c5fab7112a982767c9049d06bf90be13a739b5a16d0",
+  "archive_equals_HEAD_and_before": true,
+  "input_sizes": {
+    "AGENTS.md": {
+      "before_chars": 4822,
+      "after_chars": 4822,
+      "changed": false
+    },
+    "docs/CODEX_HANDOFF.md": {
+      "before_chars": 2147,
+      "after_chars": 2179,
+      "changed": true
+    },
+    "docs/PROJECT_CONTEXT.md": {
+      "before_chars": 3793,
+      "after_chars": 3793,
+      "changed": false
+    },
+    "docs/CODEX_WORKFLOW.md": {
+      "before_chars": 4482,
+      "after_chars": 4482,
+      "changed": false
+    }
+  }
+}

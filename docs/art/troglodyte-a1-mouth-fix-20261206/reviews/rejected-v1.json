@@ -1,0 +1,8 @@
+{
+  "verdict": "REQUEST_CHANGES",
+  "version": "mouth-closed-v1",
+  "signature": "67163fed3d8ef389d04e671a1d73328f44b47261bfba6e247dda43d2d75a60c5",
+  "issue": "Broad light tooth band remained at08/16/24/29; expression did not match closed source mouth",
+  "pixel_scope": "PASS, but insufficient artistic correction",
+  "retention": "rejected-v1/ and pixellab/mouth-closed-v1 external only"
+}

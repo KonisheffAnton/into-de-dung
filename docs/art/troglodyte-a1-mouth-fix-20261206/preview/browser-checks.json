@@ -1,0 +1,87 @@
+{
+  "file_url_assets_loaded": true,
+  "groups": [
+    {
+      "id": "a1-dig",
+      "projection": "2:1",
+      "frames_checked": 33,
+      "total_duration_ms": 3256
+    },
+    {
+      "id": "a1-dig",
+      "projection": "4:3",
+      "frames_checked": 33,
+      "total_duration_ms": 3256
+    }
+  ],
+  "projection_return": [
+    {
+      "time_ms": 0,
+      "passed": true
+    },
+    {
+      "time_ms": 997,
+      "passed": true
+    },
+    {
+      "time_ms": 2000,
+      "passed": true
+    },
+    {
+      "time_ms": 3000,
+      "passed": true
+    }
+  ],
+  "frame_addressing": true,
+  "assets": [
+    {
+      "copy": "assets/floor.png",
+      "sha256": "2767414bd92f53d87839b2bdeb7d1e6d73d16d4c363876b50b3f658f8f5b6a7b"
+    },
+    {
+      "copy": "assets/masonry.png",
+      "sha256": "eeaebc5dce213cb55156a81ac50f2f697db5b00e55f5d2ad3e28b6bf47aea0c0"
+    },
+    {
+      "copy": "assets/ordinary/dig.png",
+      "sha256": "3393e299abe169a434dfb413c3e7e7911b8ecfa3e9fe9c5d0658104d94d5cf9b"
+    },
+    {
+      "copy": "assets/warrior.png",
+      "sha256": "d8117c67d3b59c5943ea850b8802ff1ce895ef919ad65c06d730d0716b6146a8"
+    },
+    {
+      "copy": "assets/before.png",
+      "sha256": "7cdfdf317d317f293978191346faf6451ad65b657158a298c09b3a0fd9c4653d"
+    },
+    {
+      "copy": "assets/after.png",
+      "sha256": "e1b3ff89b36e0fa8a13747cd4b495c417e386a78fdc047afdf5b9988477aa73e"
+    },
+    {
+      "copy": "assets/source-a1.png",
+      "sha256": "719cb310d7887c85f7378e2c923973614154cd155bb69ec7d6a7e08ab015ecc3"
+    }
+  ],
+  "labels": [
+    "Обычный",
+    "A1 до",
+    "A1 после",
+    "Исходник A1",
+    "Воин"
+  ],
+  "playback_all_groups": true,
+  "ui": {
+    "title": "A1 · копание · исправление рта",
+    "canvasCount": 1,
+    "overflow": false,
+    "selects": [],
+    "links": []
+  },
+  "restart": {
+    "timeMs": 0,
+    "playing": false
+  },
+  "pause_play": true,
+  "pause_pause": false
+}

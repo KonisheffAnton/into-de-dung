@@ -1,0 +1,19 @@
+{
+  "verdict": "APPROVE_FOR_SHOWING",
+  "reviewer": "a1_mouth_review (game_reviewer)",
+  "signature": "a729694910a24a62cad44eefec2c4490e37a714c524789e7ee7dbd725f9837bc",
+  "scope": "33 selected A1 dig frames, exact source mouth core, masks, unchanged protected files and timed WebP",
+  "independent_checks": [
+    "24 source-mouth cores RGBA exact in6-29",
+    "eyes and outside-mouth RGBA unchanged relative to before",
+    "all alpha,33 PNG hashes and reference unchanged",
+    "296 other clip files and24runtime hashes unchanged",
+    "lossless WebP timed RGBA parity including merged duplicates"
+  ],
+  "visual_findings": "Closed narrow mouth, one source fang; no obvious seam jump at05->06 or29->30; no former open tooth grin",
+  "limits": [
+    "Existing moving eyes are exact to before, not asserted equal to standing source",
+    "User artistic acceptance remains open",
+    "Final tile/media preview reviewed separately"
+  ]
+}

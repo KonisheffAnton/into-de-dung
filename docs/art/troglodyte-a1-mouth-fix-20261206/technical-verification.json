@@ -1,0 +1,183 @@
+{
+  "frames": 33,
+  "changed_pixels": 18418,
+  "frame_proof": [
+    {
+      "frame": 0,
+      "changed_pixels": 0,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 1,
+      "changed_pixels": 0,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 2,
+      "changed_pixels": 0,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 3,
+      "changed_pixels": 0,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 4,
+      "changed_pixels": 0,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 5,
+      "changed_pixels": 0,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 6,
+      "changed_pixels": 739,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 7,
+      "changed_pixels": 767,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 8,
+      "changed_pixels": 765,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 9,
+      "changed_pixels": 764,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 10,
+      "changed_pixels": 801,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 11,
+      "changed_pixels": 762,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 12,
+      "changed_pixels": 779,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 13,
+      "changed_pixels": 760,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 14,
+      "changed_pixels": 764,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 15,
+      "changed_pixels": 771,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 16,
+      "changed_pixels": 755,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 17,
+      "changed_pixels": 778,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 18,
+      "changed_pixels": 779,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 19,
+      "changed_pixels": 788,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 20,
+      "changed_pixels": 761,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 21,
+      "changed_pixels": 772,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 22,
+      "changed_pixels": 749,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 23,
+      "changed_pixels": 760,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 24,
+      "changed_pixels": 794,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 25,
+      "changed_pixels": 774,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 26,
+      "changed_pixels": 761,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 27,
+      "changed_pixels": 767,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 28,
+      "changed_pixels": 739,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 29,
+      "changed_pixels": 769,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 30,
+      "changed_pixels": 0,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 31,
+      "changed_pixels": 0,
+      "alpha_outside_mouth_and_eyes_exact": true
+    },
+    {
+      "frame": 32,
+      "changed_pixels": 0,
+      "alpha_outside_mouth_and_eyes_exact": true
+    }
+  ],
+  "frame_order_timing_exact": true,
+  "source_mouth_core_RGBA_exact": true,
+  "provider_RGB_exact_inside_seam": true,
+  "outside_mouth_RGBA_exact": true,
+  "alpha_exact": true,
+  "eyes_and_upper_face_exact_to_before": true,
+  "atlas_parity": true,
+  "lossless_webp_timeline_parity": true,
+  "untouched_other_clips": 8,
+  "protected_other_clip_files": 296,
+  "runtime_hashes_unchanged": 24,
+  "art_acceptance": "visual review and user judgment separate"
+}

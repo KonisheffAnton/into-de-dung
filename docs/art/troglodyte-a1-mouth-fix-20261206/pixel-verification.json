@@ -1,0 +1,277 @@
+{
+  "frames": [
+    {
+      "frame": 0,
+      "changed_pixels": 0,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": true
+    },
+    {
+      "frame": 1,
+      "changed_pixels": 0,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": true
+    },
+    {
+      "frame": 2,
+      "changed_pixels": 0,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": true
+    },
+    {
+      "frame": 3,
+      "changed_pixels": 0,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": true
+    },
+    {
+      "frame": 4,
+      "changed_pixels": 0,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": true
+    },
+    {
+      "frame": 5,
+      "changed_pixels": 0,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": true
+    },
+    {
+      "frame": 6,
+      "changed_pixels": 739,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 7,
+      "changed_pixels": 767,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 8,
+      "changed_pixels": 765,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 9,
+      "changed_pixels": 764,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 10,
+      "changed_pixels": 801,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 11,
+      "changed_pixels": 762,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 12,
+      "changed_pixels": 779,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 13,
+      "changed_pixels": 760,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 14,
+      "changed_pixels": 764,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 15,
+      "changed_pixels": 771,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 16,
+      "changed_pixels": 755,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 17,
+      "changed_pixels": 778,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 18,
+      "changed_pixels": 779,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 19,
+      "changed_pixels": 788,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 20,
+      "changed_pixels": 761,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 21,
+      "changed_pixels": 772,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 22,
+      "changed_pixels": 749,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 23,
+      "changed_pixels": 760,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 24,
+      "changed_pixels": 794,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 25,
+      "changed_pixels": 774,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 26,
+      "changed_pixels": 761,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 27,
+      "changed_pixels": 767,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 28,
+      "changed_pixels": 739,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 29,
+      "changed_pixels": 769,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": false
+    },
+    {
+      "frame": 30,
+      "changed_pixels": 0,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": true
+    },
+    {
+      "frame": 31,
+      "changed_pixels": 0,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": true
+    },
+    {
+      "frame": 32,
+      "changed_pixels": 0,
+      "outside_mask_rgba_exact": true,
+      "alpha_exact": true,
+      "eyes_and_upper_face_exact": true,
+      "unchanged_png_bytes": true
+    }
+  ],
+  "total_changed_pixels": 18418,
+  "runtime_hashes_unchanged": 24,
+  "other_clip_files_unchanged": 296,
+  "other_clips_unchanged": 8,
+  "source_reference_unchanged": true,
+  "pose_alpha_timing_unchanged": true,
+  "outside_mouth_RGBA_exact": true,
+  "eye_and_upper_face_RGBA_exact_to_before": true,
+  "source_face_note": "Reference expression requires visual review; animated eye/face geometry outside mouth is preserved from the before clip, not asserted equal to the standing reference."
+}

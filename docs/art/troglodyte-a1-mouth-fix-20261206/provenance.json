@@ -1,0 +1,52 @@
+{
+  "job_id": "1cbf697f-56a9-41c9-8598-16c14bf6c6dc",
+  "provider_key": "mouth-source-lock-v2",
+  "endpoint": "inpaint-v3",
+  "request_sha256": "07dbde5e6c3635f293c6164465e7113438c5e0b0a10dad71a43b5760ce9d3314",
+  "output_sha256": "dbfa3871406446be98bae7bc7646541923e975ff35f5ca2d5ba8b10095b909d1",
+  "usage": {
+    "type": "generations",
+    "generations": 25.0
+  },
+  "source_clip_signature": "356a6db8e98a32c18231ba8a3b32744409e90e1bc439192959e82be553a68232",
+  "corrected_signature": "a729694910a24a62cad44eefec2c4490e37a714c524789e7ee7dbd725f9837bc",
+  "other_motion_unchanged": true,
+  "mouth_core": {
+    "source": "sources/A1.png",
+    "rectangle": [
+      80,
+      91,
+      112,
+      104
+    ],
+    "method": "exact RGB/RGBA copy at integer eye-anchor translation; no deformation/resizing",
+    "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ]
+  },
+  "seams": "RGB copied from PixelLab output only at patch-plan points; original alpha preserved",
+  "rejected_attempt": "mouth-closed-v1; retained under rejected-v1 and pixellab"
+}

@@ -1,0 +1,16 @@
+{
+  "verdict": "APPROVE_FOR_SHOWING",
+  "reviewer": "a1_mouth_review (game_reviewer)",
+  "signature": "a729694910a24a62cad44eefec2c4490e37a714c524789e7ee7dbd725f9837bc",
+  "scope": "Both tile projections, saved stills and decoded WebP frame16; fixed-art review separate",
+  "independent_checks": [
+    "All7 copied asset hashes",
+    "All4 GIF/WebP media hashes",
+    "After atlas e1b3ff89b36e0fa8a13747cd4b495c417e386a78fdc047afdf5b9988477aa73e",
+    "All33 atlas cells equal corrected PNG",
+    "Readable Russian labels and closed mouth withonefang in after; open grin only before"
+  ],
+  "browser_limit": "Root/coder automated Edge playback andreturn PASS; reviewer did not independently operate browser",
+  "art_acceptance": "pending user",
+  "runtime_integration": false
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "a1-dig-2x1",
+    "source_frame_count": 33,
+    "webp_total_ms": 3256,
+    "gif_total_ms": 3260,
+    "lossless_pixel_timeline": true,
+    "gif_palette_colors": 256,
+    "sha256": {
+      "a1-dig-2x1.webp": "06b972eef90b74febfe86d5c3537a654a22ca0be9f03f27ea38217cbe7ca86a5",
+      "a1-dig-2x1.gif": "dcc3cf87838b0d406cb3b53891cd8281d8e2ef8ec483d6cc630269cdf3a9d4d1"
+    }
+  },
+  {
+    "id": "a1-dig-4x3",
+    "source_frame_count": 33,
+    "webp_total_ms": 3256,
+    "gif_total_ms": 3260,
+    "lossless_pixel_timeline": true,
+    "gif_palette_colors": 256,
+    "sha256": {
+      "a1-dig-4x3.webp": "9554f891e0d5d6baf0a216c6be8133071341bdb954fcb509aea3b0ac23c8008e",
+      "a1-dig-4x3.gif": "2fa6939e248acb847e52c3bdbc2f38ff4fdb15a6b42f61d8f66df339ca8dd031"
+    }
+  }
+]

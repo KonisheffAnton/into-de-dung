@@ -1,0 +1,29 @@
+{
+  "jobs": [
+    {
+      "key": "mouth-closed-v1",
+      "job_id": "d88516e6-3e1e-4ad7-b0d0-bc7f9e9e9ba7",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "ce16f5eed9fe4610c4a030d19bc65f5be5e04b7b46701e73ec516910f2922d4c",
+      "status": "rejected grin remains"
+    },
+    {
+      "key": "mouth-source-lock-v2",
+      "job_id": "1cbf697f-56a9-41c9-8598-16c14bf6c6dc",
+      "usage": {
+        "type": "generations",
+        "generations": 25.0
+      },
+      "request_sha256": "07dbde5e6c3635f293c6164465e7113438c5e0b0a10dad71a43b5760ce9d3314",
+      "status": "selected seam only; original source mouth core restored separately"
+    }
+  ],
+  "total_generations": 50.0,
+  "balance_before": 1421.0,
+  "balance_after": 1371.0,
+  "unattributed_difference": 0.0,
+  "active_jobs": 0
+}

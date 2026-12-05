@@ -1,0 +1,7 @@
+{
+  "external_root": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-a1-mouth-fix-20261206",
+  "requests": "pixellab/<provider_key>/request-sent.json",
+  "responses": "pixellab/<provider_key>/job-latest.json",
+  "rejected_v1": "rejected-v1/ and pixellab/mouth-closed-v1/",
+  "reproduction": "Scripts run from external_root containing raw responses; committed preview is standalone. Selected provider input/mask/output PNG copied under patch-inputs."
+}
