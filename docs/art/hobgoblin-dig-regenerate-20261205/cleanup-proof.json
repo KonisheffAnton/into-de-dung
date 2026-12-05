@@ -1,0 +1,193 @@
+{
+  "source_job": "5712f5df-313d-4c6a-bb2d-db8e3026ca73",
+  "method": "Only alpha=0 at 8 detached source pixels. All RGB and every other RGBA pixel exact. No pose, anatomy, face, eye or colour edits.",
+  "changes": [
+    {
+      "frame": 10,
+      "xy": [
+        134,
+        205
+      ],
+      "before": [
+        63,
+        43,
+        47,
+        255
+      ],
+      "after": [
+        63,
+        43,
+        47,
+        0
+      ]
+    },
+    {
+      "frame": 11,
+      "xy": [
+        136,
+        205
+      ],
+      "before": [
+        63,
+        43,
+        47,
+        255
+      ],
+      "after": [
+        63,
+        43,
+        47,
+        0
+      ]
+    },
+    {
+      "frame": 15,
+      "xy": [
+        173,
+        199
+      ],
+      "before": [
+        74,
+        52,
+        53,
+        255
+      ],
+      "after": [
+        74,
+        52,
+        53,
+        0
+      ]
+    },
+    {
+      "frame": 15,
+      "xy": [
+        109,
+        201
+      ],
+      "before": [
+        74,
+        52,
+        53,
+        255
+      ],
+      "after": [
+        74,
+        52,
+        53,
+        0
+      ]
+    },
+    {
+      "frame": 16,
+      "xy": [
+        174,
+        199
+      ],
+      "before": [
+        74,
+        52,
+        53,
+        255
+      ],
+      "after": [
+        74,
+        52,
+        53,
+        0
+      ]
+    },
+    {
+      "frame": 16,
+      "xy": [
+        174,
+        200
+      ],
+      "before": [
+        74,
+        52,
+        53,
+        255
+      ],
+      "after": [
+        74,
+        52,
+        53,
+        0
+      ]
+    },
+    {
+      "frame": 31,
+      "xy": [
+        156,
+        65
+      ],
+      "before": [
+        42,
+        22,
+        30,
+        255
+      ],
+      "after": [
+        42,
+        22,
+        30,
+        0
+      ]
+    },
+    {
+      "frame": 31,
+      "xy": [
+        156,
+        66
+      ],
+      "before": [
+        93,
+        90,
+        89,
+        255
+      ],
+      "after": [
+        93,
+        90,
+        89,
+        0
+      ]
+    }
+  ],
+  "frame_sha256": {
+    "000.png": "3420c11ce11b705cf57f3828beb2506713dcb00016ff6d45be6d3804d44b690e",
+    "001.png": "867319939a2f33abe1188b7b520387007d180b5ba71eef95cd4dca6a63800447",
+    "002.png": "7661a5d1d4faa58429f84a74d6b2319dfed3c128343b189be81b90f8f7515887",
+    "003.png": "76ac4472a5128b24fb22fe96dec2f9675c168491525c86d538f4390e4f7dc701",
+    "004.png": "0c199d427ab01168f5f335811781b7c8b12c5a3de8e0aaa8ae1d475db0e79a7b",
+    "005.png": "940ea25e98a509dabb669a62b0ef57e2655c3ade7f4222dfdc73958c11b36a59",
+    "006.png": "728b3e28a01c661bfbefcd6b0ae18914683a87ce904c65b10669dd0d2fcda170",
+    "007.png": "12cc53216fe03c70a52f43d3b9b1d04e62ea57713396a1a7db4dbece1565054d",
+    "008.png": "5ca2eef69bdae01df1e4768931242833958835fdd46cdb199a91306a02d16c19",
+    "009.png": "c669c75045533263f49a0fd8934a3b2b147a40a0b8fa94f53f236e903516504d",
+    "010.png": "719f56384f98627d1b911463a2fbd2b7da3371601388f84b70121bed9f8f3040",
+    "011.png": "95a2ce0e3e378bec2834d3877b0b0392881c5d2ea5412d2c6f960d06935f892a",
+    "012.png": "fbb89a08a89b0f560fab8f7a9f81236cb959c50ae023ed8a27aadbfce6682a4b",
+    "013.png": "9ae6328d5ffcedf49a34a5ee308654a6179d4f967dc208e84752a326da584c8b",
+    "014.png": "cf6104ed22dfdf2c13069df0f498334e754405c75b8c1b1b12afc425bebec998",
+    "015.png": "59572ebbbd08cecbf199ba592c5b79a6b44b7ca140045d9ee7401418090a74d3",
+    "016.png": "5311b82b4b62d184a1eebed3016cc396bb61733008019bffbffe94fc6799ae36",
+    "017.png": "8bfc2b61282ca8ea888a8b09eda48db0555bae37297450572506d6d99b6df5d5",
+    "018.png": "1f256fdb9bba691fa1a103988ad239a117b95d6b422d3983fdbe71ccf70b2807",
+    "019.png": "3474d4d18e5a29135ccaf0f68b7c10d03b5de61000d4b8b334ddaaeb373da5f4",
+    "020.png": "06968532fb06fcfe4b56f6206eec120c7f18ddbcd3e4397b4464699e1b0404b8",
+    "021.png": "7c62f52438dbe363c6bf577edb09843e1099203886d934308711aa0e29b58b0f",
+    "022.png": "298ca8aea50c0ed42a8d0b7c2a1268555bf4e087b3ca3e7f59e54f1683372349",
+    "023.png": "2995b82ab84e53a6732d8a6f989e8983e20b466ef3afcd1181c8cc2d7deb0624",
+    "024.png": "f42471fc2735f7f2e161d96292ddd5effe767b6e5387da095d632a67478fe39b",
+    "025.png": "7fde4833b9eff5dae77e14db38080d59b79a3111aa40e3e7740b7eabaa67e904",
+    "026.png": "7fde4833b9eff5dae77e14db38080d59b79a3111aa40e3e7740b7eabaa67e904",
+    "027.png": "7fde4833b9eff5dae77e14db38080d59b79a3111aa40e3e7740b7eabaa67e904",
+    "028.png": "edaae18ef6f1745c8ce95ab40c871cab559a611a48895513181999bf0438c0fd",
+    "029.png": "7bcf5ee3c0fde4bf7dee6eb09a22c1e903d7f3939874c552c632507f0e94e21c",
+    "030.png": "748acb040d94f40744abc7165b8598ad05e202b5099ef251bf39db1d15790d70",
+    "031.png": "6eecf5b2970d8822ac1ea7f8fcf07e14efb3f917e2051f8ec75fa1f94908e27d",
+    "032.png": "860996c57fe63bfc1d66b9c8353a8f05163800b926b3952defcb783908215a6d"
+  }
+}

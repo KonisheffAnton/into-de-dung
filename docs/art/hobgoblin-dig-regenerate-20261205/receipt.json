@@ -1,0 +1,31 @@
+{
+  "job_id": "5712f5df-313d-4c6a-bb2d-db8e3026ca73",
+  "endpoint": "animate-pixminimax",
+  "status": "completed",
+  "balance_before": 4299,
+  "balance_after": 4294,
+  "usage_generations": 5,
+  "pending_jobs": 0,
+  "raw_rgba_unedited": true,
+  "candidate_only_alpha_cleanup_pixels": 8,
+  "runtime_integrated": false,
+  "art_accepted": false,
+  "files_sha256": {
+    "input-barehand-256.png": "3420c11ce11b705cf57f3828beb2506713dcb00016ff6d45be6d3804d44b690e",
+    "provider-raw.png": "ae5c01a370bb0726f608e4cb6fc17fd4ec377d6154674ee923516721ff4d3480",
+    "candidate.png": "3393e299abe169a434dfb413c3e7e7911b8ecfa3e9fe9c5d0658104d94d5cf9b",
+    "clip.json": "1da795f608689409110fabf2433836143e53ef0406940173d68050f067dfc598",
+    "cleanup-proof.json": "ba0520aab53c581164f5d4afb52e1f1743abb230f68e06d4c51288c10287eb91",
+    "provider-validation.json": "eae8831256c0ff7f18496f37032c4cfe16edb26aedb9782a3d8c5d43b31f0f06",
+    "raw-alpha-audit.json": "82ea7d6aab10193af1238880708640318b8b4ce9d6bfc107119e594cbd915606",
+    "dig-comparison.gif": "1f8d6320d855fdaaddb5a667a636ac4ef541f74851f33861cc8f44f8d56e357a",
+    "dig-comparison.webp": "e57c6306040e3a5d14c4c32df5cd51a6f556a7376d913088864a9db47e40bfb8",
+    "contact.png": "927201b47eb7bb8298ca5a9ccf4a063dcd94ada812f3f03ccffbcc025bb73d51",
+    "comparison-metadata.json": "1a86d0c71ea1a32398681600bce0b9ed89b8a68bcc43db4b9dcb40d6386c559b",
+    "provenance.json": "893f278abe607b0f85ed987b9e38543eb4c907869d812b09d4eabb199e1c7eed"
+  },
+  "review": "APPROVE for showing an unselected candidate, not art acceptance",
+  "known_issues": [
+    "Yellow eyes close on frames12-14 and19-21 despite no-blinking prompt; present in raw provider output."
+  ]
+}

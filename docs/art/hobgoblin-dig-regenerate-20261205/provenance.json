@@ -1,0 +1,34 @@
+{
+  "base_commit": "febae22cce18b9aa904344e1a879e8a8a023ad84",
+  "user_request": "Пусть с нуля сделает эту же анимацию копания",
+  "scope": "one new PixelLab whole animation, no runtime replacement before selection",
+  "endpoint": "animate-pixminimax",
+  "source_original": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-nine-animation-20261205\\model\\input-barehand-256.png",
+  "source_local": "model/input-barehand-256.png",
+  "source_sha256": "3420c11ce11b705cf57f3828beb2506713dcb00016ff6d45be6d3804d44b690e",
+  "request_sha256": "c66a1dc0206e172bb6de4364922b4f362e70c5f00b9c334477fcc18da1669a06",
+  "key": "dig-fresh-1",
+  "settings": {
+    "description": "Lower quickly into a deep stable squat, knees widely bent, belly and chest close to the invisible ground, face leaning toward the working hands. Stay very low for most of the clip. Greedily search by alternating two forceful empty-hand raking and scooping strokes close to the feet, pulling each hand inward, then reaching again with impatient eagerness. Keep the individual fingers clear and hands separated from feet. Briefly inspect the empty palms while still crouched, then recover naturally to the original hunched standing pose. Feet remain planted. Preserve the same face and solid yellow eyes with NO pupils, irises or blinking. Maintain the same warm-grey skin, broad intact loincloth, thin pixel outline, size and fixed three-quarter left view. Only the character moves on transparent empty space. No stone, bones, weapons, armor, corpses, dirt, dust, splashes, particles, ground, shadows or effects. No camera movement, turning, walking, stretching, extra limbs or detached pixels.",
+    "frame_count": 32,
+    "seed": 2026120591,
+    "no_background": true,
+    "drift_threshold": 0.0,
+    "enhance_prompt": false,
+    "direction": "south-west",
+    "view": "low top-down",
+    "subject_description": "A stocky hunched warm-grey troglodyte with solid yellow pupil-less eyes, the same stern face and ivory tusk, brown loincloth and empty bare hands; coarse pixel art, thin dark outline",
+    "initial_pose": "Hunched standing stance, head in three-quarter left view, both bare feet planted, bent knees, long arms hanging and both empty hands with visible fingers"
+  },
+  "runtime_protected": {
+    "assets/art_presets/approved/character_skins_v1/sick_hobgoblin/buff.png": "9b88a57c54a0b765c458925c1f9e9d728ad6668e8a94390f40baa8534a82162a",
+    "assets/art_presets/approved/character_skins_v1/sick_hobgoblin/death.png": "45b907c058ea8a5b451fb0043304e03e34eea49e88bbda1e07371c1c19a36f89",
+    "assets/art_presets/approved/character_skins_v1/sick_hobgoblin/frames.tres": "220cedc597f8749f2a0931fb2eeb55b8456228d44ab6ef25d02a097a83b10e0d",
+    "assets/art_presets/approved/character_skins_v1/sick_hobgoblin/idle.png": "a2cd34223ff9d35d50d802072a02cda3b5e5d69649d3a3b7ca957fee93daa5b2",
+    "assets/art_presets/approved/character_skins_v1/sick_hobgoblin/idle_secondary.png": "a2cd34223ff9d35d50d802072a02cda3b5e5d69649d3a3b7ca957fee93daa5b2",
+    "assets/art_presets/approved/character_skins_v1/sick_hobgoblin/manifest.json": "0919810b5f4efe11af0617f1386459330b51ae92dbd2fc0d4014e352361fb094",
+    "assets/art_presets/approved/character_skins_v1/sick_hobgoblin/README.md": "c80967b8b3c712bd8a559141b887797b68db0eb897e8df5fb4b95256b77c3be7",
+    "assets/art_presets/approved/character_skins_v1/sick_hobgoblin/skin.tres": "81e436f36025cb7efa64dcccad76b9c5be177994d73d6bab0201983d2f0c34c7",
+    "assets/art_presets/approved/character_skins_v1/sick_hobgoblin/still.png": "8660923d70296b0f836dbed9506098575f94cdba5c3ce0caf3b8b7a36444a345"
+  }
+}

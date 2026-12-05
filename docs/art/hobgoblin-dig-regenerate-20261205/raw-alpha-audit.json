@@ -1,0 +1,558 @@
+{
+  "frames": [
+    {
+      "frame": 0,
+      "rgba_sha256": "f0862d5c14391b1438d20e39fb8fed4bd60a864f2e04b9387e8f690f1d5ebcd0",
+      "alpha_bbox": [
+        66,
+        48,
+        198,
+        200
+      ],
+      "components": [
+        12557
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 1,
+      "rgba_sha256": "e2ce29178b03db24812d5ef010053f6523e245a26a38b8c561a9d53df4b37a66",
+      "alpha_bbox": [
+        65,
+        51,
+        196,
+        200
+      ],
+      "components": [
+        12520
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 2,
+      "rgba_sha256": "1dbd3f619461ac29dcc624d7aecbef1abef77c8a58c124a0ae44ace6d18b3c67",
+      "alpha_bbox": [
+        63,
+        56,
+        187,
+        200
+      ],
+      "components": [
+        12187
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 3,
+      "rgba_sha256": "1705756b0f2b0a42b0919eb897c50a6caa33c1819424d6d8bd7e41e195fe32d9",
+      "alpha_bbox": [
+        62,
+        66,
+        176,
+        200
+      ],
+      "components": [
+        10916
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 4,
+      "rgba_sha256": "f20ccaba17f001f4ef28a86fab920267c1d6023380447ba2ecf1fe85b4c24bf5",
+      "alpha_bbox": [
+        66,
+        79,
+        171,
+        200
+      ],
+      "components": [
+        9751
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 5,
+      "rgba_sha256": "fee7ea2bd52f5d3a4d3c65faa5dd740d121fd17c8a41da2e51673b14998d88d3",
+      "alpha_bbox": [
+        66,
+        85,
+        171,
+        206
+      ],
+      "components": [
+        9361
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 6,
+      "rgba_sha256": "1b318ecd0a4250c7f3f913f645695e399f50bf3838020d1867e4c36a99643e68",
+      "alpha_bbox": [
+        62,
+        85,
+        171,
+        207
+      ],
+      "components": [
+        9608
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 7,
+      "rgba_sha256": "6d3266bef2d6d4cfdcf14ccdfaa6cd55a233c0cd729b5d6e596101d4b70d0282",
+      "alpha_bbox": [
+        57,
+        85,
+        171,
+        207
+      ],
+      "components": [
+        9707
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 8,
+      "rgba_sha256": "cd2864229582b5ea6d1a8bd563ec5590b7beec1e2ddab268adccdac73f1e38c1",
+      "alpha_bbox": [
+        48,
+        85,
+        171,
+        204
+      ],
+      "components": [
+        9780
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 9,
+      "rgba_sha256": "b15b1ec4e112d3ee4bda03fd4d656f14e4cf8caecd848806be262bd8c23d9f12",
+      "alpha_bbox": [
+        49,
+        85,
+        172,
+        202
+      ],
+      "components": [
+        9793
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 10,
+      "rgba_sha256": "4e3ca879c9a40b4576d8093e5dbe2ac48c2f63a8e103bcb1c14c35fe39519447",
+      "alpha_bbox": [
+        58,
+        85,
+        172,
+        206
+      ],
+      "components": [
+        9775,
+        1
+      ],
+      "detached_pixels": 1,
+      "detached_points": [
+        [
+          [
+            134,
+            205
+          ]
+        ]
+      ]
+    },
+    {
+      "frame": 11,
+      "rgba_sha256": "cb38f9f237ac61b65415252c4ae75f7fc69094ad7adaa11babb0d1cf51a36399",
+      "alpha_bbox": [
+        68,
+        85,
+        173,
+        207
+      ],
+      "components": [
+        9659,
+        1
+      ],
+      "detached_pixels": 1,
+      "detached_points": [
+        [
+          [
+            136,
+            205
+          ]
+        ]
+      ]
+    },
+    {
+      "frame": 12,
+      "rgba_sha256": "b5d3d8bae9d875318f98078b82bb3c046377d26a44e601296724c6ff6c7ab24a",
+      "alpha_bbox": [
+        68,
+        85,
+        172,
+        202
+      ],
+      "components": [
+        9268
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 13,
+      "rgba_sha256": "5dff3dc6807288f07057942323cf96f63b5f00fea075c9aeb410bafc84f20401",
+      "alpha_bbox": [
+        66,
+        85,
+        171,
+        206
+      ],
+      "components": [
+        9383
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 14,
+      "rgba_sha256": "279ee11e28ca62c333c8b094948eaa20671092c501f115e894c9c482aebe0bc4",
+      "alpha_bbox": [
+        62,
+        85,
+        171,
+        207
+      ],
+      "components": [
+        9610
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 15,
+      "rgba_sha256": "5303b0c5c6d651f0630f064fc10ce77a02726b18060de423670534df986f86e9",
+      "alpha_bbox": [
+        58,
+        85,
+        174,
+        207
+      ],
+      "components": [
+        9710,
+        1,
+        1
+      ],
+      "detached_pixels": 2,
+      "detached_points": [
+        [
+          [
+            173,
+            199
+          ]
+        ],
+        [
+          [
+            109,
+            201
+          ]
+        ]
+      ]
+    },
+    {
+      "frame": 16,
+      "rgba_sha256": "f319e765125c0de27c7cd65e217781c520e67a77858ba6091aef36bb105299a0",
+      "alpha_bbox": [
+        48,
+        85,
+        175,
+        204
+      ],
+      "components": [
+        9782,
+        2
+      ],
+      "detached_pixels": 2,
+      "detached_points": [
+        [
+          [
+            174,
+            199
+          ],
+          [
+            174,
+            200
+          ]
+        ]
+      ]
+    },
+    {
+      "frame": 17,
+      "rgba_sha256": "a72041d7bfad349c276a37d325cabe58811584b49f7fefbd6ac20d4d20cf13ec",
+      "alpha_bbox": [
+        49,
+        85,
+        172,
+        202
+      ],
+      "components": [
+        9790
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 18,
+      "rgba_sha256": "9c1fb82a36870b73fc5e6f8bdc38e3956c249d105c722763f81f9edb1b3d00d8",
+      "alpha_bbox": [
+        58,
+        85,
+        173,
+        206
+      ],
+      "components": [
+        9780
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 19,
+      "rgba_sha256": "fda8d0ed23cc1a292afcbf87131de0672e97cdfb15bbec4b006eb5ef1771dcdd",
+      "alpha_bbox": [
+        68,
+        85,
+        173,
+        207
+      ],
+      "components": [
+        9660
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 20,
+      "rgba_sha256": "2a71b4cb6c6f74e62cc3c475ef09aad84e15438605e27283b06a83dbb1552e6a",
+      "alpha_bbox": [
+        68,
+        85,
+        172,
+        202
+      ],
+      "components": [
+        9272
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 21,
+      "rgba_sha256": "473d2c61ab4ea2cf099748edde92eac82277f0312dc77931de3e76cb962036bb",
+      "alpha_bbox": [
+        66,
+        85,
+        171,
+        206
+      ],
+      "components": [
+        9398
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 22,
+      "rgba_sha256": "53adeea786e09274f5cf786b9414ecccf136cde3ed869fec021e0cdc8ea51b18",
+      "alpha_bbox": [
+        62,
+        85,
+        171,
+        207
+      ],
+      "components": [
+        9602
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 23,
+      "rgba_sha256": "b8830fadd240f93860b5ce1bcf4b0f1e220c7a511f007f39e5739476add304f8",
+      "alpha_bbox": [
+        62,
+        85,
+        171,
+        204
+      ],
+      "components": [
+        9419
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 24,
+      "rgba_sha256": "18f9a97eea6f72e37f2ca4d187affc88c90a8543b1c461465669ccb182e7efb4",
+      "alpha_bbox": [
+        64,
+        85,
+        171,
+        200
+      ],
+      "components": [
+        9194
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 25,
+      "rgba_sha256": "9c921512d669518f7f4ac620475e6c19e0b51c0e092df1b71fe34645ff2ed3fe",
+      "alpha_bbox": [
+        58,
+        85,
+        172,
+        200
+      ],
+      "components": [
+        9234
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 26,
+      "rgba_sha256": "9c921512d669518f7f4ac620475e6c19e0b51c0e092df1b71fe34645ff2ed3fe",
+      "alpha_bbox": [
+        58,
+        85,
+        172,
+        200
+      ],
+      "components": [
+        9234
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 27,
+      "rgba_sha256": "9c921512d669518f7f4ac620475e6c19e0b51c0e092df1b71fe34645ff2ed3fe",
+      "alpha_bbox": [
+        58,
+        85,
+        172,
+        200
+      ],
+      "components": [
+        9234
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 28,
+      "rgba_sha256": "0bdf596409add697b897dc012f3d51120486534bcf3e8f188aa19b95bdd0f123",
+      "alpha_bbox": [
+        62,
+        82,
+        171,
+        200
+      ],
+      "components": [
+        9427
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 29,
+      "rgba_sha256": "57601c570374cb5b50096705412e91d5f33ad387b51a05baace440e40ca88cdb",
+      "alpha_bbox": [
+        62,
+        77,
+        171,
+        200
+      ],
+      "components": [
+        9885
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 30,
+      "rgba_sha256": "6c445f06f41e077cd5cd509aad166ab5f4cb551ae307bc7ba57428d562662126",
+      "alpha_bbox": [
+        60,
+        66,
+        176,
+        200
+      ],
+      "components": [
+        10917
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    },
+    {
+      "frame": 31,
+      "rgba_sha256": "fdbd7479d75156821b6e870be2b516fc81ea29cde84913263577d6d25aec7515",
+      "alpha_bbox": [
+        63,
+        56,
+        187,
+        200
+      ],
+      "components": [
+        12168,
+        2
+      ],
+      "detached_pixels": 2,
+      "detached_points": [
+        [
+          [
+            156,
+            65
+          ],
+          [
+            156,
+            66
+          ]
+        ]
+      ]
+    },
+    {
+      "frame": 32,
+      "rgba_sha256": "f9422027ff4aa5deeac1cf69a56307addf99e834e9c1e8229cc5a3a1ba610953",
+      "alpha_bbox": [
+        66,
+        48,
+        198,
+        200
+      ],
+      "components": [
+        12557
+      ],
+      "detached_pixels": 0,
+      "detached_points": []
+    }
+  ],
+  "total_detached_pixels": 8,
+  "all_single_component": false,
+  "unique_frames": 31,
+  "note": "Diagnostic only: no alpha, colour, geometry, face or eye pixels edited."
+}
