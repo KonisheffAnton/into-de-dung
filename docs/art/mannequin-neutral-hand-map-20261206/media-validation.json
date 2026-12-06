@@ -1,0 +1,22 @@
+[
+  {
+    "group": "neutral",
+    "projection": "2:1",
+    "source_exposures": 33,
+    "duration_ms": 3300,
+    "encoded_gif_frames": 14,
+    "encoded_webp_frames": 14,
+    "all_exposures_pixel_verified": true,
+    "four_outfits_one_map": true
+  },
+  {
+    "group": "neutral",
+    "projection": "4:3",
+    "source_exposures": 33,
+    "duration_ms": 3300,
+    "encoded_gif_frames": 14,
+    "encoded_webp_frames": 14,
+    "all_exposures_pixel_verified": true,
+    "four_outfits_one_map": true
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "neutral-pose-request.json": {
+    "image": {
+      "base64": {
+        "payload_sha256": "f96159cfc64ad5ba46d47ccbed5cd5d53f04dd9b67d2bca62db4de5688f5a821"
+      }
+    },
+    "description": "Change ONLY the empty LEFT arm on the RIGHT of the image. Lower it into a relaxed neutral position hanging naturally beside the torso, slight elbow bend, empty relaxed hand clearly visible OUTSIDE the hip silhouette at upper thigh height. No raised fist, no boxing guard, no arm behind the back. Keep the same sword in the right hand, exact stance, bald featureless face, stocky proportions, grey underwear, bare feet, skin palette, camera and placement. No armor or hair.",
+    "width": 256,
+    "height": 256,
+    "no_background": true,
+    "seed": 612160
+  },
+  "rejected-attack-v1-request.json": {
+    "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+    "animation_name": "Neutral hand - one-handed sword attack",
+    "mode": "pixminimax",
+    "directions": [
+      "south-east"
+    ],
+    "frame_count": 32,
+    "keep_first_frame": true,
+    "custom_start_frame": {
+      "base64": {
+        "payload_sha256": "29a06ea1e01489790513edafaef015cb3cca11139fc4711a8c89fa55b659e2fe"
+      }
+    },
+    "end_frame": {
+      "base64": {
+        "payload_sha256": "29a06ea1e01489790513edafaef015cb3cca11139fc4711a8c89fa55b659e2fe"
+      }
+    },
+    "action_description": "One clear energetic ONE-HANDED sword attack. Begin in this exact relaxed ready stance: the RIGHT hand holds the single sword low; the EMPTY LEFT arm hangs naturally beside the body with its hand clearly visible beside the hip. Draw back the sword, step slightly forward and perform one broad decisive diagonal slash, follow through, then return to the exact input stance. The free LEFT arm remains relaxed and DOWN, with slight natural counterbalance only; its hand stays clearly visible to the side near the hip or upper thigh, below the waist throughout. NEVER raise the empty hand into a boxing guard or to the chest. NEVER hide the free arm or hand behind the back. Never grip the sword with the left hand. Keep the same stocky bald completely featureless mannequin, grey underwear, bare feet, skin palette and proportions. Fixed south-east three-quarter view and placement, modest torso rotation, no spinning. Entire body and sword inside the 256 canvas with margin. No flash, trail, magic, duplicate blade, helmet, armor, hair or facial features. Calm neutral final hold identical to the input pose.",
+    "subject_description": "Stocky bald faceless mannequin with one-handed sword in RIGHT hand, EMPTY LEFT arm relaxed DOWN beside the hip, clearly visible, no raised fist",
+    "seed": 612161
+  },
+  "neutral-attack-v2-request.json": {
+    "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+    "animation_name": "Neutral hand - one-handed sword attack",
+    "mode": "pixminimax",
+    "directions": [
+      "south-east"
+    ],
+    "frame_count": 32,
+    "keep_first_frame": true,
+    "custom_start_frame": {
+      "base64": {
+        "payload_sha256": "29a06ea1e01489790513edafaef015cb3cca11139fc4711a8c89fa55b659e2fe"
+      }
+    },
+    "end_frame": {
+      "base64": {
+        "payload_sha256": "29a06ea1e01489790513edafaef015cb3cca11139fc4711a8c89fa55b659e2fe"
+      }
+    },
+    "action_description": "A stationary practice sword cut performed using ONLY the RIGHT arm. Both feet stay planted. Head and torso maintain the exact same southeast three-quarter front orientation for the whole clip. RIGHT shoulder and elbow lift the sword on screen LEFT to shoulder height, then make one quick diagonal forward downward cut and return to the initial low sword position. The empty LEFT arm remains relaxed at the outside of the body on screen RIGHT throughout: shoulder low, elbow nearly straight, forearm pointing DOWN, loose hand resting against the OUTSIDE of the upper thigh below the shorts waistband. Keep this empty hand fully visible beside the thigh in EVERY frame, including windup and strike. Only a small knee bend accompanies the cut. After the cut stand completely still in the exact initial neutral pose until the end. Preserve the reference silhouette and proportions. No torso rotation, step, spin, fist guard, raised empty hand, arm behind the body, magic, or slash effect. Entire sword and body stay within the canvas.",
+    "subject_description": "Stocky bald faceless mannequin with one-handed sword in RIGHT hand, EMPTY LEFT arm relaxed DOWN beside the hip, clearly visible, no raised fist",
+    "seed": 612162,
+    "initial_pose": "Same southeast three-quarter view. The empty LEFT arm hangs straight down on screen right, loose hand at the outside upper thigh. RIGHT hand holds sword low on screen left."
+  },
+  "neutral-dress-request.json": {
+    "item_ids": [
+      "3735b06f-0bab-41d5-9817-4cbf7b3f90a1",
+      "43d6f552-fce8-485f-9055-8550ab9c69f2",
+      "89728813-d69d-4686-8473-3ac716aeff9b",
+      "a5cf3a86-c708-4732-9160-21db3e4cb88f"
+    ]
+  }
+}

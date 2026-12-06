@@ -1,0 +1,510 @@
+{
+  "pixel_exact": true,
+  "comparisons": 72,
+  "checks": [
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 14,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 14,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 15,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 15,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 16,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 16,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 17,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 17,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 18,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 18,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 19,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 19,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 20,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 20,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 21,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 21,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 22,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 22,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 23,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 23,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 24,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 24,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 25,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 25,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 26,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 26,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 27,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 27,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 28,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 28,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 29,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 29,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 30,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 30,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 31,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 31,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "neutral",
+      "projection": "2x1",
+      "frame": 32,
+      "canonical": 13,
+      "rgba_sha256": "acea1f318528579cab70211d513bbbc1883babc2f20353d91af0d56f7c7be657"
+    },
+    {
+      "group": "neutral",
+      "projection": "4x3",
+      "frame": 32,
+      "canonical": 13,
+      "rgba_sha256": "090bbbd00dafabe8dea7f901e83ed15081b9d39ba696f06742ba2d3af5d147f2"
+    },
+    {
+      "group": "guard",
+      "projection": "2x1",
+      "frame": 16,
+      "canonical": 15,
+      "rgba_sha256": "fa21a99eb3632eac446d4464ba51dc604eda52f373d6318c0ea6d171ea9eb554"
+    },
+    {
+      "group": "guard",
+      "projection": "4x3",
+      "frame": 16,
+      "canonical": 15,
+      "rgba_sha256": "548dd8915b18c0d48f2ec49e4bdc344f787d720bef6a2eeb7b2fbf69e3a23190"
+    },
+    {
+      "group": "guard",
+      "projection": "2x1",
+      "frame": 17,
+      "canonical": 15,
+      "rgba_sha256": "fa21a99eb3632eac446d4464ba51dc604eda52f373d6318c0ea6d171ea9eb554"
+    },
+    {
+      "group": "guard",
+      "projection": "4x3",
+      "frame": 17,
+      "canonical": 15,
+      "rgba_sha256": "548dd8915b18c0d48f2ec49e4bdc344f787d720bef6a2eeb7b2fbf69e3a23190"
+    },
+    {
+      "group": "guard",
+      "projection": "2x1",
+      "frame": 18,
+      "canonical": 15,
+      "rgba_sha256": "fa21a99eb3632eac446d4464ba51dc604eda52f373d6318c0ea6d171ea9eb554"
+    },
+    {
+      "group": "guard",
+      "projection": "4x3",
+      "frame": 18,
+      "canonical": 15,
+      "rgba_sha256": "548dd8915b18c0d48f2ec49e4bdc344f787d720bef6a2eeb7b2fbf69e3a23190"
+    },
+    {
+      "group": "guard",
+      "projection": "2x1",
+      "frame": 19,
+      "canonical": 15,
+      "rgba_sha256": "fa21a99eb3632eac446d4464ba51dc604eda52f373d6318c0ea6d171ea9eb554"
+    },
+    {
+      "group": "guard",
+      "projection": "4x3",
+      "frame": 19,
+      "canonical": 15,
+      "rgba_sha256": "548dd8915b18c0d48f2ec49e4bdc344f787d720bef6a2eeb7b2fbf69e3a23190"
+    },
+    {
+      "group": "guard",
+      "projection": "2x1",
+      "frame": 20,
+      "canonical": 15,
+      "rgba_sha256": "fa21a99eb3632eac446d4464ba51dc604eda52f373d6318c0ea6d171ea9eb554"
+    },
+    {
+      "group": "guard",
+      "projection": "4x3",
+      "frame": 20,
+      "canonical": 15,
+      "rgba_sha256": "548dd8915b18c0d48f2ec49e4bdc344f787d720bef6a2eeb7b2fbf69e3a23190"
+    },
+    {
+      "group": "guard",
+      "projection": "2x1",
+      "frame": 21,
+      "canonical": 15,
+      "rgba_sha256": "fa21a99eb3632eac446d4464ba51dc604eda52f373d6318c0ea6d171ea9eb554"
+    },
+    {
+      "group": "guard",
+      "projection": "4x3",
+      "frame": 21,
+      "canonical": 15,
+      "rgba_sha256": "548dd8915b18c0d48f2ec49e4bdc344f787d720bef6a2eeb7b2fbf69e3a23190"
+    },
+    {
+      "group": "guard",
+      "projection": "2x1",
+      "frame": 22,
+      "canonical": 15,
+      "rgba_sha256": "fa21a99eb3632eac446d4464ba51dc604eda52f373d6318c0ea6d171ea9eb554"
+    },
+    {
+      "group": "guard",
+      "projection": "4x3",
+      "frame": 22,
+      "canonical": 15,
+      "rgba_sha256": "548dd8915b18c0d48f2ec49e4bdc344f787d720bef6a2eeb7b2fbf69e3a23190"
+    },
+    {
+      "group": "guard",
+      "projection": "2x1",
+      "frame": 23,
+      "canonical": 15,
+      "rgba_sha256": "fa21a99eb3632eac446d4464ba51dc604eda52f373d6318c0ea6d171ea9eb554"
+    },
+    {
+      "group": "guard",
+      "projection": "4x3",
+      "frame": 23,
+      "canonical": 15,
+      "rgba_sha256": "548dd8915b18c0d48f2ec49e4bdc344f787d720bef6a2eeb7b2fbf69e3a23190"
+    },
+    {
+      "group": "guard",
+      "projection": "2x1",
+      "frame": 24,
+      "canonical": 15,
+      "rgba_sha256": "fa21a99eb3632eac446d4464ba51dc604eda52f373d6318c0ea6d171ea9eb554"
+    },
+    {
+      "group": "guard",
+      "projection": "4x3",
+      "frame": 24,
+      "canonical": 15,
+      "rgba_sha256": "548dd8915b18c0d48f2ec49e4bdc344f787d720bef6a2eeb7b2fbf69e3a23190"
+    },
+    {
+      "group": "guard",
+      "projection": "2x1",
+      "frame": 25,
+      "canonical": 15,
+      "rgba_sha256": "fa21a99eb3632eac446d4464ba51dc604eda52f373d6318c0ea6d171ea9eb554"
+    },
+    {
+      "group": "guard",
+      "projection": "4x3",
+      "frame": 25,
+      "canonical": 15,
+      "rgba_sha256": "548dd8915b18c0d48f2ec49e4bdc344f787d720bef6a2eeb7b2fbf69e3a23190"
+    },
+    {
+      "group": "guard",
+      "projection": "2x1",
+      "frame": 26,
+      "canonical": 15,
+      "rgba_sha256": "fa21a99eb3632eac446d4464ba51dc604eda52f373d6318c0ea6d171ea9eb554"
+    },
+    {
+      "group": "guard",
+      "projection": "4x3",
+      "frame": 26,
+      "canonical": 15,
+      "rgba_sha256": "548dd8915b18c0d48f2ec49e4bdc344f787d720bef6a2eeb7b2fbf69e3a23190"
+    },
+    {
+      "group": "guard",
+      "projection": "2x1",
+      "frame": 27,
+      "canonical": 15,
+      "rgba_sha256": "fa21a99eb3632eac446d4464ba51dc604eda52f373d6318c0ea6d171ea9eb554"
+    },
+    {
+      "group": "guard",
+      "projection": "4x3",
+      "frame": 27,
+      "canonical": 15,
+      "rgba_sha256": "548dd8915b18c0d48f2ec49e4bdc344f787d720bef6a2eeb7b2fbf69e3a23190"
+    },
+    {
+      "group": "guard",
+      "projection": "2x1",
+      "frame": 28,
+      "canonical": 15,
+      "rgba_sha256": "fa21a99eb3632eac446d4464ba51dc604eda52f373d6318c0ea6d171ea9eb554"
+    },
+    {
+      "group": "guard",
+      "projection": "4x3",
+      "frame": 28,
+      "canonical": 15,
+      "rgba_sha256": "548dd8915b18c0d48f2ec49e4bdc344f787d720bef6a2eeb7b2fbf69e3a23190"
+    },
+    {
+      "group": "guard",
+      "projection": "2x1",
+      "frame": 29,
+      "canonical": 15,
+      "rgba_sha256": "fa21a99eb3632eac446d4464ba51dc604eda52f373d6318c0ea6d171ea9eb554"
+    },
+    {
+      "group": "guard",
+      "projection": "4x3",
+      "frame": 29,
+      "canonical": 15,
+      "rgba_sha256": "548dd8915b18c0d48f2ec49e4bdc344f787d720bef6a2eeb7b2fbf69e3a23190"
+    },
+    {
+      "group": "guard",
+      "projection": "2x1",
+      "frame": 30,
+      "canonical": 15,
+      "rgba_sha256": "fa21a99eb3632eac446d4464ba51dc604eda52f373d6318c0ea6d171ea9eb554"
+    },
+    {
+      "group": "guard",
+      "projection": "4x3",
+      "frame": 30,
+      "canonical": 15,
+      "rgba_sha256": "548dd8915b18c0d48f2ec49e4bdc344f787d720bef6a2eeb7b2fbf69e3a23190"
+    },
+    {
+      "group": "guard",
+      "projection": "2x1",
+      "frame": 31,
+      "canonical": 15,
+      "rgba_sha256": "fa21a99eb3632eac446d4464ba51dc604eda52f373d6318c0ea6d171ea9eb554"
+    },
+    {
+      "group": "guard",
+      "projection": "4x3",
+      "frame": 31,
+      "canonical": 15,
+      "rgba_sha256": "548dd8915b18c0d48f2ec49e4bdc344f787d720bef6a2eeb7b2fbf69e3a23190"
+    },
+    {
+      "group": "guard",
+      "projection": "2x1",
+      "frame": 32,
+      "canonical": 15,
+      "rgba_sha256": "fa21a99eb3632eac446d4464ba51dc604eda52f373d6318c0ea6d171ea9eb554"
+    },
+    {
+      "group": "guard",
+      "projection": "4x3",
+      "frame": 32,
+      "canonical": 15,
+      "rgba_sha256": "548dd8915b18c0d48f2ec49e4bdc344f787d720bef6a2eeb7b2fbf69e3a23190"
+    }
+  ]
+}

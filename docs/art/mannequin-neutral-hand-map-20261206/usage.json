@@ -1,0 +1,97 @@
+{
+  "balance_before": {
+    "credits": {
+      "type": "usd",
+      "usd": 0.0
+    },
+    "subscription": {
+      "type": "generations",
+      "status": "active",
+      "plan": "Tier 2: Pixel Artisan",
+      "generations": 1127.0,
+      "total": 5000.0
+    }
+  },
+  "balance_after": {
+    "credits": {
+      "type": "usd",
+      "usd": 0.0
+    },
+    "subscription": {
+      "type": "generations",
+      "status": "active",
+      "plan": "Tier 2: Pixel Artisan",
+      "generations": 1016.0,
+      "total": 5000.0
+    }
+  },
+  "account_delta_generations": 111.0,
+  "jobs": [
+    {
+      "stage": "pose",
+      "job_id": "856b5915-5255-4406-9089-25d5ebd082c9",
+      "status": "completed",
+      "selected_for_preview": true,
+      "animation_group_id": null,
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "billing_usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1
+      },
+      "admission_generations": null
+    },
+    {
+      "stage": "attack-v1",
+      "job_id": "ec341c78-6972-4ba9-8a4a-15db3a1cc2a5",
+      "status": "completed",
+      "selected_for_preview": false,
+      "animation_group_id": "da00cac3-10d7-444b-88a3-43690d9bc2f8",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "billing_usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 5
+      },
+      "admission_generations": null
+    },
+    {
+      "stage": "attack-v2",
+      "job_id": "130e8e6e-1e99-4175-9d44-ad257a91bd11",
+      "status": "completed",
+      "selected_for_preview": true,
+      "animation_group_id": "ffd2f2a8-f8e4-40e3-b86d-2761617ffc9f",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "billing_usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 5
+      },
+      "admission_generations": null
+    },
+    {
+      "stage": "equipment",
+      "job_id": "d0d68af6-09ba-4c85-b15b-3cf4c4ee69d0",
+      "status": "completed",
+      "selected_for_preview": true,
+      "animation_group_id": null,
+      "usage": {
+        "type": "usd",
+        "usd": 0.0
+      },
+      "billing_usage": null,
+      "admission_generations": 100
+    }
+  ],
+  "equipment_running": [],
+  "note": "Shared account balance delta is not an exclusive task invoice. Equipment admission is separate from completed-job USD0 usage. The rejected first attack is included in costs."
+}

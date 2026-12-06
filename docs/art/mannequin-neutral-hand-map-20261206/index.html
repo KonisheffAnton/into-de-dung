@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Воин на карте · нейтральная рука</title>
+  <style>
+    :root { color-scheme: dark; font-family: Arial, sans-serif; background: #17191f; color: #eee8dc; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #17191f; color: #eee8dc; }
+    #scene { position: relative; width: min(100%, 1440px); margin: 0 auto; }
+    #map { display: block; width: 100%; height: auto; image-rendering: pixelated; background: #25272d; }
+    header { position: absolute; z-index: 3; top: 8px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 7px 16px; min-height: 0; padding: 8px 10px; border: 1px solid #494b52; border-radius: 5px; background: #20232aee; box-shadow: 0 3px 12px #08090b70; }
+    .brand { display: flex; flex-direction: column; min-width: 190px; }
+    h1 { margin: 0; font-size: 19px; line-height: 1.2; }
+    .subtitle { margin-top: 3px; color: #c4c0b9; font-size: 12px; }
+    .previous { color: #c4c0b9; font-size: 11px; }
+    nav, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .controls { margin-left: auto; }
+    button, select { min-height: 30px; border: 1px solid #686873; border-radius: 3px; padding: 4px 8px; color: #eee9df; background: #35363e; font: inherit; font-size: 13px; }
+    button { cursor: pointer; }
+    button.active { color: #28242a; border-color: #e2c89c; background: #e2c89c; }
+    button:disabled { opacity: .48; cursor: default; }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #f4c97d; outline-offset: 2px; }
+    input[type="range"] { width: 104px; accent-color: #e2c89c; }
+    #frame-readout { min-width: 43px; color: #e2d2b5; font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; }
+    #legend { width: min(100%, 1440px); margin: 0 auto; padding: 5px 12px 9px; color: #c4c0b9; background: #20232a; font-size: 12px; text-align: center; }
+    #error { display: none; position: absolute; z-index: 5; top: 115px; left: 16px; right: 16px; padding: 12px; border: 1px solid #a95055; color: #ffd2d2; background: #542f34; white-space: pre-wrap; }
+    @media (max-width: 1100px) { header { right: 8px; left: 8px; gap: 6px 10px; padding: 7px; } .controls { margin-left: 0; } h1 { font-size: 17px; } }
+    @media (max-width: 720px) { header { position: relative; inset: auto; border-radius: 0; } .brand { min-width: 100%; } .controls { gap: 4px; } input[type="range"] { width: 92px; } #error { top: 8px; } }
+  </style>
+</head>
+<body>
+  <main id="scene">
+    <canvas id="map" width="1440" height="1000" role="img" aria-label="Воин и четыре экипированных бойца на каменном поле"></canvas>
+    <header>
+      <div class="brand">
+        <h1>Воин на карте</h1>
+        <div id="subtitle" class="subtitle">Четыре сочетания экипировки · общий игровой масштаб</div>
+        <a class="previous" href="../mannequin-attacks-refined-20261206/index.html">Предыдущий просмотр атак</a>
+      </div>
+      <nav id="group-controls" aria-label="Положение свободной руки">
+        <button id="group-neutral" type="button" class="active" aria-pressed="true">Рука опущена</button>
+        <button id="group-guard" type="button" aria-pressed="false">Прежняя стойка</button>
+      </nav>
+      <div class="controls" aria-label="Управление картой">
+        <button id="mode-stance" type="button" class="active" aria-pressed="true">Стойка</button>
+        <button id="mode-attack" type="button" aria-pressed="false">Проиграть атаку</button>
+        <button id="play-toggle" type="button" aria-pressed="true">Воспроизвести</button>
+        <button id="restart" type="button">С начала</button>
+        <button id="frame-prev" type="button" aria-label="Предыдущий кадр">◀</button>
+        <input id="frame-slider" type="range" min="0" max="32" step="1" value="0" aria-label="Кадр атаки">
+        <span id="frame-readout" role="status">0 / 32</span>
+        <button id="frame-next" type="button" aria-label="Следующий кадр">▶</button>
+        <label for="speed">Скорость</label>
+        <select id="speed" aria-label="Скорость"><option value="0.5">0.5×</option><option value="1" selected>1×</option></select>
+        <button id="p21" type="button" class="active" aria-pressed="true">2:1</button>
+        <button id="p43" type="button" aria-pressed="false">4:3</button>
+      </div>
+    </header>
+    <div id="error" role="alert"></div>
+  </main>
+  <footer id="legend">H1 — открытый шлем · H2 — закрытый шлем · A1 — серебряный нагрудник · A2 — кожа и кольчуга</footer>
+  <script src="map-data.js"></script>
+  <script>
+  "use strict";
+  (() => {
+    const data = window.MAP_DATA;
+    const canvas = document.getElementById("map"), ctx = canvas.getContext("2d");
+    const errorBox = document.getElementById("error");
+    const groups = new Map((data && Array.isArray(data.groups) ? data.groups : []).map(group => [group.id, group]));
+    const projectionButtons = { "2:1": document.getElementById("p21"), "4:3": document.getElementById("p43") };
+    const groupButtons = { neutral: document.getElementById("group-neutral"), guard: document.getElementById("group-guard") };
+    const cells = [[0,2],[2,0],[2,4],[4,2]];
+    const centerCell = [2,2];
+    const TILE_WIDTH = 208, ORIGIN_X = 720, ORIGIN_Y = 550, WORLD_ZOOM = 208 / 128;
+    let projection = "2:1", tileHeight = 104, groupId = "neutral", group = null;
+    let mode = "stance", paused = true, speed = 1, seconds = 0, lastTime = null, raf = 0;
+    let images = Object.create(null);
+
+    function fail(message) { throw new Error(message); }
+    function validate() {
+      if (!data || !data.tile || typeof data.tile.floor !== "string" || typeof data.tile.masonry !== "string" || data.tile.nativeWidth !== 128)
+        fail("MAP_DATA должен содержать встроенные floor/masonry и nativeWidth 128.");
+      if (!Array.isArray(data.groups) || data.groups.length !== 2 || !groups.has("neutral") || !groups.has("guard"))
+        fail("Нужны группы neutral и guard.");
+      if (!data.warrior || typeof data.warrior.atlas !== "string" || data.warrior.frameWidth !== 256 || data.warrior.frameHeight !== 256 || !Array.isArray(data.warrior.anchor) || data.warrior.anchor.length !== 2 || !data.warrior.anchor.every(Number.isFinite) || !Number.isFinite(data.warrior.scale))
+        fail("У Воинa должны быть атлас 256×256, якорь и масштаб.");
+      if (typeof data.warrior.label !== "string") fail("Нужна подпись центрального Воина.");
+      for (const current of data.groups) {
+        if (!Array.isArray(current.items) || current.items.length !== 4) fail(`Группа ${current.id} должна иметь четыре сочетания.`);
+        const first = current.items[0];
+        if (first.frameWidth !== 256 || first.frameHeight !== 256 || first.columns !== 8 || first.frameCount !== 33 || !Array.isArray(first.durationsMs) || first.durationsMs.length !== 33)
+          fail(`Группа ${current.id}: ожидается атлас 256×256 и 33 длительности кадров.`);
+        const itemIds = new Set();
+        for (const item of current.items) {
+          if (!item || typeof item.id !== "string" || !item.id || itemIds.has(item.id) || typeof item.label !== "string") fail(`В группе ${current.id} нужны четыре различимые подписи комплектов.`);
+          itemIds.add(item.id);
+          if (typeof item.atlas !== "string" || !Number.isInteger(item.frameWidth) || !Number.isInteger(item.frameHeight) || !Number.isInteger(item.columns) || !Number.isInteger(item.frameCount) || item.frameWidth !== 256 || item.frameHeight !== 256 || item.columns !== 8 || item.frameCount !== 33)
+            fail(`Неверные размеры/кадры у ${item.label || item.id}.`);
+          if (!Array.isArray(item.anchor) || item.anchor.length !== 2 || !item.anchor.every(Number.isFinite) || !Number.isFinite(item.scale) || Math.abs(item.scale - data.warrior.scale) > 1e-8)
+            fail(`Неверные якорь или общий масштаб у ${item.label || item.id}.`);
+          if (!Array.isArray(item.durationsMs) || item.durationsMs.length !== item.frameCount || !item.durationsMs.every(value => Number.isFinite(value) && value > 0))
+            fail(`Длительности кадров не совпадают с ${item.label || item.id}.`);
+          if (!Array.isArray(item.frameSources) || item.frameSources.length !== item.frameCount || !item.frameSources.every(value => Number.isInteger(value) && value >= 0 && value < item.frameCount))
+            fail(`Таблица канонических кадров не совпадает с ${item.label || item.id}.`);
+          if (!Array.isArray(item.frameBounds) || item.frameBounds.length !== item.frameCount || !item.frameBounds.every(bounds => bounds === null || (Array.isArray(bounds) && bounds.length === 4 && bounds.every(Number.isFinite) && bounds[0] >= 0 && bounds[1] >= 0 && bounds[2] <= item.frameWidth && bounds[3] <= item.frameHeight && bounds[2] >= bounds[0] && bounds[3] >= bounds[1])))
+            fail(`Неверные непрозрачные границы кадров у ${item.label || item.id}.`);
+        }
+        if (current.items.some(item => item.frameWidth !== first.frameWidth || item.frameHeight !== first.frameHeight || item.scale !== first.scale || item.anchor[0] !== first.anchor[0] || item.anchor[1] !== first.anchor[1] || JSON.stringify(item.durationsMs) !== JSON.stringify(first.durationsMs)))
+          fail(`В группе ${current.id} размеры, якорь, масштаб и времена кадров должны совпадать.`);
+      }
+      if (Math.abs(data.warrior.scale - 0.4) > 1e-8) fail("Для всех моделей ожидается исходный игровой масштаб 0.4.");
+    }
+    function loadImage(source, label) {
+      return new Promise((resolve, reject) => {
+        const image = new Image(); image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error(`Не удалось загрузить встроенное изображение: ${label}`)); image.src = source;
+      });
+    }
+    function project(x, y) {
+      return [ORIGIN_X + (x - y) * 104, ORIGIN_Y + (x + y - 4) * tileHeight / 2];
+    }
+    function diamond(cx, cy) {
+      return [[cx,cy-tileHeight/2],[cx+TILE_WIDTH/2,cy],[cx,cy+tileHeight/2],[cx-TILE_WIDTH/2,cy]];
+    }
+    function polygon(points) {
+      ctx.beginPath(); points.forEach((point,index) => index ? ctx.lineTo(point[0],point[1]) : ctx.moveTo(point[0],point[1])); ctx.closePath();
+    }
+    function drawSide(start, end, atlasIndex, tint) {
+      const masonry=images.masonry, sourceTile=masonry.width/8, sourceX=(atlasIndex%8)*sourceTile, sourceY=Math.floor(atlasIndex/8)*sourceTile, faceDepth=42, sourceDepth=70;
+      const face=[start,end,[end[0],end[1]+faceDepth],[start[0],start[1]+faceDepth]];
+      ctx.save(); polygon(face); ctx.clip();
+      ctx.transform((end[0]-start[0])/sourceTile,(end[1]-start[1])/sourceTile,0,faceDepth/sourceDepth,start[0],start[1]);
+      ctx.drawImage(masonry,sourceX,sourceY,sourceTile,sourceDepth,0,0,sourceTile,sourceDepth); ctx.restore();
+      ctx.save(); polygon(face); ctx.fillStyle=`rgba(0,0,0,${tint})`; ctx.fill(); ctx.restore();
+    }
+    function drawTop(x,y,atlasIndex) {
+      const [cx,cy]=project(x,y), floor=images.floor, sourceTile=floor.width/8, sourceX=(atlasIndex%8)*sourceTile, sourceY=Math.floor(atlasIndex/8)*sourceTile;
+      ctx.save(); polygon(diamond(cx,cy)); ctx.clip();
+      ctx.transform(TILE_WIDTH/(2*sourceTile),tileHeight/(2*sourceTile),-TILE_WIDTH/(2*sourceTile),tileHeight/(2*sourceTile),cx,cy-tileHeight/2);
+      ctx.drawImage(floor,sourceX,sourceY,sourceTile,sourceTile,0,0,sourceTile,sourceTile); ctx.restore();
+    }
+    function drawGround() {
+      const tiles=[];
+      for(let x=0;x<5;x++) for(let y=0;y<5;y++) tiles.push({x,y,depth:x+y,index:(x*13+y*7)%64});
+      tiles.sort((a,b)=>a.depth-b.depth||a.y-b.y||a.x-b.x);
+      for(const tile of tiles) {
+        const vertices=diamond(...project(tile.x,tile.y));
+        // Пустая грань на внешней кромке нужна, чтобы стены были только у границы полной карты.
+        if(tile.x===4) drawSide(vertices[2],vertices[1],tile.index,0.06);
+        if(tile.y===4) drawSide(vertices[3],vertices[2],tile.index,0.20);
+      }
+      for(const tile of tiles) drawTop(tile.x,tile.y,tile.index);
+    }
+    function duration(item,index) { return item.durationsMs[index]; }
+    function frameAt(item,timeSeconds) {
+      if(mode==="stance") return 0;
+      const total=item.durationsMs.reduce((sum,value)=>sum+value,0);
+      let phase=((timeSeconds*1000)%total+total)%total;
+      for(let index=0;index<item.frameCount;index++) { const span=duration(item,index); if(phase<span) return index; phase-=span; }
+      return 0;
+    }
+    function canonicalFrame(item,logicalFrame) { return item.frameSources[logicalFrame]; }
+    function actorState(item,cell,timeSeconds) {
+      const [anchorX,anchorY]=project(cell[0],cell[1]);
+      const logicalFrame=frameAt(item,timeSeconds), sourceFrame=canonicalFrame(item,logicalFrame), sourceRect=[sourceFrame%item.columns*item.frameWidth,Math.floor(sourceFrame/item.columns)*item.frameHeight,item.frameWidth,item.frameHeight];
+      const scale=item.scale*WORLD_ZOOM;
+      return {id:item.id,label:item.label,cell:[...cell],anchor:[anchorX,anchorY],source_anchor:[...item.anchor],scale,frame_index:logicalFrame,source_frame_index:sourceFrame,source_rect:sourceRect};
+    }
+    function warriorState() {
+      const [anchorX,anchorY]=project(centerCell[0],centerCell[1]);
+      return {cell:[...centerCell],anchor:[anchorX,anchorY],source_anchor:[...data.warrior.anchor],scale:data.warrior.scale*WORLD_ZOOM,source_rect:[0,0,data.warrior.frameWidth,data.warrior.frameHeight]};
+    }
+    function drawActor(itemState,image) {
+      const [x,y]=itemState.anchor, [sx,sy]=itemState.source_anchor, scale=itemState.scale;
+      ctx.save(); ctx.fillStyle="rgba(12,13,20,0.26)"; ctx.beginPath();
+      ctx.ellipse(x,y+5,35*WORLD_ZOOM,tileHeight===104?8:11,0,0,Math.PI*2); ctx.fill(); ctx.restore();
+      const [sourceX,sourceY,sourceW,sourceH]=itemState.source_rect;
+      ctx.drawImage(image,sourceX,sourceY,sourceW,sourceH,x-sx*scale,y-sy*scale,sourceW*scale,sourceH*scale);
+    }
+    function drawLabel(text,x,y) {
+      ctx.save(); ctx.font="bold 15px Arial"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      const width=Math.ceil(ctx.measureText(text).width)+14, height=23;
+      ctx.fillStyle="rgba(15,17,22,0.88)"; ctx.beginPath(); ctx.roundRect(x-width/2,y-height/2,width,height,4); ctx.fill();
+      ctx.fillStyle="#fff1d8"; ctx.fillText(text,x,y); ctx.restore();
+    }
+    function syncControls() {
+      for(const [id,button] of Object.entries(groupButtons)) { const active=id===groupId; button.classList.toggle("active",active); button.setAttribute("aria-pressed",String(active)); }
+      document.getElementById("mode-stance").classList.toggle("active",mode==="stance");
+      document.getElementById("mode-stance").setAttribute("aria-pressed",String(mode==="stance"));
+      document.getElementById("mode-attack").classList.toggle("active",mode==="attack");
+      document.getElementById("mode-attack").setAttribute("aria-pressed",String(mode==="attack"));
+      document.getElementById("play-toggle").textContent=paused?"Воспроизвести":"Пауза";
+      document.getElementById("play-toggle").setAttribute("aria-pressed",String(paused));
+      const count=group.items[0].frameCount, index=frameAt(group.items[0],seconds), slider=document.getElementById("frame-slider");
+      slider.max=String(count-1); slider.value=String(index); slider.disabled=false;
+      document.getElementById("frame-readout").textContent=`${index} / ${count-1}`;
+      document.getElementById("frame-prev").disabled=index<=0;
+      document.getElementById("frame-next").disabled=index>=count-1;
+      for(const [projectionId,button] of Object.entries(projectionButtons)) { const active=projection===projectionId; button.classList.toggle("active",active); button.setAttribute("aria-pressed",String(active)); }
+    }
+    function render() {
+      if(!group||!images.floor||!images.masonry||!images.warrior) return;
+      ctx.imageSmoothingEnabled=false; ctx.clearRect(0,0,canvas.width,canvas.height); ctx.fillStyle="#25272d"; ctx.fillRect(0,0,canvas.width,canvas.height);
+      drawGround();
+      const units=group.items.map((item,index)=>({item,cell:cells[index],state:actorState(item,cells[index],seconds),order:cells[index][0]+cells[index][1]}));
+      units.push({item:data.warrior,cell:centerCell,state:warriorState(),order:4,warrior:true});
+      units.sort((a,b)=>a.order-b.order||a.cell[1]-b.cell[1]||a.cell[0]-b.cell[0]);
+      for(const unit of units) {
+        drawActor(unit.state,unit.warrior?images.warrior:images[`${groupId}:${unit.item.id}`]);
+        if(!unit.warrior) drawLabel(unit.item.label,unit.state.anchor[0],unit.state.anchor[1]+52);
+        else drawLabel(data.warrior.label,unit.state.anchor[0],unit.state.anchor[1]+52);
+      }
+      const itemStates=group.items.map((item,index)=>actorState(item,cells[index],seconds));
+      const state={group:groupId,mode,projection,seconds,paused,tile:[TILE_WIDTH,tileHeight],items:itemStates,warrior:warriorState()};
+      window.previewState=state; window.previewApiState=state; document.body.dataset.projection=projection; syncControls();
+    }
+    function schedule() { if(!raf) raf=requestAnimationFrame(tick); }
+    function tick(now) {
+      raf=0;
+      if(!paused&&mode==="attack") { if(lastTime!==null) seconds+=Math.max(0,now-lastTime)/1000*speed; lastTime=now; render(); }
+      else lastTime=null;
+      if(!paused&&mode==="attack") schedule();
+    }
+    function setPaused(next) {
+      if(!next&&mode==="stance") { mode="attack"; seconds=0; }
+      paused=Boolean(next); lastTime=null; render(); if(!paused) schedule();
+    }
+    function setTime(next) {
+      if(!Number.isFinite(next)||next<0) throw new Error("Время должно быть неотрицательным числом секунд.");
+      seconds=next; lastTime=null; render();
+    }
+    function setGroup(next) {
+      if(!groups.has(next)) throw new Error(`Неизвестная группа: ${next}`);
+      groupId=next; group=groups.get(next); seconds=0; paused=true; lastTime=null; render();
+    }
+    function setProjection(next) {
+      if(next!=="2:1"&&next!=="4:3") throw new Error(`Неизвестная проекция: ${next}`);
+      projection=next; tileHeight=projection==="2:1"?104:156; render();
+    }
+    function setMode(next) {
+      if(next!=="stance"&&next!=="attack") throw new Error(`Неизвестный режим: ${next}`);
+      mode=next; seconds=0; lastTime=null; if(mode==="stance") paused=true; render();
+    }
+    function currentFrame() { return frameAt(group.items[0],seconds); }
+    function timeAtFrame(index) {
+      const item=group.items[0], frame=Math.max(0,Math.min(item.frameCount-1,Math.trunc(index)));
+      let start=0; for(let i=0;i<frame;i++) start+=duration(item,i);
+      return (start+Math.min(1,duration(item,frame)/2))/1000;
+    }
+    function selectFrame(index) { setMode("attack"); setPaused(true); setTime(timeAtFrame(index)); }
+    function showError(error) { const message=String(error&&error.stack?error.stack:error); errorBox.textContent=message; errorBox.style.display="block"; document.body.dataset.error=message; }
+    async function setup() {
+      validate(); group=groups.get(groupId);
+      const loaded=await Promise.all([
+        loadImage(data.tile.floor,"пол"),loadImage(data.tile.masonry,"стены"),loadImage(data.warrior.atlas,"Воин"),
+        ...data.groups.flatMap(current=>current.items.map(item=>loadImage(item.atlas,item.label||item.id)))
+      ]);
+      images.floor=loaded[0]; images.masonry=loaded[1]; images.warrior=loaded[2];
+      if(images.warrior.width!==data.warrior.frameWidth||images.warrior.height!==data.warrior.frameHeight) fail("Атлас Воина не совпадает с объявленным размером.");
+      let cursor=3; for(const current of data.groups) for(const item of current.items) images[`${current.id}:${item.id}`]=loaded[cursor++];
+      for(const current of data.groups) for(const item of current.items) {
+        const atlas=images[`${current.id}:${item.id}`];
+        if(atlas.width<item.columns*item.frameWidth||atlas.height<Math.ceil(item.frameCount/item.columns)*item.frameHeight) fail(`Атлас обрезан: ${item.label}.`);
+      }
+      if(typeof data.subtitle==="string") document.getElementById("subtitle").textContent=data.subtitle;
+      render(); window.previewApi.ready=true; document.body.dataset.ready="true";
+    }
+    window.previewApi={ready:false,setGroup,setProjection,setPaused,setTime,setMode,getState:()=>window.previewState||null};
+    groupButtons.neutral.addEventListener("click",()=>setGroup("neutral")); groupButtons.guard.addEventListener("click",()=>setGroup("guard"));
+    document.getElementById("mode-stance").addEventListener("click",()=>setMode("stance"));
+    document.getElementById("mode-attack").addEventListener("click",()=>{setMode("attack");setPaused(false);});
+    document.getElementById("play-toggle").addEventListener("click",()=>setPaused(!paused));
+    document.getElementById("restart").addEventListener("click",()=>{setPaused(true);setTime(0);});
+    document.getElementById("frame-prev").addEventListener("click",()=>selectFrame(currentFrame()-1));
+    document.getElementById("frame-next").addEventListener("click",()=>selectFrame(currentFrame()+1));
+    document.getElementById("frame-slider").addEventListener("input",event=>selectFrame(Number(event.target.value)));
+    document.getElementById("speed").addEventListener("change",event=>{speed=Number(event.target.value);lastTime=null;});
+    projectionButtons["2:1"].addEventListener("click",()=>setProjection("2:1")); projectionButtons["4:3"].addEventListener("click",()=>setProjection("4:3"));
+    try { setup().catch(showError); } catch(error) { showError(error); }
+  })();
+  </script>
+</body>
+</html>

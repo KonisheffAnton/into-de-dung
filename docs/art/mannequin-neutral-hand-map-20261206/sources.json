@@ -1,0 +1,30 @@
+{
+  "assets/guard-sword-h1-a1.png": {
+    "source": "docs/art/mannequin-attacks-refined-20261206/assets/sword-h1-a1.png",
+    "sha256": "4d3c4b0e88ed78be1ed72b5df1b24550ba0b68b616719195a0f53cbe2d08ad89"
+  },
+  "assets/guard-sword-h1-a2.png": {
+    "source": "docs/art/mannequin-attacks-refined-20261206/assets/sword-h1-a2.png",
+    "sha256": "cbcc04fd92d41ae483a64d2a6d2489077327e079c062d8a06aabe9bf714fc5e7"
+  },
+  "assets/guard-sword-h2-a1.png": {
+    "source": "docs/art/mannequin-attacks-refined-20261206/assets/sword-h2-a1.png",
+    "sha256": "7c1c9b6491b6d16bb209b38cb806d9818e5329ab45f886517245ef60759aa3e8"
+  },
+  "assets/guard-sword-h2-a2.png": {
+    "source": "docs/art/mannequin-attacks-refined-20261206/assets/sword-h2-a2.png",
+    "sha256": "1fd29b31284e551b10e3957f8e05c36939c310f6d7e1a17dac958b974e3e571b"
+  },
+  "assets/warrior.png": {
+    "source": "assets/art_presets/approved/character_skins_v1/red_bastion/still.png",
+    "sha256": "d8117c67d3b59c5943ea850b8802ff1ce895ef919ad65c06d730d0716b6146a8"
+  },
+  "assets/floor.png": {
+    "source": "assets/art_presets/trials/dungeon_room_v2/floor.png",
+    "sha256": "2767414bd92f53d87839b2bdeb7d1e6d73d16d4c363876b50b3f658f8f5b6a7b"
+  },
+  "assets/masonry.png": {
+    "source": "assets/art_presets/trials/dungeon_room_v2/masonry.png",
+    "sha256": "eeaebc5dce213cb55156a81ac50f2f697db5b00e55f5d2ad3e28b6bf47aea0c0"
+  }
+}
