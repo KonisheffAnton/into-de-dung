@@ -1,0 +1,46 @@
+{
+  "verdict": "APPROVE_FOR_STANDALONE_PREVIEW",
+  "production_art_accepted": false,
+  "reviewer_role": "game_reviewer",
+  "agent": "/root/mannequin_review",
+  "requirements": {
+    "greatsword_in_front_of_both_helmets_all_four_combos": "PASS",
+    "sword_free_hand_visible_in_front_or_side_all33_dressed_frames": "PASS",
+    "same_body_pose_identical_gear_composite": "PASS",
+    "no_conspicuous_gear_jump_observed_in_moving_phases_or_loop_join": "PASS"
+  },
+  "independent_read_only_checks": {
+    "contact_pages": 24,
+    "screenshots": 4,
+    "base_frames_sha_rgba_provider_parity": 66,
+    "provider_layer_png_byte_parity": 264,
+    "previous_four_item_ids_match": true,
+    "canonical_layer_bytes_exact": true
+  },
+  "browser_media_reports_inspected_not_rerun": true,
+  "notes": [
+    "Source slash FX retained, especially sword006-007 and greatsword010.",
+    "Frame32-to0 body/armor differ modestly because body poses differ; no conspicuous gear jump observed. Helmets32-to0 exact.",
+    "Technical preview review is separate from user art acceptance."
+  ],
+  "reviewed_code_sha256": {
+    "index.html": "115ea19c9f63476c57f9e4a67a0200601b75228ca926fc010cdbc530f23e8a85",
+    "foreground.py": "bbaba3efc30b495ba1382da7f5f68cf212ebb160ce0045c86b5297184057e0bb",
+    "stabilize_layers.py": "621ebf82458d354a1d7f6a2669ec2239e18b729e35616ba3de38e12c926985c3",
+    "build_preview.py": "2eac09dd4618c059c67ec4ba8804f433e0b89d5a9f7c7927fd6d9ececea247e6",
+    "build_diagnostics.py": "08ae071ae6cf7eb63b5b181a6674bbb7241367d4a94f9c5994a15f330a848c61",
+    "capture_browser.mjs": "926159bef9773fbc753912ffd762b51d2ade4edea90f7833d9fb046a11ece524",
+    "export_media.py": "8e7a61e8d07d0f898c5d7fd8339813c2bd85645abb0056b9788615e953def35b",
+    "extract_base.py": "6917597a5e534139834b6e1e3bdfab607b197b84bade155203acf408c66e04b0",
+    "verify_rendered_holds.py": "62b8073bc6fdcec8ae2204239846669577c420b8d2a06298709350c03e828e61"
+  },
+  "targeted_renderer_followup": {
+    "verdict": "APPROVE",
+    "source_rects_independently_verified": 660,
+    "rendered_pose_pairs_independently_verified": 290,
+    "before_fix_mismatches": 144,
+    "after_fix_mismatches": 0,
+    "logical_timing_preserved": true,
+    "art_not_changed_by_renderer_fix": true
+  }
+}

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Атаки манекена с экипировкой</title>
+  <style>
+    :root { color-scheme: dark; font-family: Arial, sans-serif; background: #17191f; color: #eee8dc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+    header { position: sticky; z-index: 3; top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 14px 20px; background: #20232af2; border-bottom: 1px solid #494b52; }
+    h1 { margin: 0; font-size: 24px; }
+    .subtitle { margin-top: 5px; max-width: 700px; color: #c4c0b9; font-size: 14px; }
+    #group-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+    button, select { min-height: 36px; border: 1px solid #686873; border-radius: 4px; padding: 6px 12px; color: #eee9df; background: #35363e; font: inherit; }
+    input[type="range"] { width: 132px; accent-color: #e2c89c; }
+    .frame-readout { min-width: 62px; color: #d9c8a9; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .previous-version { display: inline-block; margin-top: 5px; color: #c4c0b9; font-size: 12px; }
+    button { cursor: pointer; }
+    button.active { color: #28242a; border-color: #e2c89c; background: #e2c89c; }
+    button:focus-visible, select:focus-visible { outline: 2px solid #f4c97d; outline-offset: 2px; }
+    #status { min-width: 76px; color: #d9c8a9; }
+    #error { display: none; margin: 18px; padding: 14px; border: 1px solid #a95055; color: #ffd2d2; background: #542f34; white-space: pre-wrap; }
+    main { padding: 14px; }
+    #gallery { display: grid; grid-template-columns: minmax(320px, .92fr) minmax(0, 1.65fr); gap: 14px; max-width: 1800px; margin: auto; }
+    #original { display: flex; flex-direction: column; }
+    #candidates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .card { position: relative; min-width: 0; overflow: hidden; border: 1px solid #444750; border-radius: 6px; background: #22252c; }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-height: 62px; padding: 12px 14px 8px; }
+    h2 { margin: 0; color: #f0dfc0; font-size: 17px; line-height: 1.25; }
+    .note { margin-top: 5px; color: #b8b7b2; font-size: 12px; line-height: 1.35; }
+    .enlarge { flex: 0 0 auto; padding: 4px 8px; min-height: 30px; font-size: 12px; }
+    canvas { display: block; width: 100%; height: auto; aspect-ratio: 1.5; background: #292c33; image-rendering: pixelated; }
+    .card[data-expanded="true"] { position: fixed; z-index: 10; inset: 4vh 5vw; display: flex; flex-direction: column; box-shadow: 0 0 0 100vmax #08090bd9; }
+    .card[data-expanded="true"] canvas { width: 100%; height: auto; aspect-ratio: 1.5; }
+    @media (max-width: 980px) { #gallery { grid-template-columns: 1fr; } #original { max-width: 680px; width: 100%; margin-inline: auto; } #candidates { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) { header { position: static; } h1 { font-size: 20px; } .controls { margin-left: 0; } main { padding: 8px; } #gallery, #candidates { grid-template-columns: 1fr; gap: 10px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>Атаки манекена с экипировкой</h1><div id="subtitle" class="subtitle">Анимации оружия и четыре сочетания шлема с нагрудником</div><a class="previous-version" href="../mannequin-attacks-20261206/index.html">Предыдущая версия</a><nav id="group-tabs" aria-label="Выбор атаки"></nav></div>
+    <div class="controls" aria-label="Управление просмотром">
+      <button id="play-toggle" type="button" aria-pressed="false">Пауза</button>
+      <button id="restart" type="button">С начала</button>
+      <button id="frame-prev" type="button" aria-label="Предыдущий кадр">◀</button>
+      <input id="frame-slider" type="range" min="0" max="0" step="1" value="0" aria-label="Номер кадра">
+      <span id="frame-readout" class="frame-readout" role="status">0 / 0</span>
+      <button id="frame-next" type="button" aria-label="Следующий кадр">▶</button>
+      <label for="speed">Скорость</label><select id="speed" aria-label="Скорость"><option value="0.5">0.5×</option><option value="1" selected>1×</option></select>
+      <button id="p21" type="button" class="active" aria-pressed="true">2:1</button>
+      <button id="p43" type="button" aria-pressed="false">4:3</button>
+      <span id="status" role="status">Загрузка…</span>
+    </div>
+  </header>
+  <div id="error" role="alert"></div>
+  <main><div id="gallery"><section id="original" class="card"></section><div id="candidates"></div></div></main>
+  <script src="preview-data.js"></script>
+  <script>
+  "use strict";
+  (() => {
+    const data = window.PREVIEW_DATA;
+    const status = document.getElementById("status"), errorBox = document.getElementById("error");
+    const projectionButtons = { "2:1": document.getElementById("p21"), "4:3": document.getElementById("p43") };
+    const tabs = document.getElementById("group-tabs"), originalRoot = document.getElementById("original"), candidateRoot = document.getElementById("candidates");
+    let projection = "2:1", paused = false, speed = 1, seconds = 0, last = null, raf = 0;
+    let groups = [], activeGroup = null, cards = [], images = new Map(), resizeObserver = null;
+
+    function validate() {
+      if (!data || !Array.isArray(data.groups) || data.groups.length !== 2 || !data.tile || typeof data.tile.image !== "string")
+        throw new Error("PREVIEW_DATA должен содержать две группы атак и PNG текстуру тайла.");
+      const ids = new Set();
+      for (const group of data.groups) {
+      if (!group || typeof group.id !== "string" || !group.id || typeof group.label !== "string" || !group.label || ids.has(group.id) || !Array.isArray(group.items) || group.items.length !== 5)
+          throw new Error("Каждая группа должна иметь уникальный id и ровно пять кадровых атласов.");
+        ids.add(group.id);
+        const first = group.items[0];
+        for (const item of group.items) {
+          if (typeof item.id !== "string" || !item.id || typeof item.label !== "string" || typeof item.atlas !== "string" || !Number.isInteger(item.frameWidth) || item.frameWidth < 1 || !Number.isInteger(item.frameHeight) || item.frameHeight < 1 || !Number.isInteger(item.columns) || item.columns < 1 || !Number.isInteger(item.frameCount) || item.frameCount < 1 || !Array.isArray(item.anchor) || item.anchor.length !== 2 || !item.anchor.every(Number.isFinite) || !Number.isFinite(item.scale) || item.scale <= 0)
+            throw new Error(`В группе ${group.label} есть запись с неполной геометрией.`);
+          if (item.frameCount > item.columns * Math.ceil(item.frameCount / item.columns)) throw new Error(`Неверное число колонок кадров для ${item.label}.`);
+          if (item.durationsMs && (item.durationsMs.length !== item.frameCount || !item.durationsMs.every(value => Number.isFinite(value) && value > 0)))
+            throw new Error(`Число длительностей кадров не совпадает с атласом ${item.label}.`);
+          if (item.frameSources && (item.frameSources.length !== item.frameCount || !item.frameSources.every(value => Number.isInteger(value) && value >= 0 && value < item.frameCount)))
+            throw new Error(`Таблица исходных кадров не совпадает с атласом ${item.label}.`);
+          if (item.frameWidth !== first.frameWidth || item.frameHeight !== first.frameHeight || item.anchor[0] !== first.anchor[0] || item.anchor[1] !== first.anchor[1] || item.scale !== first.scale)
+            throw new Error(`В группе ${group.label} у всех пяти атласов должны совпадать размеры кадров, якорь и масштаб.`);
+        }
+      }
+    }
+    function loadImage(source) {
+      return new Promise((resolve, reject) => { const image = new Image(); image.onload = () => resolve(image); image.onerror = () => reject(new Error("Не удалось загрузить встроенное изображение PNG.")); image.src = source; });
+    }
+    function imageKey(group, item) { return `${group.id}\u0000${item.id}`; }
+    function makeCard(item, original) {
+      const card = original ? originalRoot : document.createElement("section");
+      if (!original) { card.className = "card"; candidateRoot.appendChild(card); }
+      const head = document.createElement("div"); head.className = "card-head";
+      const title = document.createElement("div"), heading = document.createElement("h2"); heading.textContent = item.label; title.appendChild(heading);
+      if (item.note) { const note = document.createElement("div"); note.className = "note"; note.textContent = item.note; title.appendChild(note); }
+      const enlarge = document.createElement("button"); enlarge.type = "button"; enlarge.className = "enlarge"; enlarge.textContent = "Увеличить"; enlarge.setAttribute("aria-label", `Увеличить: ${item.label}`);
+      enlarge.addEventListener("click", () => { const expanded = card.dataset.expanded !== "true"; card.dataset.expanded = String(expanded); enlarge.textContent = expanded ? "Закрыть" : "Увеличить"; refresh(); });
+      head.append(title, enlarge);
+      const canvas = document.createElement("canvas"); canvas.width = 720; canvas.height = 480; canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", `${item.label} на каменной плитке`);
+      card.append(head, canvas); cards.push({ item, card, canvas, imageKey: imageKey(activeGroup, item) });
+    }
+    function renderGroup(group) {
+      activeGroup = group; seconds = 0; last = null; paused = true;
+      document.getElementById("play-toggle").textContent="Воспроизвести";
+      document.getElementById("play-toggle").setAttribute("aria-pressed","true");
+      cards = []; originalRoot.replaceChildren(); candidateRoot.replaceChildren();
+      makeCard(group.items[0], true); group.items.slice(1).forEach(item => makeCard(item, false));
+      if (resizeObserver) cards.forEach(card => resizeObserver.observe(card.canvas));
+      for (const button of tabs.querySelectorAll("button")) {
+        const active = button.dataset.groupId === group.id; button.classList.toggle("active", active); button.setAttribute("aria-pressed", String(active));
+      }
+      refresh(); document.body.dataset.group = group.id;
+    }
+    function polygon(ctx, points) { ctx.beginPath(); points.forEach((point,index) => index ? ctx.lineTo(point[0],point[1]) : ctx.moveTo(point[0],point[1])); ctx.closePath(); }
+    function syncCanvasSize(canvas) {
+      const width = Math.max(1,Math.round(canvas.clientWidth)), height = Math.max(1,Math.round(canvas.clientHeight));
+      if (canvas.width !== width || canvas.height !== height) { canvas.width=width; canvas.height=height; }
+    }
+    function duration(item, frame) { const value=item.durationsMs && item.durationsMs[frame]; return Number.isFinite(value) && value>0 ? value : 100; }
+    function frameAt(item, time) {
+      const total = Array.from({length:item.frameCount},(_,index)=>duration(item,index)).reduce((sum,value)=>sum+value,0);
+      let phase=((time*1000)%total+total)%total;
+      for(let index=0;index<item.frameCount;index++) { const span=duration(item,index); if(phase<span) return index; phase-=span; }
+      return 0;
+    }
+    function currentFrameIndex() { return activeGroup ? frameAt(activeGroup.items[0], seconds) : 0; }
+    function syncFrameControls() {
+      if (!activeGroup) return;
+      const count=activeGroup.items[0].frameCount, frame=currentFrameIndex();
+      const slider=document.getElementById("frame-slider");
+      slider.max=String(Math.max(0,count-1)); slider.value=String(frame);
+      document.getElementById("frame-readout").textContent=`${frame} / ${count-1}`;
+      document.getElementById("frame-prev").disabled=frame<=0;
+      document.getElementById("frame-next").disabled=frame>=count-1;
+    }
+    function timeAtFrame(item, frame) {
+      let startMs=0;
+      for(let index=0;index<frame;index++) startMs+=duration(item,index);
+      const epsilonMs=Math.min(1,duration(item,frame)/2);
+      return (startMs+epsilonMs)/1000;
+    }
+    function setFrame(frame) {
+      if(!activeGroup) return;
+      const count=activeGroup.items[0].frameCount, next=Math.max(0,Math.min(count-1,Math.trunc(frame)));
+      setPaused(true); setTime(timeAtFrame(activeGroup.items[0],next));
+    }
+    function draw(entry, time) {
+      const {item,canvas}=entry; syncCanvasSize(canvas); const ctx=canvas.getContext("2d"); ctx.imageSmoothingEnabled=false;
+      ctx.clearRect(0,0,canvas.width,canvas.height); ctx.fillStyle="#292c33"; ctx.fillRect(0,0,canvas.width,canvas.height);
+      const tile=images.get("tile"), baseTileWidth=Number.isFinite(data.tile.width)&&data.tile.width>0?data.tile.width:128;
+      const expanded=entry.card.dataset.expanded==="true";
+      const normalCards=cards.filter(card=>card.card.dataset.expanded!=="true");
+      // Обычные карточки используют наименьшую ширину, чтобы тела и тайлы имели одинаковый экранный размер.
+      const commonWidth=expanded?canvas.clientWidth:Math.min(...normalCards.map(card=>card.canvas.clientWidth||1));
+      const tileW=Math.min(expanded?400:300,commonWidth*.62), worldZoom=tileW/baseTileWidth;
+      const tileH=tileW*(projection==="2:1"?.5:.75), cx=canvas.width/2, cy=canvas.height*.64;
+      polygon(ctx,[[cx,cy-tileH/2],[cx+tileW/2,cy],[cx,cy+tileH/2],[cx-tileW/2,cy]]); ctx.save(); ctx.clip();
+      // Атлас тайлов квадратный; аффинное отображение сохраняет игровой ромб в обеих проекциях.
+      const sourceTile=tile.width/8;
+      ctx.transform(tileW/(2*sourceTile),tileH/(2*sourceTile),-tileW/(2*sourceTile),tileH/(2*sourceTile),cx,cy-tileH/2);
+      ctx.drawImage(tile,0,0,sourceTile,sourceTile,0,0,sourceTile,sourceTile); ctx.restore();
+      polygon(ctx,[[cx,cy-tileH/2],[cx+tileW/2,cy],[cx,cy+tileH/2],[cx-tileW/2,cy]]); ctx.strokeStyle="#d1bc94"; ctx.lineWidth=2; ctx.stroke();
+      const frame=frameAt(item,time), sourceFrame=item.frameSources ? item.frameSources[frame] : frame;
+      const fw=item.frameWidth, fh=item.frameHeight, col=sourceFrame%item.columns, row=Math.floor(sourceFrame/item.columns);
+      const scale=item.scale*worldZoom, anchorX=cx, anchorY=cy;
+      ctx.drawImage(images.get(entry.imageKey),col*fw,row*fh,fw,fh,anchorX-item.anchor[0]*scale,anchorY-item.anchor[1]*scale,fw*scale,fh*scale);
+      return {id:item.id,frame_index:frame,source_frame_index:sourceFrame,anchor:[anchorX,anchorY],scale,world_zoom:worldZoom,source_rect:[col*fw,row*fh,fw,fh]};
+    }
+    function refresh() {
+      if (!activeGroup || !images.has("tile")) return;
+      const rendered=cards.map(card=>draw(card,seconds));
+      window.previewState={group:activeGroup.id,groupLabel:activeGroup.label,projection,seconds,paused,items:rendered};
+      document.body.dataset.projection=projection;
+      syncFrameControls();
+    }
+    function setGroup(id) {
+      const next=groups.find(group=>group.id===id); if(!next) throw new Error(`Неизвестная группа атаки: ${id}`);
+      renderGroup(next);
+    }
+    function setProjection(next) {
+      if(next!=="2:1"&&next!=="4:3") throw new Error(`Неизвестная проекция: ${next}`);
+      projection=next; for(const [mode,button] of Object.entries(projectionButtons)) { const active=mode===projection; button.classList.toggle("active",active); button.setAttribute("aria-pressed",String(active)); } refresh();
+    }
+    function setPaused(next) { paused=Boolean(next); last=null; document.getElementById("play-toggle").textContent=paused?"Воспроизвести":"Пауза"; document.getElementById("play-toggle").setAttribute("aria-pressed",String(paused)); if(!paused)schedule(); refresh(); }
+    function setTime(next) { if(!Number.isFinite(next)||next<0) throw new Error("Время должно быть неотрицательным числом секунд."); seconds=next; last=null; refresh(); }
+    function schedule() { if(!raf) raf=requestAnimationFrame(tick); }
+    function tick(now) { raf=0; if(!paused) { if(last!==null) seconds+=Math.max(0,now-last)/1000*speed; last=now; refresh(); } else last=null; if(!paused)schedule(); }
+    function getState() { return window.previewState||null; }
+    function showError(error) { const message=String(error&&error.stack?error.stack:error); errorBox.textContent=message; errorBox.style.display="block"; status.textContent="Ошибка"; document.body.dataset.error=message; }
+    function setup() {
+      validate(); groups=data.groups;
+      if(typeof data.subtitle==="string") document.getElementById("subtitle").textContent=data.subtitle;
+      for(const group of groups) { const button=document.createElement("button"); button.type="button"; button.dataset.groupId=group.id; button.textContent=group.label; button.setAttribute("aria-pressed","false"); button.addEventListener("click",()=>setGroup(group.id)); tabs.appendChild(button); }
+      const allSources=[data.tile.image,...groups.flatMap(group=>group.items.map(item=>item.atlas))];
+      Promise.all(allSources.map(loadImage)).then(loaded=>{
+        images.set("tile",loaded[0]); let cursor=1;
+        for(const group of groups) for(const item of group.items) images.set(imageKey(group,item),loaded[cursor++]);
+        if(typeof ResizeObserver!=="undefined") { resizeObserver=new ResizeObserver(()=>refresh()); }
+        else window.addEventListener("resize",refresh);
+        document.getElementById("play-toggle").addEventListener("click",()=>setPaused(!paused));
+        document.getElementById("restart").addEventListener("click",()=>setTime(0));
+        document.getElementById("frame-prev").addEventListener("click",()=>setFrame(currentFrameIndex()-1));
+        document.getElementById("frame-next").addEventListener("click",()=>setFrame(currentFrameIndex()+1));
+        document.getElementById("frame-slider").addEventListener("input",event=>setFrame(Number(event.target.value)));
+        document.getElementById("speed").addEventListener("change",event=>{speed=Number(event.target.value); last=null;});
+        projectionButtons["2:1"].addEventListener("click",()=>setProjection("2:1")); projectionButtons["4:3"].addEventListener("click",()=>setProjection("4:3"));
+        renderGroup(groups[0]);
+        window.previewApi.ready=true; status.textContent="5 / 5"; document.body.dataset.ready="true"; schedule();
+      }).catch(showError);
+    }
+    window.previewApi={ready:false,setGroup,setProjection,setPaused,setTime,getState};
+    try { setup(); } catch(error) { showError(error); }
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "balance_before": {
+    "credits": {
+      "type": "usd",
+      "usd": 0.0
+    },
+    "subscription": {
+      "type": "generations",
+      "status": "active",
+      "plan": "Tier 2: Pixel Artisan",
+      "generations": 1371.0,
+      "total": 5000.0
+    }
+  },
+  "balance_after": {
+    "credits": {
+      "type": "usd",
+      "usd": 0.0
+    },
+    "subscription": {
+      "type": "generations",
+      "status": "active",
+      "plan": "Tier 2: Pixel Artisan",
+      "generations": 1257.0,
+      "total": 5000.0
+    }
+  },
+  "account_delta_generations": 114.0,
+  "jobs": [
+    {
+      "stage": "pose",
+      "job_id": "b5e08222-4ef5-4bcc-b395-00a30c500067",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      },
+      "admission_generations": null
+    },
+    {
+      "stage": "attack",
+      "job_id": "73b1501c-bcbe-4e03-ae97-d099560de603",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "admission_generations": null
+    },
+    {
+      "stage": "dress",
+      "job_id": "7cef4430-1a9e-43c2-847d-740c3e1409f1",
+      "status": "completed",
+      "usage": {
+        "type": "usd",
+        "usd": 0.0
+      },
+      "admission_generations": 108
+    }
+  ],
+  "pose_attack_receipts_generations": 6,
+  "equipment_admission_generations": 108,
+  "combined_receipts_admission_generations": 114,
+  "equipment_running": [],
+  "note": "No new greatsword generation. Equipment admission is recorded separately from completed-job usage (USD0). Shared-account balance is not treated as an exclusive per-task invoice."
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "group": "sword",
+    "projection": "2x1",
+    "source_exposures": 33,
+    "duration_ms": 3300,
+    "encoded_gif_frames": 16,
+    "encoded_webp_frames": 16,
+    "all_exposures_pixel_verified": true,
+    "four_outfits_synchronized": true
+  },
+  {
+    "group": "sword",
+    "projection": "4x3",
+    "source_exposures": 33,
+    "duration_ms": 3300,
+    "encoded_gif_frames": 16,
+    "encoded_webp_frames": 16,
+    "all_exposures_pixel_verified": true,
+    "four_outfits_synchronized": true
+  },
+  {
+    "group": "greatsword",
+    "projection": "2x1",
+    "source_exposures": 33,
+    "duration_ms": 3300,
+    "encoded_gif_frames": 21,
+    "encoded_webp_frames": 21,
+    "all_exposures_pixel_verified": true,
+    "four_outfits_synchronized": true
+  },
+  {
+    "group": "greatsword",
+    "projection": "4x3",
+    "source_exposures": 33,
+    "duration_ms": 3300,
+    "encoded_gif_frames": 21,
+    "encoded_webp_frames": 21,
+    "all_exposures_pixel_verified": true,
+    "four_outfits_synchronized": true
+  }
+]
