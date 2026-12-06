@@ -12,6 +12,12 @@ troglodyte_cannibalism_presentation tamed_troglodyte_visual --screen 0` одно
 правила и округление — [контракт Трога](SICK_HOBGOBLIN_V1.md).
 Ручной F5, баланс и художественная оценка интеграции остаются отдельными.
 
+Расстановка Трогов: `python tools/demo/isolate.py --render-check --only
+class_showcase class_showcase_ui trog trog_presentation --screen 0` одной строкой.
+`class_showcase_ui` проходит настоящее меню→хаб→первый бой и проверяет все
+четыре формы в исходном окне до pan/zoom, затем4:3 и возврат2:1. PNG
+`trogs-opening-*.png` сохраняются в `class-showcase-screenshots/` отчёта.
+
 Каннибализм/темп анимаций (2026-11-29): `python tools/demo/isolate.py
 --render-check --only troglodyte_cannibalism_presentation animation_timing
 tamed_troglodyte presentation_contact presentation_ranged presentation_attack_styles

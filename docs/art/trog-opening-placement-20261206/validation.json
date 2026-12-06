@@ -1,0 +1,83 @@
+{
+  "base": "35162cf23c0334ecb715ba0a2ed057c06cdf3a5b",
+  "report": "test_reports\\demo-da7b67f4a7ae47f89d68b35d7181ecd7",
+  "checks": {
+    "import": {
+      "elapsed_seconds": 44.31727100000717,
+      "status": "PASS"
+    },
+    "startup": {
+      "elapsed_seconds": 5.0908368001692,
+      "status": "PASS"
+    },
+    "class_showcase": {
+      "elapsed_seconds": 4.903356400085613,
+      "status": "PASS"
+    },
+    "class_showcase_ui": {
+      "elapsed_seconds": 10.534302300075069,
+      "status": "PASS"
+    },
+    "trog": {
+      "elapsed_seconds": 15.02979479986243,
+      "status": "PASS"
+    },
+    "trog_presentation": {
+      "elapsed_seconds": 8.582638500025496,
+      "status": "PASS"
+    }
+  },
+  "assertions": {
+    "class_showcase": 393,
+    "class_showcase_ui": 115,
+    "trog": 110,
+    "trog_presentation": 56
+  },
+  "independent_review": "APPROVE",
+  "source_art_check": "297 frames, exact approved PNGs and generated metadata PASS",
+  "unchanged_scopes": [
+    "scripts/core",
+    "assets",
+    "scenes"
+  ],
+  "default_trog_cells": [
+    [
+      6,
+      5
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      7,
+      5
+    ]
+  ],
+  "other_default_enemies_unchanged": {
+    "shieldbearer": [
+      6,
+      1
+    ],
+    "archer": [
+      6,
+      3
+    ],
+    "tamed_troglodyte": [
+      6,
+      2
+    ]
+  },
+  "manual_playtest": false,
+  "screenshots": {
+    "trogs-nearby-100.png": "e789643b339898bba30a7c063c413d98c0b83a84284171d4572ac4589761d67c",
+    "trogs-opening-2x1-return.png": "36d921a9abe65c1df8ef18e96e518b1e368060af95ee255152f133ecb7def302",
+    "trogs-opening-2x1.png": "37ef1456f1373694148523030654cdca8ac3b1a6a151d49ee8e35b0aa04bfed2",
+    "trogs-opening-4x3.png": "93b3b3ba4682b9d6e159d2fabacabe095f8b31fb363705b78b5154a2180259bf"
+  },
+  "visual_review": "APPROVE_FOR_PREVIEW: all four final images inspected independently"
+}

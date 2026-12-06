@@ -62,6 +62,8 @@ func _run() -> void:
 		check(not "\n".join(session.flow_log).contains("Страж, Щит, Дозорный"), "opening text names actual class opponents")
 		var classes: Array[StringName] = []
 		var hobgoblin_count := 0
+		var trog_cells: Array[Vector2i] = []
+		var trog_tiers: Array[int] = []
 		var occupied: Array[Vector2i] = []
 		for unit: UnitState in session.units:
 			var class_id: StringName = session.actor_loadouts.get(unit.id, {}).get("class_id", &"")
@@ -74,8 +76,17 @@ func _run() -> void:
 						var hero: HeroProgression = profile.heroes[hero_id]
 						check(unit.stats.get_value(StatTypes.StatType.BALANCE_MAX) == float(hero.balance_max()), "player uses endurance threshold plus perk from saved progression")
 			if unit.faction != Faction.Type.ENEMY: continue
+			if mode == 0 and class_id == &"shieldbearer": check(unit.cell == Vector2i(6, 1), "default shieldbearer keeps authored cell")
+			if mode == 0 and class_id == &"archer": check(unit.cell == Vector2i(6, 3), "default archer keeps authored cell")
+			if mode == 0 and class_id == TroglodyteKit.ID: check(unit.cell == Vector2i(6, 2), "default tamed Troglodyte keeps relocated cell")
 			if class_id == &"sick_hobgoblin":
 				hobgoblin_count += 1
+				var trog_tier: int = TrogKit.tier(unit)
+				trog_tiers.append(trog_tier)
+				trog_cells.append(unit.cell)
+				check(unit.cell.x < 8 and unit.cell.y < 8, "every Trog starts in the opening view")
+				if trog_tier > 0:
+					check(absi(unit.cell.x - trog_cells[0].x) + absi(unit.cell.y - trog_cells[0].y) <= 3, "upgraded Trog stays near the base form")
 				check(session.actor_loadouts[unit.id].attack_id == MageDeckRules.hero_attack_id(unit.id), "hobgoblin uses its own strike loadout")
 				check(session.unit_visual_classes.get(unit.id) == &"sick_hobgoblin", "hobgoblin uses its own enemy visual class")
 				continue
@@ -89,6 +100,12 @@ func _run() -> void:
 			if class_id == &"archer": check(unit.stats.get_value(StatTypes.StatType.ATTACK_RANGE) == 4.0, "enemy archer range")
 		for class_id: StringName in HeroCatalog.class_ids(4): check(classes.count(class_id) == 1, "exactly one of every class visible: " + String(class_id))
 		check(hobgoblin_count == 4, "all four Trogs appear separately from hero classes")
+		for tier: int in 4: check(trog_tiers.count(tier) == 1, "exactly one Trog tier " + str(tier))
+		if mode == 0:
+			check(trog_cells[0] == Vector2i(6, 5), "default base Trog keeps authored cell")
+			check(trog_cells[1] == Vector2i(6, 6) and trog_cells[2] == Vector2i(5, 5) and trog_cells[3] == Vector2i(7, 5), "default upgraded Trogs use deterministic nearby cells")
+		for cell: Vector2i in trog_cells:
+			check(not [Vector2i(2, 4), Vector2i(4, 2), Vector2i(2, 6), Vector2i(3, 6), Vector2i(5, 3)].has(cell), "Trog avoids procedural opening hazard cells")
 		var snapshot := ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict()
 		var rng := session.context.get_rng().to_dict()
 		session.close()

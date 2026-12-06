@@ -36,6 +36,15 @@ static func create(run: HeroHubState) -> Dictionary:
 			session.close(); return {}
 	if add_troglodyte:
 		enemy_cells[-1] = _nearby_troglodyte_cell(enemy_cells, opening, board_size, run.party.size())
+	if add_hobgoblin:
+		var trog_base_index: int = showcase_classes.size()
+		var base_cell: Vector2i = enemy_cells[trog_base_index]
+		if base_cell.x >= 8 or base_cell.y >= 8:
+			enemy_cells[trog_base_index] = _nearby_troglodyte_cell(enemy_cells, opening, board_size, run.party.size(), enemy_cells[0], trog_base_index)
+		base_cell = enemy_cells[trog_base_index]
+		for tier: int in range(1, 4):
+			var trog_index: int = trog_base_index + tier
+			enemy_cells[trog_index] = _nearby_troglodyte_cell(enemy_cells, opening, board_size, run.party.size(), base_cell, trog_index)
 	var hero_units: Dictionary = {}
 	var gear_items: Dictionary = {}
 	var owners: Array[ItemOwnerState] = []
@@ -342,18 +351,23 @@ static func _attack(id: StringName) -> AttackDefinition:
 static func _fire(amount: int) -> Dictionary:
 	return {"type":"fire","policy":"standard","numerator":amount,"denominator":1,"source":"hero_spell","factor_num":1,"factor_den":1}
 
-static func _nearby_troglodyte_cell(cells: Array[Vector2i], opening: Dictionary, size: Vector2i, party_size: int) -> Vector2i:
+static func _nearby_troglodyte_cell(cells: Array[Vector2i], opening: Dictionary, size: Vector2i, party_size: int, anchor_override: Vector2i = Vector2i(-1, -1), target_index: int = -1) -> Vector2i:
 	# Дополнительный монстр должен быть виден рядом с авторской группой, а не в дальнем углу большой карты.
 	var reserved: Array[Vector2i] = []
-	reserved.assign(cells.slice(0, cells.size() - 1))
+	var excluded_index: int = target_index if target_index >= 0 else cells.size() - 1
+	for index: int in cells.size():
+		if index != excluded_index: reserved.append(cells[index])
 	for index: int in party_size: reserved.append(Vector2i(1, 2 + index))
-	var anchor := cells[0]
+	var anchor: Vector2i = cells[0] if anchor_override.x < 0 else anchor_override
 	var terrain := BattleBoard.new(size.x, size.y)
 	for tile: Dictionary in opening.get("terrain", []):
 		terrain.set_terrain(ExpeditionOpening.cell(tile.cell), int(tile.type) as TerrainType.Type)
 	if size == BiomeShowcaseLayout.SIZE: BiomeShowcaseLayout.apply(terrain, not opening.is_empty())
 	var hazards: Array[Vector2i] = []
 	for hazard: Dictionary in opening.get("hazards", []): hazards.append(ExpeditionOpening.cell(hazard.cell))
+	if target_index >= 0 and not opening.is_empty():
+		# До создания сессии резервируем клетки процедурных ловушек, чтобы бой не терял их из-за занятого пола.
+		for cell: Vector2i in [Vector2i(2, 4), Vector2i(4, 2), Vector2i(2, 6), Vector2i(3, 6), Vector2i(5, 3)]: hazards.append(cell)
 	var available: Array[Vector2i] = []
 	for y: int in size.y:
 		for x: int in size.x:
@@ -367,4 +381,4 @@ static func _nearby_troglodyte_cell(cells: Array[Vector2i], opening: Dictionary,
 		return a.x < b.x)
 	for cell: Vector2i in available:
 		if not reserved.has(cell): return cell
-	return cells[-1]
+	return cells[excluded_index]

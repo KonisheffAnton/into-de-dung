@@ -82,6 +82,15 @@ func _run() -> void:
 			var session: BattleCoreReactionsSession = battle_result.session
 			var before_camera := _combat_values(session)
 			if DisplayServer.get_name() != "headless":
+				# Проверяем настоящий первый кадр до ручного сдвига камеры: дальний угол
+				# раньше скрывал три формы, хотя подсчёт состава оставался верным.
+				await _capture_opening_trogs(board, session, "trogs-opening-2x1.png")
+				check(board.set_shallow_projection(false), "opening switches to 4:3")
+				await _settle(2)
+				await _capture_opening_trogs(board, session, "trogs-opening-4x3.png")
+				check(board.set_shallow_projection(true), "opening returns to 2:1")
+				await _settle(2)
+				await _capture_opening_trogs(board, session, "trogs-opening-2x1-return.png")
 				board.zoom_camera(1.0, board.size * 0.5)
 				var mean_cell := Vector2.ZERO
 				for unit: UnitState in session.units: mean_cell += Vector2(unit.cell)
@@ -110,6 +119,25 @@ func _run() -> void:
 	await process_frame
 	print("CLASS SHOWCASE UI RESULTS: %d passed, %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)
+
+func _capture_opening_trogs(board: BattleDemoBoard, session: BattleCoreReactionsSession, name: String) -> void:
+	await RenderingServer.frame_post_draw
+	var forms: Array[int] = []
+	for unit: UnitState in session.units:
+		if not TrogKit.owns(unit): continue
+		forms.append(TrogKit.tier(unit))
+		var visual := board._presentation_visual(unit.id) as BattleCharacterSkinVisual
+		check(unit.faction == Faction.Type.ENEMY and visual != null and visual.is_visible_in_tree()
+			and visual.skin_definition != null and visual.skin_definition.id == TrogKit.skin_id(unit), "opening has the actual enemy form " + unit.debug_name)
+		if visual == null: continue
+		var position := visual.get_global_transform_with_canvas().origin
+		check(Rect2(70, 190, 1140, 480).has_point(position), "all four Trogs are visible before camera pan: " + unit.debug_name + " / " + name)
+	forms.sort()
+	check(forms == [0, 1, 2, 3], "opening contains exactly one of each Trog form / " + name)
+	var captures := _capture_directory()
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(captures))
+	var image := viewport.get_texture().get_image()
+	check(not image.is_empty() and image.save_png(captures.path_join(name)) == OK, "capture real opening without camera adjustment / " + name)
 
 func _check_live_roster(view: HeroHubBattleView, profile: HeroHubState) -> Dictionary:
 	var session := view.supplied_session
