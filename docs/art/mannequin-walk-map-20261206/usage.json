@@ -1,0 +1,66 @@
+{
+  "balance_before": {
+    "credits": {
+      "type": "usd",
+      "usd": 0.0
+    },
+    "subscription": {
+      "type": "generations",
+      "status": "active",
+      "plan": "Tier 2: Pixel Artisan",
+      "generations": 1016.0,
+      "total": 5000.0
+    }
+  },
+  "balance_after": {
+    "credits": {
+      "type": "usd",
+      "usd": 0.0
+    },
+    "subscription": {
+      "type": "generations",
+      "status": "active",
+      "plan": "Tier 2: Pixel Artisan",
+      "generations": 962.0,
+      "total": 5000.0
+    }
+  },
+  "account_delta_generations": 54.0,
+  "jobs": [
+    {
+      "stage": "walk",
+      "job_id": "5f274e40-c501-4b0a-801a-a1c6eba519b1",
+      "status": "completed",
+      "animation_group_id": "5da81ca2-32ae-441f-984c-c068d3aeb275",
+      "usage": {
+        "type": "generations",
+        "generations": 2.0
+      },
+      "billing_usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 2
+      },
+      "admission_generations": null
+    },
+    {
+      "stage": "equipment",
+      "job_id": "d1559057-c4fa-4200-8b71-b05f28030fbb",
+      "status": "completed",
+      "animation_group_id": "5da81ca2-32ae-441f-984c-c068d3aeb275",
+      "usage": {
+        "type": "usd",
+        "usd": 0.0
+      },
+      "billing_usage": null,
+      "admission_generations": 52
+    }
+  ],
+  "equipment_running": [],
+  "rejected_template_request": {
+    "http_status": 422,
+    "job_admitted": false,
+    "reason": "template_action cannot take custom_start_frame/subject_description/initial_pose; custom animation used instead"
+  },
+  "note": "Shared-account balance delta is not an exclusive invoice. Completed equipment usage USD0 is distinct from its admission cost."
+}

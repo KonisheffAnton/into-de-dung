@@ -1,0 +1,18 @@
+{
+  "assets/warrior.png": {
+    "source": "assets/art_presets/approved/character_skins_v1/red_bastion/still.png",
+    "sha256": "d8117c67d3b59c5943ea850b8802ff1ce895ef919ad65c06d730d0716b6146a8"
+  },
+  "assets/floor.png": {
+    "source": "assets/art_presets/trials/dungeon_room_v2/floor.png",
+    "sha256": "2767414bd92f53d87839b2bdeb7d1e6d73d16d4c363876b50b3f658f8f5b6a7b"
+  },
+  "assets/masonry.png": {
+    "source": "assets/art_presets/trials/dungeon_room_v2/masonry.png",
+    "sha256": "eeaebc5dce213cb55156a81ac50f2f697db5b00e55f5d2ad3e28b6bf47aea0c0"
+  },
+  "assets/input.png": {
+    "source": "docs/art/mannequin-neutral-hand-map-20261206/poses/neutral-image.png",
+    "sha256": "29a06ea1e01489790513edafaef015cb3cca11139fc4711a8c89fa55b659e2fe"
+  }
+}

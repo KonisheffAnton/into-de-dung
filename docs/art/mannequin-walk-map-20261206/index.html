@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шаг по карте</title>
+  <style>
+    :root { color-scheme: dark; font-family: Arial, sans-serif; background: #17191f; color: #eee8dc; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #17191f; color: #eee8dc; }
+    #scene { position: relative; width: min(100%, 1440px); margin: 0 auto; }
+    #map { display: block; width: 100%; height: auto; image-rendering: pixelated; background: #25272d; }
+    header { position: absolute; z-index: 3; top: 8px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 7px 14px; padding: 7px 10px; border: 1px solid #494b52; border-radius: 5px; background: #20232aee; box-shadow: 0 3px 12px #08090b70; }
+    .brand { display: flex; flex-direction: column; min-width: 180px; }
+    h1 { margin: 0; font-size: 19px; line-height: 1.15; }
+    .subtitle { margin-top: 3px; color: #c4c0b9; font-size: 11px; }
+    .previous { color: #c4c0b9; font-size: 11px; }
+    nav, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .controls { margin-left: auto; }
+    button, select { min-height: 29px; border: 1px solid #686873; border-radius: 3px; padding: 3px 7px; color: #eee9df; background: #35363e; font: inherit; font-size: 12px; }
+    button { cursor: pointer; }
+    button.active { color: #28242a; border-color: #e2c89c; background: #e2c89c; }
+    button:disabled { opacity: .48; cursor: default; }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #f4c97d; outline-offset: 2px; }
+    input[type="range"] { width: 90px; accent-color: #e2c89c; }
+    label { color: #d3cec5; font-size: 12px; }
+    #frame-readout { min-width: 42px; color: #e2d2b5; font-size: 11px; font-variant-numeric: tabular-nums; text-align: center; }
+    #gear-toggle { display: inline-flex; align-items: center; gap: 4px; min-height: 29px; padding: 0 4px; color: #eee9df; font-size: 12px; }
+    #gear-toggle input { margin: 0; accent-color: #e2c89c; }
+    #error { display: none; position: absolute; z-index: 6; top: 110px; left: 12px; right: 12px; padding: 10px; border: 1px solid #a95055; color: #ffd2d2; background: #542f34; white-space: pre-wrap; }
+    #legend { width: min(100%, 1440px); margin: 0 auto; padding: 5px 12px 8px; color: #c4c0b9; background: #20232a; font-size: 12px; text-align: center; }
+    @media (max-width: 1100px) {
+      header { position: relative; inset: auto; gap: 6px 10px; border-radius: 0; }
+      .controls { margin-left: 0; }
+    }
+    @media (max-width: 680px) {
+      .brand { min-width: 100%; }
+      header { padding: 7px; }
+      .controls { gap: 3px; }
+      input[type="range"] { width: 78px; }
+      #error { top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main id="scene">
+    <canvas id="map" width="1440" height="1100" role="img" aria-label="Четыре экипированных бойца идут по каменной карте рядом с Воином"></canvas>
+    <header>
+      <div class="brand">
+        <h1 id="title">Шаг по карте</h1>
+        <div id="subtitle" class="subtitle">Четыре сочетания экипировки · синхронный шаг по дорожкам</div>
+        <a class="previous" href="../mannequin-neutral-hand-map-20261206/index.html">Предыдущая карта</a>
+      </div>
+      <nav aria-label="Режим движения">
+        <button id="mode-map" type="button" class="active" aria-pressed="true">По карте</button>
+        <button id="mode-inplace" type="button" aria-pressed="false">На месте</button>
+      </nav>
+      <div class="controls" aria-label="Управление ходьбой">
+        <label id="gear-toggle"><input id="gear-checkbox" type="checkbox" checked> Экипировка</label>
+        <button id="play-toggle" type="button" aria-pressed="false">Пауза</button>
+        <button id="replay" type="button">Повторить</button>
+        <button id="frame-prev" type="button" aria-label="Предыдущий кадр цикла">◀</button>
+        <input id="frame-slider" type="range" min="0" max="0" step="1" value="0" aria-label="Кадр шага">
+        <span id="frame-readout" role="status">0 / 0</span>
+        <button id="frame-next" type="button" aria-label="Следующий кадр цикла">▶</button>
+        <label for="speed">Скорость</label>
+        <select id="speed" aria-label="Скорость"><option value="0.5">0.5×</option><option value="1" selected>1×</option></select>
+        <button id="p21" type="button" class="active" aria-pressed="true">2:1</button>
+        <button id="p43" type="button" aria-pressed="false">4:3</button>
+      </div>
+    </header>
+    <div id="error" role="alert"></div>
+  </main>
+  <footer id="legend">H1 — открытый шлем · H2 — закрытый шлем · A1 — серебряный нагрудник · A2 — кожа и кольчуга</footer>
+  <script src="walk-data.js"></script>
+  <script>
+  "use strict";
+  (() => {
+    const data=window.WALK_DATA;
+    const canvas=document.getElementById("map"),ctx=canvas.getContext("2d"),errorBox=document.getElementById("error");
+    const projectionButtons={"2:1":document.getElementById("p21"),"4:3":document.getElementById("p43")};
+    const cells=[[0,0],[0,2],[0,4],[0,6]],centerCell=[2,3];
+    const TILE_WIDTH=176,ORIGIN_X=720,ORIGIN_Y=570,WORLD_ZOOM=176/128;
+    let projection="2:1",tileHeight=88,mode="map",paused=false,gear=true,speed=1,seconds=0,lastTime=null,raf=0;
+    let images=Object.create(null),cycleMs=0,passSeconds=0,groupItems=[];
+
+    function fail(message){throw new Error(message);}
+    function validate(){
+      if(!data||!data.tile||typeof data.tile.floor!=="string"||typeof data.tile.masonry!=="string"||data.tile.nativeWidth!==128)fail("WALK_DATA должен содержать встроенные floor/masonry и nativeWidth 128.");
+      if(!data.warrior||typeof data.warrior.atlas!=="string"||data.warrior.frameWidth!==256||data.warrior.frameHeight!==256||!Array.isArray(data.warrior.anchor)||data.warrior.anchor.length!==2||!data.warrior.anchor.every(Number.isFinite)||data.warrior.scale!==.4||typeof data.warrior.label!=="string")fail("Для Воина нужны атлас 256×256, якорь, подпись и масштаб 0.4.");
+      if(!data.base||!Array.isArray(data.items)||data.items.length!==4)fail("Нужна анимация основы и четыре варианта экипировки.");
+      const descriptors=[data.base,...data.items];
+      for(const item of descriptors){
+        if(!item||typeof item.id!=="string"||!item.id||typeof item.atlas!=="string"||!Number.isInteger(item.frameWidth)||!Number.isInteger(item.frameHeight)||!Number.isInteger(item.columns)||!Number.isInteger(item.frameCount)||item.frameWidth!==256||item.frameHeight!==256||item.columns!==8||item.frameCount<1)fail(`Неверный кадровый атлас: ${item?.label||item?.id||"без имени"}.`);
+        if(!Array.isArray(item.anchor)||item.anchor.length!==2||!item.anchor.every(Number.isFinite)||item.anchor[0]!==128||item.anchor[1]!==198||item.scale!==data.warrior.scale)fail(`Якорь или масштаб не совпадает с Воином: ${item.label||item.id}.`);
+        if(!Array.isArray(item.frameSources)||item.frameSources.length!==item.frameCount||!item.frameSources.every(value=>Number.isInteger(value)&&value>=0&&value<item.frameCount))fail(`Неверные canonical frameSources: ${item.label||item.id}.`);
+        if(!Array.isArray(item.frameBounds)||item.frameBounds.length!==item.frameCount||!item.frameBounds.every(bounds=>bounds===null||(Array.isArray(bounds)&&bounds.length===4&&bounds.every(Number.isFinite)&&bounds[0]>=0&&bounds[1]>=0&&bounds[2]<=256&&bounds[3]<=256&&bounds[2]>=bounds[0]&&bounds[3]>=bounds[1])))fail(`Неверные границы кадра: ${item.label||item.id}.`);
+      }
+      if(!data.walk||!Array.isArray(data.walk.indices)||data.walk.indices.length<1||!Array.isArray(data.walk.durationsMs)||data.walk.durationsMs.length!==data.walk.indices.length||!data.walk.durationsMs.every(value=>Number.isFinite(value)&&value>0)||!Number.isInteger(data.walk.cyclesPerPass)||data.walk.cyclesPerPass<1||data.walk.distanceCells!==4)fail("Нужны индексы/длительности цикла, cyclesPerPass и дистанция в четыре клетки.");
+      const frameCount=data.base.frameCount;
+      if(data.walk.indices.some(index=>!Number.isInteger(index)||index<0||index>=frameCount))fail("Индекс шага выходит за пределы атласа основы.");
+      if(descriptors.some(item=>item.frameCount!==frameCount||data.walk.indices.some(index=>index>=item.frameCount)))fail("Основа и все предметы должны иметь одинаковые логические кадры.");
+      if(new Set(descriptors.map(item=>item.id)).size!==descriptors.length)fail("У основы и комплектов должны быть разные идентификаторы.");
+      if(descriptors.some(item=>Math.abs(item.scale-.4)>1e-8))fail("Все модели должны использовать общий игровой масштаб 0.4.");
+      cycleMs=data.walk.durationsMs.reduce((sum,value)=>sum+value,0);
+      passSeconds=cycleMs*data.walk.cyclesPerPass/1000;
+    }
+    function loadImage(source,label){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error(`Не удалось загрузить встроенное изображение: ${label}`));image.src=source;});}
+    function project(x,y){return [ORIGIN_X+(x-y+1)*88,ORIGIN_Y+(x+y-5)*tileHeight/2];}
+    function diamond(cx,cy){return [[cx,cy-tileHeight/2],[cx+TILE_WIDTH/2,cy],[cx,cy+tileHeight/2],[cx-TILE_WIDTH/2,cy]];}
+    function polygon(points){ctx.beginPath();points.forEach((point,index)=>index?ctx.lineTo(point[0],point[1]):ctx.moveTo(point[0],point[1]));ctx.closePath();}
+    function drawSide(start,end,atlasIndex,tint){
+      const masonry=images.masonry,sourceTile=masonry.width/8,sourceX=atlasIndex%8*sourceTile,sourceY=Math.floor(atlasIndex/8)*sourceTile,depth=36,sourceDepth=70;
+      const face=[start,end,[end[0],end[1]+depth],[start[0],start[1]+depth]];
+      ctx.save();polygon(face);ctx.clip();ctx.transform((end[0]-start[0])/sourceTile,(end[1]-start[1])/sourceTile,0,depth/sourceDepth,start[0],start[1]);
+      ctx.drawImage(masonry,sourceX,sourceY,sourceTile,sourceDepth,0,0,sourceTile,sourceDepth);ctx.restore();
+      ctx.save();polygon(face);ctx.fillStyle=`rgba(0,0,0,${tint})`;ctx.fill();ctx.restore();
+    }
+    function drawTop(x,y,index){
+      const [cx,cy]=project(x,y),floor=images.floor,sourceTile=floor.width/8,sourceX=index%8*sourceTile,sourceY=Math.floor(index/8)*sourceTile;
+      ctx.save();polygon(diamond(cx,cy));ctx.clip();ctx.transform(TILE_WIDTH/(2*sourceTile),tileHeight/(2*sourceTile),-TILE_WIDTH/(2*sourceTile),tileHeight/(2*sourceTile),cx,cy-tileHeight/2);
+      ctx.drawImage(floor,sourceX,sourceY,sourceTile,sourceTile,0,0,sourceTile,sourceTile);ctx.restore();
+    }
+    function drawGround(){
+      const tiles=[];for(let x=0;x<5;x++)for(let y=0;y<7;y++)tiles.push({x,y,depth:x+y,index:(x*13+y*7)%64});
+      tiles.sort((a,b)=>a.depth-b.depth||a.y-b.y||a.x-b.x);
+      for(const tile of tiles){const corners=diamond(...project(tile.x,tile.y));if(tile.x===4)drawSide(corners[2],corners[1],tile.index,.06);if(tile.y===6)drawSide(corners[3],corners[2],tile.index,.20);}
+      for(const tile of tiles)drawTop(tile.x,tile.y,tile.index);
+    }
+    function itemDuration(item,index){return item.durationsMs[index];}
+    function exposureAt(secondsValue){
+      const localMs=((secondsValue*1000)%cycleMs+cycleMs)%cycleMs;let elapsed=localMs;
+      for(let ordinal=0;ordinal<data.walk.indices.length;ordinal++){const duration=data.walk.durationsMs[ordinal];if(elapsed<duration)return ordinal;elapsed-=duration;}
+      return 0;
+    }
+    function exposureStart(ordinal){let total=0;for(let index=0;index<ordinal;index++)total+=data.walk.durationsMs[index];return total;}
+    function timelineAt(secondsValue){
+      const finished=mode==="map"&&secondsValue>=passSeconds;
+      const passTime=mode==="map"?Math.min(secondsValue,passSeconds):((secondsValue%passSeconds)+passSeconds)%passSeconds;
+      const cycleOrdinal=finished?0:exposureAt(secondsValue);
+      const providerFrame=finished?0:data.walk.indices[cycleOrdinal];
+      const cycleNumber=finished?data.walk.cyclesPerPass-1:Math.floor(secondsValue*1000/cycleMs);
+      const progress=mode==="map"?Math.max(0,Math.min(1,passTime/passSeconds)):0;
+      return {finished,passTime,cycleOrdinal,providerFrame,cycleNumber,progress};
+    }
+    function activeDescriptor(item){return gear?item:data.base;}
+    function itemState(item,index,cellX,timeline){
+      const cell=[cellX,cells[index][1]],[anchorX,anchorY]=project(cell[0],cell[1]);
+      const descriptor=activeDescriptor(item),providerFrame=timeline.providerFrame,sourceFrame=descriptor.frameSources[providerFrame];
+      return {id:item.id,appearance_id:descriptor.id,label:item.label,cell,anchor:[anchorX,anchorY],source_anchor:[...descriptor.anchor],scale:descriptor.scale*WORLD_ZOOM,frame_index:providerFrame,source_frame_index:sourceFrame,source_rect:[sourceFrame%descriptor.columns*descriptor.frameWidth,Math.floor(sourceFrame/descriptor.columns)*descriptor.frameHeight,descriptor.frameWidth,descriptor.frameHeight],bounds:descriptor.frameBounds[providerFrame]};
+    }
+    function warriorState(){const [x,y]=project(centerCell[0],centerCell[1]);return {cell:[...centerCell],anchor:[x,y],source_anchor:[...data.warrior.anchor],scale:data.warrior.scale*WORLD_ZOOM};}
+    function drawActor(actor,image){
+      const [x,y]=actor.anchor,[sourceX,sourceY,sourceW,sourceH]=actor.source_rect,scale=actor.scale;
+      ctx.save();ctx.fillStyle="rgba(12,13,20,.25)";ctx.beginPath();ctx.ellipse(x,y+4,30*WORLD_ZOOM,tileHeight===88?7:10,0,0,Math.PI*2);ctx.fill();ctx.restore();
+      ctx.drawImage(image,sourceX,sourceY,sourceW,sourceH,x-actor.source_anchor[0]*scale,y-actor.source_anchor[1]*scale,sourceW*scale,sourceH*scale);
+    }
+    function label(text,x,y){ctx.save();ctx.font="bold 13px Arial";ctx.textAlign="center";ctx.textBaseline="middle";const width=Math.ceil(ctx.measureText(text).width)+12,height=21;ctx.fillStyle="rgba(12,14,18,.88)";ctx.beginPath();ctx.roundRect(x-width/2,y-height/2,width,height,4);ctx.fill();ctx.fillStyle="#fff0d6";ctx.fillText(text,x,y);ctx.restore();}
+    function drawRoutes(){
+      const colors=["#8ec9aa","#c6b78a","#8bb2d0","#c99a9a"];
+      for(let index=0;index<4;index++){
+        const y=cells[index][1],[sx,sy]=project(0,y),[ex,ey]=project(4,y);
+        ctx.save();ctx.strokeStyle=colors[index]+"80";ctx.lineWidth=2;ctx.setLineDash([6,7]);ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ex,ey);ctx.stroke();ctx.setLineDash([]);
+        ctx.fillStyle=colors[index];ctx.beginPath();ctx.arc(sx,sy,4,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(ex,ey,4,0,Math.PI*2);ctx.fill();ctx.restore();
+      }
+    }
+    function updateControls(timeline){
+      for(const [id,button] of Object.entries(projectionButtons)){const active=projection===id;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));}
+      const mapButton=document.getElementById("mode-map"),inplaceButton=document.getElementById("mode-inplace");
+      mapButton.classList.toggle("active",mode==="map");mapButton.setAttribute("aria-pressed",String(mode==="map"));
+      inplaceButton.classList.toggle("active",mode==="inplace");inplaceButton.setAttribute("aria-pressed",String(mode==="inplace"));
+      document.getElementById("play-toggle").textContent=paused?"Воспроизвести":"Пауза";document.getElementById("play-toggle").setAttribute("aria-pressed",String(paused));
+      document.getElementById("gear-checkbox").checked=gear;
+      const slider=document.getElementById("frame-slider"),max=data.walk.indices.length-1;
+      slider.max=String(max);slider.value=String(timeline.cycleOrdinal);
+      document.getElementById("frame-readout").textContent=`${timeline.cycleOrdinal} / ${max}`;
+      document.getElementById("frame-prev").disabled=timeline.cycleOrdinal<=0;
+      document.getElementById("frame-next").disabled=timeline.cycleOrdinal>=max;
+      document.body.dataset.mode=mode;document.body.dataset.projection=projection;document.body.dataset.finished=String(timeline.finished);
+    }
+    function render(){
+      if(!images.floor||!images.masonry||!images.warrior)return;
+      const timeline=timelineAt(seconds);ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#25272d";ctx.fillRect(0,0,canvas.width,canvas.height);
+      drawGround();drawRoutes();
+      const units=[];
+      for(let index=0;index<4;index++){
+        const cellX=mode==="inplace"?0:cells[index][0]+data.walk.distanceCells*timeline.progress;
+        const actor=itemState(data.items[index],index,cellX,timeline);
+        units.push({actor,image:images[`${gear?data.items[index].id:data.base.id}`],cell:actor.cell,order:actor.cell[0]+actor.cell[1],text:data.items[index].label});
+      }
+      const center=warriorState();units.push({actor:{...center,source_rect:[0,0,data.warrior.frameWidth,data.warrior.frameHeight]},image:images.warrior,cell:center.cell,order:center.cell[0]+center.cell[1],text:data.warrior.label});
+      units.sort((a,b)=>a.order-b.order||a.cell[1]-b.cell[1]||a.cell[0]-b.cell[0]);
+      for(const unit of units){drawActor(unit.actor,unit.image);label(unit.text,unit.actor.anchor[0],unit.actor.anchor[1]+43);}
+      const stateItems=groupItems.map((item,index)=>itemState(item,index,mode==="inplace"?0:cells[index][0]+data.walk.distanceCells*timeline.progress,timeline));
+      const state={mode,projection,seconds,paused,finished:timeline.finished,gear,tile:[TILE_WIDTH,tileHeight],cycleSeconds:cycleMs/1000,passSeconds,passTime:timeline.passTime,cycleFrame:timeline.cycleOrdinal,items:stateItems,warrior:center};
+      window.previewState=state;window.previewApiState=state;updateControls(timeline);
+    }
+    function schedule(){if(!raf)raf=requestAnimationFrame(tick);}
+    function tick(now){
+      raf=0;
+      if(!paused){if(lastTime!==null)seconds+=Math.max(0,now-lastTime)/1000*speed;lastTime=now;}
+      const timeline=timelineAt(seconds);
+      if(mode==="map"&&timeline.finished){seconds=passSeconds;paused=true;lastTime=null;}
+      render();if(!paused)schedule();
+    }
+    function setPaused(next){
+      if(!next&&mode==="map"&&timelineAt(seconds).finished)seconds=0;
+      paused=Boolean(next);lastTime=null;render();if(!paused)schedule();
+    }
+    function setTime(next){if(!Number.isFinite(next)||next<0)throw new Error("Время должно быть неотрицательным числом секунд.");seconds=next;lastTime=null;render();}
+    function setMode(next){if(next!=="map"&&next!=="inplace")throw new Error(`Unknown walk mode: ${next}`);mode=next;lastTime=null;render();}
+    function setProjection(next){if(next!=="2:1"&&next!=="4:3")throw new Error(`Unknown projection: ${next}`);projection=next;tileHeight=projection==="2:1"?88:132;render();}
+    function setGear(next){gear=Boolean(next);render();}
+    function setFrame(ordinal){
+      if(!Number.isInteger(ordinal)||ordinal<0||ordinal>=data.walk.indices.length)throw new Error("Cycle frame ordinal is outside walk.indices.");
+      let cycleNumber=Math.floor(seconds*1000/cycleMs);
+      if(mode==="map")cycleNumber=Math.min(data.walk.cyclesPerPass-1,Math.floor(Math.min(seconds,Math.max(0,passSeconds-.000001))*1000/cycleMs));
+      const localStart=exposureStart(ordinal),epsilon=Math.min(1,data.walk.durationsMs[ordinal]/2);
+      seconds=(cycleNumber*cycleMs+localStart+epsilon)/1000;paused=true;lastTime=null;render();
+    }
+    function currentTimelineFrame(){return timelineAt(seconds).cycleOrdinal;}
+    function showError(error){const message=String(error&&error.stack?error.stack:error);errorBox.textContent=message;errorBox.style.display="block";document.body.dataset.error=message;}
+    async function setup(){
+      validate();groupItems=data.items;
+      if(typeof data.title==="string")document.getElementById("title").textContent=data.title;
+      if(typeof data.subtitle==="string")document.getElementById("subtitle").textContent=data.subtitle;
+      const loaded=await Promise.all([loadImage(data.tile.floor,"floor"),loadImage(data.tile.masonry,"masonry"),loadImage(data.warrior.atlas,"warrior"),loadImage(data.base.atlas,"base"),...data.items.map(item=>loadImage(item.atlas,item.id))]);
+      images.floor=loaded[0];images.masonry=loaded[1];images.warrior=loaded[2];images[data.base.id]=loaded[3];
+      let cursor=4;for(const item of data.items)images[item.id]=loaded[cursor++];
+      if(images.warrior.width!==256||images.warrior.height!==256)fail("Warrior atlas dimensions do not match 256×256.");
+      for(const descriptor of [data.base,...data.items]){const image=images[descriptor.id];if(image.width<descriptor.columns*descriptor.frameWidth||image.height<Math.ceil(descriptor.frameCount/descriptor.columns)*descriptor.frameHeight)fail(`Atlas is cropped: ${descriptor.id}`);}
+      if(typeof ResizeObserver!=="undefined")new ResizeObserver(()=>render()).observe(canvas);
+      render();window.previewApi.ready=true;document.body.dataset.ready="true";paused=false;lastTime=null;schedule();
+    }
+    window.previewApi={ready:false,setMode,setProjection,setPaused,setTime,setGear,setFrame,getState:()=>window.previewState||null};
+    document.getElementById("mode-map").addEventListener("click",()=>setMode("map"));
+    document.getElementById("mode-inplace").addEventListener("click",()=>setMode("inplace"));
+    document.getElementById("play-toggle").addEventListener("click",()=>setPaused(!paused));
+    document.getElementById("replay").addEventListener("click",()=>{seconds=0;mode="map";paused=false;lastTime=null;render();schedule();});
+    document.getElementById("gear-checkbox").addEventListener("change",event=>setGear(event.target.checked));
+    document.getElementById("speed").addEventListener("change",event=>{speed=Number(event.target.value);lastTime=null;});
+    document.getElementById("frame-prev").addEventListener("click",()=>setFrame(currentTimelineFrame()-1));
+    document.getElementById("frame-next").addEventListener("click",()=>setFrame(currentTimelineFrame()+1));
+    document.getElementById("frame-slider").addEventListener("input",event=>setFrame(Number(event.target.value)));
+    projectionButtons["2:1"].addEventListener("click",()=>setProjection("2:1"));projectionButtons["4:3"].addEventListener("click",()=>setProjection("4:3"));
+    try{setup().catch(showError);}catch(error){showError(error);}
+  })();
+  </script>
+</body>
+</html>
