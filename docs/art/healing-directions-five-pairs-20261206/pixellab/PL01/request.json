@@ -1,0 +1,12 @@
+{
+  "endpoint": "/generate-image-v2",
+  "payload": {
+    "description": "Use case: stylized-concept. Asset type: a single static healing spell VFX concept for an isometric tactical fantasy game. Image 1 is STYLE REFERENCE ONLY: use its small hand-painted pixel-art clusters, restrained highlights, strong readable shapes and warm fantasy aesthetic. Do not copy or draw the reference character, clothing, weapons, floor or scene. Draw ONLY ONE ISOLATED SPELL EFFECT on genuinely transparent RGBA background, not a sheet. The central 35 percent remains mostly empty to keep a fighter clearly visible later. Center all effect pixels with generous transparent margins; vertical compact footprint; no clipping. No characters, silhouettes, tile, ground, shadows, text, frame or watermark. No fully filled central glow; limited bloom, crisp stylized edges rather than photorealistic lighting. Static peak moment, not animation. Concept: A healing aura: a sparse mint-green translucent veil around an empty standing-character space, five small bright green medical plus signs drifting upward. Soft emerald lower haze, clean white-mint plus sign cores. Gentle restoration, not toxic poison or smoke; avoid dense filled center.",
+    "image_size": {
+      "width": 256,
+      "height": 256
+    },
+    "no_background": true,
+    "seed": 2026120600
+  }
+}

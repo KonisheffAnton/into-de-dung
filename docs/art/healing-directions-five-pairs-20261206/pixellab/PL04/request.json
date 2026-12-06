@@ -1,0 +1,28 @@
+{
+  "endpoint": "/generate-image-v2",
+  "payload": {
+    "description": "Use case: stylized-concept. Asset type: a single static healing spell VFX concept for an isometric tactical fantasy game. Image 1 is STYLE REFERENCE ONLY: use its small hand-painted pixel-art clusters, restrained highlights, strong readable shapes and warm fantasy aesthetic. Do not copy or draw the reference character, clothing, weapons, floor or scene. Draw ONLY ONE ISOLATED SPELL EFFECT on genuinely transparent RGBA background, not a sheet. The central 35 percent remains mostly empty to keep a fighter clearly visible later. Center all effect pixels with generous transparent margins; vertical compact footprint; no clipping. No characters, silhouettes, tile, ground, shadows, text, frame or watermark. No fully filled central glow; limited bloom, crisp stylized edges rather than photorealistic lighting. Static peak moment, not animation. Concept: A nature healing spell: a loose upward wreath of seven small fresh green leaves and pale green seed-like sparkles orbiting an empty standing-character space. Organic curved trails near the outer edges, one tiny four-petal bloom near the lower edge. Gentle renewal, not entangling vines or a physical bush. No floor ring.",
+    "image_size": {
+      "width": 256,
+      "height": 256
+    },
+    "no_background": true,
+    "seed": 2026120603,
+    "reference_images": [
+      {
+        "image": {
+          "base64": {
+            "omitted_base64_chars": 40940
+          }
+        },
+        "size": {
+          "width": 256,
+          "height": 256
+        },
+        "usage_description": "Style reference only; draw just the healing effect. No hero, body, clothes, weapon or tile."
+      }
+    ]
+  },
+  "reference_file": "assets\\art_presets\\approved\\character_skins_v1\\red_bastion\\still.png",
+  "reference_sha256": "d8117c67d3b59c5943ea850b8802ff1ce895ef919ad65c06d730d0716b6146a8"
+}

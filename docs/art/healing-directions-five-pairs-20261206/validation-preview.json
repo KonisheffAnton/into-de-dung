@@ -1,0 +1,155 @@
+{
+  "hero": "assets/art_presets/approved/character_skins_v1/red_bastion/still.png",
+  "variants": [
+    {
+      "provider": "ImageGen",
+      "id": "G01",
+      "source": "imagegen/G01.png",
+      "status": "ready",
+      "source_sha256_before": "07f5824fa3abab820b3b974309327712329502ed1e52ba8f4af41334aed14599",
+      "alpha_bounds_gt_8": [
+        328,
+        274,
+        943,
+        982
+      ],
+      "source_sha256_after": "07f5824fa3abab820b3b974309327712329502ed1e52ba8f4af41334aed14599",
+      "source_unchanged_during_build": true
+    },
+    {
+      "provider": "ImageGen",
+      "id": "G02",
+      "source": "imagegen/G02.png",
+      "status": "ready",
+      "source_sha256_before": "5ccfe9a51c2b1de3cb60874397f54fc8963ca80da5a7d8658a43b6afab0ad6fd",
+      "alpha_bounds_gt_8": [
+        388,
+        221,
+        863,
+        937
+      ],
+      "source_sha256_after": "5ccfe9a51c2b1de3cb60874397f54fc8963ca80da5a7d8658a43b6afab0ad6fd",
+      "source_unchanged_during_build": true
+    },
+    {
+      "provider": "ImageGen",
+      "id": "G03",
+      "source": "imagegen/G03.png",
+      "status": "ready",
+      "source_sha256_before": "92b16f636f96eeb2445a584464549a6ebb13a125cf6439676b108772cfcb78c0",
+      "alpha_bounds_gt_8": [
+        357,
+        261,
+        890,
+        834
+      ],
+      "source_sha256_after": "92b16f636f96eeb2445a584464549a6ebb13a125cf6439676b108772cfcb78c0",
+      "source_unchanged_during_build": true
+    },
+    {
+      "provider": "ImageGen",
+      "id": "G04",
+      "source": "imagegen/G04.png",
+      "status": "ready",
+      "source_sha256_before": "af5994da9bf4896dee8a58d84fb0e9a953e648f0e9db8809a83e5e55e264429f",
+      "alpha_bounds_gt_8": [
+        224,
+        166,
+        1029,
+        1060
+      ],
+      "source_sha256_after": "af5994da9bf4896dee8a58d84fb0e9a953e648f0e9db8809a83e5e55e264429f",
+      "source_unchanged_during_build": true
+    },
+    {
+      "provider": "ImageGen",
+      "id": "G05",
+      "source": "imagegen/G05.png",
+      "status": "ready",
+      "source_sha256_before": "0624aa5381126d1076f01b46e8fded5c55c9accb113f5aa081d182e4a67895be",
+      "alpha_bounds_gt_8": [
+        293,
+        309,
+        960,
+        891
+      ],
+      "source_sha256_after": "0624aa5381126d1076f01b46e8fded5c55c9accb113f5aa081d182e4a67895be",
+      "source_unchanged_during_build": true
+    },
+    {
+      "provider": "PixelLab",
+      "id": "PL01",
+      "source": "pixellab/PL01/image.png",
+      "status": "ready",
+      "source_sha256_before": "c2d775eeed6d1639b6b8be625badb8ad9b6710e99b28c9ad71d7ebc7ba48295e",
+      "alpha_bounds_gt_8": [
+        48,
+        13,
+        209,
+        240
+      ],
+      "source_sha256_after": "c2d775eeed6d1639b6b8be625badb8ad9b6710e99b28c9ad71d7ebc7ba48295e",
+      "source_unchanged_during_build": true
+    },
+    {
+      "provider": "PixelLab",
+      "id": "PL02",
+      "source": "pixellab/PL02/image.png",
+      "status": "ready",
+      "source_sha256_before": "477467096b28b3beeee3badca8f72c223b1f7b91ac5a1dfc6268b9b024e0ab0f",
+      "alpha_bounds_gt_8": [
+        72,
+        60,
+        186,
+        226
+      ],
+      "source_sha256_after": "477467096b28b3beeee3badca8f72c223b1f7b91ac5a1dfc6268b9b024e0ab0f",
+      "source_unchanged_during_build": true
+    },
+    {
+      "provider": "PixelLab",
+      "id": "PL03",
+      "source": "pixellab/PL03/image.png",
+      "status": "ready",
+      "source_sha256_before": "4fc4962c5a0f5ab7db59d94bde80903575ba39d97a490062e7c49600dee8fa46",
+      "alpha_bounds_gt_8": [
+        55,
+        14,
+        205,
+        210
+      ],
+      "source_sha256_after": "4fc4962c5a0f5ab7db59d94bde80903575ba39d97a490062e7c49600dee8fa46",
+      "source_unchanged_during_build": true
+    },
+    {
+      "provider": "PixelLab",
+      "id": "PL04",
+      "source": "pixellab/PL04/image.png",
+      "status": "ready",
+      "source_sha256_before": "bbfa45ca8b6e990f3254cb51c8fbd37dd27f32a0277b8651c12f7575304e32f6",
+      "alpha_bounds_gt_8": [
+        38,
+        38,
+        216,
+        219
+      ],
+      "source_sha256_after": "bbfa45ca8b6e990f3254cb51c8fbd37dd27f32a0277b8651c12f7575304e32f6",
+      "source_unchanged_during_build": true
+    },
+    {
+      "provider": "PixelLab",
+      "id": "PL05",
+      "source": "pixellab/PL05/image.png",
+      "status": "ready",
+      "source_sha256_before": "62980b019552350fc4e9f0d68b49821067671821af587ea200d34e0c87a19b99",
+      "alpha_bounds_gt_8": [
+        54,
+        35,
+        205,
+        224
+      ],
+      "source_sha256_after": "62980b019552350fc4e9f0d68b49821067671821af587ea200d34e0c87a19b99",
+      "source_unchanged_during_build": true
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "archive": "docs/CODEX_HANDOFF.history-20261206-13.md",
+  "sha256": "bc53d29822aa9711c7beeca063e71a589797cbb93f40b41dfb8834dd3afc6624",
+  "byte_exact": true,
+  "entry_document_sizes": [
+    {
+      "file": "AGENTS.md",
+      "before_lf_chars": 4822,
+      "after_lf_chars": 4822,
+      "changed": false
+    },
+    {
+      "file": "docs/CODEX_HANDOFF.md",
+      "before_lf_chars": 1863,
+      "after_lf_chars": 1964,
+      "changed": true
+    },
+    {
+      "file": "docs/PROJECT_CONTEXT.md",
+      "before_lf_chars": 3856,
+      "after_lf_chars": 3856,
+      "changed": false
+    },
+    {
+      "file": "docs/CODEX_WORKFLOW.md",
+      "before_lf_chars": 4482,
+      "after_lf_chars": 4482,
+      "changed": false
+    }
+  ],
+  "scope": "art package and documentation only",
+  "archive_verified_after_handoff_update": true,
+  "local_links": "PASS task README/review/HANDOFF",
+  "independent_review": "APPROVE",
+  "existing_size_exception": "PROJECT_CONTEXT 3856 LF characters exceeds3500 baseline; unchanged in this stage"
+}

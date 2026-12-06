@@ -1,28 +1,28 @@
-# Передача — 2026-12-06: темп анимаций Трогов
+# Передача — 2026-12-06: пять направлений исцеления
 
 D:/Games/into-de-dung; codex/balance-v09.
-Base511c912c0be3031eb92d3bb7e24c1d7f67cc52b6.
-Итоговый SHA — в ответе и test_reports/trog-animation-speed-20261206/completion.json.
+Base f4a51315470d6e03a265255daa12a8e467f3a6b6.
+Итоговый SHA — в ответе и test_reports/healing-directions-five-pairs-20261206/completion.json.
 
-По U скорость ожидания, копания и смерти всех четырёх форм снижена на15%
-через SpriteFrames.speed. Исходные кадры/PNG, лица/глаза/геометрия прежние.
-Смена формы ждёт полного копания; прочие бойцы и общий темп не изменены.
-Все4 Трога остаются рядом в стартовом обзоре. Правила/темп —
-[контракт](SICK_HOBGOBLIN_V1.md); прежние снимки поля —
-[расстановка](art/trog-opening-placement-20261206/README.md).
+По U показаны 5 ImageGen + 5 PixelLab: аура/плюсики, спираль,
+золотой луч, листья, светлячки. Все10 — статичные PNG, выбор ещё открыт.
+[Исходники, сравнение, промпты, ограничения и проверки](art/healing-directions-five-pairs-20261206/README.md).
+Текущий статус графики — ART_DIRECTION. Это не рейтинг популярности:
+темы сформулированы ведущим, PixelLab нарисовал свои версии.
 
-PASS: оба builder (99+297 ячеек), import/startup,
-character_skins2384/0, sick_hobgoblin69/0, tamed_troglodyte_visual42/0,
-animation_timing18/0, trog_presentation73/0; 4:3→2:1→4:3, skip/cancel,
-синхронизация конца копания; независимое ревью APPROVE.
-Отчёт: test_reports/demo-b3e06ac58a104314b7809f920fc799bc;
-сводка: test_reports/trog-animation-speed-20261206/validation.json.
-Core/scripts/scenes не менялись; full/core повторно не запускались.
-Ручной F5/DPI/плейтест и оценка нового темпа остаются за U.
+PASS:10 уникальных RGBA с прозрачными полями; побайтность ImageGen-копий,
+сохранность PNG при сборке, Python syntax, browser startup/controls,
+визуальная проверка обеих пятёрок. Ревью — review.md в пакете.
+PixelLab:5 completed jobs, расход50 generations. PL01 текстовый вход;
+остальные4 PL и5 G получили утверждённый style reference.
+PL02 при100% закрывает корпус; это честно показано, слои ещё не разделены.
 
-После локального commit дерево чистое, push нет. Следующий шаг — отзыв U;
-новый срез/генерации автоматически не начинать.
-[Точная прежняя передача](CODEX_HANDOFF.history-20261206-12.md), ссылка в HISTORY.
+1867 файлов assets/scripts/scenes не изменились. Godot/import/full/core,
+F5/DPI и показ VFX в4:3/2:1/переключении не выполнялись.
+Монтаж на нейтральном фоне — не игровой масштаб и не арт-приёмка.
+Анимации/внедрения/следующего эффекта нет. Следующий шаг — выбор U.
+Посторонних dirty-файлов при проверке нет; push не выполнялся.
+[Точная прежняя передача](CODEX_HANDOFF.history-20261206-13.md), ссылка в HISTORY.
 
 Перед работой читать актуальный HANDOFF и нужные контракты через PROJECT_CONTEXT.
 Чужое не сбрасывать; core/preview/queue/RNG/save/frozen сохранять.

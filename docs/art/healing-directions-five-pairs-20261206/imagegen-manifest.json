@@ -1,0 +1,63 @@
+{
+  "tool": "built-in image_gen",
+  "variants": [
+    {
+      "id": "G01",
+      "provider": "built-in ImageGen",
+      "file": "imagegen/G01.png",
+      "sha256": "07f5824fa3abab820b3b974309327712329502ed1e52ba8f4af41334aed14599",
+      "prompt": "Use case: stylized-concept. Asset type: a single static healing spell VFX concept for an isometric tactical fantasy game. Image 1 is STYLE REFERENCE ONLY: use its small hand-painted pixel-art clusters, restrained highlights, strong readable shapes and warm fantasy aesthetic. Do not copy or draw the reference character, clothing, weapons, floor or scene. Draw ONLY ONE ISOLATED SPELL EFFECT on genuinely transparent RGBA background, not a sheet. The central 35 percent remains mostly empty to keep a fighter clearly visible later. Center all effect pixels with generous transparent margins; vertical compact footprint; no clipping. No characters, silhouettes, tile, ground, shadows, text, frame or watermark. No fully filled central glow; limited bloom, crisp stylized edges rather than photorealistic lighting. Static peak moment, not animation. Concept: A healing aura: a sparse mint-green translucent veil around an empty standing-character space, five small bright green medical plus signs drifting upward. Soft emerald lower haze, clean white-mint plus sign cores. Gentle restoration, not toxic poison or smoke; avoid dense filled center.",
+      "reference_file": "assets/art_presets/approved/character_skins_v1/red_bastion/still.png",
+      "refinement": false,
+      "original_file": "D:/Codex/home/generated_images/01a24c36-e643-7360-866e-3b96fedfa492/exec-7bab310c-25f7-4aab-aaea-563347e4528d.png",
+      "original_matches_workspace": true
+    },
+    {
+      "id": "G02",
+      "provider": "built-in ImageGen",
+      "file": "imagegen/G02.png",
+      "sha256": "5ccfe9a51c2b1de3cb60874397f54fc8963ca80da5a7d8658a43b6afab0ad6fd",
+      "prompt": "Use case: stylized-concept. Asset type: a single static healing spell VFX concept for an isometric tactical fantasy game. Image 1 is STYLE REFERENCE ONLY: use its small hand-painted pixel-art clusters, restrained highlights, strong readable shapes and warm fantasy aesthetic. Do not copy or draw the reference character, clothing, weapons, floor or scene. Draw ONLY ONE ISOLATED SPELL EFFECT on genuinely transparent RGBA background, not a sheet. The central 35 percent remains mostly empty to keep a fighter clearly visible later. Center all effect pixels with generous transparent margins; vertical compact footprint; no clipping. No characters, silhouettes, tile, ground, shadows, text, frame or watermark. No fully filled central glow; limited bloom, crisp stylized edges rather than photorealistic lighting. Static peak moment, not animation. Concept: A rising healing spiral: two slender green and pale gold luminous ribbons winding upward around an empty standing-character space, a few tiny restorative sparkles. Elegant ascending helix with large transparent gaps; no tornado, no fire, no opaque center.",
+      "reference_file": "assets/art_presets/approved/character_skins_v1/red_bastion/still.png",
+      "refinement": false,
+      "original_file": "D:/Codex/home/generated_images/01a24c36-e643-7360-866e-3b96fedfa492/exec-59f018f8-9577-4227-80f6-9a0d34d783d7.png",
+      "original_matches_workspace": true
+    },
+    {
+      "id": "G03",
+      "provider": "built-in ImageGen",
+      "file": "imagegen/G03.png",
+      "sha256": "92b16f636f96eeb2445a584464549a6ebb13a125cf6439676b108772cfcb78c0",
+      "prompt": "Use case: stylized-concept. Asset type: a single static healing spell VFX concept for an isometric tactical fantasy game. Image 1 is STYLE REFERENCE ONLY: use its small hand-painted pixel-art clusters, restrained highlights, strong readable shapes and warm fantasy aesthetic. Do not copy or draw the reference character, clothing, weapons, floor or scene. Draw ONLY ONE ISOLATED SPELL EFFECT on genuinely transparent RGBA background, not a sheet. The central 35 percent remains mostly empty to keep a fighter clearly visible later. Center all effect pixels with generous transparent margins; vertical compact footprint; no clipping. No characters, silhouettes, tile, ground, shadows, text, frame or watermark. No fully filled central glow; limited bloom, crisp stylized edges rather than photorealistic lighting. Static peak moment, not animation. Concept: A holy healing light: three narrow warm golden shafts descending from above around an empty standing-character space, delicate gold diamond sparkles and one small green restorative plus. Keep center airy, individual shafts very slender; calm blessing, not an explosion, no floor circle.",
+      "reference_file": "assets/art_presets/approved/character_skins_v1/red_bastion/still.png",
+      "refinement": true,
+      "refinement_prompt": "Remove all fog, haze, checkerboard and background glow. Retain only the three narrow golden shafts, golden sparkles and green plus on completely transparent canvas. Crisp pixel art with tight highlights, no new objects. Full exact edit prompt is recorded in refinement-prompt.txt.",
+      "original_file": "D:/Codex/home/generated_images/01a24c36-e643-7360-866e-3b96fedfa492/exec-dc43bdd8-7f6e-4346-bbbe-28c15c8fa956.png",
+      "original_matches_workspace": true
+    },
+    {
+      "id": "G04",
+      "provider": "built-in ImageGen",
+      "file": "imagegen/G04.png",
+      "sha256": "af5994da9bf4896dee8a58d84fb0e9a953e648f0e9db8809a83e5e55e264429f",
+      "prompt": "Use case: stylized-concept. Asset type: a single static healing spell VFX concept for an isometric tactical fantasy game. Image 1 is STYLE REFERENCE ONLY: use its small hand-painted pixel-art clusters, restrained highlights, strong readable shapes and warm fantasy aesthetic. Do not copy or draw the reference character, clothing, weapons, floor or scene. Draw ONLY ONE ISOLATED SPELL EFFECT on genuinely transparent RGBA background, not a sheet. The central 35 percent remains mostly empty to keep a fighter clearly visible later. Center all effect pixels with generous transparent margins; vertical compact footprint; no clipping. No characters, silhouettes, tile, ground, shadows, text, frame or watermark. No fully filled central glow; limited bloom, crisp stylized edges rather than photorealistic lighting. Static peak moment, not animation. Concept: A nature healing spell: a loose upward wreath of seven small fresh green leaves and pale green seed-like sparkles orbiting an empty standing-character space. Organic curved trails near the outer edges, one tiny four-petal bloom near the lower edge. Gentle renewal, not entangling vines or a physical bush. No floor ring.",
+      "reference_file": "assets/art_presets/approved/character_skins_v1/red_bastion/still.png",
+      "refinement": false,
+      "original_file": "D:/Codex/home/generated_images/01a24c36-e643-7360-866e-3b96fedfa492/exec-30b04a4c-b02e-4a37-818a-4cb4d1e53560.png",
+      "original_matches_workspace": true
+    },
+    {
+      "id": "G05",
+      "provider": "built-in ImageGen",
+      "file": "imagegen/G05.png",
+      "sha256": "0624aa5381126d1076f01b46e8fded5c55c9accb113f5aa081d182e4a67895be",
+      "prompt": "Use case: stylized-concept. Asset type: a single static healing spell VFX concept for an isometric tactical fantasy game. Image 1 is STYLE REFERENCE ONLY: use its small hand-painted pixel-art clusters, restrained highlights, strong readable shapes and warm fantasy aesthetic. Do not copy or draw the reference character, clothing, weapons, floor or scene. Draw ONLY ONE ISOLATED SPELL EFFECT on genuinely transparent RGBA background, not a sheet. The central 35 percent remains mostly empty to keep a fighter clearly visible later. Center all effect pixels with generous transparent margins; vertical compact footprint; no clipping. No characters, silhouettes, tile, ground, shadows, text, frame or watermark. No fully filled central glow; limited bloom, crisp stylized edges rather than photorealistic lighting. Static peak moment, not animation. Concept: A regeneration spell: five bright mint and turquoise firefly-like motes with short curved comet tails orbiting an empty standing-character space, and two tiny green plus signs. Clear separated rounded motes, a compact airy arrangement; no insect bodies, no bubbles or shield dome.",
+      "reference_file": "assets/art_presets/approved/character_skins_v1/red_bastion/still.png",
+      "refinement": false,
+      "original_file": "D:/Codex/home/generated_images/01a24c36-e643-7360-866e-3b96fedfa492/exec-57604313-5984-411c-aaac-a31fc0a1a371.png",
+      "original_matches_workspace": true
+    }
+  ],
+  "discarded_draft": "imagegen/G03-draft.png",
+  "reason": "Draft G03 had nontransparent fog across most of the canvas; replaced via ImageGen edit, not local retouch."
+}

@@ -1,0 +1,241 @@
+{
+  "date": "2026-12-06",
+  "base": "f4a51315470d6e03a265255daa12a8e467f3a6b6",
+  "static_only": true,
+  "images": [
+    {
+      "file": "imagegen/G01.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "07f5824fa3abab820b3b974309327712329502ed1e52ba8f4af41334aed14599",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1313106,
+      "partial_alpha_pixels": 259180,
+      "bounds_gt_8": [
+        328,
+        274,
+        943,
+        982
+      ],
+      "clear_outer_margin": true
+    },
+    {
+      "file": "imagegen/G02.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "5ccfe9a51c2b1de3cb60874397f54fc8963ca80da5a7d8658a43b6afab0ad6fd",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1462566,
+      "partial_alpha_pixels": 109379,
+      "bounds_gt_8": [
+        388,
+        221,
+        863,
+        937
+      ],
+      "clear_outer_margin": true
+    },
+    {
+      "file": "imagegen/G03.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "92b16f636f96eeb2445a584464549a6ebb13a125cf6439676b108772cfcb78c0",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1516575,
+      "partial_alpha_pixels": 55615,
+      "bounds_gt_8": [
+        357,
+        261,
+        890,
+        834
+      ],
+      "clear_outer_margin": true
+    },
+    {
+      "file": "imagegen/G04.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "af5994da9bf4896dee8a58d84fb0e9a953e648f0e9db8809a83e5e55e264429f",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1254333,
+      "partial_alpha_pixels": 317778,
+      "bounds_gt_8": [
+        224,
+        166,
+        1029,
+        1060
+      ],
+      "clear_outer_margin": true
+    },
+    {
+      "file": "imagegen/G05.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "0624aa5381126d1076f01b46e8fded5c55c9accb113f5aa081d182e4a67895be",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1506534,
+      "partial_alpha_pixels": 64946,
+      "bounds_gt_8": [
+        293,
+        309,
+        960,
+        891
+      ],
+      "clear_outer_margin": true
+    },
+    {
+      "file": "pixellab/PL01/image.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "c2d775eeed6d1639b6b8be625badb8ad9b6710e99b28c9ad71d7ebc7ba48295e",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "transparent_pixels": 52793,
+      "partial_alpha_pixels": 0,
+      "bounds_gt_8": [
+        48,
+        13,
+        209,
+        240
+      ],
+      "clear_outer_margin": true
+    },
+    {
+      "file": "pixellab/PL02/image.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "477467096b28b3beeee3badca8f72c223b1f7b91ac5a1dfc6268b9b024e0ab0f",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "transparent_pixels": 55924,
+      "partial_alpha_pixels": 0,
+      "bounds_gt_8": [
+        72,
+        60,
+        186,
+        226
+      ],
+      "clear_outer_margin": true
+    },
+    {
+      "file": "pixellab/PL03/image.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "4fc4962c5a0f5ab7db59d94bde80903575ba39d97a490062e7c49600dee8fa46",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "transparent_pixels": 61203,
+      "partial_alpha_pixels": 0,
+      "bounds_gt_8": [
+        55,
+        14,
+        205,
+        210
+      ],
+      "clear_outer_margin": true
+    },
+    {
+      "file": "pixellab/PL04/image.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "bbfa45ca8b6e990f3254cb51c8fbd37dd27f32a0277b8651c12f7575304e32f6",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "transparent_pixels": 55432,
+      "partial_alpha_pixels": 0,
+      "bounds_gt_8": [
+        38,
+        38,
+        216,
+        219
+      ],
+      "clear_outer_margin": true
+    },
+    {
+      "file": "pixellab/PL05/image.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "62980b019552350fc4e9f0d68b49821067671821af587ea200d34e0c87a19b99",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "transparent_pixels": 60367,
+      "partial_alpha_pixels": 0,
+      "bounds_gt_8": [
+        54,
+        35,
+        205,
+        224
+      ],
+      "clear_outer_margin": true
+    }
+  ],
+  "imagegen_originals_byte_exact": true,
+  "provider_originals_unchanged_by_build": true,
+  "pixellab_completed": 5,
+  "pixellab_generations_spent": 50.0,
+  "python_compile": "PASS (build_preview.py, pixellab/run.py)",
+  "preview_build": "PASS 10/10 ready, 0 pending",
+  "browser": "PASS localhost: ten cards and both provider rows visually checked; effect off/on; opacity70->100; final reload PL05 visible, no Uncaught errors",
+  "protected_runtime_files_unchanged": 1867,
+  "game_projection_changes": false,
+  "not_run": [
+    "Godot import",
+    "full/core tests",
+    "4:3/2:1 in-game VFX and switching",
+    "F5/Editor/DPI/playtest"
+  ],
+  "art_acceptance": "open",
+  "known_limitations": [
+    "PL01 text-only input; style PNG supplied to PL02-05 and ImageGen",
+    "PL02 ribbon hides torso at100%; preview compositing is front-only",
+    "Neutral hero preview, not actual game scale",
+    "Static PNG100% layer; HTML70% default; source alpha unchanged",
+    "G01/G04 contain faint alpha1-8 pixels outside the preview crop, including border pixels; no local alpha retouch"
+  ],
+  "independent_review": "APPROVE"
+}

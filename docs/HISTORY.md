@@ -1,5 +1,19 @@
 # История и свидетельства проверок
 
+## Пять направлений исцеления — 2026-12-06
+
+Base f4a51315, codex/balance-v09. По U подготовлены5 ImageGen +5 PixelLab:
+аура/плюсики, спираль, луч, листья, светлячки.
+[Статичный пакет, оригиналы, промпты и сравнение](art/healing-directions-five-pairs-20261206/README.md).
+Десять уникальных прозрачных PNG; Python syntax/build, сохранность оригиналов,
+browser startup/controls и визуальное сравнение PASS. Независимое ревью — в пакете.
+Пять PL jobs completed, расход50 generations; PL01 без PNG-референса,
+PL02–PL05 и все G — с утверждённым style reference. G03 исправлен ImageGen.
+Игровые assets/scripts/scenes не менялись (1867 SHA совпали).
+Godot/full/core/F5/DPI и примерка VFX в обеих проекциях не выполнялись.
+Выбор/арт-приёмка открыты; анимация и внедрение не поручены.
+[Точная прежняя передача](CODEX_HANDOFF.history-20261206-13.md).
+
 ## Анимации четырёх Трогов медленнее — 2026-12-06
 
 Base511c912c, codex/balance-v09. По U скорость idle/secondary/buff/death
