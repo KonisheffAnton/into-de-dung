@@ -1,0 +1,17 @@
+{
+  "completed": [
+    "A1-idle",
+    "A1-death",
+    "A1-dig",
+    "B3-idle",
+    "B3-death",
+    "B3-dig",
+    "C1-eyes",
+    "A1-dig-cleanup"
+  ],
+  "active": [],
+  "ready": [],
+  "held": [],
+  "failed": [],
+  "blocked": []
+}

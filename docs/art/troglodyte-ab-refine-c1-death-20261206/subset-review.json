@@ -1,0 +1,26 @@
+{
+  "reviewer": "ab_motion_audit",
+  "verdict": "APPROVE_FOR_DIAGNOSTIC_SHOWING",
+  "fixed_subset": [
+    "A1-idle",
+    "A1-death",
+    "B3-idle",
+    "B3-dig",
+    "C1-death"
+  ],
+  "findings": [
+    "A1 idle: shallow smooth torso/head rise and return; feet planted, bone follows forearm without prop jump.",
+    "B3 idle: staff/head/shoulder sway gradually; grip and skull armor stay attached. Frame17 is a brief blink, preserving the face identity and pupil-free yellow eyes.",
+    "C1 death: natural closed eyelids from frame01; independent diff found only eye RGB in01..21. All33 alpha exact, frames00 and22..32 exact.",
+    "A1 death: zero detached alpha islands after the bounded cleanup; weighted descent replaces the former single large jump.",
+    "B3 dig: two clear reaches and recovery, solid yellow pupil-free eyes, attached armor."
+  ],
+  "art_judgment_open": [
+    "A1 late bone roll across the prone body.",
+    "Final intensity and appeal at tile scale."
+  ],
+  "pending": [
+    "A1 dig and B3 death narrow cleanup.",
+    "Final tile gallery playback and both projections."
+  ]
+}

@@ -1,0 +1,922 @@
+{
+  "provider_key": "A1-dig-cleanup",
+  "provider_job_id": "d3d6623d-58dd-4cc3-8f90-9847bf6435fe",
+  "provider_image_sha256": "bd84455fb9ac7c1b73f9a818b740ac529c6fd9262d36e3f15efe44becf183dfe",
+  "clip": {
+    "outside_mask_rgba_exact": true,
+    "non_target_frame_bytes_exact": true,
+    "source_alpha_outside_mask_exact": true,
+    "provider_pixels_used_at_every_mask_pixel": true,
+    "frames": [
+      {
+        "frame": 0,
+        "source_frame": 0,
+        "source_png_sha256": "719cb310d7887c85f7378e2c923973614154cd155bb69ec7d6a7e08ab015ecc3",
+        "output_png_sha256": "719cb310d7887c85f7378e2c923973614154cd155bb69ec7d6a7e08ab015ecc3",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          62,
+          48,
+          204,
+          200
+        ]
+      },
+      {
+        "frame": 1,
+        "source_frame": 1,
+        "source_png_sha256": "4693030dbe0c2795c8a266730337ed4abb532f506e784a20fc630b579a42d897",
+        "output_png_sha256": "4693030dbe0c2795c8a266730337ed4abb532f506e784a20fc630b579a42d897",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          62,
+          48,
+          204,
+          200
+        ]
+      },
+      {
+        "frame": 2,
+        "source_frame": 2,
+        "source_png_sha256": "ea1002363b2e3ecba1d9659bc073b76a7d759e07734b096243d52ff722fc3257",
+        "output_png_sha256": "ea1002363b2e3ecba1d9659bc073b76a7d759e07734b096243d52ff722fc3257",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          61,
+          53,
+          201,
+          200
+        ]
+      },
+      {
+        "frame": 3,
+        "source_frame": 3,
+        "source_png_sha256": "d0892d907c67aeefd6760d8140187c9257f5aedae1c062ae17f071679d220794",
+        "output_png_sha256": "d0892d907c67aeefd6760d8140187c9257f5aedae1c062ae17f071679d220794",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          62,
+          206,
+          200
+        ]
+      },
+      {
+        "frame": 4,
+        "source_frame": 4,
+        "source_png_sha256": "60d45243f206586e12fb72ea0ca318f9b97801a28d6776e99f511bf096526dc1",
+        "output_png_sha256": "60d45243f206586e12fb72ea0ca318f9b97801a28d6776e99f511bf096526dc1",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          68,
+          204,
+          204
+        ]
+      },
+      {
+        "frame": 5,
+        "source_frame": 5,
+        "source_png_sha256": "5c7d093d8c71303826c1da109b12dbac56c6a26732158f2483ad5ddffab4454b",
+        "output_png_sha256": "5c7d093d8c71303826c1da109b12dbac56c6a26732158f2483ad5ddffab4454b",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          72,
+          182,
+          208
+        ]
+      },
+      {
+        "frame": 6,
+        "source_frame": 6,
+        "source_png_sha256": "18c5aaaea8a19f282f9a263b6a620d8c9c92d5a282f054781f6770dd62eee25a",
+        "output_png_sha256": "18c5aaaea8a19f282f9a263b6a620d8c9c92d5a282f054781f6770dd62eee25a",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          75,
+          170,
+          210
+        ]
+      },
+      {
+        "frame": 7,
+        "source_frame": 7,
+        "source_png_sha256": "df2ee26d21a3429a4a7708dc159d4d301bdbfdc9be8f4001fcb3d6169e4c04a6",
+        "output_png_sha256": "df2ee26d21a3429a4a7708dc159d4d301bdbfdc9be8f4001fcb3d6169e4c04a6",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          78,
+          170,
+          210
+        ]
+      },
+      {
+        "frame": 8,
+        "source_frame": 8,
+        "source_png_sha256": "a566318c24517794e0816929fb54585a4ca6a82c8860d0a4dd1c361a1f5120d8",
+        "output_png_sha256": "a566318c24517794e0816929fb54585a4ca6a82c8860d0a4dd1c361a1f5120d8",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          77,
+          170,
+          207
+        ]
+      },
+      {
+        "frame": 9,
+        "source_frame": 9,
+        "source_png_sha256": "8c949ff186615304e8698b8d529b713ac6b94fb45815c587537fb95c4d996282",
+        "output_png_sha256": "8c949ff186615304e8698b8d529b713ac6b94fb45815c587537fb95c4d996282",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          73,
+          171,
+          200
+        ]
+      },
+      {
+        "frame": 10,
+        "source_frame": 10,
+        "source_png_sha256": "819e437d035a632c0541aed09ee6a76829680c341f1d46c37a6885b08ea6aba2",
+        "output_png_sha256": "819e437d035a632c0541aed09ee6a76829680c341f1d46c37a6885b08ea6aba2",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          69,
+          171,
+          200
+        ]
+      },
+      {
+        "frame": 11,
+        "source_frame": 11,
+        "source_png_sha256": "411dca8f3c2f741af0a3f76155d4161dcbaa708b4ecb4e1548da6642461c84eb",
+        "output_png_sha256": "411dca8f3c2f741af0a3f76155d4161dcbaa708b4ecb4e1548da6642461c84eb",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          66,
+          172,
+          200
+        ]
+      },
+      {
+        "frame": 12,
+        "source_frame": 12,
+        "source_png_sha256": "7cf06b66949fcc379ac82e48d4c87cd21dc891b6c50e47c63621e364b19882c2",
+        "output_png_sha256": "7cf06b66949fcc379ac82e48d4c87cd21dc891b6c50e47c63621e364b19882c2",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          66,
+          182,
+          200
+        ]
+      },
+      {
+        "frame": 13,
+        "source_frame": 13,
+        "source_png_sha256": "434efcb6e4b44b07dea039c977d32335863eb5549eaa1ce8af4fb593f3412cc9",
+        "output_png_sha256": "434efcb6e4b44b07dea039c977d32335863eb5549eaa1ce8af4fb593f3412cc9",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          68,
+          200,
+          200
+        ]
+      },
+      {
+        "frame": 14,
+        "source_frame": 14,
+        "source_png_sha256": "2ad832ba263f4f3f0decc119dfb0c5f3df6925d07b1b0fa8b994aa91fa3cbf7a",
+        "output_png_sha256": "2ad832ba263f4f3f0decc119dfb0c5f3df6925d07b1b0fa8b994aa91fa3cbf7a",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          71,
+          202,
+          204
+        ]
+      },
+      {
+        "frame": 15,
+        "source_frame": 15,
+        "source_png_sha256": "ac0682bae245677112e6a87559e1c0bbbd4bd473413b1c13351e75fe89b7dc1d",
+        "output_png_sha256": "0d08e2d5ff23bb97e5f6fd7e93f473c0d93171d0603bad74611ff477971f8a17",
+        "mask_pixels": 21,
+        "alpha_bbox": [
+          58,
+          74,
+          181,
+          208
+        ]
+      },
+      {
+        "frame": 16,
+        "source_frame": 16,
+        "source_png_sha256": "e0468103e8bce08348ca26463047108fb51c88485d1ffbfa5dc9895447f740d1",
+        "output_png_sha256": "e0468103e8bce08348ca26463047108fb51c88485d1ffbfa5dc9895447f740d1",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          77,
+          170,
+          210
+        ]
+      },
+      {
+        "frame": 17,
+        "source_frame": 17,
+        "source_png_sha256": "79a4cefaacb8d3f761f2618308b006eade5ba5faac45f7c8576f5dff705a3902",
+        "output_png_sha256": "79a4cefaacb8d3f761f2618308b006eade5ba5faac45f7c8576f5dff705a3902",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          78,
+          170,
+          208
+        ]
+      },
+      {
+        "frame": 18,
+        "source_frame": 18,
+        "source_png_sha256": "3fe50b39e997e3138473f94c15772eb3170f9d20e26101a852b4765bd4ec0ac0",
+        "output_png_sha256": "3fe50b39e997e3138473f94c15772eb3170f9d20e26101a852b4765bd4ec0ac0",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          60,
+          75,
+          170,
+          204
+        ]
+      },
+      {
+        "frame": 19,
+        "source_frame": 19,
+        "source_png_sha256": "bdc7710c3b5590908eee8cd9fe7f480c8317626cceba9e9a318fe347cb3f7625",
+        "output_png_sha256": "bdc7710c3b5590908eee8cd9fe7f480c8317626cceba9e9a318fe347cb3f7625",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          52,
+          71,
+          171,
+          200
+        ]
+      },
+      {
+        "frame": 20,
+        "source_frame": 20,
+        "source_png_sha256": "8e401fbd6c4cdecbd83904fcff539b7c08670c1b34790383e296070fede66b95",
+        "output_png_sha256": "8e401fbd6c4cdecbd83904fcff539b7c08670c1b34790383e296070fede66b95",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          54,
+          68,
+          171,
+          200
+        ]
+      },
+      {
+        "frame": 21,
+        "source_frame": 21,
+        "source_png_sha256": "443b1834d5c492f5fb24fad742f306c6f9dc555c0cf6c1bf300541de665a484d",
+        "output_png_sha256": "443b1834d5c492f5fb24fad742f306c6f9dc555c0cf6c1bf300541de665a484d",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          56,
+          66,
+          175,
+          200
+        ]
+      },
+      {
+        "frame": 22,
+        "source_frame": 22,
+        "source_png_sha256": "38168f9789b0d0e711e1a1c29d04fba6cceb7dbdf5e6e848eb0060d943c7cbeb",
+        "output_png_sha256": "38168f9789b0d0e711e1a1c29d04fba6cceb7dbdf5e6e848eb0060d943c7cbeb",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          66,
+          182,
+          200
+        ]
+      },
+      {
+        "frame": 23,
+        "source_frame": 23,
+        "source_png_sha256": "6afe53cbc1e36d1302f363396d9337168fd8b8ab9c206d8cd36245125c50dc5a",
+        "output_png_sha256": "6afe53cbc1e36d1302f363396d9337168fd8b8ab9c206d8cd36245125c50dc5a",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          69,
+          195,
+          200
+        ]
+      },
+      {
+        "frame": 24,
+        "source_frame": 24,
+        "source_png_sha256": "5a869faba3686c9138863692ae1e6a618e55e30b9e1c27128c429389e884e489",
+        "output_png_sha256": "5a869faba3686c9138863692ae1e6a618e55e30b9e1c27128c429389e884e489",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          60,
+          72,
+          174,
+          208
+        ]
+      },
+      {
+        "frame": 25,
+        "source_frame": 25,
+        "source_png_sha256": "a33a3d65b67b14d18420f974c058915c8edd34dee109c9c9c7a0f2777364c826",
+        "output_png_sha256": "a33a3d65b67b14d18420f974c058915c8edd34dee109c9c9c7a0f2777364c826",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          76,
+          170,
+          210
+        ]
+      },
+      {
+        "frame": 26,
+        "source_frame": 26,
+        "source_png_sha256": "d0e4d543cea07a05959b525495d4dcda5a6483c590ef2c3ec0e126c87f6ed6f5",
+        "output_png_sha256": "d0e4d543cea07a05959b525495d4dcda5a6483c590ef2c3ec0e126c87f6ed6f5",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          78,
+          170,
+          210
+        ]
+      },
+      {
+        "frame": 27,
+        "source_frame": 27,
+        "source_png_sha256": "0ef2045de8669924a20b2489e91f6954a9210fc2c5139252295417b844333883",
+        "output_png_sha256": "0ef2045de8669924a20b2489e91f6954a9210fc2c5139252295417b844333883",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          58,
+          77,
+          170,
+          207
+        ]
+      },
+      {
+        "frame": 28,
+        "source_frame": 28,
+        "source_png_sha256": "36aa37637dec0d698a79fa7d342b41929f8276cdde13d407417722db6bc3e8ab",
+        "output_png_sha256": "59e4e5f7b144fa2454fdada1d9b87704a053c53a8c1693c519e5d74602423fec",
+        "mask_pixels": 49,
+        "alpha_bbox": [
+          55,
+          73,
+          171,
+          200
+        ]
+      },
+      {
+        "frame": 29,
+        "source_frame": 29,
+        "source_png_sha256": "5d5ca1f6277e0c4cd2ca45f8f180bdfa9587dda70092f952d4bbc7db7e6290e8",
+        "output_png_sha256": "171bf3bf7bc2b581b9634bdc64d60d7568205996ceee054cb6bef161e66779d5",
+        "mask_pixels": 25,
+        "alpha_bbox": [
+          57,
+          67,
+          171,
+          200
+        ]
+      },
+      {
+        "frame": 30,
+        "source_frame": 30,
+        "source_png_sha256": "325523b66a89bef0cdb75f529e16a75521d5fb9e62c807b9d866f55e76af4850",
+        "output_png_sha256": "325523b66a89bef0cdb75f529e16a75521d5fb9e62c807b9d866f55e76af4850",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          62,
+          60,
+          177,
+          200
+        ]
+      },
+      {
+        "frame": 31,
+        "source_frame": 31,
+        "source_png_sha256": "77fa89f4a77c84fadaa25c22ec78211b79628b43a21fa8ff07ff3d930ff6ef83",
+        "output_png_sha256": "77fa89f4a77c84fadaa25c22ec78211b79628b43a21fa8ff07ff3d930ff6ef83",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          61,
+          53,
+          191,
+          200
+        ]
+      },
+      {
+        "frame": 32,
+        "source_frame": 32,
+        "source_png_sha256": "7bad5b9179f1104011cf12357a174c8fe6afc70ef30634b708f6f189cc3f9f9b",
+        "output_png_sha256": "7bad5b9179f1104011cf12357a174c8fe6afc70ef30634b708f6f189cc3f9f9b",
+        "mask_pixels": 0,
+        "alpha_bbox": [
+          62,
+          48,
+          204,
+          200
+        ]
+      }
+    ],
+    "targets": {
+      "15": {
+        "key": "A1-dig",
+        "frame": 15,
+        "cell": [
+          0,
+          0
+        ],
+        "crop_origin": [
+          128,
+          128
+        ],
+        "source_png": "clips/A1-dig/frames/15.png",
+        "source_sha256": "ac0682bae245677112e6a87559e1c0bbbd4bd473413b1c13351e75fe89b7dc1d",
+        "reference_only": false,
+        "mask_pixels": 21,
+        "mask_sha256": "c60e59f133cc418073323506858e4135a24e6628ba12148ef3df0c7f692f532c",
+        "target_points": [
+          [
+            172,
+            191
+          ],
+          [
+            173,
+            191
+          ],
+          [
+            174,
+            191
+          ],
+          [
+            172,
+            192
+          ],
+          [
+            173,
+            192
+          ],
+          [
+            174,
+            192
+          ],
+          [
+            172,
+            193
+          ],
+          [
+            173,
+            193
+          ],
+          [
+            174,
+            193
+          ],
+          [
+            176,
+            193
+          ],
+          [
+            177,
+            193
+          ],
+          [
+            178,
+            193
+          ],
+          [
+            179,
+            193
+          ],
+          [
+            176,
+            194
+          ],
+          [
+            177,
+            194
+          ],
+          [
+            178,
+            194
+          ],
+          [
+            179,
+            194
+          ],
+          [
+            176,
+            195
+          ],
+          [
+            177,
+            195
+          ],
+          [
+            178,
+            195
+          ],
+          [
+            179,
+            195
+          ]
+        ],
+        "target_count": 21
+      },
+      "28": {
+        "key": "A1-dig",
+        "frame": 28,
+        "cell": [
+          1,
+          0
+        ],
+        "crop_origin": [
+          0,
+          128
+        ],
+        "source_png": "clips/A1-dig/frames/28.png",
+        "source_sha256": "36aa37637dec0d698a79fa7d342b41929f8276cdde13d407417722db6bc3e8ab",
+        "reference_only": false,
+        "mask_pixels": 49,
+        "mask_sha256": "3469bbecaae3c62ef543ca9f0a5e55373240fad47499db95983a4394c4163ed3",
+        "target_points": [
+          [
+            56,
+            178
+          ],
+          [
+            57,
+            178
+          ],
+          [
+            58,
+            178
+          ],
+          [
+            59,
+            178
+          ],
+          [
+            60,
+            178
+          ],
+          [
+            61,
+            178
+          ],
+          [
+            62,
+            178
+          ],
+          [
+            56,
+            179
+          ],
+          [
+            57,
+            179
+          ],
+          [
+            58,
+            179
+          ],
+          [
+            59,
+            179
+          ],
+          [
+            60,
+            179
+          ],
+          [
+            61,
+            179
+          ],
+          [
+            62,
+            179
+          ],
+          [
+            56,
+            180
+          ],
+          [
+            57,
+            180
+          ],
+          [
+            58,
+            180
+          ],
+          [
+            59,
+            180
+          ],
+          [
+            60,
+            180
+          ],
+          [
+            61,
+            180
+          ],
+          [
+            62,
+            180
+          ],
+          [
+            56,
+            181
+          ],
+          [
+            57,
+            181
+          ],
+          [
+            58,
+            181
+          ],
+          [
+            59,
+            181
+          ],
+          [
+            60,
+            181
+          ],
+          [
+            61,
+            181
+          ],
+          [
+            62,
+            181
+          ],
+          [
+            56,
+            182
+          ],
+          [
+            57,
+            182
+          ],
+          [
+            58,
+            182
+          ],
+          [
+            59,
+            182
+          ],
+          [
+            60,
+            182
+          ],
+          [
+            61,
+            182
+          ],
+          [
+            62,
+            182
+          ],
+          [
+            56,
+            183
+          ],
+          [
+            57,
+            183
+          ],
+          [
+            58,
+            183
+          ],
+          [
+            59,
+            183
+          ],
+          [
+            60,
+            183
+          ],
+          [
+            61,
+            183
+          ],
+          [
+            62,
+            183
+          ],
+          [
+            56,
+            184
+          ],
+          [
+            57,
+            184
+          ],
+          [
+            58,
+            184
+          ],
+          [
+            59,
+            184
+          ],
+          [
+            60,
+            184
+          ],
+          [
+            61,
+            184
+          ],
+          [
+            62,
+            184
+          ]
+        ],
+        "target_count": 49
+      },
+      "29": {
+        "key": "A1-dig",
+        "frame": 29,
+        "cell": [
+          2,
+          0
+        ],
+        "crop_origin": [
+          0,
+          128
+        ],
+        "source_png": "clips/A1-dig/frames/29.png",
+        "source_sha256": "5d5ca1f6277e0c4cd2ca45f8f180bdfa9587dda70092f952d4bbc7db7e6290e8",
+        "reference_only": false,
+        "mask_pixels": 25,
+        "mask_sha256": "1550cc03db4207c4bb4ec919f77510ce09c9a39be8f2e6bb75085e1df96d1a83",
+        "target_points": [
+          [
+            58,
+            168
+          ],
+          [
+            59,
+            168
+          ],
+          [
+            60,
+            168
+          ],
+          [
+            61,
+            168
+          ],
+          [
+            62,
+            168
+          ],
+          [
+            58,
+            169
+          ],
+          [
+            59,
+            169
+          ],
+          [
+            60,
+            169
+          ],
+          [
+            61,
+            169
+          ],
+          [
+            62,
+            169
+          ],
+          [
+            58,
+            170
+          ],
+          [
+            59,
+            170
+          ],
+          [
+            60,
+            170
+          ],
+          [
+            61,
+            170
+          ],
+          [
+            62,
+            170
+          ],
+          [
+            58,
+            171
+          ],
+          [
+            59,
+            171
+          ],
+          [
+            60,
+            171
+          ],
+          [
+            61,
+            171
+          ],
+          [
+            62,
+            171
+          ],
+          [
+            58,
+            172
+          ],
+          [
+            59,
+            172
+          ],
+          [
+            60,
+            172
+          ],
+          [
+            61,
+            172
+          ],
+          [
+            62,
+            172
+          ]
+        ],
+        "target_count": 25
+      }
+    },
+    "remaining_foreign_pixel_summary": {
+      "remaining_total": 0,
+      "by_frame": {
+        "15": {
+          "roi_xyxy": [
+            168,
+            187,
+            184,
+            200
+          ],
+          "remaining_foreign_pixels": 0,
+          "remaining_points": []
+        },
+        "28": {
+          "roi_xyxy": [
+            52,
+            174,
+            67,
+            189
+          ],
+          "remaining_foreign_pixels": 0,
+          "remaining_points": []
+        },
+        "29": {
+          "roi_xyxy": [
+            54,
+            164,
+            67,
+            177
+          ],
+          "remaining_foreign_pixels": 0,
+          "remaining_points": []
+        }
+      },
+      "foreign_material_removed_in_checked_rois": true
+    },
+    "provider_image_sha256": "bd84455fb9ac7c1b73f9a818b740ac529c6fd9262d36e3f15efe44becf183dfe",
+    "request_sha256": "5d44cd5bf628ee8b6d4640b8da1520fed3e8de58fa07786bb9ad9cf138a66036"
+  }
+}

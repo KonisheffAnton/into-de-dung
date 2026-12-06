@@ -1,0 +1,77 @@
+[
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\preview\\assets\\floor.png",
+    "copy": "assets/floor.png",
+    "sha256": "2767414bd92f53d87839b2bdeb7d1e6d73d16d4c363876b50b3f658f8f5b6a7b"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\preview\\assets\\masonry.png",
+    "copy": "assets/masonry.png",
+    "sha256": "eeaebc5dce213cb55156a81ac50f2f697db5b00e55f5d2ad3e28b6bf47aea0c0"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\preview\\assets\\warrior.png",
+    "copy": "assets/warrior.png",
+    "sha256": "d8117c67d3b59c5943ea850b8802ff1ce895ef919ad65c06d730d0716b6146a8"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\preview\\assets\\ordinary\\idle.png",
+    "copy": "assets/ordinary/idle.png",
+    "sha256": "a2cd34223ff9d35d50d802072a02cda3b5e5d69649d3a3b7ca957fee93daa5b2"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-ab-refine-c1-death-20261206\\clips\\A1-idle\\spritesheet.png",
+    "copy": "assets/candidates/A1-idle.png",
+    "sha256": "66fd0fc2a6053aacd3ed8a7a7005b13c79a94cccadff3711976b7f603dc097fd"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-ab-refine-c1-death-20261206\\clips\\B3-idle\\spritesheet.png",
+    "copy": "assets/candidates/B3-idle.png",
+    "sha256": "d93eccdeafd717e92a76d066eb3cd4dacc29dbddfb4e0b4d870936f11757b598"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\C1-idle\\spritesheet.png",
+    "copy": "assets/candidates/C1-idle.png",
+    "sha256": "99c7345cc22f08bc43aec7f996f2951dfd0370c0dc2db3d9e9a4fc53d5b6b25c"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\preview\\assets\\ordinary\\death.png",
+    "copy": "assets/ordinary/death.png",
+    "sha256": "45b907c058ea8a5b451fb0043304e03e34eea49e88bbda1e07371c1c19a36f89"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-ab-refine-c1-death-20261206\\clips\\A1-death\\spritesheet.png",
+    "copy": "assets/candidates/A1-death.png",
+    "sha256": "40063f5b9f6d4a7d81616ecbbec9dfb4cd8ddb09a5ab05f2bba756a771d50711"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-ab-refine-c1-death-20261206\\final\\B3-death\\spritesheet.png",
+    "copy": "assets/candidates/B3-death.png",
+    "sha256": "bf06f6fe054d3e15e269760a19047b4b8b97d0a72f204254519c826c3a4f5a41"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-ab-refine-c1-death-20261206\\clips\\C1-death\\spritesheet.png",
+    "copy": "assets/candidates/C1-death.png",
+    "sha256": "adf52c4a1b4bfddf8e1ffe8dd23c01792447829fe923625bac444d2adbf4b69e"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\preview\\assets\\ordinary\\dig.png",
+    "copy": "assets/ordinary/dig.png",
+    "sha256": "3393e299abe169a434dfb413c3e7e7911b8ecfa3e9fe9c5d0658104d94d5cf9b"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-ab-refine-c1-death-20261206\\final\\A1-dig\\spritesheet.png",
+    "copy": "assets/candidates/A1-dig.png",
+    "sha256": "3d6aa9fa1f6c28fb012ccd16efe300e91c6d228bd62cae82b2c8240187e79df9"
+  },
+  {
+    "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-ab-refine-c1-death-20261206\\clips\\B3-dig\\spritesheet.png",
+    "copy": "assets/candidates/B3-dig.png",
+    "sha256": "7bdb3cc8ea159775a7027a45c0ab8d6ada5ec858683b0f5cd7f151a306bbcf85"
+  },
+  {
+    "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\C1-dig\\spritesheet.png",
+    "copy": "assets/candidates/C1-dig.png",
+    "sha256": "3c4711880e208621c227e005b5dc6a775c991f1d9c3043dc705ad190a75ff970"
+  }
+]

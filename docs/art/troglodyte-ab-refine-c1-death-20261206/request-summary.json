@@ -1,0 +1,122 @@
+[
+  {
+    "key": "A1-idle",
+    "endpoint": "animate-pixminimax",
+    "job_id": "3df5f46e-081e-401f-971e-8c3507cf7e73",
+    "status": "completed",
+    "usage": {
+      "type": "generations",
+      "generations": 5.0
+    },
+    "request_sha256": "c83de8b2ccd10120c9a5f889c5bff97ebd63c25fb28e75da74fa285e55a1b21f",
+    "description": "One clearly readable, smooth breathing cycle. Both soles and pelvis stay planted. Slowly inhale: the chest expands and the shoulders rise together; briefly hold the breath; slowly exhale and let the shoulders sink together back into the starting stance. The head moves with the chest as one solid mass. The holding wrist keeps a fixed angle and a firm grip; the heavy bone follows the forearm as one rigid object, never bending or sliding through the hand. Worn equipment follows the torso as firmly strapped solid pieces, with no independent wobble. Use gradual evenly spaced in-between poses, not random small redraw changes. Keep the muzzle and closed mouth still, no talking, smiling or blinking. Finish exactly in the opening pose for a seamless loop. No steps, camera movement, turns, extra objects or particles.",
+    "seed": 202612062100,
+    "subject_description": "Hunched grey troglodyte, original stern face with closed narrow mouth and one short fang, solid yellow pupil-free eyes, brown loincloth, no armor or helmet, original massive leather-wrapped femur gripped on image-right",
+    "initial_pose": "Original hunched three-quarter-left stance, soles planted, original fixed face and closed mouth; bone firmly held in its original hand and pose"
+  },
+  {
+    "key": "A1-death",
+    "endpoint": "animate-pixminimax",
+    "job_id": "0d5e97d2-4987-4fd6-8b4a-b3083a7c19d5",
+    "status": "completed",
+    "usage": {
+      "type": "generations",
+      "generations": 5.0
+    },
+    "request_sha256": "5d5c28ab789309143ba991a124d87cb88cc13a8c72951dda5a6174434becf75e",
+    "description": "One continuous heavy collapse, spread over the sequence rather than an instant dive. First lose strength: knees bend and the free hand reaches toward the floor. Close both eyelids immediately and keep them shut. Lower onto one knee, brace briefly with the empty hand, then let that arm give way as the shoulder and chest fall heavily forward into the supplied prone resting pose. Show several clear intermediate body angles during the descent; impact occurs late in the sequence. A short hard body impact and small settling motion, then a completely still corpse. Keep the bone firmly in its original hand during descent; it follows the wrist continuously and is released only at ground contact, settling beside that same hand with no throw, teleport or bounce. No jump upward, no attack windup, no turn, no extra objects, blood, dust or particles. Fixed camera.",
+    "seed": 202612062101,
+    "subject_description": "Hunched grey troglodyte, original stern face with closed narrow mouth and one short fang, solid yellow pupil-free eyes, brown loincloth, no armor or helmet, original massive leather-wrapped femur gripped on image-right",
+    "initial_pose": "Original hunched three-quarter-left stance, soles planted, original fixed face and closed mouth; bone firmly held in its original hand and pose"
+  },
+  {
+    "key": "A1-dig",
+    "endpoint": "animate-pixminimax",
+    "job_id": "637bd356-6b3c-4292-bd59-662f5f7d73da",
+    "status": "completed",
+    "usage": {
+      "type": "generations",
+      "generations": 5.0
+    },
+    "request_sha256": "3ef0f33a51ea000bda0b9f7426e2b7067d05287af4fab0d798944e48d22bf16d",
+    "description": "A forceful greedy rummaging action with two clear alternating searches. First bend both knees deeply and lower the chest almost to the knees. Stay very low with feet planted. Extend one EMPTY arm well forward, fingers spread toward the floor; pull that hand firmly back toward the belly while the other empty hand braces beside a foot. Then switch hands: reach well forward with the other arm and rake it strongly back. Briefly inspect the EMPTY cupped hands near the belly with the chin still low, then put the hands down and rise into the original pose. Large readable shoulder/elbow/hand travel, two distinct reach-and-pull beats; no tiny repetitive pawing in place. Keep the head facing left and the closed mouth still. Existing armor remains rigidly strapped to the torso. Hands contain nothing throughout. Only the character moves in transparent empty space: no bone, earth, debris, splash, corpse, new object or particles. Smooth connected poses, no jumps.",
+    "seed": 202612062102,
+    "subject_description": "Hunched grey troglodyte, original stern face with closed narrow mouth and one short fang, solid yellow pupil-free eyes, brown loincloth, no armor or helmet, both hands empty",
+    "initial_pose": "Original hunched three-quarter-left stance, soles planted, original fixed face and closed mouth; both hands empty"
+  },
+  {
+    "key": "B3-idle",
+    "endpoint": "animate-pixminimax",
+    "job_id": "da05d5a0-3659-4b33-9171-c39280735f5a",
+    "status": "completed",
+    "usage": {
+      "type": "generations",
+      "generations": 5.0
+    },
+    "request_sha256": "806d4f89416cdb4b55ed22b139325b3685ab21fbca5ace1aaa1cd9124d1d9d1f",
+    "description": "One clearly readable, smooth breathing cycle. Both soles and pelvis stay planted. Slowly inhale: the chest expands and the shoulders rise together; briefly hold the breath; slowly exhale and let the shoulders sink together back into the starting stance. The head moves with the chest as one solid mass. The holding wrist keeps a fixed angle and a firm grip; the heavy bone follows the forearm as one rigid object, never bending or sliding through the hand. Worn equipment follows the torso as firmly strapped solid pieces, with no independent wobble. Use gradual evenly spaced in-between poses, not random small redraw changes. Keep the muzzle and closed mouth still, no talking, smiling or blinking. Finish exactly in the opening pose for a seamless loop. No steps, camera movement, turns, extra objects or particles.",
+    "seed": 202612062110,
+    "subject_description": "Hunched grey troglodyte, original stern face with closed narrow mouth and one fang, solid yellow pupil-free eyes, fitted ivory ribs and waist belt, skull pauldron on image-right shoulder, brown loincloth, original massive leather-wrapped femur gripped on image-left",
+    "initial_pose": "Original hunched three-quarter-left stance, soles planted, original fixed face and closed mouth; bone firmly held in its original hand and pose"
+  },
+  {
+    "key": "B3-death",
+    "endpoint": "animate-pixminimax",
+    "job_id": "b964ac7e-546a-4461-a572-b0a772013ac7",
+    "status": "completed",
+    "usage": {
+      "type": "generations",
+      "generations": 5.0
+    },
+    "request_sha256": "feea48f3cba05a9235caf1df429f64694029170ce245c8da4a6011b54062cbbe",
+    "description": "One continuous heavy collapse with the bone kept in its ORIGINAL LEFT-SIDE hand throughout. First the knees lose strength and bend; the free empty hand reaches down. Close both eyelids immediately and keep them shut. Lower onto one knee and brace on the free hand. The bracing arm gives way, the shoulder rolls down and the chest lands heavily on the floor, ending prone facing left. Show several clear intermediate body angles and use most of the sequence for the descent, with impact late. The heavy bone stays gripped; wrist, hand and bone form one rigid unit, rotating down continuously beside the same arm. It never flips across the body or changes hands. Rib armor, belt and shoulder skull remain firmly fitted to the torso throughout. After a short hard impact, settle once and remain completely still. No upward leap, attack windup, camera motion, blood, dust, splash, debris or new objects.",
+    "seed": 202612062111,
+    "subject_description": "Hunched grey troglodyte, original stern face with closed narrow mouth and one fang, solid yellow pupil-free eyes, fitted ivory ribs and waist belt, skull pauldron on image-right shoulder, brown loincloth, original massive leather-wrapped femur gripped on image-left",
+    "initial_pose": "Original hunched three-quarter-left stance, soles planted, original fixed face and closed mouth; bone firmly held in its original hand and pose"
+  },
+  {
+    "key": "B3-dig",
+    "endpoint": "animate-pixminimax",
+    "job_id": "bbf4ae42-641f-4348-83f5-193bd739e91c",
+    "status": "completed",
+    "usage": {
+      "type": "generations",
+      "generations": 5.0
+    },
+    "request_sha256": "49bdb87d0a8dbe36294602a350296cc27cf0a01006ded80a323eba9ecd3ca259",
+    "description": "A forceful greedy rummaging action with two clear alternating searches. First bend both knees deeply and lower the chest almost to the knees. Stay very low with feet planted. Extend one EMPTY arm well forward, fingers spread toward the floor; pull that hand firmly back toward the belly while the other empty hand braces beside a foot. Then switch hands: reach well forward with the other arm and rake it strongly back. Briefly inspect the EMPTY cupped hands near the belly with the chin still low, then put the hands down and rise into the original pose. Large readable shoulder/elbow/hand travel, two distinct reach-and-pull beats; no tiny repetitive pawing in place. Keep the head facing left and the closed mouth still. Existing armor remains rigidly strapped to the torso. Hands contain nothing throughout. Only the character moves in transparent empty space: no bone, earth, debris, splash, corpse, new object or particles. Smooth connected poses, no jumps.",
+    "seed": 202612062112,
+    "subject_description": "Hunched grey troglodyte, original stern face with closed narrow mouth and one fang, solid yellow pupil-free eyes, fitted ivory ribs and waist belt, skull pauldron on image-right shoulder, brown loincloth, both hands empty",
+    "initial_pose": "Original hunched three-quarter-left stance, soles planted, original fixed face and closed mouth; both hands empty"
+  },
+  {
+    "key": "C1-eyes",
+    "endpoint": "inpaint-v3",
+    "job_id": "f1a77965-f865-47e3-b5c7-1d01fbf81bad",
+    "status": "completed",
+    "usage": {
+      "type": "generations",
+      "generations": 25.0
+    },
+    "request_sha256": "a67db8f931b5ce5ef660296e49eef7b1da9ce277a3ba88f2556208affe728967",
+    "description": "In the white masked pixels only, replace the yellow glowing open eyes with natural closed grey eyelids and a thin dark crease. No yellow glow, no pupils. Match the closed eyelids in the identical face references across the entire top row. Preserve the exact skull, brow, nose, mouth, skin, outline, pixel style, lighting, and every unmasked pixel. Do not add or remove any other detail.",
+    "seed": 612063,
+    "subject_description": null,
+    "initial_pose": null
+  },
+  {
+    "key": "A1-dig-cleanup",
+    "endpoint": "inpaint-v3",
+    "job_id": "d3d6623d-58dd-4cc3-8f90-9847bf6435fe",
+    "status": "completed",
+    "usage": {
+      "type": "generations",
+      "generations": 25.0
+    },
+    "request_sha256": "5d44cd5bf628ee8b6d4640b8da1520fed3e8de58fa07786bb9ad9cf138a66036",
+    "description": "Edit only the white masked pixels. Remove the foreign brown dirt flecks and their hairline bridges around the A1 hands, and remove every bright red blood or splash mark around the B3 fallen body. The project forbids dirt and splashes. Reconstruct only the tiny masked edge area using the unmasked nearby hand/body and clean reference crops: keep the exact original fingers, hand silhouette, leg contour, bones, armor, face, eyes, pose, palette, pixel scale and outline. Do not change any unmasked pixel, do not add particles, blood, dirt, debris or effects. Transparent background stays transparent.",
+    "seed": 612064,
+    "subject_description": null,
+    "initial_pose": null
+  }
+]

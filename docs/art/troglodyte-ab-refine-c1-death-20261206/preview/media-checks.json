@@ -1,0 +1,74 @@
+[
+  {
+    "id": "match-idle-2x1",
+    "source_frame_count": 33,
+    "webp_total_ms": 2739,
+    "gif_total_ms": 2740,
+    "lossless_pixel_timeline": true,
+    "gif_palette_colors": 256,
+    "sha256": {
+      "match-idle-2x1.webp": "e5dc8051ef420018023a7631c462a071ab2db287ba16b3844eebc27aa8b0f26b",
+      "match-idle-2x1.gif": "2a11aaf64001cec53a18dbad965760663707094ad1a80db255a7e0de29b79a1e"
+    }
+  },
+  {
+    "id": "match-idle-4x3",
+    "source_frame_count": 33,
+    "webp_total_ms": 2739,
+    "gif_total_ms": 2740,
+    "lossless_pixel_timeline": true,
+    "gif_palette_colors": 256,
+    "sha256": {
+      "match-idle-4x3.webp": "aad4e8441ee6a93f4c110b1e09ca801027825bf09bf20846887f9f80054e6264",
+      "match-idle-4x3.gif": "cf5d836ddb387f7e5f91cbf9151f79650710866fe062271e4a00aca6fd945c47"
+    }
+  },
+  {
+    "id": "match-death-2x1",
+    "source_frame_count": 33,
+    "webp_total_ms": 3420,
+    "gif_total_ms": 3420,
+    "lossless_pixel_timeline": true,
+    "gif_palette_colors": 256,
+    "sha256": {
+      "match-death-2x1.webp": "2c4384ca6dac3a7856e1cbafb18a9bd30657ce806546d73459f2a7bd0c776b03",
+      "match-death-2x1.gif": "0c2f4ab2040ba89162e2e9b3f9a083be77a07ed76783ed8b621c3c55bac5b19a"
+    }
+  },
+  {
+    "id": "match-death-4x3",
+    "source_frame_count": 33,
+    "webp_total_ms": 3420,
+    "gif_total_ms": 3420,
+    "lossless_pixel_timeline": true,
+    "gif_palette_colors": 256,
+    "sha256": {
+      "match-death-4x3.webp": "e15306bac6e8ae593b678fbdf2f5b28e8802cbb51a2f3bd5a2377dda644cf4a9",
+      "match-death-4x3.gif": "572b9aa414d3aa2100d56a21b64effb5b99db312defc61b813166722eec7067a"
+    }
+  },
+  {
+    "id": "match-dig-2x1",
+    "source_frame_count": 33,
+    "webp_total_ms": 3256,
+    "gif_total_ms": 3260,
+    "lossless_pixel_timeline": true,
+    "gif_palette_colors": 256,
+    "sha256": {
+      "match-dig-2x1.webp": "e9107980d02cbea1c01419525444bb123d6b81b3cbdd651a5c48a705bc8b52c9",
+      "match-dig-2x1.gif": "b9003f46b75a597a056bf07c1e165a798bba23856acb0d6c8b98695df1933dc7"
+    }
+  },
+  {
+    "id": "match-dig-4x3",
+    "source_frame_count": 33,
+    "webp_total_ms": 3256,
+    "gif_total_ms": 3260,
+    "lossless_pixel_timeline": true,
+    "gif_palette_colors": 256,
+    "sha256": {
+      "match-dig-4x3.webp": "3af20f5c1f0f533b8ccdeac01f8668f80c43ad0436014cee3ea345742ad70f09",
+      "match-dig-4x3.gif": "f8320d95066a6d7b40fd856ed736f467573db82dba4d2cfc90f8d6463cdc4f77"
+    }
+  }
+]

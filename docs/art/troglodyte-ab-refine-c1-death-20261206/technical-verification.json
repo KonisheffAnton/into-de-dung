@@ -1,0 +1,146 @@
+{
+  "selected_sources": {
+    "count": 7,
+    "exact": true
+  },
+  "runtime_protected": {
+    "count": 24,
+    "exact": true
+  },
+  "protected_existing_clip_files": {
+    "count": 370,
+    "exact": true
+  },
+  "accepted_C1_idle_dig": {
+    "count": 74,
+    "exact": true
+  },
+  "clips": [
+    {
+      "key": "A1-idle",
+      "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-ab-refine-c1-death-20261206\\clips\\A1-idle",
+      "atlas_sha256": "66fd0fc2a6053aacd3ed8a7a7005b13c79a94cccadff3711976b7f603dc097fd",
+      "frame_count": 33,
+      "unique_rgba_frames": 33,
+      "atlas_exact": true,
+      "durations_exact": true,
+      "edges_with_alpha": 0
+    },
+    {
+      "key": "A1-death",
+      "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-ab-refine-c1-death-20261206\\clips\\A1-death",
+      "atlas_sha256": "40063f5b9f6d4a7d81616ecbbec9dfb4cd8ddb09a5ab05f2bba756a771d50711",
+      "frame_count": 33,
+      "unique_rgba_frames": 33,
+      "atlas_exact": true,
+      "durations_exact": true,
+      "edges_with_alpha": 0
+    },
+    {
+      "key": "A1-dig",
+      "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-ab-refine-c1-death-20261206\\final\\A1-dig",
+      "atlas_sha256": "3d6aa9fa1f6c28fb012ccd16efe300e91c6d228bd62cae82b2c8240187e79df9",
+      "frame_count": 33,
+      "unique_rgba_frames": 33,
+      "atlas_exact": true,
+      "durations_exact": true,
+      "edges_with_alpha": 0
+    },
+    {
+      "key": "B3-idle",
+      "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-ab-refine-c1-death-20261206\\clips\\B3-idle",
+      "atlas_sha256": "d93eccdeafd717e92a76d066eb3cd4dacc29dbddfb4e0b4d870936f11757b598",
+      "frame_count": 33,
+      "unique_rgba_frames": 33,
+      "atlas_exact": true,
+      "durations_exact": true,
+      "edges_with_alpha": 0
+    },
+    {
+      "key": "B3-death",
+      "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-ab-refine-c1-death-20261206\\final\\B3-death",
+      "atlas_sha256": "bf06f6fe054d3e15e269760a19047b4b8b97d0a72f204254519c826c3a4f5a41",
+      "frame_count": 33,
+      "unique_rgba_frames": 32,
+      "atlas_exact": true,
+      "durations_exact": true,
+      "edges_with_alpha": 0
+    },
+    {
+      "key": "B3-dig",
+      "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-ab-refine-c1-death-20261206\\clips\\B3-dig",
+      "atlas_sha256": "7bdb3cc8ea159775a7027a45c0ab8d6ada5ec858683b0f5cd7f151a306bbcf85",
+      "frame_count": 33,
+      "unique_rgba_frames": 33,
+      "atlas_exact": true,
+      "durations_exact": true,
+      "edges_with_alpha": 0
+    },
+    {
+      "key": "C1-idle",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\C1-idle",
+      "atlas_sha256": "99c7345cc22f08bc43aec7f996f2951dfd0370c0dc2db3d9e9a4fc53d5b6b25c",
+      "frame_count": 33,
+      "unique_rgba_frames": 33,
+      "atlas_exact": true,
+      "durations_exact": true,
+      "edges_with_alpha": 0
+    },
+    {
+      "key": "C1-death",
+      "source": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-ab-refine-c1-death-20261206\\clips\\C1-death",
+      "atlas_sha256": "adf52c4a1b4bfddf8e1ffe8dd23c01792447829fe923625bac444d2adbf4b69e",
+      "frame_count": 33,
+      "unique_rgba_frames": 33,
+      "atlas_exact": true,
+      "durations_exact": true,
+      "edges_with_alpha": 0
+    },
+    {
+      "key": "C1-dig",
+      "source": "D:\\Games\\into-de-dung\\docs\\art\\troglodyte-bones-whole-nine-20261206\\clips\\C1-dig",
+      "atlas_sha256": "3c4711880e208621c227e005b5dc6a775c991f1d9c3043dc705ad190a75ff970",
+      "frame_count": 33,
+      "unique_rgba_frames": 33,
+      "atlas_exact": true,
+      "durations_exact": true,
+      "edges_with_alpha": 0
+    }
+  ],
+  "C1_eyes": {
+    "outside_mask_rgba_exact": true,
+    "all_alpha_exact": true,
+    "preserved_frame_bytes_exact": true,
+    "remaining_yellow_total": 0,
+    "eyes_closed_confirmed": true
+  },
+  "AB_cleanup": {
+    "A1-dig": {
+      "outside_mask_rgba_exact": true,
+      "non_target_frame_bytes_exact": true,
+      "remaining_foreign_pixels": 0
+    },
+    "B3-death": {
+      "outside_mask_rgba_exact": true,
+      "non_target_frame_bytes_exact": true,
+      "remaining_foreign_pixels": 0
+    }
+  },
+  "final_alpha_cleanup": {
+    "A1-dig": {
+      "removed_alpha_pixels": 24,
+      "all_rgb_exact": true,
+      "other_alpha_exact": true
+    },
+    "B3-death": {
+      "removed_alpha_pixels": 5,
+      "all_rgb_exact": true,
+      "other_alpha_exact": true
+    }
+  },
+  "status": "PASS",
+  "limitations": [
+    "Visual motion and face identity require independent inspection.",
+    "No game integration, Godot import or F5 tests; 256px candidates are not native64 imports."
+  ]
+}

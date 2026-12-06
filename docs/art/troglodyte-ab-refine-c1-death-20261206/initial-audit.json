@@ -1,0 +1,12 @@
+{
+  "reviewer": "ab_motion_audit",
+  "verdict": "REQUEST_CHANGES",
+  "A1-idle": "Almost static pose with contour shimmer; no clear breathing cycle.",
+  "B3-idle": "Weapon and shoulder skull wobble sideways while feet remain fixed.",
+  "A1-dig": "Frames 05-28 show tiny pawing, without clear reach, search or inspect phases.",
+  "B3-dig": "Frames 02-24 have weak small rakes at the feet; poor readability on tiles.",
+  "A1-death": "Frames 05 to 06: alpha top drops 58 pixels in 60 ms; descent is too abrupt.",
+  "B3-death": "Frames 07 to 08: alpha top drops 88 pixels in 60 ms; weapon vaults from left to right.",
+  "replacement_constraints": "Whole sequences; readable breathing with attached gear and firm grip; low empty-handed reach, rake and check; knee buckle, brace and heavy collapse with early eye closure and continuous weapon path; no particles or blood.",
+  "B3_end_target_change": "Omitted the old prone last frame because its club lies on the opposite side. The replacement keeps the original hand grip throughout the fall."
+}

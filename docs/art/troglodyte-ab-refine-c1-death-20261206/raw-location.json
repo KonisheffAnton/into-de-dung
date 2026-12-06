@@ -1,0 +1,8 @@
+{
+  "external_artifacts": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-ab-refine-c1-death-20261206",
+  "reports": "D:\\Games\\into-de-dung\\test_reports\\troglodyte-ab-refine-c1-death-20261206",
+  "raw_requests_responses": "D:\\Codex\\home\\visualizations\\2026\\12\\05\\01a245d2-7c95-78a2-ad39-10ef9fdf9e07\\troglodyte-ab-refine-c1-death-20261206\\pixellab",
+  "reproduce": "Run the recorded scripts from external_artifacts; archived scripts are evidence, and raw provider payloads stay external.",
+  "accepted_C1_idle_dig": "../troglodyte-bones-whole-nine-20261206/clips",
+  "previous_A1_mouth_fix": "../troglodyte-a1-mouth-fix-20261206/after"
+}

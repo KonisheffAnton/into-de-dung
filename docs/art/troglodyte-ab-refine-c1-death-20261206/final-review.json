@@ -1,0 +1,24 @@
+{
+  "reviewer": "ab_motion_audit",
+  "verdict": "APPROVE_FOR_PREVIEW",
+  "scope": "Fixed standalone nine-clip gallery, not runtime integration or final user art acceptance.",
+  "confirmed": [
+    "A1/B3 idle show smooth breathing with attached equipment; brief B3 blink preserves the face identity.",
+    "A1 death has continuous weighted descent; old large body jump removed.",
+    "C1 eyes close naturally from frame01; only eye RGB in01..21 changed; all33 alpha exact.",
+    "C1 idle/dig and chosen stills are byte-exact to selected canonical sources.",
+    "Final alpha cleanup changes exactly24 A1dig and5 B3death points; all RGB and other pixels exact.",
+    "Both final 33-frame clips have zero detached 8-connected alpha components smaller than32 pixels; no opaque red in B3death under global R>90,R>3G,R>3B.",
+    "Fresh dig/death captured active phases in2:1/4:3 show no visible dirt or blood, intact hands/foot, no crop or overlap, readable Russian labels.",
+    "Final atlases equal gallery atlases; decoded lossless WebP active-phase pixels equal fresh captured PNGs in both projections."
+  ],
+  "art_judgment_open": [
+    "Late bone roll across A1 prone body.",
+    "One-frame B3 idle blink.",
+    "Final user acceptance of the new A1/B3 motions and C1 eye correction."
+  ],
+  "limitations": [
+    "Reviewer did not independently run live playback; root CDP playback/198 frame addressing/projection-return checks passed.",
+    "Godot import, F5, GPU and native64 readiness not tested; no runtime changes."
+  ]
+}
