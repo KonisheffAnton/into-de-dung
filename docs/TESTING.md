@@ -12,6 +12,12 @@ troglodyte_cannibalism_presentation tamed_troglodyte_visual --screen 0` одно
 правила и округление — [контракт Трога](SICK_HOBGOBLIN_V1.md).
 Ручной F5, баланс и художественная оценка интеграции остаются отдельными.
 
+Замедление Трогов: оба art-builder с `--check`, затем
+`python tools/demo/isolate.py --render-check --only character_skins animation_timing sick_hobgoblin
+trog_presentation tamed_troglodyte_visual --screen 0` одной строкой.
+Проверяются длительности всех четырёх форм, кадр16 копания, отсутствие ранней
+смены формы и skip/cancel; общий темп и приручённый троглодит прежние.
+
 Расстановка Трогов: `python tools/demo/isolate.py --render-check --only
 class_showcase class_showcase_ui trog trog_presentation --screen 0` одной строкой.
 `class_showcase_ui` проходит настоящее меню→хаб→первый бой и проверяет все

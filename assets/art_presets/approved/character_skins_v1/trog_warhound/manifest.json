@@ -7,7 +7,7 @@
   "artifact_sha256": {
     "buff.png": "3c4711880e208621c227e005b5dc6a775c991f1d9c3043dc705ad190a75ff970",
     "death.png": "adf52c4a1b4bfddf8e1ffe8dd23c01792447829fe923625bac444d2adbf4b69e",
-    "frames.tres": "c3a136c8ec6412499a110e8fec0ba57c0c44aacf900a9b0552807992269b6a65",
+    "frames.tres": "0501784e14ff311353e185f8e8a0367b103748ad129d817728657f9df1c9b62d",
     "idle.png": "99c7345cc22f08bc43aec7f996f2951dfd0370c0dc2db3d9e9a4fc53d5b6b25c",
     "idle_secondary.png": "99c7345cc22f08bc43aec7f996f2951dfd0370c0dc2db3d9e9a4fc53d5b6b25c",
     "skin.tres": "d23bed4fbf5893617c935cb5867019f31d797968f934b7d39f78a9104eb464b2",
@@ -152,8 +152,10 @@
     }
   },
   "display_name": "Трог пёс войны",
+  "duration_policy": "clips.*.durations_ms are unchanged source frame durations; effective runtime duration is source duration divided by playback_speed.",
   "format": 1,
   "idle_secondary_provenance": "Byte-identical alias of selected idle clip.",
+  "playback_speed": 0.85,
   "runtime_loop_policy": "idle and idle_secondary loop; buff and death do not loop.",
   "sheet_layout": {
     "columns": 8,

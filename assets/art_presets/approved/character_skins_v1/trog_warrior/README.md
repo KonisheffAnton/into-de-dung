@@ -13,6 +13,8 @@ A1/B3 и смерть C1 взяты из `troglodyte-ab-refine-c1-death-20261206
 - `buff`: 3256 ms; loop `false`.
 - `death`: 3420 ms; loop `false`.
 
+Source durations и метаданные клипов выше и в manifest не изменены. Воспроизведение идёт на скорости 0.85 от исходной; эффективная длительность каждого клипа равна source duration / 0.85. Пропорции длительностей кадров сохранены.
+
 `buff` использует утверждённое копание и запускается способностями игры. Манифест содержит SHA-256 исходников и результатов.
 
 Сборка: `python tools/art/build_trog_skins.py`; проверка: `python tools/art/build_trog_skins.py --check`.

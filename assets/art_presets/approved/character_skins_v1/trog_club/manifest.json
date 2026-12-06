@@ -7,7 +7,7 @@
   "artifact_sha256": {
     "buff.png": "3d6aa9fa1f6c28fb012ccd16efe300e91c6d228bd62cae82b2c8240187e79df9",
     "death.png": "40063f5b9f6d4a7d81616ecbbec9dfb4cd8ddb09a5ab05f2bba756a771d50711",
-    "frames.tres": "caf4a3b2bdcb51e3b4d24df4643ce8e1c6c54f08ef3131026bb974a14c9ffd7e",
+    "frames.tres": "ad37e82eb03f76aed1e76de9ed8714295d3da11353779178310d94dddf85a803",
     "idle.png": "66fd0fc2a6053aacd3ed8a7a7005b13c79a94cccadff3711976b7f603dc097fd",
     "idle_secondary.png": "66fd0fc2a6053aacd3ed8a7a7005b13c79a94cccadff3711976b7f603dc097fd",
     "skin.tres": "83f9f1ed95408c3637ec479bba30705e362f066ee6b0f3f0c9b8f3a5f9151c75",
@@ -152,8 +152,10 @@
     }
   },
   "display_name": "Трог с дубиной",
+  "duration_policy": "clips.*.durations_ms are unchanged source frame durations; effective runtime duration is source duration divided by playback_speed.",
   "format": 1,
   "idle_secondary_provenance": "Byte-identical alias of selected idle clip.",
+  "playback_speed": 0.85,
   "runtime_loop_policy": "idle and idle_secondary loop; buff and death do not loop.",
   "sheet_layout": {
     "columns": 8,

@@ -86,6 +86,11 @@ func _run() -> void:
 		var visual := board._presentation_visual(unit.id) as BattleCharacterSkinVisual
 		check(visual != null and visual.skin_definition != null and visual.skin_definition.id == TrogKit.FORMS[tier],
 			"factory form %d resolves its per-unit skin" % tier)
+		if visual != null and visual.skin_definition != null:
+			var source_seconds := {&"idle": 2.739, &"idle_secondary": 2.739, &"buff": 3.256, &"death": 3.420}
+			for clip: StringName in source_seconds:
+				check(is_equal_approx(visual.skin_definition.clip_duration(clip), float(source_seconds[clip]) / 0.85),
+					"tier %d %s plays at 85 percent of the original speed" % [tier, clip])
 		var snapshot := ActionPresentationState.capture(session.state)
 		check(StringName(snapshot.units[unit.id].archetype_id) == TrogKit.skin_id(unit),
 			"ActionPresentationState carries the matching form identity for tier %d" % tier)
@@ -163,7 +168,12 @@ func _run() -> void:
 	check(old_visual != null and old_visual.skin_definition.id == &"sick_hobgoblin" and old_visual._skin_buff_elapsed >= 0.0,
 		"digging buff starts on the old form before after publication")
 	if old_visual != null and player._tween != null:
-		player._tween.custom_step((old_visual.buff_duration() + 0.002) / AnimationTiming.SPEED)
+		# Прежний конец клипа больше не должен публиковать новую форму раньше замедленного копания.
+		var old_end := 3.256 + 0.002
+		player._tween.custom_step(old_end / AnimationTiming.SPEED)
+		check(player.active and old_visual.skin_definition.id == &"sick_hobgoblin" and old_visual._skin_buff_elapsed >= 0.0,
+			"slower digging keeps its old form beyond the original clip duration")
+		player._tween.custom_step((old_visual.buff_duration() - old_end + 0.002) / AnimationTiming.SPEED)
 		if player.active: player._tween.pause()
 	var new_visual := board._presentation_visual(base.id) as BattleCharacterSkinVisual
 	check(new_visual != null and new_visual.skin_definition.id == &"trog_club" and new_visual._skin_buff_elapsed < 0.0,

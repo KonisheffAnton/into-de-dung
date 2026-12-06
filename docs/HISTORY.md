@@ -1,5 +1,19 @@
 # История и свидетельства проверок
 
+## Анимации четырёх Трогов медленнее — 2026-12-06
+
+Base511c912c, codex/balance-v09. По U скорость idle/secondary/buff/death
+четырёх форм снижена до0.85; [темп и границы](SICK_HOBGOBLIN_V1.md#выбранный-образ).
+PNG/кадры, геометрия, общий темп, прочие классы и механика прежние.
+Оба builder PASS (99+297 ячеек), import/startup и5 suites PASS:
+character_skins2384/0, sick_hobgoblin69/0, tamed_troglodyte_visual42/0,
+animation_timing18/0, trog_presentation73/0; независимое ревью APPROVE.
+Проверены полный конец копания до смены формы, skip/cancel и обе проекции.
+Отчёт: test_reports/demo-b3e06ac58a104314b7809f920fc799bc;
+сводка: test_reports/trog-animation-speed-20261206/validation.json.
+Ручная оценка темпа за U; full/core не повторялись.
+[Точная прежняя передача](CODEX_HANDOFF.history-20261206-12.md).
+
 ## Троги рядом в стартовом обзоре — 2026-12-06
 
 Base35162cf, codex/balance-v09. Исправлен дальний спавн трёх форм:

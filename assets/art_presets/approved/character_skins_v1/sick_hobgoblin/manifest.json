@@ -7,7 +7,7 @@
   "artifact_sha256": {
     "buff.png": "3393e299abe169a434dfb413c3e7e7911b8ecfa3e9fe9c5d0658104d94d5cf9b",
     "death.png": "45b907c058ea8a5b451fb0043304e03e34eea49e88bbda1e07371c1c19a36f89",
-    "frames.tres": "220cedc597f8749f2a0931fb2eeb55b8456228d44ab6ef25d02a097a83b10e0d",
+    "frames.tres": "6d9b0a847d6e3ce19c6208f365a97b4c7f3a32524b63e5675417ab2a9e1736ca",
     "idle.png": "a2cd34223ff9d35d50d802072a02cda3b5e5d69649d3a3b7ca957fee93daa5b2",
     "idle_secondary.png": "a2cd34223ff9d35d50d802072a02cda3b5e5d69649d3a3b7ca957fee93daa5b2",
     "skin.tres": "81e436f36025cb7efa64dcccad76b9c5be177994d73d6bab0201983d2f0c34c7",
@@ -195,8 +195,10 @@
     }
   },
   "death_provenance": "Selected clean fall clip with a held final pose; source PNG bytes are preserved.",
+  "duration_policy": "clips.*.durations_ms are unchanged source frame durations; effective runtime duration is source duration divided by playback_speed.",
   "format": 2,
   "idle_secondary_provenance": "Byte-identical alias of selected idle clip; no separate animation was authored.",
+  "playback_speed": 0.85,
   "sheet_layout": {
     "columns": 8,
     "frames": 33,

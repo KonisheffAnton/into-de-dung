@@ -250,11 +250,11 @@ func _test_skins_and_clock() -> void:
 			var atlas_frame := definition.animations.get_frame_texture(animation, 0) as AtlasTexture
 			check(atlas_frame != null and String(atlas_frame.atlas.get_meta("original_texture_path", atlas_frame.atlas.resource_path)).ends_with("/%s/%s.png" % [skin_id, animation]),
 				"%s %s resolves the selected PixelLab sheet" % [skin_id, animation])
-		var expected_idle_seconds := 2.739 if skin_id == &"sick_hobgoblin" else 2.97
+		var expected_idle_seconds := 2.739 / 0.85 if skin_id == &"sick_hobgoblin" else 2.97
 		check(is_equal_approx(definition.clip_duration(&"idle"), expected_idle_seconds), "%s idle duration is retained" % skin_id)
-		var expected_buff_seconds := 3.256 if skin_id == &"sick_hobgoblin" else (2.94 if skin_id in [&"star_hood", &"silver_ranger"] else 2.31)
+		var expected_buff_seconds := 3.256 / 0.85 if skin_id == &"sick_hobgoblin" else (2.94 if skin_id in [&"star_hood", &"silver_ranger"] else 2.31)
 		check(is_equal_approx(definition.clip_duration(&"buff"), expected_buff_seconds), "%s selected ability duration is retained" % skin_id)
-		var expected_death_seconds := 3.420 if skin_id == &"sick_hobgoblin" else 3.74
+		var expected_death_seconds := 3.420 / 0.85 if skin_id == &"sick_hobgoblin" else 3.74
 		check(is_equal_approx(definition.clip_duration(&"death"), expected_death_seconds), "%s retains the selected death timing and final hold" % skin_id)
 		if skin_id in [&"watch_shield", &"star_hood", &"silver_ranger", &"sick_hobgoblin"]:
 			check(definition.clip_valid(&"idle_secondary") and definition.animations.get_animation_loop(&"idle_secondary"),
@@ -435,7 +435,7 @@ func _test_skins_and_clock() -> void:
 		var secondary_visual := by_skin_and_side["%s:%d" % [secondary_skin_id, int(Faction.Type.PLAYER)]] as BattleCharacterSkinVisual
 		var secondary_definition := secondary_visual.skin_definition
 		var secondary_idle_seconds := secondary_definition.clip_duration(&"idle_secondary")
-		var expected_secondary_seconds := 2.739 if secondary_skin_id == &"sick_hobgoblin" else 2.97
+		var expected_secondary_seconds := 2.739 / 0.85 if secondary_skin_id == &"sick_hobgoblin" else 2.97
 		check(is_equal_approx(secondary_idle_seconds, expected_secondary_seconds), "%s secondary idle duration is retained" % secondary_skin_id)
 		secondary_visual.skin_clock.configure(130 + String(secondary_skin_id).hash(), expected_secondary_seconds, secondary_idle_seconds)
 		var normal_cycles := secondary_visual.skin_clock._normal_cycles
@@ -942,7 +942,7 @@ func _test_lethal_skin_deaths() -> void:
 		if frames.is_empty():
 			await _close_battle(fixture)
 			continue
-		var death_seconds := 3.420 if skin_id == &"sick_hobgoblin" else 3.74
+		var death_seconds := 3.420 / 0.85 if skin_id == &"sick_hobgoblin" else 3.74
 		check(is_equal_approx(board._death_seconds(target_id), death_seconds) and visual.can_play_death(),
 			"%s routes its selected death duration" % skin_id)
 		var committed := _snapshot(session)

@@ -573,7 +573,7 @@ animations = [
 ],
 "loop": true,
 "name": &"idle",
-"speed": 12.048192771
+"speed": 10.240963855
 },
 {
 "frames": [
@@ -613,7 +613,7 @@ animations = [
 ],
 "loop": true,
 "name": &"idle_secondary",
-"speed": 12.048192771
+"speed": 10.240963855
 },
 {
 "frames": [
@@ -653,7 +653,7 @@ animations = [
 ],
 "loop": false,
 "name": &"buff",
-"speed": 12.048192771
+"speed": 10.240963855
 },
 {
 "frames": [
@@ -693,6 +693,6 @@ animations = [
 ],
 "loop": false,
 "name": &"death",
-"speed": 16.666666667
+"speed": 14.166666667
 }
 ]

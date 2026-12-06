@@ -7,7 +7,7 @@
   "artifact_sha256": {
     "buff.png": "7bdb3cc8ea159775a7027a45c0ab8d6ada5ec858683b0f5cd7f151a306bbcf85",
     "death.png": "bf06f6fe054d3e15e269760a19047b4b8b97d0a72f204254519c826c3a4f5a41",
-    "frames.tres": "a9477dde8738b39c2e04d4dacd1937a2f3054c6763826ac8e4beda678e20bcaf",
+    "frames.tres": "0cb5f1e46980d126983ce7a5ce3e000ade7fa21d2214439cdca65d890ee88280",
     "idle.png": "d93eccdeafd717e92a76d066eb3cd4dacc29dbddfb4e0b4d870936f11757b598",
     "idle_secondary.png": "d93eccdeafd717e92a76d066eb3cd4dacc29dbddfb4e0b4d870936f11757b598",
     "skin.tres": "98e7ca0e1b245631c9bb6bfd6113a3525f2382f65d036014b469e78711ce3103",
@@ -152,8 +152,10 @@
     }
   },
   "display_name": "Трог воин",
+  "duration_policy": "clips.*.durations_ms are unchanged source frame durations; effective runtime duration is source duration divided by playback_speed.",
   "format": 1,
   "idle_secondary_provenance": "Byte-identical alias of selected idle clip.",
+  "playback_speed": 0.85,
   "runtime_loop_policy": "idle and idle_secondary loop; buff and death do not loop.",
   "sheet_layout": {
     "columns": 8,

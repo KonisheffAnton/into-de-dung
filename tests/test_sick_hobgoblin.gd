@@ -172,7 +172,7 @@ func _test_visuals(session: BattleCoreReactionsSession, unit_id: int) -> void:
 	var warrior_height := float(warrior.skin_definition.still.get_image().get_used_rect().size.y) * warrior.skin_definition.texture_scale * warrior.get_unit_art_scale()
 	check(is_equal_approx(hob_height / warrior_height, 0.75), "selected body renders at three quarters of Warrior height")
 	_start_gesture(visual)
-	var buff_frame_16_time := 16.0 * 0.083 + 0.001
+	var buff_frame_16_time := 16.0 * 0.083 / 0.85 + 0.001
 	visual._process(buff_frame_16_time / AnimationTiming.SPEED)
 	visual.set_process(false)
 	check(sprite.texture == definition.animations.get_frame_texture(&"buff", 16), "digging gesture samples selected frame 16")
