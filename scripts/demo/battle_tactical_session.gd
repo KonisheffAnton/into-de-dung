@@ -295,6 +295,8 @@ func step_enemy(v09_policy: BattleV09BT.Policy = BattleV09BT.Policy.BALANCED) ->
 		command = RaiseShieldsCommand.new(actor.id, context.get_revision())
 	elif intent.kind == BattleAIIntent.Kind.CANNIBALIZE:
 		command = CannibalizeCommand.new(actor.id, intent.corpse_id, context.get_revision())
+	elif intent.kind == BattleAIIntent.Kind.TROG_SCAVENGE:
+		command = TrogScavengeCommand.new(actor.id, intent.ability_id, context.get_revision())
 	elif intent.kind == BattleAIIntent.Kind.MOVE:
 		command = MoveCommand.new(actor.id, intent.path, context.get_revision())
 	elif intent.kind == BattleAIIntent.Kind.CLASS_ACTION:
@@ -311,7 +313,7 @@ func step_enemy(v09_policy: BattleV09BT.Policy = BattleV09BT.Policy.BALANCED) ->
 	var receipt := _submit(command)
 	if receipt.status != ActionReceipt.APPLIED:
 		_next_enemy()
-	elif intent.kind in [BattleAIIntent.Kind.SUMMON, BattleAIIntent.Kind.GUARD, BattleAIIntent.Kind.RAISE_SHIELDS, BattleAIIntent.Kind.CANNIBALIZE] or (actor.rules_version != 9 and intent.kind == BattleAIIntent.Kind.ATTACK):
+	elif intent.kind in [BattleAIIntent.Kind.SUMMON, BattleAIIntent.Kind.GUARD, BattleAIIntent.Kind.RAISE_SHIELDS, BattleAIIntent.Kind.CANNIBALIZE, BattleAIIntent.Kind.TROG_SCAVENGE] or (actor.rules_version != 9 and intent.kind == BattleAIIntent.Kind.ATTACK):
 		_next_enemy()
 	return receipt
 

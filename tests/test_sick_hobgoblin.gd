@@ -34,32 +34,32 @@ func _run() -> void:
 	var hob: UnitState = null
 	var target: UnitState = null
 	for unit: UnitState in session.units:
-		if session.actor_loadouts.get(unit.id, {}).get("class_id", &"") == &"sick_hobgoblin": hob = unit
+		if TrogKit.tier(unit) == 0: hob = unit
 		if unit.faction == Faction.Type.PLAYER and target == null: target = unit
-	check(hob != null and target != null and session.units.size() == 7, "two monsters supplement five classes")
+	check(hob != null and target != null and session.units.size() == 10, "four Trogs and tamed supplement five classes")
 	if hob == null or target == null: session.close(); quit(1); return
-	check(hob.faction == Faction.Type.ENEMY and hob.debug_name == "Нездоровый хоб-гоблин", "enemy name and faction")
-	check(hob.vitals.get_hp() == 24.0 and hob.get_stat(StatTypes.StatType.MOVE_RANGE) == 3.0
-		and hob.get_stat(StatTypes.StatType.BALANCE_MAX) == 4.0, "health24 movement3 balance4 follow attributes")
-	check(hob.get_stat(StatTypes.StatType.STRENGTH) == 3.0 and hob.get_stat(StatTypes.StatType.WEAPON_DAMAGE) == 2.0
-		and hob.get_stat(StatTypes.StatType.IMPACT_POWER) == 2.0 and hob.get_stat(StatTypes.StatType.ATTACK_RANGE) == 1.0, "plain adjacent physical attack")
+	check(hob.faction == Faction.Type.ENEMY and hob.debug_name == "Трог", "enemy name and faction")
+	check(hob.vitals.get_hp() == 6.0 and hob.get_stat(StatTypes.StatType.MOVE_RANGE) == 3.0
+		and hob.get_stat(StatTypes.StatType.BALANCE_MAX) == 4.0, "health6 movement3 balance4")
+	check(hob.get_stat(StatTypes.StatType.STRENGTH) == 3.0 and hob.get_stat(StatTypes.StatType.WEAPON_DAMAGE) == 0.0
+		and hob.get_stat(StatTypes.StatType.IMPACT_POWER) == 2.0 and hob.get_stat(StatTypes.StatType.ATTACK_RANGE) == 2.0, "physical stone attack at range2")
 	for field: StringName in [&"sneak_attack", &"tank_reactions", &"stunning_strike", &"stun_immune", &"entangle_immune", &"counterattack", &"burning_bypass_hp_gate", &"passive_opportunist"]:
 		check(not bool(hob.combat_perks.definition.get(field)), "no perk " + String(field))
 	check(hob.combat_perks.warrior.is_empty() and hob.armor.raised_shield.is_empty()
-		and not hob.bleeding.immune and session.state.get_owner(hob.id)._items.is_empty(), "no class kit, immunity or armor items")
+		and not hob.bleeding.immune and session.state.get_owner(hob.id)._items.size() == 2 and TrogKit.current_armor(session.state.get_owner(hob.id)) == 0.0, "no hero class kit or immunity; dormant armor has no protection")
 	check(not HeroCatalog.class_ids(4).has(&"sick_hobgoblin")
 		and not CharacterSkinCatalog.normalized({}).has(&"sick_hobgoblin"), "monster never becomes a recruitable hero or saved cosmetic")
 	check(profile.to_dict() == saved, "factory preserves profile and stored plan")
 	check(session.start_battle(), "real tactical battle starts")
 	for index: int in session.units.size():
 		var unit: UnitState = session.units[index]
-		var parking := Vector2i(index, 7)
+		var parking := Vector2i(index % 8, 7 - index / 8)
 		session.board.set_terrain(parking, TerrainType.Type.FLOOR)
 		check(session.board.move_unit(unit, parking), "park via board")
-	for cell: Vector2i in [Vector2i(3, 3), Vector2i(4, 3)]:
+	for cell: Vector2i in [Vector2i(3, 3), Vector2i(5, 3)]:
 		session.board.set_terrain(cell, TerrainType.Type.FLOOR)
 		session.board.set_height_steps(cell, 0)
-	check(session.board.move_unit(hob, Vector2i(3, 3)) and session.board.move_unit(target, Vector2i(4, 3)), "adjacent melee fixture")
+	check(session.board.move_unit(hob, Vector2i(3, 3)) and session.board.move_unit(target, Vector2i(5, 3)), "stone range2 fixture")
 	target.stats.set_base_value(StatTypes.StatType.HP_MAX, 100.0)
 	target.stats.set_base_value(StatTypes.StatType.BALANCE_MAX, 1000.0)
 	target.vitals.set_hp(100.0)
@@ -84,8 +84,8 @@ func _run() -> void:
 		and receipt.get_events() == preview.events and receipt.get_steps() == preview.steps, "real ordinary attack matches preview events")
 	check(_snapshot(session) == {"state": preview.snapshot_after, "rng": preview.rng_after,
 		"counters": preview.counters_after, "admission": preview.admission_after}, "full preview/live parity")
-	check(is_equal_approx(target.vitals.get_hp(), 95.0) and hob.action_resources.get_main_left() == 0,
-		"one main action deals exactly five physical damage without extra fire")
+	check(is_equal_approx(target.vitals.get_hp(), 97.0) and hob.action_resources.get_main_left() == 0,
+		"one main action deals exactly three physical damage without extra fire")
 	await _test_visuals(session, hob.id)
 	session.close()
 	viewport.queue_free()

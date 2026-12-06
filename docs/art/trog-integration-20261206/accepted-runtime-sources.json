@@ -1,0 +1,65 @@
+[
+  {
+    "skin": "trog_club",
+    "clip": "idle",
+    "source": "docs/art/troglodyte-ab-refine-c1-death-20261206/clips/A1-idle/spritesheet.png",
+    "sha256": "66fd0fc2a6053aacd3ed8a7a7005b13c79a94cccadff3711976b7f603dc097fd",
+    "match": true
+  },
+  {
+    "skin": "trog_club",
+    "clip": "buff",
+    "source": "docs/art/troglodyte-ab-refine-c1-death-20261206/clips/A1-dig/spritesheet.png",
+    "sha256": "3d6aa9fa1f6c28fb012ccd16efe300e91c6d228bd62cae82b2c8240187e79df9",
+    "match": true
+  },
+  {
+    "skin": "trog_club",
+    "clip": "death",
+    "source": "docs/art/troglodyte-ab-refine-c1-death-20261206/clips/A1-death/spritesheet.png",
+    "sha256": "40063f5b9f6d4a7d81616ecbbec9dfb4cd8ddb09a5ab05f2bba756a771d50711",
+    "match": true
+  },
+  {
+    "skin": "trog_warrior",
+    "clip": "idle",
+    "source": "docs/art/troglodyte-ab-refine-c1-death-20261206/clips/B3-idle/spritesheet.png",
+    "sha256": "d93eccdeafd717e92a76d066eb3cd4dacc29dbddfb4e0b4d870936f11757b598",
+    "match": true
+  },
+  {
+    "skin": "trog_warrior",
+    "clip": "buff",
+    "source": "docs/art/troglodyte-ab-refine-c1-death-20261206/clips/B3-dig/spritesheet.png",
+    "sha256": "7bdb3cc8ea159775a7027a45c0ab8d6ada5ec858683b0f5cd7f151a306bbcf85",
+    "match": true
+  },
+  {
+    "skin": "trog_warrior",
+    "clip": "death",
+    "source": "docs/art/troglodyte-ab-refine-c1-death-20261206/clips/B3-death/spritesheet.png",
+    "sha256": "bf06f6fe054d3e15e269760a19047b4b8b97d0a72f204254519c826c3a4f5a41",
+    "match": true
+  },
+  {
+    "skin": "trog_warhound",
+    "clip": "idle",
+    "source": "docs/art/troglodyte-bones-whole-nine-20261206/clips/C1-idle/spritesheet.png",
+    "sha256": "99c7345cc22f08bc43aec7f996f2951dfd0370c0dc2db3d9e9a4fc53d5b6b25c",
+    "match": true
+  },
+  {
+    "skin": "trog_warhound",
+    "clip": "buff",
+    "source": "docs/art/troglodyte-bones-whole-nine-20261206/clips/C1-dig/spritesheet.png",
+    "sha256": "3c4711880e208621c227e005b5dc6a775c991f1d9c3043dc705ad190a75ff970",
+    "match": true
+  },
+  {
+    "skin": "trog_warhound",
+    "clip": "death",
+    "source": "docs/art/troglodyte-ab-refine-c1-death-20261206/clips/C1-death/spritesheet.png",
+    "sha256": "adf52c4a1b4bfddf8e1ffe8dd23c01792447829fe923625bac444d2adbf4b69e",
+    "match": true
+  }
+]

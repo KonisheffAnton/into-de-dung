@@ -9,7 +9,7 @@ static func prepare(request: DamageRequest, view: Dictionary, hp: float, maximum
 			return _prepare_v09(request, view, hp, maximum, rng, frozen, recipient, context)
 	var raw := request.armor_components
 	var thick_skin := false
-	if context != null and request.source.kind in [&"attack", &"mage"] and TroglodyteKit.owns(context.get_state().get_board().get_unit_by_id(request.target_unit_id)):
+	if context != null and request.source.kind in [&"attack", &"mage"] and TroglodyteKit.has_direct_reduction(context.get_state().get_board().get_unit_by_id(request.target_unit_id)):
 		var reduced := TroglodyteKit.mitigate(raw)
 		if reduced.reason != &"": return reduced
 		raw = reduced.raw
@@ -54,7 +54,7 @@ static func _prepare_v09(request: DamageRequest, view: Dictionary, hp: float, ma
 		return {"reason": &"balance/legacy_protection"}
 	var direct := request.source.kind in [&"attack", &"mage"]
 	var reduction := 2 if direct and recipient.guard_stance else 0
-	if direct and TroglodyteKit.owns(recipient): reduction += 2
+	if direct and TroglodyteKit.has_direct_reduction(recipient): reduction += 2
 	var options := {"common_reduction": reduction}
 	# Сохраняем триггер Прикрытия от атаки; внешний маг и тики его не вызывают.
 	if request.source.kind == &"attack": options["cover_ids"] = BalanceV09CoverRules.candidates(context, recipient)

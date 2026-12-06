@@ -1,0 +1,202 @@
+{
+  "ambient_buff_interval": 0.0,
+  "anchor": [
+    128,
+    200
+  ],
+  "artifact_sha256": {
+    "buff.png": "3d6aa9fa1f6c28fb012ccd16efe300e91c6d228bd62cae82b2c8240187e79df9",
+    "death.png": "40063f5b9f6d4a7d81616ecbbec9dfb4cd8ddb09a5ab05f2bba756a771d50711",
+    "frames.tres": "caf4a3b2bdcb51e3b4d24df4643ce8e1c6c54f08ef3131026bb974a14c9ffd7e",
+    "idle.png": "66fd0fc2a6053aacd3ed8a7a7005b13c79a94cccadff3711976b7f603dc097fd",
+    "idle_secondary.png": "66fd0fc2a6053aacd3ed8a7a7005b13c79a94cccadff3711976b7f603dc097fd",
+    "skin.tres": "83f9f1ed95408c3637ec479bba30705e362f066ee6b0f3f0c9b8f3a5f9151c75",
+    "still.png": "5c0ecb91eec0ae62389c7a8b5ad08225cc0b623609c2bd51d4de10fc9a0209fb"
+  },
+  "base_commit": "e55f4fc248c99159cf0f027f0148df74419c7e23",
+  "canvas": [
+    256,
+    256
+  ],
+  "class_id": "sick_hobgoblin",
+  "clip_source_policy": "A1 and B3 idle/dig/death and C1 death use the approved troglodyte-ab-refine-c1-death-20261206 package; only C1 idle/dig use troglodyte-bones-whole-nine-20261206. Stills use the refined package; they are byte-identical to the earlier stills.",
+  "clips": {
+    "buff": {
+      "destination": "buff.png",
+      "durations_ms": [
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        600
+      ],
+      "loop": false,
+      "source": "docs/art/troglodyte-ab-refine-c1-death-20261206/clips/A1-dig/spritesheet.png",
+      "source_clip_json": "docs/art/troglodyte-ab-refine-c1-death-20261206/clips/A1-dig/clip.json",
+      "source_key": "A1-dig",
+      "source_sha256": "3d6aa9fa1f6c28fb012ccd16efe300e91c6d228bd62cae82b2c8240187e79df9"
+    },
+    "death": {
+      "destination": "death.png",
+      "durations_ms": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        1500
+      ],
+      "loop": false,
+      "source": "docs/art/troglodyte-ab-refine-c1-death-20261206/clips/A1-death/spritesheet.png",
+      "source_clip_json": "docs/art/troglodyte-ab-refine-c1-death-20261206/clips/A1-death/clip.json",
+      "source_key": "A1-death",
+      "source_sha256": "40063f5b9f6d4a7d81616ecbbec9dfb4cd8ddb09a5ab05f2bba756a771d50711"
+    },
+    "idle": {
+      "destination": "idle.png",
+      "durations_ms": [
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83
+      ],
+      "loop": true,
+      "source": "docs/art/troglodyte-ab-refine-c1-death-20261206/clips/A1-idle/spritesheet.png",
+      "source_clip_json": "docs/art/troglodyte-ab-refine-c1-death-20261206/clips/A1-idle/clip.json",
+      "source_key": "A1-idle",
+      "source_sha256": "66fd0fc2a6053aacd3ed8a7a7005b13c79a94cccadff3711976b7f603dc097fd"
+    }
+  },
+  "display_name": "Трог с дубиной",
+  "format": 1,
+  "idle_secondary_provenance": "Byte-identical alias of selected idle clip.",
+  "runtime_loop_policy": "idle and idle_secondary loop; buff and death do not loop.",
+  "sheet_layout": {
+    "columns": 8,
+    "frames": 33,
+    "size": [
+      2048,
+      1280
+    ]
+  },
+  "skin": "trog_club",
+  "source_facing_x": -1,
+  "source_pngs": [
+    {
+      "destination": "still.png",
+      "kind": "still",
+      "sha256": "5c0ecb91eec0ae62389c7a8b5ad08225cc0b623609c2bd51d4de10fc9a0209fb",
+      "source": "docs/art/troglodyte-ab-refine-c1-death-20261206/sources/A1.png"
+    },
+    {
+      "destination": "idle.png",
+      "kind": "idle",
+      "sha256": "66fd0fc2a6053aacd3ed8a7a7005b13c79a94cccadff3711976b7f603dc097fd",
+      "source": "docs/art/troglodyte-ab-refine-c1-death-20261206/clips/A1-idle/spritesheet.png"
+    },
+    {
+      "destination": "buff.png",
+      "kind": "buff",
+      "sha256": "3d6aa9fa1f6c28fb012ccd16efe300e91c6d228bd62cae82b2c8240187e79df9",
+      "source": "docs/art/troglodyte-ab-refine-c1-death-20261206/clips/A1-dig/spritesheet.png"
+    },
+    {
+      "destination": "death.png",
+      "kind": "death",
+      "sha256": "40063f5b9f6d4a7d81616ecbbec9dfb4cd8ddb09a5ab05f2bba756a771d50711",
+      "source": "docs/art/troglodyte-ab-refine-c1-death-20261206/clips/A1-death/spritesheet.png"
+    },
+    {
+      "alias_of": "idle.png",
+      "destination": "idle_secondary.png",
+      "kind": "idle_secondary_alias",
+      "sha256": "66fd0fc2a6053aacd3ed8a7a7005b13c79a94cccadff3711976b7f603dc097fd",
+      "source": "docs/art/troglodyte-ab-refine-c1-death-20261206/clips/A1-idle/spritesheet.png"
+    }
+  ],
+  "texture_scale": 0.375
+}

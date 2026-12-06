@@ -1,0 +1,144 @@
+{
+  "base": "e55f4fc248c99159cf0f027f0148df74419c7e23",
+  "checks": {
+    "import": {
+      "report": "demo-dc3f2bef3c004a6a877dc660d77cd18b",
+      "status": "PASS",
+      "timing": "retry-timing.json"
+    },
+    "startup": {
+      "report": "demo-dc3f2bef3c004a6a877dc660d77cd18b",
+      "status": "PASS",
+      "timing": "retry-timing.json"
+    },
+    "trog": {
+      "report": "demo-dc3f2bef3c004a6a877dc660d77cd18b",
+      "status": "PASS",
+      "timing": "retry-timing.json"
+    },
+    "trog_presentation": {
+      "report": "demo-4f63c6a7530d4c498d9758ac260b811c",
+      "status": "PASS",
+      "timing": "timing.json"
+    },
+    "core": {
+      "report": "demo-7a773613d9d348759084c9f7f61806cc",
+      "status": "PASS",
+      "timing": "timing.json"
+    },
+    "action_event_validator": {
+      "report": "demo-7a773613d9d348759084c9f7f61806cc",
+      "status": "PASS",
+      "timing": "timing.json"
+    },
+    "sick_hobgoblin": {
+      "report": "demo-7a773613d9d348759084c9f7f61806cc",
+      "status": "PASS",
+      "timing": "timing.json"
+    },
+    "tamed_troglodyte": {
+      "report": "demo-7a773613d9d348759084c9f7f61806cc",
+      "status": "PASS",
+      "timing": "timing.json"
+    },
+    "battle_presentation_owned": {
+      "report": "demo-ff641436be934993b5acec9418a4c730",
+      "status": "PASS",
+      "timing": "timing.json"
+    },
+    "class_showcase": {
+      "report": "demo-ff641436be934993b5acec9418a4c730",
+      "status": "PASS",
+      "timing": "timing.json"
+    },
+    "class_showcase_ui": {
+      "report": "demo-ff641436be934993b5acec9418a4c730",
+      "status": "PASS",
+      "timing": "timing.json"
+    },
+    "tamed_troglodyte_visual": {
+      "report": "demo-ff641436be934993b5acec9418a4c730",
+      "status": "PASS",
+      "timing": "timing.json"
+    },
+    "troglodyte_cannibalism_presentation": {
+      "report": "demo-ff641436be934993b5acec9418a4c730",
+      "status": "PASS",
+      "timing": "timing.json"
+    },
+    "death_feedback": {
+      "report": "demo-ff641436be934993b5acec9418a4c730",
+      "status": "PASS",
+      "timing": "timing.json"
+    },
+    "presentation_attack_styles": {
+      "report": "demo-ff641436be934993b5acec9418a4c730",
+      "status": "PASS",
+      "timing": "timing.json"
+    },
+    "presentation_ranged": {
+      "report": "demo-ff641436be934993b5acec9418a4c730",
+      "status": "PASS",
+      "timing": "timing.json"
+    }
+  },
+  "trog_assertions_passed": 110,
+  "trog_presentation_assertions_passed": 56,
+  "core_assertions_passed": 9428,
+  "unchanged_since_successful_runs": [
+    {
+      "report": "demo-7a773613d9d348759084c9f7f61806cc",
+      "current_files_matching": 492,
+      "prefixes": [
+        "scripts/core/"
+      ]
+    },
+    {
+      "report": "demo-ff641436be934993b5acec9418a4c730",
+      "current_files_matching": 238,
+      "prefixes": [
+        "scripts/demo/"
+      ]
+    },
+    {
+      "report": "demo-4f63c6a7530d4c498d9758ac260b811c",
+      "current_files_matching": 795,
+      "prefixes": [
+        "scripts/",
+        "assets/art_presets/approved/character_skins_v1/trog_"
+      ]
+    }
+  ],
+  "approved_atlas_frames": 297,
+  "protected_files": 800,
+  "protected_mismatches": [],
+  "independent_review": {
+    "core": "APPROVE",
+    "source_mapping": "APPROVE",
+    "tests": "APPROVE",
+    "five_final_gpu_images": "APPROVE_FOR_PREVIEW"
+  },
+  "superseded_failures": "Earlier runners were partially failing due to deployment/corpse/terrain test fixtures. They are not reported as whole-run PASS. The previous seven source atlases were corrected and the final GPU images use accepted clips.",
+  "initial_import_failures": {
+    "reports": [
+      "demo-0ece65af3e7749dd8327a0849443ecb9",
+      "demo-dc3f2bef3c004a6a877dc660d77cd18b"
+    ],
+    "status": "original fresh runner imports FAIL before tests; retained",
+    "detail": "No SCRIPT ERROR or explicit cause found in logs; they end while importing fonts. Repeating headless import in the same isolated project succeeded (exit0); then startup and trog passed with exit0. retry-timing.json is separate; initial failures are not relabeled. Cold import cause remains unknown."
+  },
+  "not_performed": [
+    "manual F5",
+    "DPI and zoom playtest",
+    "full gameplay balance acceptance",
+    "all registered test labels"
+  ],
+  "input_size_exception": "PROJECT_CONTEXT:3793->3856 LF characters; one necessary Trog route, existing unique rules preserved. HANDOFF guideline checked separately.",
+  "screenshots": {
+    "trog-deaths.png": "11440e9251e92d3bb0127432af3c91ce0294e06c5a08e807c6fd22beb073aea9",
+    "trog-field-2x1.png": "77ae71734a5241fc5d47a85cf591552c6e2c96ddb1f3575cb0601245ca6af7ec",
+    "trog-field-4x3.png": "30850d642b045b87debb7ae30d53ed4bb3d510ae98fc4bff98de8ee34a40407d",
+    "trog-scavenge-after.png": "71c90e0d9c1c95218fad17f16219e95560c61246452fca5072b6ca52bc0086f7",
+    "trog-skin-row.png": "d78d88acd39692347233dea5d23a0f45f5f916854e793301ed2039da5f744318"
+  }
+}

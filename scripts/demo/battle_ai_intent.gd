@@ -13,6 +13,7 @@ enum Kind {
 	RAISE_SHIELDS,
 	CANNIBALIZE,
 	CLASS_ACTION,
+	TROG_SCAVENGE,
 }
 
 var kind: Kind = Kind.WAIT
@@ -62,5 +63,6 @@ func get_ability_definition(context: ActionContext) -> AbilityDefinition:
 	if kind == Kind.GUARD: return GuardCommand.new(actor_id, context.get_revision(), reaction_mode, target_id).get_ability_definition(context)
 	if kind == Kind.RAISE_SHIELDS: return RaiseShieldsCommand.definition()
 	if kind == Kind.CANNIBALIZE: return CannibalizeCommand.new(actor_id, corpse_id, context.get_revision()).get_ability_definition(context)
+	if kind == Kind.TROG_SCAVENGE: return TrogScavengeCommand.new(actor_id, ability_id, context.get_revision()).get_ability_definition(context)
 	if kind == Kind.SUMMON: return UseSummoningItemCommand.new(actor_id, item_id, cell, context.get_revision()).get_ability_definition(context)
 	return null

@@ -11,7 +11,7 @@ static func ids(class_id: StringName) -> Array[StringName]:
 		&"rogue": return [&"short_cape"]
 		&"mage": return [&"star_hood"]
 		&"archer": return [&"silver_ranger"]
-		&"sick_hobgoblin": return [&"sick_hobgoblin"]
+		&"sick_hobgoblin": return [&"sick_hobgoblin", &"trog_club", &"trog_warrior", &"trog_warhound"]
 		&"tamed_troglodyte": return [&"tamed_troglodyte"]
 	return []
 
@@ -32,7 +32,7 @@ static func definition(class_id: StringName, requested: StringName = &"") -> Cha
 		if resource.still == null: return null
 		for animation: StringName in [&"idle", &"buff", &"death"]:
 			if not resource.clip_valid(animation): return null
-		if skin_id in [&"watch_shield", &"star_hood", &"silver_ranger", &"sick_hobgoblin", &"tamed_troglodyte"] and not resource.clip_valid(&"idle_secondary"):
+		if skin_id in [&"watch_shield", &"star_hood", &"silver_ranger", &"sick_hobgoblin", &"tamed_troglodyte", &"trog_club", &"trog_warrior", &"trog_warhound"] and not resource.clip_valid(&"idle_secondary"):
 			return null
 		# Косметическая маска работает на копии только после проверки целого исходного пакета.
 		_loaded[skin_id] = CharacterEyeAppearance.corrected_definition(resource)

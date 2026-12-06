@@ -7,6 +7,9 @@ const REDUCTION: int = 2
 static func owns(unit: UnitState) -> bool:
 	return unit != null and unit.archetype_id == ID
 
+static func has_direct_reduction(unit: UnitState) -> bool:
+	return owns(unit) or TrogKit.tier(unit) == 3
+
 ## Один запас на всё прямое попадание; компоненты и их порядок не размножают защиту.
 static func mitigate(raw: Array[Dictionary]) -> Dictionary:
 	var remaining := ArmorFraction.make(REDUCTION)

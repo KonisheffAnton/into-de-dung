@@ -3,6 +3,7 @@ class_name AbilityCatalog
 
 static func defaults() -> Array[AbilityDefinition]:
 	var result: Array[AbilityDefinition] = []
+	for id: StringName in [TrogKit.DIG_BONES, TrogKit.DIG_CORPSES, TrogKit.SHELL]: result.append(_definition(id))
 	for id: StringName in [&"move", &"safe_retreat", &"guard:default", &"guard:opportunist", &"guard:cover", &"guard:counterattack", &"restore_armor", &"raise_corpse", &"elemental:burning", &"elemental:wet", &"elemental:freeze", &"perk:sneak_attack", &"perk:tank_reactions", &"perk:stunning_strike", &"perk:stun_immune", &"perk:entangle_immune", &"perk:counterattack", &"perk:burning_bypass_hp_gate", &"immunity:stun", &"immunity:entangle", &"immunity:bleeding", &"immunity:freeze", &"team.end_turn", &"troglodyte.cannibalize", &"troglodyte.thick_skin"]:
 		result.append(_definition(id))
 	var fire := _definition(&"mage.fire")
@@ -104,6 +105,7 @@ static func for_command(command: Command, context: ActionContext) -> AbilityDefi
 	elif command is ClassV09SupportCommand: return ClassV09Kit.support_definition(command.get_ability_id())
 	elif command is ClassV09EffectCommand: return ClassV09Kit.effect_definition(command.get_ability_id())
 	elif command is CannibalizeCommand: id = &"troglodyte.cannibalize"
+	elif command is TrogScavengeCommand: id = command.get_ability_id()
 	elif command is RaiseCorpseCommand: id = &"raise_corpse"
 	elif command is ElementalCastCommand: id = StringName("elemental:" + String((command as ElementalCastCommand)._effect))
 	elif command is MageCastCommand: id = (command as MageCastCommand).spell_id

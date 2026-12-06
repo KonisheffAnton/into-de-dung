@@ -29,8 +29,8 @@ static func create(run: HeroHubState) -> Dictionary:
 	var enemy_cells: Array[Vector2i] = []
 	for index: int in enemy_count:
 		enemy_cells.append(ExpeditionOpening.cell(opening.enemies[index].cell) if not opening.is_empty() else encounter.enemy_cells[index])
-	if not showcase_classes.is_empty():
-		enemy_count = showcase_classes.size() + (1 if add_hobgoblin else 0) + (1 if add_troglodyte else 0)
+	if not showcase_classes.is_empty() or add_hobgoblin:
+		enemy_count = showcase_classes.size() + (4 if add_hobgoblin else 0) + (1 if add_troglodyte else 0)
 		enemy_cells = ClassShowcaseRoster.cells(enemy_cells, enemy_count, opening, board_size)
 		if enemy_cells.size() < enemy_count:
 			session.close(); return {}
@@ -69,8 +69,9 @@ static func create(run: HeroHubState) -> Dictionary:
 	for index: int in range(run.party.size() + enemy_count):
 		var hero: HeroProgression = run.heroes[run.party[index]] if index < run.party.size() else null
 		var enemy_index := index - run.party.size()
-		var is_hobgoblin: bool = hero == null and add_hobgoblin and enemy_index == showcase_classes.size()
-		var is_troglodyte: bool = hero == null and add_troglodyte and enemy_index == showcase_classes.size() + (1 if add_hobgoblin else 0)
+		var is_hobgoblin: bool = hero == null and add_hobgoblin and enemy_index >= showcase_classes.size() and enemy_index < showcase_classes.size() + 4
+		var trog_tier: int = enemy_index - showcase_classes.size() if is_hobgoblin else -1
+		var is_troglodyte: bool = hero == null and add_troglodyte and enemy_index == showcase_classes.size() + (4 if add_hobgoblin else 0)
 		var enemy_data: Dictionary = opening.enemies[enemy_index] if hero == null and not is_hobgoblin and not is_troglodyte and not opening.is_empty() and enemy_index < opening.enemies.size() else {}
 		var enemy_class: StringName = showcase_classes[enemy_index] if hero == null and not is_hobgoblin and not is_troglodyte and not showcase_classes.is_empty() else &""
 		var enemy_definition := HeroCatalog.class_definition(enemy_class)
@@ -91,6 +92,9 @@ static func create(run: HeroHubState) -> Dictionary:
 		})
 		if is_troglodyte: stats = StatsBag.from_base_values(TAMED_TROGLODYTE.base_stats())
 		if is_hobgoblin: stats = StatsBag.from_base_values(SICK_HOBGOBLIN.base_stats())
+		if is_hobgoblin and trog_tier > 0:
+			stats.set_base_value(StatTypes.StatType.STRENGTH, TrogKit.damage(trog_tier))
+			stats.set_base_value(StatTypes.StatType.ATTACK_RANGE, 1.0)
 		if v09:
 			if hero != null: stats = HeroV09BattleSetup.stats_for(hero)
 			elif enemy_definition != null: stats = HeroV09BattleSetup.stats_for_class(enemy_class)
@@ -112,7 +116,9 @@ static func create(run: HeroHubState) -> Dictionary:
 		if is_troglodyte:
 			unit.debug_name = TAMED_TROGLODYTE.display_name
 			unit.archetype_id = TroglodyteKit.ID
-		if is_hobgoblin: unit.debug_name = SICK_HOBGOBLIN.display_name
+		if is_hobgoblin:
+			unit.debug_name = TrogKit.name_for_tier(trog_tier)
+			unit.archetype_id = TrogKit.FORMS[trog_tier]
 		unit.rules_version = 9 if v09 else 0
 		unit.armor = ArmorState.new(); unit.armor.in_battle = false
 		if v09: unit.armor.protection_v09 = BalanceV09Protection.make()
@@ -189,6 +195,7 @@ static func create(run: HeroHubState) -> Dictionary:
 		var inventory := InventoryState.new(owner)
 		var equipped := EquipmentState.new(owner)
 		owners.append(owner); inventories.append(inventory); equipment.append(equipped)
+		if is_hobgoblin and not TrogKit.populate(owner): session.close(); return {}
 		if not enemy_data.is_empty() and enemy_data.armor > 0 and not (v09 and enemy_definition != null):
 			var coat := ItemDef.new()
 			coat.id = StringName("opening_armor_" + String(enemy_data.role))
@@ -292,7 +299,8 @@ static func create(run: HeroHubState) -> Dictionary:
 			if not showcase_classes.is_empty():
 				var names: PackedStringArray = []
 				for class_id: StringName in showcase_classes: names.append(HeroCatalog.class_definition(class_id).display_name)
-				if add_hobgoblin: names.append(SICK_HOBGOBLIN.display_name)
+				if add_hobgoblin:
+					for tier: int in 4: names.append(TrogKit.name_for_tier(tier))
 				if add_troglodyte: names.append(TAMED_TROGLODYTE.display_name)
 				opponents = ", ".join(names)
 			session.flow_log.append("Стартовая комната: %s; шипы, огонь, уступ, стена, пропасти и обрушение. После победы откроется выбор пути." % opponents)

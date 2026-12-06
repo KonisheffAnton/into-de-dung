@@ -136,6 +136,7 @@ var _view_terrain: PackedByteArray = PackedByteArray()
 var _view_units: Array[Dictionary] = []
 var _view_actor_classes: Dictionary = {}
 var _view_visual_classes: Dictionary[int, StringName] = {}
+var _view_trog_tiers: Dictionary[int, int] = {}
 var _view_fires: Array[Dictionary] = []
 var _view_hazards: Dictionary = {}
 var _view_corpses: Array[Dictionary] = []
@@ -220,6 +221,7 @@ func show_presentation_state(value: Dictionary) -> void:
 	_view_heights = value.get("heights", PackedInt32Array()).duplicate()
 	_view_terrain = value.get("terrain", PackedByteArray()).duplicate()
 	_view_units.clear()
+	_view_trog_tiers.clear()
 	for row: Dictionary in value.get("units", {}).values():
 		var view := BattleUnitView.new()
 		view.id = row.id
@@ -230,6 +232,12 @@ func show_presentation_state(value: Dictionary) -> void:
 		view.hp_max = row.hp_max
 		view.balance = row.balance
 		view.balance_max = row.balance_max
+		var form_id := StringName(row.get("archetype_id", ""))
+		if form_id in TrogKit.FORMS:
+			# Форма лежит в снимке шага, чтобы before/after не подменялись итогом команды.
+			view.visual_skin_id = form_id
+			view.trog_tier = TrogKit.FORMS.find(form_id)
+			_view_trog_tiers[view.id] = view.trog_tier
 		_view_units.append({"unit": view, "cell": row.cell, "selected": view.id == displayed_selected_id,
 			"rules_version": int(row.get("rules_version", 0)), "recovery": float(row.get("recovery", 0.0)),
 			"attack_range": float(row.get("attack_range", 1.0)),
@@ -509,6 +517,7 @@ func _effect_anchor(id: int) -> Vector2:
 func _prepare_projectile(event: Dictionary) -> BattlePresentationProjectile:
 	var projectile := projectile_scene.instantiate() as BattlePresentationProjectile
 	_ghosts.add_child(projectile)
+	projectile.configure_stone(bool(event.get("presentation_stone", false)))
 	projectile.set_meta("from_cell", event.actor_cell)
 	projectile.set_meta("to_cell", event.target_cell)
 	projectile.set_meta("from_anchor", _effect_anchor(int(event.actor_unit_id)) - _strike_direction(event) * (0.0 if event.get("presentation_skin_ability", false) else 8.0))
@@ -943,6 +952,8 @@ static func _presentation_caption(event: Dictionary) -> String:
 func animate_presentation_frame(events: Array, step: Dictionary = {}, contact_events: Array = []) -> Tween:
 	var cannibal := _matching_cannibalism(events, step)
 	if not cannibal.is_empty(): return _animate_cannibalism(cannibal)
+	var scavenging := _matching_trog_scavenge(events, step)
+	if not scavenging.is_empty(): return _animate_trog_scavenge(scavenging)
 	var defender := _matching_defender_buff(events, step)
 	if defender != null:
 		_defender_buff_visual = defender
@@ -1081,7 +1092,10 @@ func animate_presentation_frame(events: Array, step: Dictionary = {}, contact_ev
 		if kind in [&"attacked", &"opportunity_attacked", &"counterattacked"]:
 			clear_strike_poses()
 			var start := event.duplicate(true)
-			start["presentation_ranged"] = _is_ranged_strike(event)
+			var trog_tier: int = int(_view_trog_tiers.get(int(event.actor_unit_id), -1))
+			# Базовая форма метает камень даже по соседней цели; следующие ступени бьют вблизи.
+			start["presentation_ranged"] = _is_ranged_strike(event) or trog_tier == 0
+			start["presentation_stone"] = trog_tier == 0
 			# Класс берётся только из снимка боя, чтобы playback не читал session во время worker.
 			start["presentation_pounce"] = not bool(start.presentation_ranged) and _view_actor_classes.get(int(event.actor_unit_id), &"") == &"rogue"
 			start["presentation_cues"] = reaction_cues.duplicate(true)
@@ -1180,6 +1194,29 @@ func _matching_cannibalism(events: Array, step: Dictionary) -> Dictionary:
 			"before_corpses": _view_corpses.duplicate(true), "hidden_source_id": UnitId.NONE,
 			"facing_before": visual.presentation_facing_x}
 	return {}
+
+func _matching_trog_scavenge(events: Array, step: Dictionary) -> Dictionary:
+	if step.get("status") != "APPLIED" or step.get("kind") != &"trog_scavenge": return {}
+	var seq := int(step.get("command_seq", -2))
+	for event: Dictionary in events:
+		if event.get("kind") != &"trog_scavenged" or int(event.get("command_seq", -1)) != seq: continue
+		var actor_id := int(event.get("actor_unit_id", UnitId.NONE))
+		if actor_id <= 0 or actor_id != int(event.get("target_unit_id", UnitId.NONE)): continue
+		if not _view_trog_tiers.has(actor_id): continue
+		if event.get("ability_id") not in [TrogKit.DIG_BONES, TrogKit.DIG_CORPSES]: continue
+		var visual := _presentation_visual(actor_id) as BattleCharacterSkinVisual
+		if visual == null or visual.skin_definition == null or not visual.can_play_buff(): continue
+		return {"visual": visual, "actor_unit_id": actor_id}
+	return {}
+
+func _animate_trog_scavenge(action: Dictionary) -> Tween:
+	# Копание удерживает before до after, чтобы клип оставался у прежней формы.
+	_defender_buff_visual = action.visual as BattleDefenderIdleVisual
+	_sample_defender_buff(0.0)
+	var tween := create_tween()
+	var duration := _defender_buff_visual.buff_duration()
+	tween.tween_method(_sample_defender_buff, 0.0, duration, duration)
+	return tween
 
 func _animate_cannibalism(action: Dictionary) -> Tween:
 	var visual := action.visual as BattleDefenderIdleVisual
@@ -1618,7 +1655,7 @@ func _mage_contact(cast: Dictionary, spell: StringName) -> void:
 
 static func has_presentation_animation(events: Array) -> bool:
 	for event: Dictionary in events:
-		if event.get("kind", &"") in [&"moved", &"fell", &"hit_resolved", &"balance_changed", &"balance_broken", &"chain_link", &"push_blocked", &"collision", &"trap_fired"] or not _presentation_caption(event).is_empty(): return true
+		if event.get("kind", &"") in [&"moved", &"fell", &"hit_resolved", &"balance_changed", &"balance_broken", &"chain_link", &"push_blocked", &"collision", &"trap_fired", &"trog_scavenged"] or not _presentation_caption(event).is_empty(): return true
 	return false
 
 func _ready() -> void:
@@ -2424,7 +2461,7 @@ func _unit_view_values(row: Dictionary) -> Dictionary:
 			"balance": unit.balance, "balance_max": unit.balance_max},
 		"visual_class_id": _view_visual_classes.get(unit.id, &""),
 		"is_host": unit.id == host_unit_id, "host_glow": host_glow.duplicate(true),
-		"visual_skin_id": character_skins.get(_view_visual_classes.get(unit.id, &""), &""),
+		"visual_skin_id": unit.visual_skin_id if unit.visual_skin_id != &"" else character_skins.get(_view_visual_classes.get(unit.id, &""), &""),
 		"selected": bool(row["selected"]) and unit.alive,
 		"inspected": bool(row["inspected"]) and unit.alive,
 		"hovered": unit.id == hovered_unit_id and unit.alive,
@@ -2726,6 +2763,7 @@ func _capture_board_view(board: BattleBoard) -> void:
 	action_areas.assign(ActionPresentationState.capture_action_areas(session.state) if session is BattleCoreReactionsSession else [])
 	_view_actor_classes.clear()
 	_view_visual_classes.clear()
+	_view_trog_tiers.clear()
 	if session is BattleCoreReactionsSession:
 		_view_visual_classes.assign((session as BattleCoreReactionsSession).unit_visual_classes)
 		for unit_id: Variant in (session as BattleCoreReactionsSession).actor_loadouts:
@@ -2764,6 +2802,8 @@ func _capture_board_view(board: BattleBoard) -> void:
 	for unit: UnitState in source_units:
 		var value := BattleUnitView.capture(unit)
 		if value == null: continue
+		if TrogKit.owns(unit):
+			_view_trog_tiers[unit.id] = TrogKit.tier(unit)
 		var armor: Dictionary = {}
 		if unit.armor != null:
 			var owner := session.state.get_owner(unit.id)

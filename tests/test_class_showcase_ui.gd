@@ -116,7 +116,7 @@ func _check_live_roster(view: HeroHubBattleView, profile: HeroHubState) -> Dicti
 	var board := view.board_view
 	check(session != null and board != null, "first tactical field owns its factory session and board")
 	if session == null or board == null: return {}
-	check(session.units.size() == 7 and session.actor_loadouts.size() == 7,
+	check(session.units.size() == 10 and session.actor_loadouts.size() == 10,
 		"three class heroes, two missing classes and the named hobgoblin share one field")
 	var counts: Dictionary = {}
 	var enemy_count := 0
@@ -135,7 +135,7 @@ func _check_live_roster(view: HeroHubBattleView, profile: HeroHubState) -> Dicti
 		var visual := board._presentation_visual(unit.id)
 		check(visual != null and visual.visual_class_id == class_id,
 			"actor class identity reaches its board visual: " + String(class_id))
-		var expected_skin := StringName(expected_skins.get(class_id, &""))
+		var expected_skin := TrogKit.skin_id(unit) if TrogKit.owns(unit) else StringName(expected_skins.get(class_id, &""))
 		var skin_visual := visual as BattleCharacterSkinVisual
 		check(skin_visual != null and skin_visual.skin_definition != null
 			and skin_visual.skin_definition.id == expected_skin,
@@ -159,10 +159,10 @@ func _check_live_roster(view: HeroHubBattleView, profile: HeroHubState) -> Dicti
 	var exactly_one_of_each := counts.size() == expected.size() + 2
 	for class_id: StringName in expected:
 		if int(counts.get(class_id, 0)) != 1: exactly_one_of_each = false
-	check(enemy_count == 4 and enemy_without_loadout == 0, "two absent classes and two monsters carry their own enemy loadouts")
-	check(hobgoblin_count == 1 and int(counts.get(&"sick_hobgoblin", 0)) == 1,
-		"one named hobgoblin appears independently of the five hero classes")
-	check(exactly_one_of_each, "all five hero class identities and two monsters appear exactly once")
+	check(enemy_count == 7 and enemy_without_loadout == 0, "two absent classes and five monsters carry their own enemy loadouts")
+	check(hobgoblin_count == 4 and int(counts.get(&"sick_hobgoblin", 0)) == 4,
+		"four named Trogs appear independently of the five hero classes")
+	check(exactly_one_of_each, "five hero classes, four Trogs and one tamed troglodyte appear")
 	check(view.expedition_battle and profile.phase == "expedition" and profile.expedition.phase == "battle",
 		"showcase is the selected expedition battle, without starting a new campaign mode")
 	# У исходников разные направления; покой фигуры определяется её командой.
@@ -192,7 +192,7 @@ func _test_single_party_mage_enemy() -> void:
 	var mage: UnitState = null
 	for unit: UnitState in session.units:
 		if unit.faction == Faction.Type.ENEMY and session.actor_loadouts.get(unit.id, {}).get("class_id", &"") == &"mage": mage = unit
-	check(session.units.size() == 7 and session.actor_loadouts.size() == 7 and mage != null,
+	check(session.units.size() == 10 and session.actor_loadouts.size() == 10 and mage != null,
 		"single Fighter party yields four absent hero classes and the named enemy")
 	if mage != null and board != null:
 		var visual := board._presentation_visual(mage.id)

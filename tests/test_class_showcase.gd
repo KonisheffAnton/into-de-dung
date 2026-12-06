@@ -57,8 +57,8 @@ func _run() -> void:
 		check(not bundle.is_empty(), "build showcase " + str(mode))
 		if bundle.is_empty(): continue
 		var session: BattleCoreReactionsSession = bundle.session
-		check(session.units.size() == 7 and session.actor_loadouts.size() == 7, "five hero classes and two named monster actors, without anonymous filler")
-		check(session.living_ids(Faction.Type.ENEMY).size() == 7 - profile.party.size(), "enemy count follows absent classes and two named monsters")
+		check(session.units.size() == 10 and session.actor_loadouts.size() == 10, "five hero classes and five named monster actors, without anonymous filler")
+		check(session.living_ids(Faction.Type.ENEMY).size() == 10 - profile.party.size(), "enemy count follows absent classes and five named monsters")
 		check(not "\n".join(session.flow_log).contains("Страж, Щит, Дозорный"), "opening text names actual class opponents")
 		var classes: Array[StringName] = []
 		var hobgoblin_count := 0
@@ -88,7 +88,7 @@ func _run() -> void:
 			if class_id == &"rogue": check(unit.combat_perks.definition.sneak_attack, "enemy rogue capability")
 			if class_id == &"archer": check(unit.stats.get_value(StatTypes.StatType.ATTACK_RANGE) == 4.0, "enemy archer range")
 		for class_id: StringName in HeroCatalog.class_ids(4): check(classes.count(class_id) == 1, "exactly one of every class visible: " + String(class_id))
-		check(hobgoblin_count == 1, "exactly one sick hobgoblin appears separately from hero classes")
+		check(hobgoblin_count == 4, "all four Trogs appear separately from hero classes")
 		var snapshot := ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict()
 		var rng := session.context.get_rng().to_dict()
 		session.close()
@@ -126,7 +126,7 @@ func _showcase_session() -> Dictionary:
 	# боевую способность, а не исходную расстановку или террейн конкретного плана.
 	var park_x: int = 0
 	for unit: UnitState in session.board.get_alive_units():
-		var parking := Vector2i(park_x, session.board.height - 1)
+		var parking := Vector2i(park_x % session.board.width, session.board.height - 1 - park_x / session.board.width)
 		park_x += 1
 		if unit.cell != parking:
 			check(session.board.move_unit(unit, parking), "showcase fixture stages unit through board")

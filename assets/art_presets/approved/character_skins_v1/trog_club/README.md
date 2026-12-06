@@ -1,0 +1,18 @@
+# Трог с дубиной
+
+Утверждённый облик `trog_club`. Still и атласы скопированы побайтно из утверждённых источников; кадры проверены по отдельным PNG. Все клипы содержат 33 кадра 256×256, anchor (128,200), масштаб 0.375 и facing влево. `idle_secondary` побайтно повторяет `idle`.
+
+Источники клипов:
+- `idle`: `docs/art/troglodyte-ab-refine-c1-death-20261206/clips/A1-idle/spritesheet.png`
+- `buff`: `docs/art/troglodyte-ab-refine-c1-death-20261206/clips/A1-dig/spritesheet.png`
+- `death`: `docs/art/troglodyte-ab-refine-c1-death-20261206/clips/A1-death/spritesheet.png`
+
+A1/B3 и смерть C1 взяты из `troglodyte-ab-refine-c1-death-20261206`; только idle/dig C1 остаются из `troglodyte-bones-whole-nine-20261206`. Still PNG в двух пакетах побайтно совпадают.
+
+- `idle`: 2739 ms; loop `true`.
+- `buff`: 3256 ms; loop `false`.
+- `death`: 3420 ms; loop `false`.
+
+`buff` использует утверждённое копание и запускается способностями игры. Манифест содержит SHA-256 исходников и результатов.
+
+Сборка: `python tools/art/build_trog_skins.py`; проверка: `python tools/art/build_trog_skins.py --check`.

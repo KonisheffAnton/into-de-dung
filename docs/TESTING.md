@@ -1,5 +1,17 @@
 # Проверка проекта
 
+Трог и четыре формы (2026-12-06): `python tools/demo/isolate.py --render-check
+--only trog trog_presentation class_showcase class_showcase_ui
+troglodyte_cannibalism_presentation tamed_troglodyte_visual --screen 0` одной строкой.
+`trog` исполняет настоящую команду на зарегистрированных телах, сверяет
+оплату/ступени/ремонт, HP, guard callbacks и полный preview/live/restore.
+`trog_presentation` проверяет per-unit skin, старый buff до новой формы,
+камень/смерти, skip/cancel и 4:3→2:1→4:3; сохраняет поле и сравнительный ряд.
+Источники отдельно: `python tools/art/build_trog_skins.py --check`.
+При изменении команды дополнительно `--check --only core action_event_validator`;
+правила и округление — [контракт Трога](SICK_HOBGOBLIN_V1.md).
+Ручной F5, баланс и художественная оценка интеграции остаются отдельными.
+
 Каннибализм/темп анимаций (2026-11-29): `python tools/demo/isolate.py
 --render-check --only troglodyte_cannibalism_presentation animation_timing
 tamed_troglodyte presentation_contact presentation_ranged presentation_attack_styles

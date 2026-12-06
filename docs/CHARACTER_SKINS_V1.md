@@ -27,6 +27,7 @@ idle2/4 после уточнения первоначального выбор�
 | mage / star_hood | 02 · Капюшон звёзд | PixelLab1 | PixelLab5 | PixelLab3 | PixelLab5 |
 | archer / silver_ranger | 14-04 · Серебряная лучница | PixelLab2 | PixelLab4 | PixelLab3 | PixelLab4 |
 | sick_hobgoblin / sick_hobgoblin (только враг) | Тёпло-серый, с камнем | PixelLab3 | тот же idle3 | PixelLab1, очищенная | PixelLab2, низкое копание |
+| sick_hobgoblin / trog_club, trog_warrior, trog_warhound | A1 / B3 / C1, приняты 2026-12-06 | выбранный idle | тот же idle | выбранная death | выбранное копание |
 
 Хоб-гоблин выбирается видом противника, отсутствует в normalized настройках
 героев и в найме. Отдельная сборка `tools/art/build_hobgoblin_skin.py` сохраняет

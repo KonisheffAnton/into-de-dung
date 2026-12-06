@@ -14,6 +14,7 @@
 | Новый баланс / развитие; прежние атрибуты | [v0.9](BALANCE_V09.md); [V1](CHARACTER_ATTRIBUTES_V1.md) |
 | Боевой пакет K9 | [CORE_BATTLE_BATCH_K9](CORE_BATTLE_BATCH_K9.md) |
 | Перки / классы | [K10](CORE_REACTIONS_K10.md) / [Щитоносец](SHIELDBEARER_V1.md) / [Воин](WARRIOR_V1.md) / [Состав](CLASS_SHOWCASE_V1.md) |
+| Трог / кости / четыре формы | [Трог](SICK_HOBGOBLIN_V1.md) |
 | Перки вещей / серия атак | [Экипировка](EQUIPMENT_ATTACKS.md) |
 | Контратака | [K12](COUNTERATTACK_K12.md) |
 | Доп. действие и реакции | [Запас](REACTION_BONUS_ACTIONS.md) |
