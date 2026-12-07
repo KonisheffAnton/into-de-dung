@@ -1,0 +1,269 @@
+{
+  "provider": "PixelLab",
+  "raw_receipts": "D:\\Codex\\home\\generated_images\\mannequin-loadouts-20261207",
+  "jobs": [
+    {
+      "id": "bow",
+      "job_id": "ad89f0e0-492a-498e-9119-f408db3bfdd2",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612709,
+      "description": "Remove the sword. Give him ONE simple wooden recurve BOW with visible bowstring, held upright in the LEFT hand on screen right. RIGHT hand holds a single nocked arrow near the string in a relaxed ready pose, not fully drawn. Both grips clear. Preserve the same bald faceless stocky mannequin, grey underwear, proportions, stance, feet placement, southeast view, palette and crisp pixel style. Transparent 256 canvas, whole body and weapons inside with margin. No armor, hair, face or effects.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "crossbow",
+      "job_id": "45bad760-b36b-4d70-b266-4a72eac00846",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612710,
+      "description": "Remove the sword. Give him ONE medieval CROSSBOW: wooden stock, clear transverse steel bow and string, small loaded bolt. Both hands hold it in a low ready pose across the front: right hand at trigger, left hand supports front. No sword. Preserve the same bald faceless stocky mannequin, grey underwear, proportions, stance, feet placement, southeast view, palette and crisp pixel style. Transparent 256 canvas, whole body and weapons inside with margin. No armor, hair, face or effects.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "crossbow-v2",
+      "job_id": "d0b16add-91de-4613-bc9b-77438ae663e9",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612723,
+      "description": "Turn the musket into one compact medieval CROSSBOW. Preserve wooden buttstock, trigger hand and supporting hand. Replace gun barrel with a short thick straight wooden bolt rail and one visible bolt on top. At its front add a STEEL BOW mounted TRANSVERSELY across the rail, visible taut string and small stirrup. Clearly crossbow, no gun barrel. Preserve bald faceless stocky mannequin, grey sleeveless undershirt and briefs, proportions, feet, pose and pixel style. Transparent 256 canvas.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "dagger",
+      "job_id": "7a15eacd-6eed-4905-89b7-ffaa4c7643fc",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612701,
+      "description": "Replace the sword with ONE short steel dagger, blade half a forearm long, tiny crossguard and dark grip, carried low in the same RIGHT hand pointing down and forward. Empty LEFT arm relaxed down beside the hip, hand visible. Preserve this stocky bald faceless mannequin, proportions, grey underwear, bare feet, skin palette, southeast view, placement and crisp pixel style. No other weapons, equipment, face, hair or effects. Full body and dagger within the 256 canvas; transparent background.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "dual-axes",
+      "job_id": "61dc70f9-eea2-43b7-9cb0-68cfa3c55982",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612705,
+      "description": "Remove the sword. Give him TWO matching compact one-handed axes with wooden hafts and one steel blade each, one axe in each hand. Both held low outside the hips, axe heads visible above the hands, blades face outward. No third weapon. Preserve the same bald faceless stocky mannequin, grey underwear, proportions, stance, feet placement, southeast view, palette and crisp pixel style. Transparent 256 canvas, whole body and weapons inside with margin. No armor, hair, face or effects.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "dual-axes-v2",
+      "job_id": "055fb5d4-b707-466a-980c-c8c2bf27ebc9",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612712,
+      "description": "Restore a plain dark GREY sleeveless undershirt covering the whole torso to the grey briefs, with dark trim at neckline and armholes. No bare chest or belly. Keep BOTH existing axes exactly as drawn, their size, grips, hands and low ready pose. Preserve the same bald faceless stocky mannequin, proportions, stance, feet placement, southeast view, palette and crisp pixel style. Transparent 256 canvas, all body and weapons inside. No armor, face, hair or effects.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "dual-daggers",
+      "job_id": "90c2ddb1-57bd-44de-b144-846b74aa7b80",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612702,
+      "description": "Give him TWO matching short steel daggers, one clearly gripped in each hand, small guards and dark grips. Both hands in a relaxed low ready pose outside the hips; blades point down/outward, separated, never hidden behind the body. Preserve the same bald faceless stocky mannequin, grey underwear, proportions, stance, feet placement, southeast view, palette and crisp pixel style. Transparent 256 canvas, whole body and weapons inside with margin. No armor, hair, face or effects.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "dual-maces",
+      "job_id": "5266e6b0-a0a3-41d0-95eb-e87d72dd8825",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612707,
+      "description": "Remove the sword. Give him TWO matching one-handed maces, each a short wooden haft and round steel head with six stubby flanges. One in each hand, relaxed low ready outside the hips, heads clearly separated. No chains or hammers. Preserve the same bald faceless stocky mannequin, grey underwear, proportions, stance, feet placement, southeast view, palette and crisp pixel style. Transparent 256 canvas, whole body and weapons inside with margin. No armor, hair, face or effects.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "greataxe",
+      "job_id": "b11f9667-b7a5-4bbd-b7ef-c4f92ca79230",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612704,
+      "description": "Replace the greatsword with ONE large TWO-HANDED battle axe: long wooden haft, broad single steel crescent blade. Both hands clearly grip separated points on the same shaft diagonally across the front, axe head upper right. No sword. Preserve the same bald faceless stocky mannequin, grey underwear, proportions, stance, feet placement, southeast view, palette and crisp pixel style. Transparent 256 canvas, whole body and weapons inside with margin. No armor, hair, face or effects.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "greatmace",
+      "job_id": "d4b2bdf8-448e-435b-9ee6-0501bbe049dc",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612708,
+      "description": "Replace the greatsword with ONE TWO-HANDED mace: long thick wooden haft, one large ROUND steel head with short blunt flanges, not a hammer or axe. Both hands grip separated points of the same haft across the front, head upper right. Preserve the same bald faceless stocky mannequin, grey underwear, proportions, stance, feet placement, southeast view, palette and crisp pixel style. Transparent 256 canvas, whole body and weapons inside with margin. No armor, hair, face or effects.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "greatmace-v2",
+      "job_id": "5618cf56-e1db-46ce-9649-9bf793658e9a",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612722,
+      "description": "Replace ONLY the hammer head at upper right with a ROUND SPHERICAL steel mace ball, about 42 pixels wide, with 6 short blunt spikes. The wooden haft enters the BOTTOM of the sphere. One round ball, NO flat striking faces, NO cylinder, NO hammer. Keep the existing long wooden haft, both hands and their grip, bald faceless stocky mannequin, grey sleeveless undershirt and briefs, body, feet, pose, southeast view, palette and crisp pixel style. Transparent 256 canvas, whole weapon inside.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "mace",
+      "job_id": "79677681-516c-42e3-851c-7a233d1aacf6",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612706,
+      "description": "Replace the sword with ONE one-handed mace: short wooden haft and a round steel head with six stubby flanges, no chain or hammer shape. Held low in the right hand. Empty left arm stays down beside the hip, hand visible. Preserve the same bald faceless stocky mannequin, grey underwear, proportions, stance, feet placement, southeast view, palette and crisp pixel style. Transparent 256 canvas, whole body and weapons inside with margin. No armor, hair, face or effects.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "mace-v2",
+      "job_id": "f12198c2-dbcf-4588-b10f-cbe4c5481a32",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612713,
+      "description": "Remove ONLY the mace in his LEFT hand on screen right. Keep the existing RIGHT-hand mace on screen left EXACTLY the same small size and shape. Empty left hand relaxed down beside hip, visible. Preserve the grey sleeveless undershirt and grey briefs. Preserve the same bald faceless stocky mannequin, proportions, stance, feet placement, southeast view, palette and crisp pixel style. Transparent 256 canvas, all body and weapons inside. No armor, face, hair or effects.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "mace-v3",
+      "job_id": "51d02ed4-6edd-4e1b-b66e-0eec3e666ce2",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612721,
+      "description": "Add ONE small mace into the fist on SCREEN LEFT, the character RIGHT hand near (80,160). Short brown wooden haft points down-right to a ROUND steel ball near (109,185), ball only 20 pixels wide with 4 short blunt flanges. SCREEN-RIGHT hand stays EMPTY and down beside hip. Preserve the same bald faceless stocky mannequin, grey sleeveless undershirt and briefs, body proportions, feet, southeast view, palette and crisp pixel style. Transparent 256 canvas, whole weapon inside.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "mace-v4",
+      "job_id": "95f5aad9-c17d-40c9-8ebe-5d1a2cd60455",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612724,
+      "description": "Replace the single dagger with a small one-handed FLANGED MACE. Keep exactly the same weapon position and grip: wooden shaft through the right fist, pointing diagonally down-right. Where the dagger tip was, put ONE compact dark steel flanged ball about the size of his fist. No blade, no extra objects. Keep his other hand empty and relaxed. Preserve the entire bald faceless mannequin, grey sleeveless shirt and briefs, feet and proportions exactly. Crisp pixel art, transparent background.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "musket",
+      "job_id": "ca9228ec-3da2-4f14-9074-164aef8dc235",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612711,
+      "description": "Remove the sword. Give him ONE old-fashioned matchlock MUSKET: long straight iron barrel, wooden shoulder stock, small lock mechanism, no scope or bayonet. Right hand at trigger, left under the barrel, low ready across the front. No sword. Preserve the same bald faceless stocky mannequin, grey underwear, proportions, stance, feet placement, southeast view, palette and crisp pixel style. Transparent 256 canvas, whole body and weapons inside with margin. No armor, hair, face or effects.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "shield-axe",
+      "job_id": "cbdedea0-2acc-4a9b-b1f3-015115ff068a",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612715,
+      "description": "Replace ONLY the right-hand sword with ONE compact one-handed axe: wooden haft and a single steel blade, held low. Keep the SAME round wooden shield, iron rim, metal boss and left-arm grip unchanged. Preserve grey sleeveless undershirt and briefs. Preserve the same bald faceless stocky mannequin, proportions, stance, feet placement, southeast view, palette and crisp pixel style. Transparent 256 canvas, all body and weapons inside. No armor, face, hair or effects.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "shield-dagger",
+      "job_id": "ae6217e4-def5-410b-bdac-813c60eaecfc",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612714,
+      "description": "Replace ONLY the right-hand sword with ONE short steel dagger with small guard and dark grip, blade half a forearm long. Keep the SAME round wooden shield, iron rim, metal boss and left-arm grip unchanged. Preserve grey sleeveless undershirt and briefs. Preserve the same bald faceless stocky mannequin, proportions, stance, feet placement, southeast view, palette and crisp pixel style. Transparent 256 canvas, all body and weapons inside. No armor, face, hair or effects.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "shield-mace",
+      "job_id": "403e5f43-1d3a-4ada-8cde-86eef922f32e",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612716,
+      "description": "Replace ONLY the right-hand sword with ONE small mace: wooden haft and round steel head with short blunt flanges, head HALF his head diameter, no chain. Keep the SAME round wooden shield and left grip unchanged. Preserve grey sleeveless undershirt and briefs. Preserve the same bald faceless stocky mannequin, proportions, stance, feet placement, southeast view, palette and crisp pixel style. Transparent 256 canvas, all body and weapons inside. No armor, face, hair or effects.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    {
+      "id": "shield-sword",
+      "job_id": "134cfbdd-1405-4a2c-907a-2286b127ebbc",
+      "status": "completed",
+      "route": "/edit-image-pixen",
+      "seed": 612703,
+      "description": "Keep the right-hand sword. Put ONE medium round wooden shield with iron rim and a plain metal boss in his LEFT hand on screen right, slightly forward beside the torso. Natural left forearm grip behind the shield. No other weapons or shields. Preserve the same bald faceless stocky mannequin, grey underwear, proportions, stance, feet placement, southeast view, palette and crisp pixel style. Transparent 256 canvas, whole body and weapons inside with margin. No armor, hair, face or effects.",
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    }
+  ],
+  "completed_jobs": 20,
+  "generations": 20.0,
+  "generation_balance": {
+    "before": 962.0,
+    "after": 942.0
+  },
+  "admission_routes": [
+    "/edit-image-pixen"
+  ],
+  "animation_jobs": 0,
+  "local_failed_preparation": {
+    "id": "dagger",
+    "reason": "description exceeded 500 characters; no request body and no admitted job",
+    "generations": 0
+  },
+  "rejected_revisions": {
+    "dual-axes": "undershirt missing",
+    "mace": "head too large for one-handed weapon",
+    "mace-v2": "both weapons removed",
+    "mace-v3": "extra detached weapon parts",
+    "greatmace": "head reads as a hammer",
+    "crossbow": "stock and bolt rail unclear"
+  }
+}

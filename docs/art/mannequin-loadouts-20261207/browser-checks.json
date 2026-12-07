@@ -1,0 +1,528 @@
+{
+  "fileUrlReady": true,
+  "itemCount": 16,
+  "references": 2,
+  "groupCounts": {
+    "single": 3,
+    "dual": 3,
+    "twohand": 3,
+    "ranged": 3,
+    "shield": 4
+  },
+  "staticControlsAbsent": true,
+  "fullArmorSlotWording": true,
+  "tileProjections": {
+    "2:1": {
+      "tile": [
+        320,
+        160
+      ],
+      "cardCanvas": [
+        384,
+        464
+      ],
+      "itemCount": 16,
+      "commonScale": 1,
+      "bboxesInside": 16
+    },
+    "4:3": {
+      "tile": [
+        320,
+        240
+      ],
+      "cardCanvas": [
+        384,
+        464
+      ],
+      "itemCount": 16,
+      "commonScale": 1,
+      "bboxesInside": 16
+    }
+  },
+  "projectionReturns": [
+    {
+      "start": "2:1",
+      "through": "4:3",
+      "identicalCanvases": 16
+    },
+    {
+      "start": "4:3",
+      "through": "2:1",
+      "identicalCanvases": 16
+    }
+  ],
+  "details": [
+    {
+      "projection": "2:1",
+      "id": "sword",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "2:1",
+      "id": "greatsword",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "2:1",
+      "id": "dagger",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "2:1",
+      "id": "dual-daggers",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "2:1",
+      "id": "greataxe",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "2:1",
+      "id": "dual-axes",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "2:1",
+      "id": "mace",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "2:1",
+      "id": "dual-maces",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "2:1",
+      "id": "greatmace",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "2:1",
+      "id": "bow",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "2:1",
+      "id": "crossbow",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "2:1",
+      "id": "musket",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "2:1",
+      "id": "shield-sword",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "2:1",
+      "id": "shield-dagger",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "2:1",
+      "id": "shield-axe",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "2:1",
+      "id": "shield-mace",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "4:3",
+      "id": "sword",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "4:3",
+      "id": "greatsword",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "4:3",
+      "id": "dagger",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "4:3",
+      "id": "dual-daggers",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "4:3",
+      "id": "greataxe",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "4:3",
+      "id": "dual-axes",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "4:3",
+      "id": "mace",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "4:3",
+      "id": "dual-maces",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "4:3",
+      "id": "greatmace",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "4:3",
+      "id": "bow",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "4:3",
+      "id": "crossbow",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "4:3",
+      "id": "musket",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "4:3",
+      "id": "shield-sword",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "4:3",
+      "id": "shield-dagger",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "4:3",
+      "id": "shield-axe",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    },
+    {
+      "projection": "4:3",
+      "id": "shield-mace",
+      "scale": 2,
+      "canvas": [
+        768,
+        928
+      ],
+      "bboxInside": true,
+      "closedPixelsRestored": true
+    }
+  ],
+  "modalAspect": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "ratio": 0.8275695240825688
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "ratio": 0.8275695240825688
+    },
+    {
+      "width": 900,
+      "height": 600,
+      "ratio": 0.8275622351694916,
+      "renderedCanvas": [
+        390.609375,
+        472
+      ]
+    },
+    {
+      "width": 760,
+      "height": 600,
+      "ratio": 0.8275622351694916,
+      "renderedCanvas": [
+        390.609375,
+        472
+      ]
+    },
+    {
+      "width": 440,
+      "height": 600,
+      "ratio": 0.8275862068965517,
+      "renderedCanvas": [
+        387,
+        467.625
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "group": "single",
+      "count": 3,
+      "ids": [
+        "sword",
+        "dagger",
+        "mace"
+      ]
+    },
+    {
+      "group": "dual",
+      "count": 3,
+      "ids": [
+        "dual-daggers",
+        "dual-axes",
+        "dual-maces"
+      ]
+    },
+    {
+      "group": "twohand",
+      "count": 3,
+      "ids": [
+        "greatsword",
+        "greataxe",
+        "greatmace"
+      ]
+    },
+    {
+      "group": "ranged",
+      "count": 3,
+      "ids": [
+        "bow",
+        "crossbow",
+        "musket"
+      ]
+    },
+    {
+      "group": "shield",
+      "count": 4,
+      "ids": [
+        "shield-sword",
+        "shield-dagger",
+        "shield-axe",
+        "shield-mace"
+      ]
+    }
+  ],
+  "staticAfter500ms": [
+    {
+      "projection": "2:1",
+      "identicalCanvases": 16
+    },
+    {
+      "projection": "4:3",
+      "identicalCanvases": 16
+    }
+  ],
+  "mobile": [
+    {
+      "width": 900,
+      "scrollWidth": 885,
+      "textClips": 0,
+      "cards": 16,
+      "columns": "277.656px 277.672px 277.656px"
+    },
+    {
+      "width": 760,
+      "scrollWidth": 745,
+      "textClips": 0,
+      "cards": 16,
+      "columns": "352.5px 352.5px"
+    },
+    {
+      "width": 440,
+      "scrollWidth": 425,
+      "textClips": 0,
+      "cards": 16,
+      "columns": "384px"
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "static_poses": 16,
+  "existing_references": 2,
+  "new_poses": 14,
+  "unique_rgba": 16,
+  "all_source_png_exact": true,
+  "records": [
+    {
+      "id": "sword",
+      "png_sha256": "29a06ea1e01489790513edafaef015cb3cca11139fc4711a8c89fa55b659e2fe",
+      "rgba_sha256": "078f5d3fecc201c9e6a35a70f22678b0f6ecd5c8099a9e9cc1ba55c4027fb309",
+      "bounds": [
+        64,
+        58,
+        179,
+        202
+      ],
+      "source_png_exact": true
+    },
+    {
+      "id": "greatsword",
+      "png_sha256": "c66146132dc371b02ab683a605053342b2bd2c455308588b14f403a29214937c",
+      "rgba_sha256": "ed47a01e251454642d45b25269b0ca910dd7906359ad7032ece9a35ffbc3ed59",
+      "bounds": [
+        79,
+        52,
+        216,
+        202
+      ],
+      "source_png_exact": true
+    },
+    {
+      "id": "dagger",
+      "png_sha256": "5531129bbf93cdb22204d2f319d01723aec3dae352abb242d3cf8f39e6ed444a",
+      "rgba_sha256": "04b0e4c318162d6f85fccd14852d5856f1cfa04a7aa59fb603265fc4e4f7bf36",
+      "bounds": [
+        64,
+        58,
+        179,
+        202
+      ],
+      "source_png_exact": true
+    },
+    {
+      "id": "dual-daggers",
+      "png_sha256": "dc924bcc984e4b46b39d5f48970c8b0ce62656136c6865e05683061e5ff225ee",
+      "rgba_sha256": "2c8cec4ae10b7ef72e0f1746295bcd1e7a3f88e7fbc6fa0baaf7d6001ed080e6",
+      "bounds": [
+        64,
+        58,
+        206,
+        202
+      ],
+      "source_png_exact": true
+    },
+    {
+      "id": "greataxe",
+      "png_sha256": "6d5b66ad5511f1f4afb941a87f36c59742e15e533c8b3e5558f832d8aa506f71",
+      "rgba_sha256": "7592410abadeaa09191c14b5509cf222f8344f1b5d12cc806a228f4a9e6c1566",
+      "bounds": [
+        74,
+        48,
+        228,
+        202
+      ],
+      "source_png_exact": true
+    },
+    {
+      "id": "dual-axes",
+      "png_sha256": "a2b740e5df5e5793bff1e8369a97f93b53ce72711c73a0a3c199ecbf2e9e668e",
+      "rgba_sha256": "75ee56e9f83c1a12537cd842dedbd3adae1d0e63a148963a1c90b4e23e895136",
+      "bounds": [
+        60,
+        58,
+        203,
+        202
+      ],
+      "source_png_exact": true
+    },
+    {
+      "id": "mace",
+      "png_sha256": "7fe06eb8b125d7916e5e7ed88232cffd0b3c77bbcb6d008b1b400444d2d08f52",
+      "rgba_sha256": "3a645657cdeb84dc20a91f52c22918ae44f25f14f9f8b90373b18a942c672a50",
+      "bounds": [
+        60,
+        58,
+        179,
+        202
+      ],
+      "source_png_exact": true
+    },
+    {
+      "id": "dual-maces",
+      "png_sha256": "b937cd856b905c3b0b8f37b67e4bb554d15d4ae6180de227345e8a8a2f56f37f",
+      "rgba_sha256": "bb1000d27d1890b3c4d939f3a680a72cc32d3c841133901b1844e6f3bf75f4d1",
+      "bounds": [
+        56,
+        58,
+        212,
+        202
+      ],
+      "source_png_exact": true
+    },
+    {
+      "id": "greatmace",
+      "png_sha256": "27c5b3bcba84a2a991f24c3cf98c06d155c576391efbabfbc6f6bbefa080eb88",
+      "rgba_sha256": "b2285608804079872162b0f268f1034123da3542d4eabf742d945a694e660469",
+      "bounds": [
+        79,
+        34,
+        228,
+        202
+      ],
+      "source_png_exact": true
+    },
+    {
+      "id": "bow",
+      "png_sha256": "3ba2f9c00be671faebb53bdbee17ae964d6f1ad84fbc133e3472ab85fbd8241e",
+      "rgba_sha256": "ce884af76189c79ee412324f77a32e669d6ea5f5a1abcb549c5643e65021662d",
+      "bounds": [
+        79,
+        56,
+        214,
+        202
+      ],
+      "source_png_exact": true
+    },
+    {
+      "id": "crossbow",
+      "png_sha256": "9eab4803acdff0a0d525a618e56e3a6141f01ced1a7781d57bc1ca502556a375",
+      "rgba_sha256": "26a8251f56c15ba1b7e9a4cb13e5a2acfad514968afb3492879507d3664f09b3",
+      "bounds": [
+        64,
+        56,
+        232,
+        202
+      ],
+      "source_png_exact": true
+    },
+    {
+      "id": "musket",
+      "png_sha256": "7ec13770bfdd97881676e4df25641547c5a0da8c7921ade113697b687b7fd144",
+      "rgba_sha256": "b7152b2465e9a489d831badd7cc4e0464d801c79b7feb214697be7f284451853",
+      "bounds": [
+        64,
+        56,
+        234,
+        202
+      ],
+      "source_png_exact": true
+    },
+    {
+      "id": "shield-sword",
+      "png_sha256": "d4b30977f4c7c1f9b0748976f56ef5c8219cf4a524f4657b91b4e5d569c104d6",
+      "rgba_sha256": "ca821781019795dc294a706cdccba80161737a18cfa074e3a8322dd796340354",
+      "bounds": [
+        64,
+        58,
+        206,
+        202
+      ],
+      "source_png_exact": true
+    },
+    {
+      "id": "shield-dagger",
+      "png_sha256": "be0d93ae3c6aca633aca2e8603fb524fb4680772ac5a95ed592a790cc6b38039",
+      "rgba_sha256": "4dd28be835d1793ded60a20d79651ba22be724b83f28db3e61d425f9710a28c9",
+      "bounds": [
+        64,
+        58,
+        206,
+        202
+      ],
+      "source_png_exact": true
+    },
+    {
+      "id": "shield-axe",
+      "png_sha256": "29f864337566b36805b6eb5579551d94d8f4a602d5e4f472027e2577d109cb96",
+      "rgba_sha256": "af55f89b1c237614664207b4ebdc58adb355fcecaa223998f4125124e29b4bb8",
+      "bounds": [
+        60,
+        58,
+        206,
+        202
+      ],
+      "source_png_exact": true
+    },
+    {
+      "id": "shield-mace",
+      "png_sha256": "8be653f4c9b10110c662b2fbe18f09c4772a6ed3bab52a3f4811b95ed8724d0e",
+      "rgba_sha256": "f0dc9dc2b75cd53b285377b78ec9d1df1d8c88bf0108e3990e21c152b5de5897",
+      "bounds": [
+        56,
+        58,
+        206,
+        202
+      ],
+      "source_png_exact": true
+    }
+  ],
+  "animations_created": 0,
+  "walking_excluded": true,
+  "runtime_integration": false
+}

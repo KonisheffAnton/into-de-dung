@@ -1,0 +1,365 @@
+{
+  "tile": {
+    "nativeWidth": 128
+  },
+  "items": [
+    {
+      "id": "sword",
+      "label": "Одноручный меч",
+      "group": "single",
+      "reference": true,
+      "imagePath": "assets/sword.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "anchor": [
+        128,
+        198
+      ],
+      "scale": 0.4,
+      "bounds": [
+        64,
+        58,
+        179,
+        202
+      ],
+      "note": "Прежняя стойка · свободная рука опущена"
+    },
+    {
+      "id": "greatsword",
+      "label": "Двуручный меч",
+      "group": "twohand",
+      "reference": true,
+      "imagePath": "assets/greatsword.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "anchor": [
+        128,
+        198
+      ],
+      "scale": 0.4,
+      "bounds": [
+        79,
+        52,
+        216,
+        202
+      ],
+      "note": "Прежняя стойка · обе руки на рукояти"
+    },
+    {
+      "id": "dagger",
+      "label": "Один кинжал",
+      "group": "single",
+      "reference": false,
+      "imagePath": "assets/dagger.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "anchor": [
+        128,
+        198
+      ],
+      "scale": 0.4,
+      "bounds": [
+        64,
+        58,
+        179,
+        202
+      ],
+      "note": "Короткий клинок · свободная рука у бедра"
+    },
+    {
+      "id": "dual-daggers",
+      "label": "Два кинжала",
+      "group": "dual",
+      "reference": false,
+      "imagePath": "assets/dual-daggers.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "anchor": [
+        128,
+        198
+      ],
+      "scale": 0.4,
+      "bounds": [
+        64,
+        58,
+        206,
+        202
+      ],
+      "note": "По одному кинжалу в каждой руке"
+    },
+    {
+      "id": "greataxe",
+      "label": "Двуручный топор",
+      "group": "twohand",
+      "reference": false,
+      "imagePath": "assets/greataxe.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "anchor": [
+        128,
+        198
+      ],
+      "scale": 0.4,
+      "bounds": [
+        74,
+        48,
+        228,
+        202
+      ],
+      "note": "Длинное древко · хват двумя руками"
+    },
+    {
+      "id": "dual-axes",
+      "label": "Два одноручных топора",
+      "group": "dual",
+      "reference": false,
+      "imagePath": "assets/dual-axes.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "anchor": [
+        128,
+        198
+      ],
+      "scale": 0.4,
+      "bounds": [
+        60,
+        58,
+        203,
+        202
+      ],
+      "note": "Два отдельных топора · низкая стойка"
+    },
+    {
+      "id": "mace",
+      "label": "Одна булава",
+      "group": "single",
+      "reference": false,
+      "imagePath": "assets/mace.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "anchor": [
+        128,
+        198
+      ],
+      "scale": 0.4,
+      "bounds": [
+        60,
+        58,
+        179,
+        202
+      ],
+      "note": "Компактная булава · свободная рука у бедра"
+    },
+    {
+      "id": "dual-maces",
+      "label": "Две булавы",
+      "group": "dual",
+      "reference": false,
+      "imagePath": "assets/dual-maces.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "anchor": [
+        128,
+        198
+      ],
+      "scale": 0.4,
+      "bounds": [
+        56,
+        58,
+        212,
+        202
+      ],
+      "note": "По одной компактной булаве в каждой руке"
+    },
+    {
+      "id": "greatmace",
+      "label": "Двуручная булава",
+      "group": "twohand",
+      "reference": false,
+      "imagePath": "assets/greatmace.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "anchor": [
+        128,
+        198
+      ],
+      "scale": 0.4,
+      "bounds": [
+        79,
+        34,
+        228,
+        202
+      ],
+      "note": "Крупное навершие · обе руки на древке"
+    },
+    {
+      "id": "bow",
+      "label": "Лук",
+      "group": "ranged",
+      "reference": false,
+      "imagePath": "assets/bow.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "anchor": [
+        128,
+        198
+      ],
+      "scale": 0.4,
+      "bounds": [
+        79,
+        56,
+        214,
+        202
+      ],
+      "note": "Лук, тетива и стрела · подготовленный хват"
+    },
+    {
+      "id": "crossbow",
+      "label": "Арбалет",
+      "group": "ranged",
+      "reference": false,
+      "imagePath": "assets/crossbow.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "anchor": [
+        128,
+        198
+      ],
+      "scale": 0.4,
+      "bounds": [
+        64,
+        56,
+        232,
+        202
+      ],
+      "note": "Ложе и поперечные плечи · поддержка второй рукой"
+    },
+    {
+      "id": "musket",
+      "label": "Ружьё",
+      "group": "ranged",
+      "reference": false,
+      "imagePath": "assets/musket.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "anchor": [
+        128,
+        198
+      ],
+      "scale": 0.4,
+      "bounds": [
+        64,
+        56,
+        234,
+        202
+      ],
+      "note": "Старинное ружьё · деревянное ложе, длинный ствол"
+    },
+    {
+      "id": "shield-sword",
+      "label": "Меч + щит",
+      "group": "shield",
+      "reference": false,
+      "imagePath": "assets/shield-sword.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "anchor": [
+        128,
+        198
+      ],
+      "scale": 0.4,
+      "bounds": [
+        64,
+        58,
+        206,
+        202
+      ],
+      "note": "Меч в правой руке · щит в левой"
+    },
+    {
+      "id": "shield-dagger",
+      "label": "Кинжал + щит",
+      "group": "shield",
+      "reference": false,
+      "imagePath": "assets/shield-dagger.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "anchor": [
+        128,
+        198
+      ],
+      "scale": 0.4,
+      "bounds": [
+        64,
+        58,
+        206,
+        202
+      ],
+      "note": "Кинжал в правой руке · щит в левой"
+    },
+    {
+      "id": "shield-axe",
+      "label": "Топор + щит",
+      "group": "shield",
+      "reference": false,
+      "imagePath": "assets/shield-axe.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "anchor": [
+        128,
+        198
+      ],
+      "scale": 0.4,
+      "bounds": [
+        60,
+        58,
+        206,
+        202
+      ],
+      "note": "Одноручный топор · щит в левой руке"
+    },
+    {
+      "id": "shield-mace",
+      "label": "Булава + щит",
+      "group": "shield",
+      "reference": false,
+      "imagePath": "assets/shield-mace.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "anchor": [
+        128,
+        198
+      ],
+      "scale": 0.4,
+      "bounds": [
+        56,
+        58,
+        206,
+        202
+      ],
+      "note": "Одноручная булава · щит в левой руке"
+    }
+  ],
+  "slots": [
+    {
+      "id": "head",
+      "label": "Голова",
+      "description": "Шлем или головной убор"
+    },
+    {
+      "id": "armor",
+      "label": "Броня",
+      "description": "Корпус, рукава и штаны — один предмет"
+    },
+    {
+      "id": "gloves",
+      "label": "Перчатки",
+      "description": "Отдельный предмет для кистей"
+    },
+    {
+      "id": "boots",
+      "label": "Сапоги",
+      "description": "Отдельный предмет для ступней"
+    }
+  ]
+}

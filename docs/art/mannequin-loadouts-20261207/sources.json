@@ -1,0 +1,90 @@
+{
+  "assets/sword.png": {
+    "source": "docs/art/mannequin-neutral-hand-map-20261206/poses/neutral-image.png",
+    "sha256": "29a06ea1e01489790513edafaef015cb3cca11139fc4711a8c89fa55b659e2fe",
+    "reference": true
+  },
+  "assets/greatsword.png": {
+    "source": "docs/art/mannequin-attacks-refined-20261206/poses/greatsword-image.png",
+    "sha256": "c66146132dc371b02ab683a605053342b2bd2c455308588b14f403a29214937c",
+    "reference": true
+  },
+  "assets/dagger.png": {
+    "source": "docs/art/mannequin-loadouts-20261207/poses/dagger-image.png",
+    "sha256": "5531129bbf93cdb22204d2f319d01723aec3dae352abb242d3cf8f39e6ed444a",
+    "reference": false
+  },
+  "assets/dual-daggers.png": {
+    "source": "docs/art/mannequin-loadouts-20261207/poses/dual-daggers-image.png",
+    "sha256": "dc924bcc984e4b46b39d5f48970c8b0ce62656136c6865e05683061e5ff225ee",
+    "reference": false
+  },
+  "assets/greataxe.png": {
+    "source": "docs/art/mannequin-loadouts-20261207/poses/greataxe-image.png",
+    "sha256": "6d5b66ad5511f1f4afb941a87f36c59742e15e533c8b3e5558f832d8aa506f71",
+    "reference": false
+  },
+  "assets/dual-axes.png": {
+    "source": "docs/art/mannequin-loadouts-20261207/poses/dual-axes-v2-image.png",
+    "sha256": "a2b740e5df5e5793bff1e8369a97f93b53ce72711c73a0a3c199ecbf2e9e668e",
+    "reference": false
+  },
+  "assets/mace.png": {
+    "source": "docs/art/mannequin-loadouts-20261207/poses/mace-v4-image.png",
+    "sha256": "7fe06eb8b125d7916e5e7ed88232cffd0b3c77bbcb6d008b1b400444d2d08f52",
+    "reference": false
+  },
+  "assets/dual-maces.png": {
+    "source": "docs/art/mannequin-loadouts-20261207/poses/dual-maces-image.png",
+    "sha256": "b937cd856b905c3b0b8f37b67e4bb554d15d4ae6180de227345e8a8a2f56f37f",
+    "reference": false
+  },
+  "assets/greatmace.png": {
+    "source": "docs/art/mannequin-loadouts-20261207/poses/greatmace-v2-image.png",
+    "sha256": "27c5b3bcba84a2a991f24c3cf98c06d155c576391efbabfbc6f6bbefa080eb88",
+    "reference": false
+  },
+  "assets/bow.png": {
+    "source": "docs/art/mannequin-loadouts-20261207/poses/bow-image.png",
+    "sha256": "3ba2f9c00be671faebb53bdbee17ae964d6f1ad84fbc133e3472ab85fbd8241e",
+    "reference": false
+  },
+  "assets/crossbow.png": {
+    "source": "docs/art/mannequin-loadouts-20261207/poses/crossbow-v2-image.png",
+    "sha256": "9eab4803acdff0a0d525a618e56e3a6141f01ced1a7781d57bc1ca502556a375",
+    "reference": false
+  },
+  "assets/musket.png": {
+    "source": "docs/art/mannequin-loadouts-20261207/poses/musket-image.png",
+    "sha256": "7ec13770bfdd97881676e4df25641547c5a0da8c7921ade113697b687b7fd144",
+    "reference": false
+  },
+  "assets/shield-sword.png": {
+    "source": "docs/art/mannequin-loadouts-20261207/poses/shield-sword-image.png",
+    "sha256": "d4b30977f4c7c1f9b0748976f56ef5c8219cf4a524f4657b91b4e5d569c104d6",
+    "reference": false
+  },
+  "assets/shield-dagger.png": {
+    "source": "docs/art/mannequin-loadouts-20261207/poses/shield-dagger-image.png",
+    "sha256": "be0d93ae3c6aca633aca2e8603fb524fb4680772ac5a95ed592a790cc6b38039",
+    "reference": false
+  },
+  "assets/shield-axe.png": {
+    "source": "docs/art/mannequin-loadouts-20261207/poses/shield-axe-image.png",
+    "sha256": "29f864337566b36805b6eb5579551d94d8f4a602d5e4f472027e2577d109cb96",
+    "reference": false
+  },
+  "assets/shield-mace.png": {
+    "source": "docs/art/mannequin-loadouts-20261207/poses/shield-mace-image.png",
+    "sha256": "8be653f4c9b10110c662b2fbe18f09c4772a6ed3bab52a3f4811b95ed8724d0e",
+    "reference": false
+  },
+  "assets/floor.png": {
+    "source": "assets/art_presets/trials/dungeon_room_v2/floor.png",
+    "sha256": "2767414bd92f53d87839b2bdeb7d1e6d73d16d4c363876b50b3f658f8f5b6a7b"
+  },
+  "assets/masonry.png": {
+    "source": "assets/art_presets/trials/dungeon_room_v2/masonry.png",
+    "sha256": "eeaebc5dce213cb55156a81ac50f2f697db5b00e55f5d2ad3e28b6bf47aea0c0"
+  }
+}
