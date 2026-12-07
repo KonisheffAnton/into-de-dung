@@ -1,0 +1,30 @@
+[
+  {
+    "path": "all-idle.webp",
+    "exposures": 33,
+    "duration_ms": 3300,
+    "exact_to_encoded_timeline": true,
+    "lossless": true
+  },
+  {
+    "path": "all-idle.gif",
+    "exposures": 33,
+    "duration_ms": 3300,
+    "exact_to_encoded_timeline": true,
+    "lossless": false
+  },
+  {
+    "path": "all-attack.webp",
+    "exposures": 33,
+    "duration_ms": 3300,
+    "exact_to_encoded_timeline": true,
+    "lossless": true
+  },
+  {
+    "path": "all-attack.gif",
+    "exposures": 33,
+    "duration_ms": 3300,
+    "exact_to_encoded_timeline": true,
+    "lossless": false
+  }
+]

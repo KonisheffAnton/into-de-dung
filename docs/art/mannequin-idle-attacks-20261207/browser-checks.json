@@ -1,0 +1,646 @@
+{
+  "fileUrlReady": true,
+  "itemCount": 16,
+  "groupCounts": {
+    "single": 3,
+    "dual": 3,
+    "twohand": 3,
+    "ranged": 3,
+    "shield": 4
+  },
+  "slotWording": true,
+  "modes": {
+    "idle": {
+      "globalFrameCount": 33,
+      "sampledFrames": [
+        0,
+        6,
+        12,
+        24,
+        32
+      ],
+      "projections": {
+        "2:1": {
+          "checkedFrames": 33,
+          "sampledFrames": 5,
+          "frameZeroReturn": true
+        },
+        "4:3": {
+          "checkedFrames": 33,
+          "sampledFrames": 5,
+          "frameZeroReturn": true
+        }
+      }
+    },
+    "attack": {
+      "globalFrameCount": 33,
+      "sampledFrames": [
+        0,
+        6,
+        12,
+        24,
+        32
+      ],
+      "projections": {
+        "2:1": {
+          "checkedFrames": 33,
+          "sampledFrames": 5,
+          "frameZeroReturn": true
+        },
+        "4:3": {
+          "checkedFrames": 33,
+          "sampledFrames": 5,
+          "frameZeroReturn": true
+        }
+      }
+    }
+  },
+  "filters": [
+    {
+      "group": "single",
+      "count": 3
+    },
+    {
+      "group": "dual",
+      "count": 3
+    },
+    {
+      "group": "twohand",
+      "count": 3
+    },
+    {
+      "group": "ranged",
+      "count": 3
+    },
+    {
+      "group": "shield",
+      "count": 4
+    },
+    {
+      "group": "all",
+      "count": 16
+    }
+  ],
+  "frameZeroLoopReturns": [
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "items": 16,
+      "framesChecked": 33,
+      "exactPixels": 16
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "items": 16,
+      "framesChecked": 33,
+      "exactPixels": 16
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "items": 16,
+      "framesChecked": 33,
+      "exactPixels": 16
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "items": 16,
+      "framesChecked": 33,
+      "exactPixels": 16
+    }
+  ],
+  "projectionReturns": [
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "through": "4:3",
+      "exactCanvases": 16
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "through": "2:1",
+      "exactCanvases": 16
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "through": "4:3",
+      "exactCanvases": 16
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "through": "2:1",
+      "exactCanvases": 16
+    }
+  ],
+  "detailReturns": [
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "id": "sword",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "id": "greatsword",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "id": "dagger",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "id": "dual-daggers",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "id": "greataxe",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "id": "dual-axes",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "id": "mace",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "id": "dual-maces",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "id": "greatmace",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "id": "bow",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "id": "crossbow",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "id": "musket",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "id": "shield-sword",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "id": "shield-dagger",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "id": "shield-axe",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "id": "shield-mace",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "id": "sword",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "id": "greatsword",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "id": "dagger",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "id": "dual-daggers",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "id": "greataxe",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "id": "dual-axes",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "id": "mace",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "id": "dual-maces",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "id": "greatmace",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "id": "bow",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "id": "crossbow",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "id": "musket",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "id": "shield-sword",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "id": "shield-dagger",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "id": "shield-axe",
+      "exactPixels": true
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "id": "shield-mace",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "id": "sword",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "id": "greatsword",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "id": "dagger",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "id": "dual-daggers",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "id": "greataxe",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "id": "dual-axes",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "id": "mace",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "id": "dual-maces",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "id": "greatmace",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "id": "bow",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "id": "crossbow",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "id": "musket",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "id": "shield-sword",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "id": "shield-dagger",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "id": "shield-axe",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "id": "shield-mace",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "id": "sword",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "id": "greatsword",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "id": "dagger",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "id": "dual-daggers",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "id": "greataxe",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "id": "dual-axes",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "id": "mace",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "id": "dual-maces",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "id": "greatmace",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "id": "bow",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "id": "crossbow",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "id": "musket",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "id": "shield-sword",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "id": "shield-dagger",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "id": "shield-axe",
+      "exactPixels": true
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "id": "shield-mace",
+      "exactPixels": true
+    }
+  ],
+  "referenceReturns": [
+    {
+      "mode": "idle",
+      "projection": "2:1",
+      "exactSourceStill": 16,
+      "exactCurrentFrame": 16,
+      "preservedFrame": 12
+    },
+    {
+      "mode": "idle",
+      "projection": "4:3",
+      "exactSourceStill": 16,
+      "exactCurrentFrame": 16,
+      "preservedFrame": 12
+    },
+    {
+      "mode": "attack",
+      "projection": "2:1",
+      "exactSourceStill": 16,
+      "exactCurrentFrame": 16,
+      "preservedFrame": 12
+    },
+    {
+      "mode": "attack",
+      "projection": "4:3",
+      "exactSourceStill": 16,
+      "exactCurrentFrame": 16,
+      "preservedFrame": 12
+    }
+  ],
+  "controls": {
+    "modeButtons": true,
+    "slider": true,
+    "previous": true,
+    "next": true,
+    "play": true,
+    "pause500msPixelStable": true,
+    "escape": true,
+    "referenceButton": true
+  },
+  "speed": [
+    {
+      "speed": 1,
+      "advancedFrames": 10,
+      "elapsedMs": 1000
+    },
+    {
+      "speed": 0.5,
+      "advancedFrames": 5,
+      "elapsedMs": 1000
+    }
+  ],
+  "mobile": [
+    {
+      "width": 900,
+      "mode": "idle",
+      "scrollWidth": 885,
+      "textClips": 0,
+      "modalAspect": 0.8275622351694916,
+      "modalCanvas": [
+        390.609375,
+        472
+      ]
+    },
+    {
+      "width": 900,
+      "mode": "attack",
+      "scrollWidth": 885,
+      "textClips": 0,
+      "modalAspect": 0.8275622351694916,
+      "modalCanvas": [
+        390.609375,
+        472
+      ]
+    },
+    {
+      "width": 760,
+      "mode": "idle",
+      "scrollWidth": 745,
+      "textClips": 0,
+      "modalAspect": 0.8275622351694916,
+      "modalCanvas": [
+        390.609375,
+        472
+      ]
+    },
+    {
+      "width": 760,
+      "mode": "attack",
+      "scrollWidth": 745,
+      "textClips": 0,
+      "modalAspect": 0.8275622351694916,
+      "modalCanvas": [
+        390.609375,
+        472
+      ]
+    },
+    {
+      "width": 440,
+      "mode": "idle",
+      "scrollWidth": 425,
+      "textClips": 0,
+      "modalAspect": 0.8275862068965517,
+      "modalCanvas": [
+        387,
+        467.625
+      ]
+    },
+    {
+      "width": 440,
+      "mode": "attack",
+      "scrollWidth": 425,
+      "textClips": 0,
+      "modalAspect": 0.8275862068965517,
+      "modalCanvas": [
+        387,
+        467.625
+      ]
+    }
+  ]
+}

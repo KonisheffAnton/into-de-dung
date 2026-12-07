@@ -1,0 +1,34 @@
+{
+  "frames_corrected": [
+    3,
+    4
+  ],
+  "all_other_31_png_exact": true,
+  "outside_mask_rgba_exact": true,
+  "corrections": [
+    {
+      "frame": 3,
+      "job_id": "49023f16-f466-4c44-a5b1-fea44822d8fb",
+      "usage": {
+        "type": "generations",
+        "generations": 9.0
+      },
+      "changed_pixels": 1330,
+      "changed_outside_mask": 0,
+      "png_sha256": "8664ed0f06c44450fd4bb0dfe59400d69a01d43b6d8d7cd534b619559305b956",
+      "source_png_exact": true
+    },
+    {
+      "frame": 4,
+      "job_id": "984e91e3-a2eb-4bc9-8fd4-631e8aa5e238",
+      "usage": {
+        "type": "generations",
+        "generations": 9.0
+      },
+      "changed_pixels": 1366,
+      "changed_outside_mask": 0,
+      "png_sha256": "615af43d2acf383a6bc8e22e4ac1b739f9a7f8dfee238b496c93f52e044b86c6",
+      "source_png_exact": true
+    }
+  ]
+}

@@ -1,0 +1,450 @@
+{
+  "provider": "PixelLab",
+  "raw_receipts": "D:\\Codex\\home\\generated_images\\mannequin-idle-attacks-20261207",
+  "jobs": [
+    {
+      "id": "bow-attack",
+      "job_id": "eb31d770-7c49-4cbf-9979-ad648b7d29f0",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "f591508c-f54d-4d06-b474-1ec441225153",
+      "animation_id": "b1a45cbb-2e4c-4338-ad64-4d00b7e2c0cc"
+    },
+    {
+      "id": "bow-idle",
+      "job_id": "f49ef26b-b904-4b45-ad04-e690b6a84b69",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "8f2336c2-859e-442d-b622-1dbf63443234",
+      "animation_id": "de93803f-7c2b-46a7-a9ce-ca514fe95742"
+    },
+    {
+      "id": "crossbow-attack",
+      "job_id": "f7681d58-9148-40be-b375-10a8aa4b9790",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "0fd7e178-0f59-40bf-baf8-a95e1911ebc7",
+      "animation_id": "b38749fb-87b9-4292-97fd-c75ab280c222"
+    },
+    {
+      "id": "crossbow-idle",
+      "job_id": "3cd20e03-f05d-4eb4-9df3-f472ed439bab",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "b7ba20df-1e65-43c0-97da-1a7a7a05b872",
+      "animation_id": "c80b11df-5bea-4d3b-8da2-8a2eff814ecf"
+    },
+    {
+      "id": "dagger-attack",
+      "job_id": "75f24d51-a1de-4909-814a-f09816ae85a5",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "a0b595e0-5011-4857-abbc-d080387c4e9f",
+      "animation_id": "ac83b9f2-820e-473b-9a34-f50ff7e8dc37"
+    },
+    {
+      "id": "dagger-idle",
+      "job_id": "afbc81fc-1dc8-4c85-8b0c-60132be78a08",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "4e956206-2857-4886-b3a6-d067b1245940",
+      "animation_id": "1d882e17-e8d5-46bd-8aed-905c75d7ae3c"
+    },
+    {
+      "id": "dual-axes-attack",
+      "job_id": "4f746455-5449-4d67-9c56-7ad168e7faf5",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "5ce92ca4-e423-456d-b249-1920fb91d9b2",
+      "animation_id": "2edc6486-2a52-4be3-998e-1123420d8eca"
+    },
+    {
+      "id": "dual-axes-idle",
+      "job_id": "9cb5c4c6-da8e-4ba1-9185-3508d5cb39eb",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "fb7c12a0-a5ee-4b0f-acd4-d35c8d014c7b",
+      "animation_id": "7243b5bc-ecf7-4b24-abdd-f78985f6f263"
+    },
+    {
+      "id": "dual-daggers-attack",
+      "job_id": "a43ecd2e-34b7-4a6d-baaf-05463c6a0cd0",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "f1feda17-54f5-4902-9cf3-de6dc315bbaa",
+      "animation_id": "96fee8c5-6870-4ab4-8805-6e00c17012ba"
+    },
+    {
+      "id": "dual-daggers-idle",
+      "job_id": "df5984d3-c922-40d1-ab12-ce72ff7d5b50",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "b1e88f25-a8ac-4278-adc5-9eff54d959b7",
+      "animation_id": "9c6d4840-093b-43e2-a7ac-754c9f8fd19e"
+    },
+    {
+      "id": "dual-maces-attack",
+      "job_id": "abf33a6b-c4bf-4875-9fbc-ec1e726f8f59",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "6b8f96bf-0d91-479d-aeac-d8b78143760e",
+      "animation_id": "54214968-1ba8-4e9d-9cba-f2f5f066e266"
+    },
+    {
+      "id": "dual-maces-idle",
+      "job_id": "db087780-e784-4263-9bdb-f943d42fde29",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "6bc15a66-212c-4f61-9273-1e6e8f593ad4",
+      "animation_id": "f83de4e7-23d0-4ae8-ab6b-fd880885032f"
+    },
+    {
+      "id": "greataxe-attack",
+      "job_id": "b56f4a6a-5fbb-4dfe-8f5b-f12d016068ee",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "5507e34c-33bd-48d8-8c5e-e4a7fd59cad1",
+      "animation_id": "a2f93f73-1caa-4379-ab6f-4effa9536683"
+    },
+    {
+      "id": "greataxe-idle",
+      "job_id": "8615586f-af31-4d6a-ace1-3ef8fef93aec",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "8387c7f2-c60d-4612-a975-5f9ce0c788fb",
+      "animation_id": "c226d0c8-2689-47ba-9672-0749cdf56123"
+    },
+    {
+      "id": "greatmace-attack",
+      "job_id": "cdb8d6ca-6a89-4f3a-bea6-b8ddf2de2849",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "7f636504-c3f6-4bee-ae66-2d5c188393ed",
+      "animation_id": "c1d9c2d7-4fe6-463a-8d3a-862e846f807e"
+    },
+    {
+      "id": "greatmace-idle",
+      "job_id": "aab3bc60-631e-443e-be14-a830c2795441",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "79e081d6-a6a1-472f-9420-8116c025f07b",
+      "animation_id": "44bffe9b-78b3-4400-88d6-06b4ed5f6993"
+    },
+    {
+      "id": "greatsword-idle",
+      "job_id": "3dfa80ba-c140-4a7d-a050-a49b32812148",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "99a6d89d-7925-47b3-ba6f-6d75519549d5",
+      "animation_id": "64d1929b-2198-45f9-99da-86aebac776cc"
+    },
+    {
+      "id": "mace-attack",
+      "job_id": "2b153550-8180-4f94-b0e6-4a982f292e3c",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "424422e1-28b7-450d-813c-5c76d577c26d",
+      "animation_id": "b856a644-7c6b-41de-b959-b1a35a765def"
+    },
+    {
+      "id": "mace-head-003",
+      "job_id": "49023f16-f466-4c44-a5b1-fea44822d8fb",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 9.0
+      },
+      "frames": 1,
+      "route": "/inpaint-image-pro-flash",
+      "animation_group_id": null,
+      "animation_id": null
+    },
+    {
+      "id": "mace-head-004",
+      "job_id": "984e91e3-a2eb-4bc9-8fd4-631e8aa5e238",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 9.0
+      },
+      "frames": 1,
+      "route": "/inpaint-image-pro-flash",
+      "animation_group_id": null,
+      "animation_id": null
+    },
+    {
+      "id": "mace-idle",
+      "job_id": "e79d4f2e-7441-4340-be96-783117800633",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "1141a964-f873-4b59-9679-d1fa07dd020f",
+      "animation_id": "cfedcd47-c0ed-4bbc-88ea-30d6e3c8ffc0"
+    },
+    {
+      "id": "musket-attack",
+      "job_id": "8d5dca55-efee-47ca-b66c-7daf65374f0a",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "d603bbfd-3e9d-4dad-96ea-b1b580f471fb",
+      "animation_id": "0abd5f21-f4bd-4537-95ab-25e1c8fe58b5"
+    },
+    {
+      "id": "musket-idle",
+      "job_id": "32e421f6-05c9-4b8a-a7c7-9b80bd68095e",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "968190b2-6d72-480d-9ca1-0b0449bc3147",
+      "animation_id": "8d5cc80b-d0ec-4b4c-8fac-bf620bdd6136"
+    },
+    {
+      "id": "shield-axe-attack",
+      "job_id": "9e280c48-78bd-4d8b-9792-383190b0712e",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "b94311f6-db58-4424-a469-e335615f3eeb",
+      "animation_id": "f754cc98-03a4-4513-bfdd-03704a9aa321"
+    },
+    {
+      "id": "shield-axe-idle",
+      "job_id": "978568b8-6059-475a-9bb5-b23109d15f6c",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "4797f906-88d8-46f7-9513-898bc8d055b2",
+      "animation_id": "2ccb465d-ea6f-47d5-b945-9ef0468dd58d"
+    },
+    {
+      "id": "shield-dagger-attack",
+      "job_id": "d747f65e-0f10-465e-9c81-86733570396a",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "8be52d08-86a3-4cbb-bdde-f6b652fbfb90",
+      "animation_id": "59627c44-abfb-4e8e-b4a9-2a7b6f562368"
+    },
+    {
+      "id": "shield-dagger-idle",
+      "job_id": "e8cb6d18-af9e-4773-9b8b-136c0593e44e",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "63c90bc7-ced2-42f4-aab3-a45ec23362a4",
+      "animation_id": "eab2d2da-2ff0-4c39-9f9f-38428fbc2ff3"
+    },
+    {
+      "id": "shield-mace-attack",
+      "job_id": "ebaea113-306b-4771-b38f-abb0510769ea",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "fbfa8fb0-0afd-4f39-9767-2c8af820bbfc",
+      "animation_id": "f99f6a04-813c-43d9-b6e7-49fab8c15a4a"
+    },
+    {
+      "id": "shield-mace-idle",
+      "job_id": "d7798c84-0e79-4aca-967f-76e35b98eb6b",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "cfb99279-4f99-4b8b-a770-bd01fcf0c7b7",
+      "animation_id": "6d54dc1c-0a52-4d60-bcaa-310ca59ed744"
+    },
+    {
+      "id": "shield-sword-attack",
+      "job_id": "a5054754-118a-49b7-b4d0-d84374ab3fcb",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "ef4d6214-1673-4eda-a4f7-d19fd02f5e75",
+      "animation_id": "aff3c172-3451-4765-9fe3-6c82aa4f5b1a"
+    },
+    {
+      "id": "shield-sword-idle",
+      "job_id": "ab598b42-76d9-47c8-9175-b36e6e87a31c",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "5376e7a1-ce0a-4deb-b40b-4c98ff3af937",
+      "animation_id": "516a23d3-1b32-43ac-973c-403e5dd4c58f"
+    },
+    {
+      "id": "sword-idle",
+      "job_id": "8f487838-a6fc-4f73-93f7-9cd11d07d7e1",
+      "status": "completed",
+      "usage": {
+        "type": "generations",
+        "generations": 5.0
+      },
+      "frames": 33,
+      "route": "/characters/animations",
+      "animation_group_id": "21dd7be7-0dd0-4fe3-8d08-bc28349f762e",
+      "animation_id": "54ce6ea0-3527-411a-b2a2-70b57521788f"
+    }
+  ],
+  "completed_new_jobs": 32,
+  "new_animation_jobs": 30,
+  "frame_correction_jobs": 2,
+  "generations": 168.0,
+  "generation_balance": {
+    "before": 942.0,
+    "after": 774.0
+  },
+  "previous_attacks_reused": [
+    "sword",
+    "greatsword"
+  ],
+  "walking_jobs": 0,
+  "rate_limit_attempt": {
+    "id": "dual-maces-attack",
+    "http_status": 429,
+    "reason": "10 concurrent slots occupied; no job admitted",
+    "later_admission_receipt": "dual-maces-attack-admission-retry2.json",
+    "generations": 0
+  },
+  "correction_validation_attempt": {
+    "id": "mace-head-003",
+    "http_status": 422,
+    "reason": "context_image requires a matching bounding_box; removed context reference before admission",
+    "generations": 0
+  },
+  "account_balance_delta": 168.0,
+  "account_delta_equals_receipt_usage": true
+}

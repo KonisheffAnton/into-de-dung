@@ -216,6 +216,13 @@ U2026-12-07 исключил ходьбу из дальнейшей работы
 [ART_DIRECTION](ART_DIRECTION.md#mannequin-loadouts-20261207).
 Сохранённая проба ходьбы выше не является разрешённым направлением внедрения.
 
+По следующему U для [ожидания и атак нового оружия](art/mannequin-idle-attacks-20261207/README.md)
+используется `/characters/animations`, mode `pixminimax`, одна south-east,
+custom_start_frame и такой же end_frame, keep_first_frame. Целые PNG сохраняются;
+два исправленных мечевых удара переиспользуются. Совпадающий end_frame не
+гарантирует побайтный шов, поэтому начало/конец и хват проверяются по кадрам.
+Новые ограничения движения принадлежат [ART_DIRECTION](ART_DIRECTION.md#mannequin-idle-attacks-20261207).
+
 ## Retro Diffusion
 
 U2026-10-22 явно выбрал RetroDiffusion для шести проб выбранного воина:

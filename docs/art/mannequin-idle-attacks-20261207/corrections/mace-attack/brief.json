@@ -1,0 +1,17 @@
+{
+  "frames": [
+    3,
+    4
+  ],
+  "mask_bounds": [
+    52,
+    59,
+    100,
+    107
+  ],
+  "route": "/inpaint-image-pro-flash",
+  "description": "Replace the selected hammer-shaped head with ONE ROUND SPHERICAL dark blue steel MACE BALL with a clearly circular silhouette. About 30 pixels diameter, circular silhouette with a few short blunt flanges. No cylinder, no barrel, no flat end faces, no hammer. Keep the existing vertical wooden shaft connected to the BOTTOM center of the ball near x=79. Match the original dark steel palette and crisp pixel style. Keep the surrounding background transparent. Change only the selected weapon head and its shaft connection; preserve all character pixels.",
+  "preserve_outside_mask": true,
+  "context_image_used": false,
+  "note": "Initial context_image without bounding_box was rejected with HTTP422 before a job existed; successful requests omit context_image."
+}

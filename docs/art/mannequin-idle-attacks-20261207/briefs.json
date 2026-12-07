@@ -1,0 +1,632 @@
+[
+  {
+    "id": "sword-idle",
+    "loadout": "sword",
+    "mode": "idle",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/sword.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-sword-idle-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "A very subtle stationary IDLE breathing cycle. Slowly inhale then exhale once, with at most a tiny chest and shoulder motion. Keep the exact weapon grip and arm pose from the reference, no attack or weapon flourish. Weapons move only with their holding hands, without sliding, changing size or wobbling. The feet, head direction and silhouette stay steady. Finish in the exact starting pose for a seamless calm loop. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. The empty LEFT arm stays relaxed DOWN on screen RIGHT for EVERY frame: shoulder low, elbow nearly straight, loose hand visible at the OUTSIDE upper thigh. Never lift this empty hand, bend it behind the torso or hide it behind the back. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one one-handed sword in RIGHT hand; EMPTY LEFT arm relaxed down beside the hip",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one one-handed sword in RIGHT hand; EMPTY LEFT arm relaxed down beside the hip",
+      "seed": 612800
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "greatsword-idle",
+    "loadout": "greatsword",
+    "mode": "idle",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/greatsword.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-greatsword-idle-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "A very subtle stationary IDLE breathing cycle. Slowly inhale then exhale once, with at most a tiny chest and shoulder motion. Keep the exact weapon grip and arm pose from the reference, no attack or weapon flourish. Weapons move only with their holding hands, without sliding, changing size or wobbling. The feet, head direction and silhouette stay steady. Finish in the exact starting pose for a seamless calm loop. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one large two-handed sword, both hands stay attached to its long grip",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one large two-handed sword, both hands stay attached to its long grip",
+      "seed": 612802
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "dagger-idle",
+    "loadout": "dagger",
+    "mode": "idle",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/dagger.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-dagger-idle-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "A very subtle stationary IDLE breathing cycle. Slowly inhale then exhale once, with at most a tiny chest and shoulder motion. Keep the exact weapon grip and arm pose from the reference, no attack or weapon flourish. Weapons move only with their holding hands, without sliding, changing size or wobbling. The feet, head direction and silhouette stay steady. Finish in the exact starting pose for a seamless calm loop. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. The empty LEFT arm stays relaxed DOWN on screen RIGHT for EVERY frame: shoulder low, elbow nearly straight, loose hand visible at the OUTSIDE upper thigh. Never lift this empty hand, bend it behind the torso or hide it behind the back. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one short dagger in RIGHT hand; EMPTY LEFT arm relaxed down beside the hip",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one short dagger in RIGHT hand; EMPTY LEFT arm relaxed down beside the hip",
+      "seed": 612804
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "dagger-attack",
+    "loadout": "dagger",
+    "mode": "attack",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/dagger.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-dagger-attack-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "One stationary practice attack and recovery. Brief preparation, clear single attack sequence, then a controlled return and short still hold in the exact starting pose. RIGHT forearm makes one quick short forward dagger thrust, pulls back and returns the dagger low to its exact starting position. Only a small knee bend is allowed. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. The empty LEFT arm stays relaxed DOWN on screen RIGHT for EVERY frame: shoulder low, elbow nearly straight, loose hand visible at the OUTSIDE upper thigh. Never lift this empty hand, bend it behind the torso or hide it behind the back. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one short dagger in RIGHT hand; EMPTY LEFT arm relaxed down beside the hip",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one short dagger in RIGHT hand; EMPTY LEFT arm relaxed down beside the hip",
+      "seed": 612805
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "dual-daggers-idle",
+    "loadout": "dual-daggers",
+    "mode": "idle",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/dual-daggers.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-dual-daggers-idle-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "A very subtle stationary IDLE breathing cycle. Slowly inhale then exhale once, with at most a tiny chest and shoulder motion. Keep the exact weapon grip and arm pose from the reference, no attack or weapon flourish. Weapons move only with their holding hands, without sliding, changing size or wobbling. The feet, head direction and silhouette stay steady. Finish in the exact starting pose for a seamless calm loop. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; exactly two short daggers, one in each hand",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. exactly two short daggers, one in each hand",
+      "seed": 612806
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "dual-daggers-attack",
+    "loadout": "dual-daggers",
+    "mode": "attack",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/dual-daggers.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-dual-daggers-attack-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "One stationary practice attack and recovery. Brief preparation, clear single attack sequence, then a controlled return and short still hold in the exact starting pose. Make one short cut with the RIGHT dagger followed by one short cut with the LEFT dagger. Keep both daggers attached to their own hands and return both low to the starting pose. Only a small knee bend is allowed. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; exactly two short daggers, one in each hand",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. exactly two short daggers, one in each hand",
+      "seed": 612807
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "greataxe-idle",
+    "loadout": "greataxe",
+    "mode": "idle",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/greataxe.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-greataxe-idle-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "A very subtle stationary IDLE breathing cycle. Slowly inhale then exhale once, with at most a tiny chest and shoulder motion. Keep the exact weapon grip and arm pose from the reference, no attack or weapon flourish. Weapons move only with their holding hands, without sliding, changing size or wobbling. The feet, head direction and silhouette stay steady. Finish in the exact starting pose for a seamless calm loop. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one large axe on a long wooden haft, both hands on the same haft",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one large axe on a long wooden haft, both hands on the same haft",
+      "seed": 612808
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "greataxe-attack",
+    "loadout": "greataxe",
+    "mode": "attack",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/greataxe.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-greataxe-attack-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "One stationary practice attack and recovery. Brief preparation, clear single attack sequence, then a controlled return and short still hold in the exact starting pose. Lift the SAME axe with BOTH hands together and deliver one compact diagonal chopping strike forward and down. Both hands remain on its long haft throughout. Recover the exact starting diagonal guard. Only a small knee bend is allowed. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one large axe on a long wooden haft, both hands on the same haft",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one large axe on a long wooden haft, both hands on the same haft",
+      "seed": 612809
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "dual-axes-idle",
+    "loadout": "dual-axes",
+    "mode": "idle",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/dual-axes.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-dual-axes-idle-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "A very subtle stationary IDLE breathing cycle. Slowly inhale then exhale once, with at most a tiny chest and shoulder motion. Keep the exact weapon grip and arm pose from the reference, no attack or weapon flourish. Weapons move only with their holding hands, without sliding, changing size or wobbling. The feet, head direction and silhouette stay steady. Finish in the exact starting pose for a seamless calm loop. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; exactly two small one-handed axes, one in each hand",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. exactly two small one-handed axes, one in each hand",
+      "seed": 612810
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "dual-axes-attack",
+    "loadout": "dual-axes",
+    "mode": "attack",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/dual-axes.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-dual-axes-attack-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "One stationary practice attack and recovery. Brief preparation, clear single attack sequence, then a controlled return and short still hold in the exact starting pose. Perform one compact diagonal chop with the RIGHT axe followed by one with the LEFT axe. Keep exactly two unchanged axeheads, each attached to its own hand and haft. Return both axes low. Only a small knee bend is allowed. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; exactly two small one-handed axes, one in each hand",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. exactly two small one-handed axes, one in each hand",
+      "seed": 612811
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "mace-idle",
+    "loadout": "mace",
+    "mode": "idle",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/mace.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-mace-idle-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "A very subtle stationary IDLE breathing cycle. Slowly inhale then exhale once, with at most a tiny chest and shoulder motion. Keep the exact weapon grip and arm pose from the reference, no attack or weapon flourish. Weapons move only with their holding hands, without sliding, changing size or wobbling. The feet, head direction and silhouette stay steady. Finish in the exact starting pose for a seamless calm loop. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. The empty LEFT arm stays relaxed DOWN on screen RIGHT for EVERY frame: shoulder low, elbow nearly straight, loose hand visible at the OUTSIDE upper thigh. Never lift this empty hand, bend it behind the torso or hide it behind the back. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one compact dark steel ball mace on a wooden haft in RIGHT hand; EMPTY LEFT arm down",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one compact dark steel ball mace on a wooden haft in RIGHT hand; EMPTY LEFT arm down",
+      "seed": 612812
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "mace-attack",
+    "loadout": "mace",
+    "mode": "attack",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/mace.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-mace-attack-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "One stationary practice attack and recovery. Brief preparation, clear single attack sequence, then a controlled return and short still hold in the exact starting pose. Raise the RIGHT forearm and swing the SAME compact mace once forward and diagonally down. The steel ball stays connected to the shaft and the shaft to the fist. Return to the exact low starting grip. Only a small knee bend is allowed. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. The empty LEFT arm stays relaxed DOWN on screen RIGHT for EVERY frame: shoulder low, elbow nearly straight, loose hand visible at the OUTSIDE upper thigh. Never lift this empty hand, bend it behind the torso or hide it behind the back. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one compact dark steel ball mace on a wooden haft in RIGHT hand; EMPTY LEFT arm down",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one compact dark steel ball mace on a wooden haft in RIGHT hand; EMPTY LEFT arm down",
+      "seed": 612813
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "dual-maces-idle",
+    "loadout": "dual-maces",
+    "mode": "idle",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/dual-maces.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-dual-maces-idle-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "A very subtle stationary IDLE breathing cycle. Slowly inhale then exhale once, with at most a tiny chest and shoulder motion. Keep the exact weapon grip and arm pose from the reference, no attack or weapon flourish. Weapons move only with their holding hands, without sliding, changing size or wobbling. The feet, head direction and silhouette stay steady. Finish in the exact starting pose for a seamless calm loop. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; exactly two compact steel ball maces on wooden hafts, one in each hand",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. exactly two compact steel ball maces on wooden hafts, one in each hand",
+      "seed": 612814
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "dual-maces-attack",
+    "loadout": "dual-maces",
+    "mode": "attack",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/dual-maces.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-dual-maces-attack-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "One stationary practice attack and recovery. Brief preparation, clear single attack sequence, then a controlled return and short still hold in the exact starting pose. Make one short forward swing with the RIGHT mace followed by one with the LEFT mace. Exactly two steel balls stay on their own wooden shafts in their respective hands. Return to the starting pose. Only a small knee bend is allowed. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; exactly two compact steel ball maces on wooden hafts, one in each hand",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. exactly two compact steel ball maces on wooden hafts, one in each hand",
+      "seed": 612815
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "greatmace-idle",
+    "loadout": "greatmace",
+    "mode": "idle",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/greatmace.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-greatmace-idle-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "A very subtle stationary IDLE breathing cycle. Slowly inhale then exhale once, with at most a tiny chest and shoulder motion. Keep the exact weapon grip and arm pose from the reference, no attack or weapon flourish. Weapons move only with their holding hands, without sliding, changing size or wobbling. The feet, head direction and silhouette stay steady. Finish in the exact starting pose for a seamless calm loop. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one large spherical spiked steel mace ball on a long wooden haft, both hands on haft",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one large spherical spiked steel mace ball on a long wooden haft, both hands on haft",
+      "seed": 612816
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "greatmace-attack",
+    "loadout": "greatmace",
+    "mode": "attack",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/greatmace.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-greatmace-attack-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "One stationary practice attack and recovery. Brief preparation, clear single attack sequence, then a controlled return and short still hold in the exact starting pose. Using BOTH hands on the SAME wooden shaft, lift the spherical mace and make one compact heavy diagonal strike forward and down. Keep the same round spiked ball, no hammer shape. Recover the exact starting guard. Only a small knee bend is allowed. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one large spherical spiked steel mace ball on a long wooden haft, both hands on haft",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one large spherical spiked steel mace ball on a long wooden haft, both hands on haft",
+      "seed": 612817
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "bow-idle",
+    "loadout": "bow",
+    "mode": "idle",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/bow.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-bow-idle-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "A very subtle stationary IDLE breathing cycle. Slowly inhale then exhale once, with at most a tiny chest and shoulder motion. Keep the exact weapon grip and arm pose from the reference, no attack or weapon flourish. Weapons move only with their holding hands, without sliding, changing size or wobbling. The feet, head direction and silhouette stay steady. Finish in the exact starting pose for a seamless calm loop. Keep the arrow nocked and the string drawn, do not release an arrow. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one wooden bow held in LEFT hand, nocked arrow, RIGHT hand holding the drawn string",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one wooden bow held in LEFT hand, nocked arrow, RIGHT hand holding the drawn string",
+      "seed": 612818
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "bow-attack",
+    "loadout": "bow",
+    "mode": "attack",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/bow.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-bow-attack-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "One stationary practice attack and recovery. Brief preparation, clear single attack sequence, then a controlled return and short still hold in the exact starting pose. Aim the SAME bow briefly, release ONE arrow forward, let the string relax, then smoothly prepare the next arrow and return to the exact starting drawn-bow pose. LEFT hand holds the bow, RIGHT hand handles the string. Only a small knee bend is allowed. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one wooden bow held in LEFT hand, nocked arrow, RIGHT hand holding the drawn string",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one wooden bow held in LEFT hand, nocked arrow, RIGHT hand holding the drawn string",
+      "seed": 612819
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "crossbow-idle",
+    "loadout": "crossbow",
+    "mode": "idle",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/crossbow.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-crossbow-idle-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "A very subtle stationary IDLE breathing cycle. Slowly inhale then exhale once, with at most a tiny chest and shoulder motion. Keep the exact weapon grip and arm pose from the reference, no attack or weapon flourish. Weapons move only with their holding hands, without sliding, changing size or wobbling. The feet, head direction and silhouette stay steady. Finish in the exact starting pose for a seamless calm loop. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one wooden crossbow with transverse bow, RIGHT trigger hand and LEFT support hand",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one wooden crossbow with transverse bow, RIGHT trigger hand and LEFT support hand",
+      "seed": 612820
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "crossbow-attack",
+    "loadout": "crossbow",
+    "mode": "attack",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/crossbow.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-crossbow-attack-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "One stationary practice attack and recovery. Brief preparation, clear single attack sequence, then a controlled return and short still hold in the exact starting pose. Aim the SAME crossbow forward, release ONE bolt with a small string snap and tiny recoil, then smoothly return to the exact ready stance with the crossbow still in both hands. Keep stock, transverse bow and trigger grip unchanged. Only a small knee bend is allowed. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one wooden crossbow with transverse bow, RIGHT trigger hand and LEFT support hand",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one wooden crossbow with transverse bow, RIGHT trigger hand and LEFT support hand",
+      "seed": 612821
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "musket-idle",
+    "loadout": "musket",
+    "mode": "idle",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/musket.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-musket-idle-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "A very subtle stationary IDLE breathing cycle. Slowly inhale then exhale once, with at most a tiny chest and shoulder motion. Keep the exact weapon grip and arm pose from the reference, no attack or weapon flourish. Weapons move only with their holding hands, without sliding, changing size or wobbling. The feet, head direction and silhouette stay steady. Finish in the exact starting pose for a seamless calm loop. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one old-fashioned wooden-stock musket, RIGHT trigger hand and LEFT fore-end support hand",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one old-fashioned wooden-stock musket, RIGHT trigger hand and LEFT fore-end support hand",
+      "seed": 612822
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "musket-attack",
+    "loadout": "musket",
+    "mode": "attack",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/musket.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-musket-attack-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "One stationary practice attack and recovery. Brief preparation, clear single attack sequence, then a controlled return and short still hold in the exact starting pose. Aim the SAME old-fashioned musket and fire ONE shot with a tiny brief muzzle flash and modest shoulder recoil. Keep both hands on the gun, recover the exact initial ready stance, then hold still. No large smoke cloud. Only a small knee bend is allowed. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one old-fashioned wooden-stock musket, RIGHT trigger hand and LEFT fore-end support hand",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one old-fashioned wooden-stock musket, RIGHT trigger hand and LEFT fore-end support hand",
+      "seed": 612823
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "shield-sword-idle",
+    "loadout": "shield-sword",
+    "mode": "idle",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/shield-sword.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-shield-sword-idle-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "A very subtle stationary IDLE breathing cycle. Slowly inhale then exhale once, with at most a tiny chest and shoulder motion. Keep the exact weapon grip and arm pose from the reference, no attack or weapon flourish. Weapons move only with their holding hands, without sliding, changing size or wobbling. The feet, head direction and silhouette stay steady. Finish in the exact starting pose for a seamless calm loop. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. Keep the shield attached to its LEFT hand and visible; no shield flip or swapping hands. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one sword in RIGHT hand, one round wooden iron-rimmed shield in LEFT hand",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one sword in RIGHT hand, one round wooden iron-rimmed shield in LEFT hand",
+      "seed": 612824
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "shield-sword-attack",
+    "loadout": "shield-sword",
+    "mode": "attack",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/shield-sword.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-shield-sword-attack-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "One stationary practice attack and recovery. Brief preparation, clear single attack sequence, then a controlled return and short still hold in the exact starting pose. The RIGHT arm makes one short diagonal sword cut forward and down and returns low. The LEFT hand continuously holds the SAME round shield in front of the left side of the torso. Only a small knee bend is allowed. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. Keep the shield attached to its LEFT hand and visible; no shield flip or swapping hands. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one sword in RIGHT hand, one round wooden iron-rimmed shield in LEFT hand",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one sword in RIGHT hand, one round wooden iron-rimmed shield in LEFT hand",
+      "seed": 612825
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "shield-dagger-idle",
+    "loadout": "shield-dagger",
+    "mode": "idle",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/shield-dagger.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-shield-dagger-idle-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "A very subtle stationary IDLE breathing cycle. Slowly inhale then exhale once, with at most a tiny chest and shoulder motion. Keep the exact weapon grip and arm pose from the reference, no attack or weapon flourish. Weapons move only with their holding hands, without sliding, changing size or wobbling. The feet, head direction and silhouette stay steady. Finish in the exact starting pose for a seamless calm loop. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. Keep the shield attached to its LEFT hand and visible; no shield flip or swapping hands. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one short dagger in RIGHT hand, one round wooden iron-rimmed shield in LEFT hand",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one short dagger in RIGHT hand, one round wooden iron-rimmed shield in LEFT hand",
+      "seed": 612826
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "shield-dagger-attack",
+    "loadout": "shield-dagger",
+    "mode": "attack",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/shield-dagger.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-shield-dagger-attack-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "One stationary practice attack and recovery. Brief preparation, clear single attack sequence, then a controlled return and short still hold in the exact starting pose. The RIGHT arm makes one quick short dagger thrust and retracts to its starting low grip. The LEFT hand continuously holds the SAME round shield in front of the left side of the torso. Only a small knee bend is allowed. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. Keep the shield attached to its LEFT hand and visible; no shield flip or swapping hands. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one short dagger in RIGHT hand, one round wooden iron-rimmed shield in LEFT hand",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one short dagger in RIGHT hand, one round wooden iron-rimmed shield in LEFT hand",
+      "seed": 612827
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "shield-axe-idle",
+    "loadout": "shield-axe",
+    "mode": "idle",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/shield-axe.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-shield-axe-idle-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "A very subtle stationary IDLE breathing cycle. Slowly inhale then exhale once, with at most a tiny chest and shoulder motion. Keep the exact weapon grip and arm pose from the reference, no attack or weapon flourish. Weapons move only with their holding hands, without sliding, changing size or wobbling. The feet, head direction and silhouette stay steady. Finish in the exact starting pose for a seamless calm loop. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. Keep the shield attached to its LEFT hand and visible; no shield flip or swapping hands. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one small axe in RIGHT hand, one round wooden iron-rimmed shield in LEFT hand",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one small axe in RIGHT hand, one round wooden iron-rimmed shield in LEFT hand",
+      "seed": 612828
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "shield-axe-attack",
+    "loadout": "shield-axe",
+    "mode": "attack",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/shield-axe.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-shield-axe-attack-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "One stationary practice attack and recovery. Brief preparation, clear single attack sequence, then a controlled return and short still hold in the exact starting pose. The RIGHT arm raises the SAME small axe and makes one compact diagonal chop, then returns low. The LEFT hand continuously holds the SAME round shield in front of the left side of the torso. Only a small knee bend is allowed. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. Keep the shield attached to its LEFT hand and visible; no shield flip or swapping hands. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one small axe in RIGHT hand, one round wooden iron-rimmed shield in LEFT hand",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one small axe in RIGHT hand, one round wooden iron-rimmed shield in LEFT hand",
+      "seed": 612829
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "shield-mace-idle",
+    "loadout": "shield-mace",
+    "mode": "idle",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/shield-mace.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-shield-mace-idle-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "A very subtle stationary IDLE breathing cycle. Slowly inhale then exhale once, with at most a tiny chest and shoulder motion. Keep the exact weapon grip and arm pose from the reference, no attack or weapon flourish. Weapons move only with their holding hands, without sliding, changing size or wobbling. The feet, head direction and silhouette stay steady. Finish in the exact starting pose for a seamless calm loop. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. Keep the shield attached to its LEFT hand and visible; no shield flip or swapping hands. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one small steel ball mace in RIGHT hand, one round wooden iron-rimmed shield in LEFT hand",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one small steel ball mace in RIGHT hand, one round wooden iron-rimmed shield in LEFT hand",
+      "seed": 612830
+    },
+    "end_frame_same_as_start": true
+  },
+  {
+    "id": "shield-mace-attack",
+    "loadout": "shield-mace",
+    "mode": "attack",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/shield-mace.png",
+    "request": {
+      "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+      "animation_name": "mannequin-20261207-shield-mace-attack-v1",
+      "mode": "pixminimax",
+      "directions": [
+        "south-east"
+      ],
+      "frame_count": 32,
+      "keep_first_frame": true,
+      "action_description": "One stationary practice attack and recovery. Brief preparation, clear single attack sequence, then a controlled return and short still hold in the exact starting pose. The RIGHT arm raises and swings the SAME small ball mace once forward and down, then returns low. The LEFT hand continuously holds the SAME round shield in front of the left side of the torso. Only a small knee bend is allowed. Keep the same bald FACELESS stocky mannequin, grey sleeveless undershirt and briefs, same body proportions, weapon shapes and pixel palette. Maintain the SAME southeast three-quarter FRONT orientation and camera throughout. Feet planted in the same spots; no walking, stepping, translation, spin or turn away. Whole body and weapon remain inside the 256 canvas with margin. No extra limbs, weapons, armor, hair, face or trails. Keep the shield attached to its LEFT hand and visible; no shield flip or swapping hands. ",
+      "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one small steel ball mace in RIGHT hand, one round wooden iron-rimmed shield in LEFT hand",
+      "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one small steel ball mace in RIGHT hand, one round wooden iron-rimmed shield in LEFT hand",
+      "seed": 612831
+    },
+    "end_frame_same_as_start": true
+  }
+]
