@@ -1,0 +1,42 @@
+[
+  {
+    "id": "bow",
+    "rectangles": [
+      [
+        151,
+        65,
+        160,
+        108
+      ],
+      [
+        151,
+        130,
+        160,
+        172
+      ]
+    ],
+    "description": "This loaded drawn bow wrongly has TWO bowstrings. Remove ONLY the EXTRA straight vertical string near x=156 between the upper and lower bow tips. Keep the correct drawn string: two DIAGONAL branches from the wooden upper and lower bow tips to the drawing hand and arrow nock near (120,118), forming ONE V. In the masked areas, erase the unwanted vertical line and restore transparent background or the underlying surface. Preserve the wooden bow, arrow, hands, body and all unmasked pixels. Do NOT draw another straight string. Crisp pixel art with transparency.",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/bow.png",
+    "seed": 612950
+  },
+  {
+    "id": "crossbow",
+    "rectangles": [
+      [
+        164,
+        82,
+        174,
+        109
+      ],
+      [
+        164,
+        133,
+        174,
+        160
+      ]
+    ],
+    "description": "This loaded crossbow wrongly has TWO bowstrings. Remove ONLY the EXTRA straight vertical string near x=169 between the bow tips. Keep the correct drawn string: two DIAGONAL branches from the upper and lower curved bow tips back to the latch near (130,118), forming ONE V. In the masked areas, erase the unwanted vertical line and restore transparent background or the underlying surface. Preserve wooden stock, curved bow limbs, bolt, hands, body and all unmasked pixels. Do NOT draw another straight string. Crisp pixel art with transparency.",
+    "source": "docs/art/mannequin-loadouts-20261207/assets/crossbow.png",
+    "seed": 612951
+  }
+]

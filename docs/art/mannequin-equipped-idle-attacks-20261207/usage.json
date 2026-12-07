@@ -1,0 +1,113 @@
+{
+  "before": 774.0,
+  "after": 341.0,
+  "generations": 433,
+  "records": [
+    {
+      "name": "bow-attack-equipment",
+      "status": "completed",
+      "job_id": "35a7c4b8-10c9-4ac6-9fec-65e517e70499",
+      "animation_group_id": "be18156a-4b05-4fc0-8f4d-6beff3a0ffb7",
+      "generations": 104,
+      "basis": "completed_equipment_admission_and_balance",
+      "rejected_art": false,
+      "receipt": "bow-attack-equipment-admission.json"
+    },
+    {
+      "name": "bow-attack-v2",
+      "status": "completed",
+      "job_id": "a34f4a9c-2e2c-4a6c-aba4-752ac2bc75af",
+      "animation_group_id": "5eb34920-868c-42f9-a526-dbe398550494",
+      "generations": 5,
+      "basis": "provider_billing_usage",
+      "rejected_art": true,
+      "receipt": "bow-attack-v2-admission.json"
+    },
+    {
+      "name": "bow-attack-v3",
+      "status": "completed",
+      "job_id": "a466442f-129f-4808-9456-714a40260854",
+      "animation_group_id": "be18156a-4b05-4fc0-8f4d-6beff3a0ffb7",
+      "generations": 5,
+      "basis": "provider_billing_usage",
+      "rejected_art": false,
+      "receipt": "bow-attack-v3-admission.json"
+    },
+    {
+      "name": "bow-idle-equipment",
+      "status": "completed",
+      "job_id": "865731ff-e4cd-48ec-8981-895041cd1e13",
+      "animation_group_id": "51c4edb4-7850-426c-b7e2-9420e83b797c",
+      "generations": 100,
+      "basis": "completed_equipment_admission_and_balance",
+      "rejected_art": false,
+      "receipt": "bow-idle-equipment-admission.json"
+    },
+    {
+      "name": "bow-idle-v2",
+      "status": "completed",
+      "job_id": "4f4e64d5-75d3-4a50-8c69-1ab36c18cf9c",
+      "animation_group_id": "9ed7b586-9538-4fff-afb5-126b8d35910e",
+      "generations": 5,
+      "basis": "provider_billing_usage",
+      "rejected_art": true,
+      "receipt": "bow-idle-v2-admission.json"
+    },
+    {
+      "name": "bow-idle-v3",
+      "status": "completed",
+      "job_id": "ad4c7962-c2d4-4a39-9daf-52722b462ad2",
+      "animation_group_id": "51c4edb4-7850-426c-b7e2-9420e83b797c",
+      "generations": 5,
+      "basis": "provider_billing_usage",
+      "rejected_art": false,
+      "receipt": "bow-idle-v3-admission.json"
+    },
+    {
+      "name": "bow-string-fix",
+      "status": "completed",
+      "job_id": "8f41a7c5-1fa2-47b8-8398-15d364b4c6a6",
+      "animation_group_id": null,
+      "generations": 9,
+      "basis": "provider_billing_usage",
+      "rejected_art": false,
+      "receipt": "bow-string-fix-admission.json"
+    },
+    {
+      "name": "crossbow-string-fix",
+      "status": "failed",
+      "job_id": "1f317420-57fb-4ae1-860c-fbffed800dfd",
+      "animation_group_id": null,
+      "generations": 0,
+      "basis": "failed_job_zero_usage",
+      "rejected_art": false,
+      "receipt": "crossbow-string-fix-admission.json"
+    },
+    {
+      "name": "greatsword-idle-equipment-retry",
+      "status": "completed",
+      "job_id": "fcd1d2e5-9b55-460c-8333-fbf3752dd7eb",
+      "animation_group_id": "99a6d89d-7925-47b3-ba6f-6d75519549d5",
+      "generations": 100,
+      "basis": "completed_equipment_admission_and_balance",
+      "rejected_art": false,
+      "receipt": "greatsword-idle-equipment-retry-admission.json"
+    },
+    {
+      "name": "sword-idle-equipment",
+      "status": "completed",
+      "job_id": "e5e388bd-c130-41cf-8fb2-f92249133873",
+      "animation_group_id": "21dd7be7-0dd0-4fe3-8d08-bc28349f762e",
+      "generations": 100,
+      "basis": "completed_equipment_admission_and_balance",
+      "rejected_art": false,
+      "receipt": "sword-idle-equipment-admission.json"
+    }
+  ],
+  "equipment_estimates_not_charged": 4860,
+  "failed_http_429_no_job": [
+    "greatsword-idle-equipment-admission"
+  ],
+  "imagegen_crossbow_safety_refusal_no_result": true,
+  "balance_reconciles_exactly": true
+}

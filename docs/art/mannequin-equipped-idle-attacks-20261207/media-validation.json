@@ -1,0 +1,74 @@
+[
+  {
+    "file": "sword-idle.webp",
+    "exposures": 33,
+    "duration_ms": 3300,
+    "exact_encoded_timeline": true
+  },
+  {
+    "file": "sword-idle.gif",
+    "exposures": 33,
+    "duration_ms": 3300,
+    "exact_encoded_timeline": true
+  },
+  {
+    "file": "sword-attack.webp",
+    "exposures": 33,
+    "duration_ms": 3300,
+    "exact_encoded_timeline": true
+  },
+  {
+    "file": "sword-attack.gif",
+    "exposures": 33,
+    "duration_ms": 3300,
+    "exact_encoded_timeline": true
+  },
+  {
+    "file": "greatsword-idle.webp",
+    "exposures": 33,
+    "duration_ms": 3300,
+    "exact_encoded_timeline": true
+  },
+  {
+    "file": "greatsword-idle.gif",
+    "exposures": 33,
+    "duration_ms": 3300,
+    "exact_encoded_timeline": true
+  },
+  {
+    "file": "greatsword-attack.webp",
+    "exposures": 33,
+    "duration_ms": 3300,
+    "exact_encoded_timeline": true
+  },
+  {
+    "file": "greatsword-attack.gif",
+    "exposures": 33,
+    "duration_ms": 3300,
+    "exact_encoded_timeline": true
+  },
+  {
+    "file": "bow-idle.webp",
+    "exposures": 33,
+    "duration_ms": 3300,
+    "exact_encoded_timeline": true
+  },
+  {
+    "file": "bow-idle.gif",
+    "exposures": 33,
+    "duration_ms": 3300,
+    "exact_encoded_timeline": true
+  },
+  {
+    "file": "bow-attack.webp",
+    "exposures": 33,
+    "duration_ms": 3300,
+    "exact_encoded_timeline": true
+  },
+  {
+    "file": "bow-attack.gif",
+    "exposures": 33,
+    "duration_ms": 3300,
+    "exact_encoded_timeline": true
+  }
+]

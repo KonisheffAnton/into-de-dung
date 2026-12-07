@@ -1,0 +1,14 @@
+{
+  "character_id": "46b88ed9-9987-4d27-b906-2110eb463026",
+  "animation_name": "mannequin-20261207-bow-attack-single-string-v3",
+  "mode": "pixminimax",
+  "directions": [
+    "south-east"
+  ],
+  "frame_count": 32,
+  "keep_first_frame": true,
+  "action_description": "One archery release and recovery in a stationary loop. Start in the exact reference aiming pose. Release the single nocked arrow forward to the right, with a tiny motion of the drawing hand backwards. Keep the bow steady in its holding hand. Reload ONLY ONCE: the drawing hand briefly lowers to the OUTSIDE of the hip, picks up ONE complete arrow there, and brings it sideways to the bowstring below chest height. Keep the whole arrow visibly attached to the drawing hand and OUTSIDE the silhouette of the face and torso. It never rises in front of the face, never passes through the figure, never becomes a floating detached arrowhead. Return directly to the exact reference drawn aiming pose and hold that pose calmly for the rest of the clip. No second shot or second reload. Exactly one bowstring: V while drawn, straight when relaxed, never both. Same wooden bow and arrow, same faceless bald figure in grey clothes, same southeast orientation, same planted feet, same fixed camera and proportions. No walking or turning.",
+  "subject_description": "Bald faceless stocky mannequin in plain grey sleeveless undershirt and briefs; one wooden bow held in LEFT hand, nocked arrow, RIGHT hand holding the drawn string",
+  "initial_pose": "Exact supplied southeast-facing stance and grip. Same planted feet. one wooden bow held in LEFT hand, nocked arrow, RIGHT hand holding the drawn string",
+  "seed": 612971
+}

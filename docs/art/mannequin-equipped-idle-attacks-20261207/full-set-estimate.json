@@ -1,0 +1,162 @@
+{
+  "estimated_only": true,
+  "new_groups": 30,
+  "generations": 4860,
+  "reuse_attack_groups": [
+    "ffd2f2a8-f8e4-40e3-b86d-2761617ffc9f",
+    "1d8e06d3-7180-4ad5-be7d-dac151b38ce3"
+  ],
+  "ranged_estimate_is_for_previous_unfixed_clips": true,
+  "records": [
+    {
+      "clip": "bow-attack",
+      "generations": 156,
+      "receipt": "bow-attack-estimate.json"
+    },
+    {
+      "clip": "bow-idle",
+      "generations": 150,
+      "receipt": "bow-idle-estimate.json"
+    },
+    {
+      "clip": "crossbow-attack",
+      "generations": 384,
+      "receipt": "crossbow-attack-estimate.json"
+    },
+    {
+      "clip": "crossbow-idle",
+      "generations": 228,
+      "receipt": "crossbow-idle-estimate.json"
+    },
+    {
+      "clip": "dagger-attack",
+      "generations": 100,
+      "receipt": "dagger-attack-estimate.json"
+    },
+    {
+      "clip": "dagger-idle",
+      "generations": 100,
+      "receipt": "dagger-idle-estimate.json"
+    },
+    {
+      "clip": "dual-axes-attack",
+      "generations": 116,
+      "receipt": "dual-axes-attack-estimate.json"
+    },
+    {
+      "clip": "dual-axes-idle",
+      "generations": 132,
+      "receipt": "dual-axes-idle-estimate.json"
+    },
+    {
+      "clip": "dual-daggers-attack",
+      "generations": 162,
+      "receipt": "dual-daggers-attack-estimate.json"
+    },
+    {
+      "clip": "dual-daggers-idle",
+      "generations": 100,
+      "receipt": "dual-daggers-idle-estimate.json"
+    },
+    {
+      "clip": "dual-maces-attack",
+      "generations": 116,
+      "receipt": "dual-maces-attack-estimate.json"
+    },
+    {
+      "clip": "dual-maces-idle",
+      "generations": 136,
+      "receipt": "dual-maces-idle-estimate.json"
+    },
+    {
+      "clip": "greataxe-attack",
+      "generations": 234,
+      "receipt": "greataxe-attack-estimate.json"
+    },
+    {
+      "clip": "greataxe-idle",
+      "generations": 126,
+      "receipt": "greataxe-idle-estimate.json"
+    },
+    {
+      "clip": "greatmace-attack",
+      "generations": 320,
+      "receipt": "greatmace-attack-estimate.json"
+    },
+    {
+      "clip": "greatmace-idle",
+      "generations": 132,
+      "receipt": "greatmace-idle-estimate.json"
+    },
+    {
+      "clip": "greatsword-idle",
+      "generations": 100,
+      "receipt": "greatsword-idle-estimate.json"
+    },
+    {
+      "clip": "mace-attack",
+      "generations": 150,
+      "receipt": "mace-attack-estimate.json"
+    },
+    {
+      "clip": "mace-idle",
+      "generations": 100,
+      "receipt": "mace-idle-estimate.json"
+    },
+    {
+      "clip": "musket-attack",
+      "generations": 456,
+      "receipt": "musket-attack-estimate.json"
+    },
+    {
+      "clip": "musket-idle",
+      "generations": 228,
+      "receipt": "musket-idle-estimate.json"
+    },
+    {
+      "clip": "shield-axe-attack",
+      "generations": 120,
+      "receipt": "shield-axe-attack-estimate.json"
+    },
+    {
+      "clip": "shield-axe-idle",
+      "generations": 132,
+      "receipt": "shield-axe-idle-estimate.json"
+    },
+    {
+      "clip": "shield-dagger-attack",
+      "generations": 126,
+      "receipt": "shield-dagger-attack-estimate.json"
+    },
+    {
+      "clip": "shield-dagger-idle",
+      "generations": 132,
+      "receipt": "shield-dagger-idle-estimate.json"
+    },
+    {
+      "clip": "shield-mace-attack",
+      "generations": 130,
+      "receipt": "shield-mace-attack-estimate.json"
+    },
+    {
+      "clip": "shield-mace-idle",
+      "generations": 132,
+      "receipt": "shield-mace-idle-estimate.json"
+    },
+    {
+      "clip": "shield-sword-attack",
+      "generations": 130,
+      "receipt": "shield-sword-attack-estimate.json"
+    },
+    {
+      "clip": "shield-sword-idle",
+      "generations": 132,
+      "receipt": "shield-sword-idle-estimate.json"
+    },
+    {
+      "clip": "sword-idle",
+      "generations": 100,
+      "receipt": "sword-idle-estimate.json"
+    }
+  ]
+}

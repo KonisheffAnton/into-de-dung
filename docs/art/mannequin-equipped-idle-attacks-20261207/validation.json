@@ -1,0 +1,223 @@
+{
+  "checks": [
+    {
+      "id": "sword-h1-a1",
+      "mode": "idle",
+      "frames": 33,
+      "unique_rgba": 33,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "sword-h1-a1",
+      "mode": "attack",
+      "frames": 33,
+      "unique_rgba": 14,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "sword-h1-a2",
+      "mode": "idle",
+      "frames": 33,
+      "unique_rgba": 33,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "sword-h1-a2",
+      "mode": "attack",
+      "frames": 33,
+      "unique_rgba": 14,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "sword-h2-a1",
+      "mode": "idle",
+      "frames": 33,
+      "unique_rgba": 33,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "sword-h2-a1",
+      "mode": "attack",
+      "frames": 33,
+      "unique_rgba": 14,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "sword-h2-a2",
+      "mode": "idle",
+      "frames": 33,
+      "unique_rgba": 33,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "sword-h2-a2",
+      "mode": "attack",
+      "frames": 33,
+      "unique_rgba": 14,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "greatsword-h1-a1",
+      "mode": "idle",
+      "frames": 33,
+      "unique_rgba": 33,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "greatsword-h1-a1",
+      "mode": "attack",
+      "frames": 33,
+      "unique_rgba": 21,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": true
+    },
+    {
+      "id": "greatsword-h1-a2",
+      "mode": "idle",
+      "frames": 33,
+      "unique_rgba": 33,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "greatsword-h1-a2",
+      "mode": "attack",
+      "frames": 33,
+      "unique_rgba": 21,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": true
+    },
+    {
+      "id": "greatsword-h2-a1",
+      "mode": "idle",
+      "frames": 33,
+      "unique_rgba": 33,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "greatsword-h2-a1",
+      "mode": "attack",
+      "frames": 33,
+      "unique_rgba": 21,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": true
+    },
+    {
+      "id": "greatsword-h2-a2",
+      "mode": "idle",
+      "frames": 33,
+      "unique_rgba": 33,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "greatsword-h2-a2",
+      "mode": "attack",
+      "frames": 33,
+      "unique_rgba": 21,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": true
+    },
+    {
+      "id": "bow-h1-a1",
+      "mode": "idle",
+      "frames": 33,
+      "unique_rgba": 33,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "bow-h1-a1",
+      "mode": "attack",
+      "frames": 33,
+      "unique_rgba": 33,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "bow-h1-a2",
+      "mode": "idle",
+      "frames": 33,
+      "unique_rgba": 33,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "bow-h1-a2",
+      "mode": "attack",
+      "frames": 33,
+      "unique_rgba": 33,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "bow-h2-a1",
+      "mode": "idle",
+      "frames": 33,
+      "unique_rgba": 33,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "bow-h2-a1",
+      "mode": "attack",
+      "frames": 33,
+      "unique_rgba": 33,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "bow-h2-a2",
+      "mode": "idle",
+      "frames": 33,
+      "unique_rgba": 33,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    },
+    {
+      "id": "bow-h2-a2",
+      "mode": "attack",
+      "frames": 33,
+      "unique_rgba": 33,
+      "exact_body_holds_preserved": true,
+      "outside_equipment_unchanged": true,
+      "source_blade_foreground_preserved": false
+    }
+  ],
+  "composed_frames": 792,
+  "walking_created": false,
+  "runtime_integration": false
+}

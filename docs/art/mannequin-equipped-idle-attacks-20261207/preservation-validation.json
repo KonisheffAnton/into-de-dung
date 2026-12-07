@@ -1,0 +1,8 @@
+{
+  "sword_prior_rendered_frames_exact": 132,
+  "greatsword_prior_rendered_frames_exact": 132,
+  "bow_changed_pixels": 466,
+  "bow_pixels_outside_mask_exact": true,
+  "crossbow_unchanged": true,
+  "protected_hashes_exact": 4916
+}

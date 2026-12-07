@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Четыре комплекта: ожидание и атаки</title>
+  <style>
+    :root { color-scheme: dark; font-family: Arial, sans-serif; background: #17191f; color: #eee8dc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+    header { position: sticky; z-index: 4; top: 0; padding: 12px 18px 10px; background: #20232af2; border-bottom: 1px solid #494b52; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 20px; }
+    h1 { margin: 0; font-size: 22px; }
+    .subtitle { margin-top: 4px; max-width: 720px; color: #c4c0b9; font-size: 13px; }
+    .promise { margin-top: 4px; color: #e6d3ad; font-size: 12px; }
+    #filters, #controls { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    #controls { margin-top: 9px; }
+    button, select { min-height: 31px; border: 1px solid #686873; border-radius: 4px; padding: 4px 9px; color: #eee9df; background: #35363e; font: inherit; font-size: 12px; }
+    button { cursor: pointer; }
+    button.active { color: #28242a; border-color: #e2c89c; background: #e2c89c; }
+    button:disabled { opacity: .48; cursor: default; }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #f4c97d; outline-offset: 2px; }
+    input[type="range"] { width: 112px; accent-color: #e2c89c; }
+    #frame-readout { min-width: 48px; color: #d9c8a9; font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; }
+    #status { color: #d9c8a9; font-size: 11px; }
+    #slots { margin-top: 7px; color: #c4c0b9; font-size: 11px; line-height: 1.4; }
+    #error { display: none; margin: 12px; padding: 12px; border: 1px solid #a95055; color: #ffd2d2; background: #542f34; white-space: pre-wrap; }
+    main { padding: 12px; }
+    #gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; max-width: 1760px; margin: 0 auto; }
+    .card { min-width: 0; overflow: hidden; border: 1px solid #444750; border-radius: 6px; background: #22252c; }
+    .card[hidden] { display: none; }
+    .card-head { min-height: 72px; display: flex; align-items: flex-start; justify-content: space-between; gap: 7px; padding: 9px 10px 7px; }
+    h2 { margin: 0; color: #f0dfc0; font-size: 14px; line-height: 1.25; }
+    .note { margin-top: 4px; color: #b8b7b2; font-size: 10px; line-height: 1.3; }
+    .reference-mark { margin-top: 4px; color: #d9c8a9; font-size: 10px; }
+    .detail-button { flex: 0 0 auto; min-height: 27px; padding: 3px 7px; font-size: 11px; }
+    canvas { display: block; width: 100%; height: auto; aspect-ratio: 384 / 464; background: #292c33; image-rendering: pixelated; }
+    .card[data-expanded="true"] { position: fixed; z-index: 10; inset: 18px; display: flex; flex-direction: column; align-items: center; overflow: auto; padding-bottom: 12px; box-shadow: 0 0 0 100vmax #08090bd9; }
+    .card[data-expanded="true"] .card-head { width: min(768px, 100%); min-height: 66px; }
+    .card[data-expanded="true"] canvas { flex: 0 0 auto; width: auto; max-width: min(768px, 100%); height: auto; max-height: calc(100vh - 128px); aspect-ratio: 384 / 464; object-fit: contain; }
+    @media (max-width: 1120px) { #gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 820px) { header { position: static; } #gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } .title-row { display: block; } #filters { margin-top: 8px; } #controls { gap: 4px; } }
+    @media (max-width: 500px) { main { padding: 7px; } #gallery { grid-template-columns: 1fr; gap: 8px; max-width: 384px; } .card-head { min-height: 64px; } h1 { font-size: 19px; } input[type="range"] { width: 90px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-row">
+      <div>
+        <h1>Четыре комплекта: ожидание и атаки</h1>
+        <div class="subtitle">Три вида оружия × четыре комплекта · ограниченная проверка поз и анимаций; полный набор экипировки будет позже.</div>
+        <div class="promise">Пробный старый комплект брони; перчатки и сапоги не включены. Ходьбы и интеграции в игру нет.</div>
+      </div>
+      <nav id="filters" aria-label="Вид оружия"></nav>
+    </div>
+    <div id="controls" aria-label="Управление просмотром">
+      <button id="mode-idle" type="button" class="active" aria-pressed="true">Ожидание</button>
+      <button id="mode-attack" type="button" aria-pressed="false">Атака</button>
+      <button id="play-toggle" type="button" aria-pressed="false">Пауза</button>
+      <button id="frame-prev" type="button" aria-label="Предыдущий кадр">◀</button>
+      <input id="frame-slider" type="range" min="0" max="0" step="1" value="0" aria-label="Кадр анимации">
+      <span id="frame-readout" role="status">0 / 0</span>
+      <button id="frame-next" type="button" aria-label="Следующий кадр">▶</button>
+      <label for="speed">Скорость</label>
+      <select id="speed" aria-label="Скорость"><option value="0.5">0.5×</option><option value="1" selected>1×</option></select>
+      <button id="reference-toggle" type="button" aria-pressed="false">Исходный рисунок</button>
+      <button id="p21" type="button" class="active" aria-pressed="true">2:1</button>
+      <button id="p43" type="button" aria-pressed="false">4:3</button>
+      <span id="status" role="status">Загрузка изображений…</span>
+    </div>
+    <div id="slots">Комплекты: серебряная броня и кожаная броня с кольчужными деталями. Старый пробный вариант; полная экипировка не включена.</div>
+  </header>
+  <div id="error" role="alert"></div>
+  <main><div id="gallery" aria-label="Стойки и атаки оружия"></div></main>
+  <script src="animation-data.js"></script>
+  <script>
+  "use strict";
+  (() => {
+    const data = window.ANIMATION_DATA;
+    const gallery = document.getElementById("gallery"), filters = document.getElementById("filters");
+    const errorBox = document.getElementById("error"), status = document.getElementById("status");
+    const projectionButtons = { "2:1": document.getElementById("p21"), "4:3": document.getElementById("p43") };
+    const modeButtons = { idle: document.getElementById("mode-idle"), attack: document.getElementById("mode-attack") };
+    const supportedGroups = ["single", "twohand", "ranged"];
+    const groupLabels = { single: "Меч", twohand: "Двуручный меч", ranged: "Лук" };
+    function outfitLabel(item) {
+      // Маркировка из id сохраняет различимость двух шлемов и двух вариантов брони.
+      const match = /-h([12])-a([12])$/.exec(item.id);
+      if (!match) fail(`Неизвестный вариант комплекта: ${item.id}.`);
+      const head = match[1] === "1" ? "H1" : "H2", armor = match[2] === "1" ? "A1 серебро" : "A2 кожа/кольчуга";
+      return `${groupLabels[item.group]} · ${head} · ${armor}`;
+    }
+    const cardWidth = 384, cardHeight = 464, tileWidth = 320, frameIntervalMs = 100;
+    let projection = "2:1", tileHeight = 160, activeFilter = "all", mode = "idle", paused = false, speed = 1, reference = false, frame = 0, virtualTimeMs = 0, lastTimestamp = null, raf = 0;
+    let images = new Map(), cards = [], itemById = new Map(), detailId = null, maxFrames = 1, referenceBounds = new Map();
+
+    function fail(message) { throw new Error(message); }
+    function validBounds(bounds) {
+      return bounds === null || (Array.isArray(bounds) && bounds.length === 4 && bounds.every(Number.isFinite) && bounds[0] >= 0 && bounds[1] >= 0 && bounds[2] <= 256 && bounds[3] <= 256 && bounds[2] >= bounds[0] && bounds[3] >= bounds[1]);
+    }
+    function validate() {
+      if (!data || !data.tile || typeof data.tile.floor !== "string" || !data.tile.floor.startsWith("data:image/png;base64,") || typeof data.tile.masonry !== "string" || !data.tile.masonry.startsWith("data:image/png;base64,") || data.tile.nativeWidth !== 128)
+        fail("ANIMATION_DATA должен содержать встроенные floor/masonry и nativeWidth 128.");
+      if (!Array.isArray(data.items) || data.items.length !== 12) fail("Нужны все двенадцать комплектов.");
+      if (!Array.isArray(data.slots) || data.slots.length !== 4 || data.slots.map(slot => slot.id).join(",") !== "head,armor,gloves,boots") fail("Нужны слоты голова, броня, перчатки и сапоги.");
+      if (data.slots.some(slot => typeof slot.label !== "string" || typeof slot.description !== "string")) fail("У слотов должны быть русские подписи и описания.");
+      const ids = new Set(), counts = Object.fromEntries(supportedGroups.map(group => [group, 0]));
+      for (const item of data.items) {
+        if (!item || typeof item.id !== "string" || !item.id || ids.has(item.id) || typeof item.label !== "string" || !item.label.trim() || !supportedGroups.includes(item.group)) fail("У каждого комплекта должен быть уникальный id, подпись и вид оружия.");
+        ids.add(item.id); counts[item.group] += 1;
+        if (!Array.isArray(item.anchor) || item.anchor.length !== 2 || item.anchor[0] !== 128 || item.anchor[1] !== 198 || item.scale !== .4) fail(`Неверный якорь или масштаб: ${item.label}.`);
+        if (typeof item.referenceImage !== "string" || !item.referenceImage.startsWith("data:image/png;base64,")) fail(`Нет встроенной исходной стойки: ${item.label}.`);
+        if (!item.clips || !item.clips.idle || !item.clips.attack) fail(`Нужны стойка и атака: ${item.label}.`);
+        for (const clipName of ["idle", "attack"]) {
+          const clip = item.clips[clipName];
+          if (typeof clip.image !== "string" || !clip.image.startsWith("data:image/png;base64,") || clip.frameCount !== 33 || clip.columns !== 8 || clip.frameWidth !== 256 || clip.frameHeight !== 256 || clip.frameMs !== 100)
+            fail(`Неполные кадры ${clipName}: ${item.label}.`);
+          if (!Array.isArray(clip.frameSources) || clip.frameSources.length !== clip.frameCount || clip.frameSources.some(source => !Number.isInteger(source) || source < 0 || source >= clip.frameCount))
+            fail(`Таблица исходных кадров не совпадает с атласом ${item.label}.`);
+          if (!Array.isArray(clip.bounds) || clip.bounds.length !== clip.frameCount || clip.bounds.some(bounds => !validBounds(bounds))) fail(`Неверные границы кадра ${item.label}.`);
+        }
+      }
+      const expected = { single: 4, twohand: 4, ranged: 4 };
+      if (JSON.stringify(counts) !== JSON.stringify(expected)) fail(`Неверное число стоек по видам оружия: ${JSON.stringify(counts)}.`);
+      const expectedIds = ["sword-h1-a1", "sword-h1-a2", "sword-h2-a1", "sword-h2-a2", "greatsword-h1-a1", "greatsword-h1-a2", "greatsword-h2-a1", "greatsword-h2-a2", "bow-h1-a1", "bow-h1-a2", "bow-h2-a1", "bow-h2-a2"];
+      if (data.items.map(item => item.id).join(",") !== expectedIds.join(",")) fail("Порядок комплектов должен соответствовать трём видам оружия и четырём вариантам брони.");
+    }
+    function loadImage(source, label, expectedSize = null) {
+      return new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => {
+          if (expectedSize && (image.naturalWidth !== expectedSize || image.naturalHeight !== expectedSize)) reject(new Error(`${label}: ожидалось ${expectedSize}×${expectedSize}, получено ${image.naturalWidth}×${image.naturalHeight}.`));
+          else resolve(image);
+        };
+        image.onerror = () => reject(new Error(`Не удалось загрузить изображение ${label}.`));
+        image.src = source;
+      });
+    }
+    function alphaBounds(image) {
+      const offscreen = document.createElement("canvas"); offscreen.width = image.naturalWidth; offscreen.height = image.naturalHeight;
+      const context = offscreen.getContext("2d", { willReadFrequently: true }); context.drawImage(image, 0, 0);
+      const pixels = context.getImageData(0, 0, offscreen.width, offscreen.height).data;
+      let left = offscreen.width, top = offscreen.height, right = -1, bottom = -1;
+      for (let y = 0; y < offscreen.height; y++) for (let x = 0; x < offscreen.width; x++) {
+        if (pixels[(y * offscreen.width + x) * 4 + 3] === 0) continue;
+        if (x < left) left = x; if (x > right) right = x; if (y < top) top = y; if (y > bottom) bottom = y;
+      }
+      return right < left ? null : [left, top, right + 1, bottom + 1];
+    }
+    function polygon(ctx, points) { ctx.beginPath(); points.forEach((point, index) => index ? ctx.lineTo(point[0], point[1]) : ctx.moveTo(point[0], point[1])); ctx.closePath(); }
+    function drawSide(ctx, image, start, end, depth, atlasIndex, tint) {
+      const sourceTile = image.naturalWidth / 8, sourceDepth = Math.min(70, image.naturalHeight / 8);
+      const sourceX = (atlasIndex % 8) * sourceTile, sourceY = Math.floor(atlasIndex / 8) * (image.naturalHeight / 8);
+      const face = [start, end, [end[0], end[1] + depth], [start[0], start[1] + depth]];
+      ctx.save(); polygon(ctx, face); ctx.clip();
+      ctx.transform((end[0] - start[0]) / sourceTile, (end[1] - start[1]) / sourceTile, 0, depth / sourceDepth, start[0], start[1]);
+      ctx.drawImage(image, sourceX, sourceY, sourceTile, sourceDepth, 0, 0, sourceTile, sourceDepth); ctx.restore();
+      ctx.save(); polygon(ctx, face); ctx.fillStyle = `rgba(0,0,0,${tint})`; ctx.fill(); ctx.restore();
+    }
+    function drawFloor(ctx, image, cx, cy, width, height) {
+      const sourceTile = image.naturalWidth / 8;
+      const points = [[cx, cy - height / 2], [cx + width / 2, cy], [cx, cy + height / 2], [cx - width / 2, cy]];
+      ctx.save(); polygon(ctx, points); ctx.clip();
+      ctx.transform(width / (2 * sourceTile), height / (2 * sourceTile), -width / (2 * sourceTile), height / (2 * sourceTile), cx, cy - height / 2);
+      ctx.drawImage(image, 0, 0, sourceTile, sourceTile, 0, 0, sourceTile, sourceTile); ctx.restore();
+      ctx.save(); polygon(ctx, points); ctx.strokeStyle = "#d1bc94"; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+    }
+    function maxFrameCount() { return Math.max(...data.items.map(item => item.clips[mode].frameCount)); }
+    function currentCardFrame(item) { return frame % item.clips[mode].frameCount; }
+    function sourceBounds(item, logicalFrame) { return reference ? referenceBounds.get(item.id) : item.clips[mode].bounds[logicalFrame]; }
+    function stateGeometry(item, multiplier) {
+      const logicalFrame = reference ? 0 : currentCardFrame(item);
+      const sourceFrame = reference ? 0 : item.clips[mode].frameSources[logicalFrame];
+      return { id: item.id, frame: logicalFrame, sourceFrame, anchor: [192 * multiplier, 300 * multiplier], scale: item.scale * (tileWidth * multiplier / data.tile.nativeWidth), bounds: sourceBounds(item, logicalFrame), canvas: [cardWidth * multiplier, cardHeight * multiplier] };
+    }
+    function draw(card) {
+      const item = card.item, expanded = detailId === item.id, multiplier = expanded ? 2 : 1;
+      const canvas = card.canvas, width = cardWidth * multiplier, height = cardHeight * multiplier;
+      if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+      const ctx = canvas.getContext("2d"); ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, width, height); ctx.fillStyle = "#292c33"; ctx.fillRect(0, 0, width, height);
+      const cx = 192 * multiplier, cy = 300 * multiplier, tileW = tileWidth * multiplier, tileH = tileHeight * multiplier, depth = 16 * multiplier;
+      const left = [cx - tileW / 2, cy], bottom = [cx, cy + tileH / 2], right = [cx + tileW / 2, cy];
+      drawSide(ctx, images.get("masonry"), left, bottom, depth, 0, .18);
+      drawSide(ctx, images.get("masonry"), bottom, right, depth, 0, .30);
+      drawFloor(ctx, images.get("floor"), cx, cy, tileW, tileH);
+      const clip = item.clips[mode], logicalFrame = currentCardFrame(item), sourceFrame = clip.frameSources[logicalFrame];
+      const scale = item.scale * (tileW / data.tile.nativeWidth), anchorX = cx, anchorY = cy;
+      if (reference) {
+        ctx.drawImage(images.get(`${item.id}:reference`), anchorX - item.anchor[0] * scale, anchorY - item.anchor[1] * scale, 256 * scale, 256 * scale);
+      } else {
+        const col = sourceFrame % clip.columns, row = Math.floor(sourceFrame / clip.columns);
+        ctx.drawImage(images.get(`${item.id}:${mode}`), col * clip.frameWidth, row * clip.frameHeight, clip.frameWidth, clip.frameHeight,
+          anchorX - item.anchor[0] * scale, anchorY - item.anchor[1] * scale, clip.frameWidth * scale, clip.frameHeight * scale);
+      }
+    }
+    function updateFrameControls() {
+      maxFrames = maxFrameCount(); frame = Math.max(0, Math.min(maxFrames - 1, frame));
+      const slider = document.getElementById("frame-slider"); slider.max = String(maxFrames - 1); slider.value = String(frame);
+      document.getElementById("frame-readout").textContent = `${frame} / ${maxFrames - 1}`;
+      document.getElementById("frame-prev").disabled = frame <= 0; document.getElementById("frame-next").disabled = frame >= maxFrames - 1;
+    }
+    function render() {
+      if (!images.has("floor")) return;
+      updateFrameControls();
+      const visible = cards.filter(card => activeFilter === "all" || card.item.group === activeFilter);
+      for (const card of cards) {
+        card.root.hidden = activeFilter !== "all" && card.item.group !== activeFilter;
+        card.root.dataset.expanded = String(detailId === card.item.id);
+        card.button.textContent = detailId === card.item.id ? "Закрыть" : "Увеличить";
+        card.button.setAttribute("aria-label", `${detailId === card.item.id ? "Закрыть" : "Увеличить"}: ${card.item.label}`);
+        card.canvas.setAttribute("aria-label", `${card.item.label}, ${mode === "idle" ? "ожидание" : "атака"}${reference ? ", исходная стойка" : ""}`);
+        card.referenceMark.hidden = !reference;
+        draw(card);
+      }
+      const normalItems = visible.map(card => stateGeometry(card.item, 1));
+      const detailItem = detailId ? cards.find(card => card.item.id === detailId)?.item : null;
+      window.previewState = {
+        projection, filter: activeFilter, mode, paused, speed, frame, maxFrames, reference,
+        items: normalItems, detail: detailItem ? stateGeometry(detailItem, 2) : null
+      };
+      document.body.dataset.projection = projection; document.body.dataset.mode = mode; document.body.dataset.filter = activeFilter;
+    }
+    function setProjection(next) {
+      if (next !== "2:1" && next !== "4:3") fail(`Неизвестная проекция: ${next}`);
+      projection = next; tileHeight = next === "2:1" ? 160 : 240;
+      for (const [value, button] of Object.entries(projectionButtons)) { const active = value === projection; button.classList.toggle("active", active); button.setAttribute("aria-pressed", String(active)); }
+      render();
+    }
+    function setFilter(next) {
+      if (next !== "all" && !supportedGroups.includes(next)) fail(`Неизвестный вид оружия: ${next}`);
+      activeFilter = next;
+      if (detailId) { const item = itemById.get(detailId); if (item && next !== "all" && item.group !== next) detailId = null; }
+      for (const button of filters.querySelectorAll("button[data-filter]")) { const active = button.dataset.filter === next; button.classList.toggle("active", active); button.setAttribute("aria-pressed", String(active)); }
+      render();
+    }
+    function setMode(next) {
+      if (next !== "idle" && next !== "attack") fail(`Неизвестная анимация: ${next}`);
+      mode = next; frame = 0; virtualTimeMs = 0; lastTimestamp = null; updateModeButtons(); render();
+      if (!paused) schedule();
+    }
+    function updateModeButtons() {
+      for (const [value, button] of Object.entries(modeButtons)) { const active = value === mode; button.classList.toggle("active", active); button.setAttribute("aria-pressed", String(active)); }
+    }
+    function setPaused(next) {
+      paused = Boolean(next); lastTimestamp = null;
+      const button = document.getElementById("play-toggle"); button.textContent = paused ? "Воспроизвести" : "Пауза"; button.setAttribute("aria-pressed", String(paused));
+      if (!paused) schedule(); render();
+    }
+    function setSpeed(next) {
+      if (next !== .5 && next !== 1) fail("Поддерживаются скорости 0.5× и 1×.");
+      speed = next; lastTimestamp = null; document.getElementById("speed").value = String(speed); render();
+    }
+    function setFrame(next) {
+      if (!Number.isFinite(next)) fail("Номер кадра должен быть числом.");
+      paused = true; lastTimestamp = null; frame = Math.max(0, Math.min(maxFrames - 1, Math.trunc(next))); virtualTimeMs = frame * frameIntervalMs;
+      const button = document.getElementById("play-toggle"); button.textContent = "Воспроизвести"; button.setAttribute("aria-pressed", "true"); render();
+    }
+    function step(delta) { if (!Number.isInteger(delta)) fail("Шаг должен быть целым числом."); setFrame(frame + delta); }
+    function setReference(next) {
+      reference = Boolean(next); const button = document.getElementById("reference-toggle");
+      button.textContent = reference ? "Вернуть анимацию" : "Исходный рисунок"; button.classList.toggle("active", reference); button.setAttribute("aria-pressed", String(reference)); render();
+    }
+    function closeDetail() { if (!detailId) return; detailId = null; render(); }
+    function openDetail(id) {
+      const item = itemById.get(id); if (!item) fail(`Неизвестная стойка: ${id}`);
+      if (activeFilter !== "all" && item.group !== activeFilter) setFilter("all");
+      detailId = id; render();
+    }
+    function schedule() { if (!raf && !paused) raf = requestAnimationFrame(tick); }
+    function tick(now) {
+      raf = 0;
+      if (paused) { lastTimestamp = null; return; }
+      if (lastTimestamp !== null) {
+        virtualTimeMs += Math.max(0, now - lastTimestamp) * speed;
+        const nextFrame = Math.floor(virtualTimeMs / frameIntervalMs) % maxFrames;
+        if (nextFrame !== frame) { frame = nextFrame; render(); }
+      }
+      lastTimestamp = now; schedule();
+    }
+    function makeCard(item) {
+      const root = document.createElement("section"); root.className = "card"; root.dataset.itemId = item.id;
+      const head = document.createElement("div"); head.className = "card-head";
+      const title = document.createElement("div"), heading = document.createElement("h2"); heading.textContent = outfitLabel(item); title.appendChild(heading);
+      const note = document.createElement("div"); note.className = "note"; note.textContent = groupLabels[item.group]; title.appendChild(note);
+      const referenceMark = document.createElement("div"); referenceMark.className = "reference-mark"; referenceMark.textContent = "Исходная стойка"; referenceMark.hidden = true; title.appendChild(referenceMark);
+      const button = document.createElement("button"); button.type = "button"; button.className = "detail-button"; button.textContent = "Увеличить";
+      button.setAttribute("aria-label", `Увеличить: ${outfitLabel(item)}`); button.addEventListener("click", () => detailId === item.id ? closeDetail() : openDetail(item.id));
+      head.append(title, button);
+      const canvas = document.createElement("canvas"); canvas.width = cardWidth; canvas.height = cardHeight; canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", `${outfitLabel(item)}, ${mode === "idle" ? "ожидание" : "атака"}`);
+      root.append(head, canvas); gallery.appendChild(root); cards.push({ item, root, canvas, referenceMark, button });
+    }
+    function showError(error) { const message = String(error && error.stack ? error.stack : error); errorBox.textContent = message; errorBox.style.display = "block"; status.textContent = "Ошибка"; document.body.dataset.error = message; }
+    async function setup() {
+      validate(); itemById = new Map(data.items.map(item => [item.id, item]));
+      const allGroups = [{ id: "all", label: "Все" }, ...supportedGroups.map(id => ({ id, label: groupLabels[id] }))];
+      for (const group of allGroups) {
+        const button = document.createElement("button"); button.type = "button"; button.textContent = group.label; button.dataset.filter = group.id;
+        button.setAttribute("aria-pressed", String(group.id === activeFilter)); if (group.id === activeFilter) button.classList.add("active");
+        button.addEventListener("click", () => setFilter(group.id)); filters.appendChild(button);
+      }
+      for (const item of data.items) makeCard(item);
+      const sources = [
+        ["floor", data.tile.floor, null], ["masonry", data.tile.masonry, null],
+        ...data.items.flatMap(item => [[`${item.id}:reference`, item.referenceImage, 256], [`${item.id}:idle`, item.clips.idle.image, null], [`${item.id}:attack`, item.clips.attack.image, null]])
+      ];
+      const loaded = await Promise.all(sources.map(([key, source, expectedSize]) => loadImage(source, key, expectedSize)));
+      sources.forEach(([key], index) => images.set(key, loaded[index]));
+      const floor = images.get("floor"), masonry = images.get("masonry");
+      if (floor.naturalWidth !== floor.naturalHeight || floor.naturalWidth < 8 || masonry.naturalWidth < 8 || masonry.naturalHeight < 8)
+        fail("Атласы пола и masonry должны содержать сетку текстур 8×8.");
+      for (const item of data.items) for (const clipName of ["idle", "attack"]) {
+        const clip = item.clips[clipName], image = images.get(`${item.id}:${clipName}`);
+        if (image.naturalWidth < clip.columns * clip.frameWidth || image.naturalHeight < Math.ceil(clip.frameCount / clip.columns) * clip.frameHeight)
+          fail(`Атлас кадров обрезан: ${item.label} · ${clipName}.`);
+      }
+      for (const item of data.items) referenceBounds.set(item.id, alphaBounds(images.get(`${item.id}:reference`)));
+      document.getElementById("mode-idle").addEventListener("click", () => setMode("idle"));
+      document.getElementById("mode-attack").addEventListener("click", () => setMode("attack"));
+      document.getElementById("play-toggle").addEventListener("click", () => setPaused(!paused));
+      document.getElementById("frame-prev").addEventListener("click", () => step(-1));
+      document.getElementById("frame-next").addEventListener("click", () => step(1));
+      document.getElementById("frame-slider").addEventListener("input", event => setFrame(Number(event.target.value)));
+      document.getElementById("speed").addEventListener("change", event => setSpeed(Number(event.target.value)));
+      document.getElementById("reference-toggle").addEventListener("click", () => setReference(!reference));
+      projectionButtons["2:1"].addEventListener("click", () => setProjection("2:1")); projectionButtons["4:3"].addEventListener("click", () => setProjection("4:3"));
+      document.addEventListener("keydown", event => { if (event.key === "Escape") closeDetail(); });
+      if (typeof ResizeObserver !== "undefined") { const observer = new ResizeObserver(() => render()); cards.forEach(card => observer.observe(card.canvas)); }
+      else window.addEventListener("resize", render);
+      maxFrames = maxFrameCount(); updateModeButtons(); render();
+      window.previewApi.ready = true; status.textContent = `Загружено: ${data.items.length} комплектов · 10 кадров/с`;
+      document.body.dataset.ready = "true"; schedule();
+    }
+    window.previewApi = { ready: false, setProjection, setFilter, setMode, setFrame, step, setPaused, setSpeed, setReference, openDetail, closeDetail, getState: () => window.previewState || null };
+    try { setup().catch(showError); } catch (error) { showError(error); }
+  })();
+  </script>
+</body>
+</html>
