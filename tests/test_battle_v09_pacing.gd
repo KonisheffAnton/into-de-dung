@@ -11,6 +11,13 @@ var _drawn_frame: int = 0
 var _focus_changes: int = 0
 var _windowed: bool = false
 var _clock: Array[Dictionary] = []
+var _pending_wheel: Dictionary = {}
+
+func _on_pre_draw() -> void:
+	_pre_draw = Time.get_ticks_usec()
+	if not _pending_wheel.is_empty():
+		_pending_wheel.zoom_draw = demo.board_view.camera_view.zoom
+		_pending_wheel = {}
 
 func _sync_clock() -> void:
 	# Внешняя трасса использует другой таймер. Сохраняем обе границы чтения часов.
@@ -38,7 +45,7 @@ func _run() -> void:
 		root.focus_exited.connect(_focus_changed)
 		if OS.get_cmdline_user_args().has("--request-focus") and not root.has_focus():
 			root.grab_focus()
-	RenderingServer.frame_pre_draw.connect(func() -> void: _pre_draw = Time.get_ticks_usec())
+	RenderingServer.frame_pre_draw.connect(_on_pre_draw)
 	RenderingServer.frame_post_draw.connect(_on_draw)
 	for stress: bool in [false, true]:
 		var cold := Time.get_ticks_usec()
@@ -57,6 +64,7 @@ func _run() -> void:
 		var row := {"units": session.units.size(), "operations": {}, "windows": {}, "fixture_ms": fixture_ms,
 			"scene_init_ms": init_ms, "first_interval_ms": _elapsed(cold)}
 		for warmup: int in 23: await process_frame
+		row.display_start = _display_metadata()
 		_results.append(row)
 		var before := ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict()
 		var rng := session.context.get_rng().to_dict()
@@ -85,6 +93,7 @@ func _run() -> void:
 		check(session.context.simulation_counters() == counters and session.context.get_rng().to_dict() == rng
 			and ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict() == before,
 			"BT, camera and card previews preserve live graph, RNG and counters")
+		row.display_end = _display_metadata()
 		if camera_only:
 			_sync_clock()
 			demo.queue_free()
@@ -291,6 +300,7 @@ func _frames(count: int, camera: bool = false) -> Dictionary:
 	var trace: Array[Dictionary] = []
 	var focused := 0
 	var moved := 0
+	var responses := 0
 	for index: int in count:
 		var sample := _start_frame()
 		if camera:
@@ -299,21 +309,36 @@ func _frames(count: int, camera: bool = false) -> Dictionary:
 			var event := InputEventMouseButton.new()
 			event.button_index = MOUSE_BUTTON_WHEEL_UP if index % 36 < 18 else MOUSE_BUTTON_WHEEL_DOWN
 			event.pressed = true
-			event.position = demo.board_view.size * 0.5
-			demo.board_view._gui_input(event)
+			event.factor = 1.0
+			event.position = demo.board_view.get_global_transform_with_canvas() * (demo.board_view.size * 0.5)
+			event.global_position = event.position
 			sample.wheel = true
+			# Импульс проходит через маршрутизацию HUD. Отметка исключает создание события.
+			sample.input_us = Time.get_ticks_usec()
+			root.push_input(event, true)
+			sample.handled_us = Time.get_ticks_usec()
+			sample.zoom_handled = demo.board_view.camera_view.zoom
+			event.pressed = false
+			root.push_input(event, true)
+			if _windowed: _pending_wheel = sample
 		await process_frame
 		frames.append(_end_frame(sample))
 		if camera:
+			_pending_wheel = {}
 			sample.zoom_after = demo.board_view.camera_view.zoom
 			if sample.zoom_before != sample.zoom_after: moved += 1
+			if sample.has("input_us") and sample.zoom_before != sample.zoom_handled:
+				if not _windowed or (sample.has("pre_us") and sample.get("zoom_draw") == sample.zoom_handled):
+					responses += 1
 		if sample.has("pre_us"):
 			main.append(float(sample.pre_us - sample.start_us) / 1000.0)
 			draw.append(float(sample.post_us - sample.pre_us) / 1000.0)
 			tail.append(float(sample.end_us - sample.post_us) / 1000.0)
 		if sample.focused: focused += 1
 		trace.append(sample)
-	if camera: check(moved >= count / 6, "wheel changes camera scale")
+	if camera:
+		check(moved >= count / 6, "wheel changes camera scale")
+		check(responses == count / 6, "each viewport pulse changes zoom before the next draw")
 	return {"interval": _summarize(frames), "focused": focused, "trace": trace, "moved": moved,
 		"main": _summarize(main) if not main.is_empty() else {},
 		"draw_wait": _summarize(draw) if not draw.is_empty() else {},
