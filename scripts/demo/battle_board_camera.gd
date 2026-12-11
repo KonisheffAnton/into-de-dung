@@ -71,6 +71,9 @@ func cancel_wheel_zoom() -> void:
 	_wheel_elapsed = 0.0
 	_wheel_target_zoom = zoom
 
+func is_wheel_zoom_active() -> bool:
+	return _wheel_active
+
 func pan(delta: Vector2) -> void:
 	# Отбрасываем некорректный жест, чтобы смещение оставалось пригодным для преобразований.
 	if not _is_finite_vector(delta):

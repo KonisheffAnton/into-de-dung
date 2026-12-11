@@ -8,6 +8,18 @@ var _pre_draw: int = 0
 var _post_draw: int = 0
 var _started_frame: int = 0
 var _drawn_frame: int = 0
+var _focus_changes: int = 0
+var _windowed: bool = false
+var _clock: Array[Dictionary] = []
+
+func _sync_clock() -> void:
+	# Внешняя трасса использует другой таймер. Сохраняем обе границы чтения часов.
+	var first := Time.get_ticks_usec()
+	var unix := Time.get_unix_time_from_system()
+	_clock.append({"before_us": first, "unix_s": unix, "after_us": Time.get_ticks_usec()})
+
+func _focus_changed() -> void:
+	_focus_changes += 1
 
 func _on_draw() -> void:
 	_post_draw = Time.get_ticks_usec()
@@ -18,6 +30,14 @@ func _on_presented(_frame: Dictionary) -> void:
 
 
 func _run() -> void:
+	_windowed = DisplayServer.get_name() != "headless"
+	var camera_only := OS.get_cmdline_user_args().has("--camera-only")
+	var trace_only := camera_only or OS.get_cmdline_user_args().has("--trace-only")
+	if _windowed:
+		root.focus_entered.connect(_focus_changed)
+		root.focus_exited.connect(_focus_changed)
+		if OS.get_cmdline_user_args().has("--request-focus") and not root.has_focus():
+			root.grab_focus()
 	RenderingServer.frame_pre_draw.connect(func() -> void: _pre_draw = Time.get_ticks_usec())
 	RenderingServer.frame_post_draw.connect(_on_draw)
 	for stress: bool in [false, true]:
@@ -41,7 +61,8 @@ func _run() -> void:
 		var before := ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict()
 		var rng := session.context.get_rng().to_dict()
 		var counters := session.context.simulation_counters()
-		_measure_operations(row.operations)
+		if not trace_only: _measure_operations(row.operations)
+		_sync_clock()
 		for shallow: bool in [false, true, false]:
 			var start := Time.get_ticks_usec()
 			check(demo.board_view.set_shallow_projection(shallow), "projection switch allowed")
@@ -51,8 +72,12 @@ func _run() -> void:
 			for settle: int in 6: await process_frame
 			window.idle = await _frames(120)
 			if key == "return": continue
-			window.camera = await _frames(36, true)
+			window.camera = await _frames(144, true)
+			demo.board_view.zoom_camera(1.0, demo.board_view.size * 0.5)
+			for settle: int in 8: await process_frame
+			window.zoom = await _frames(144, true)
 			demo.board_view.reset_camera()
+			if camera_only: continue
 			await _card_window(window)
 			if demo.is_execution_pending():
 				_abort_pending()
@@ -60,6 +85,12 @@ func _run() -> void:
 		check(session.context.simulation_counters() == counters and session.context.get_rng().to_dict() == rng
 			and ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict() == before,
 			"BT, camera and card previews preserve live graph, RNG and counters")
+		if camera_only:
+			_sync_clock()
+			demo.queue_free()
+			await process_frame
+			_targets.clear()
+			continue
 		demo._action_bar_requested(&"attack:v09_volley")
 		demo.handle_cell(_targets[0].cell)
 		var cell := _targets[1].cell
@@ -86,13 +117,15 @@ func _run() -> void:
 			_abort_pending()
 			return
 		check(session.phase != BattleTacticalSession.Phase.FAULTED, "first enemy step completes")
+		_sync_clock()
 		demo.queue_free()
 		await process_frame
 		_targets.clear()
 	var file := FileAccess.open("user://battle-v09-pacing.json", FileAccess.WRITE)
 	check(file != null, "open timing report")
 	if file != null:
-		file.store_string(JSON.stringify({"runtime": _runtime_metadata(), "runs": _results, "failed": failed}, "\t"))
+		file.store_string(JSON.stringify({"runtime": _runtime_metadata(), "runs": _results, "failed": failed,
+			"trace_only": trace_only, "camera_only": camera_only, "clock": _clock}, "\t", true, true))
 		file.close()
 	print("BATTLE V09 PACING RESULTS: %d passed, %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)
@@ -237,27 +270,54 @@ func _summarize(samples: Array[float]) -> Dictionary:
 	summary["over_60hz"] = late
 	return summary
 
+func _start_frame() -> Dictionary:
+	return {"start_us": Time.get_ticks_usec(), "focused": _windowed and root.has_focus(),
+		"focus_epoch": _focus_changes}
+
+func _end_frame(sample: Dictionary) -> float:
+	var end := Time.get_ticks_usec()
+	sample.end_us = end
+	sample.focused = sample.focused and sample.focus_epoch == _focus_changes and root.has_focus()
+	if sample.start_us <= _pre_draw and _pre_draw <= _post_draw and _post_draw <= end:
+		sample.pre_us = _pre_draw
+		sample.post_us = _post_draw
+	return float(end - int(sample.start_us)) / 1000.0
+
 func _frames(count: int, camera: bool = false) -> Dictionary:
 	var frames: Array[float] = []
 	var main: Array[float] = []
 	var draw: Array[float] = []
+	var tail: Array[float] = []
+	var trace: Array[Dictionary] = []
 	var focused := 0
+	var moved := 0
 	for index: int in count:
-		var start := Time.get_ticks_usec()
+		var sample := _start_frame()
 		if camera:
+			sample.zoom_before = demo.board_view.camera_view.zoom
+		if camera and index % 6 == 0:
 			var event := InputEventMouseButton.new()
-			event.button_index = MOUSE_BUTTON_WHEEL_UP if index < count / 2 else MOUSE_BUTTON_WHEEL_DOWN
+			event.button_index = MOUSE_BUTTON_WHEEL_UP if index % 36 < 18 else MOUSE_BUTTON_WHEEL_DOWN
 			event.pressed = true
 			event.position = demo.board_view.size * 0.5
-			if index % 6 == 0: demo.board_view._gui_input(event)
+			demo.board_view._gui_input(event)
+			sample.wheel = true
 		await process_frame
-		frames.append(_elapsed(start))
-		if _pre_draw >= start and _post_draw >= _pre_draw:
-			main.append(float(_pre_draw - start) / 1000.0)
-			draw.append(float(_post_draw - _pre_draw) / 1000.0)
-		if DisplayServer.get_name() != "headless" and root.has_focus(): focused += 1
-	return {"interval": _summarize(frames), "focused": focused,
-		"main": _summarize(main) if not main.is_empty() else {}, "draw_wait": _summarize(draw) if not draw.is_empty() else {}}
+		frames.append(_end_frame(sample))
+		if camera:
+			sample.zoom_after = demo.board_view.camera_view.zoom
+			if sample.zoom_before != sample.zoom_after: moved += 1
+		if sample.has("pre_us"):
+			main.append(float(sample.pre_us - sample.start_us) / 1000.0)
+			draw.append(float(sample.post_us - sample.pre_us) / 1000.0)
+			tail.append(float(sample.end_us - sample.post_us) / 1000.0)
+		if sample.focused: focused += 1
+		trace.append(sample)
+	if camera: check(moved >= count / 6, "wheel changes camera scale")
+	return {"interval": _summarize(frames), "focused": focused, "trace": trace, "moved": moved,
+		"main": _summarize(main) if not main.is_empty() else {},
+		"draw_wait": _summarize(draw) if not draw.is_empty() else {},
+		"after_draw": _summarize(tail) if not tail.is_empty() else {}}
 
 func _card_window(window: Dictionary) -> void:
 	var deck := session.state.deck
@@ -289,18 +349,22 @@ func _card_window(window: Dictionary) -> void:
 
 func _await_action(start: int) -> Dictionary:
 	var frames: Array[float] = []
+	var trace: Array[Dictionary] = []
 	var worker_ms := -1.0
 	var focused := 0
 	_started_frame = 0
 	_drawn_frame = 0
 	while demo.is_execution_pending() and _elapsed(start) < 30000.0:
-		var tick := Time.get_ticks_usec()
+		var sample := _start_frame()
+		sample.worker = demo._execution_worker.is_started()
+		if not demo._refresh_followup.is_empty(): sample.refresh_stage = demo._refresh_stage
 		if worker_ms < 0.0 and not demo._execution_worker.is_started(): worker_ms = _elapsed(start)
-		if DisplayServer.get_name() != "headless" and root.has_focus(): focused += 1
 		await process_frame
-		frames.append(_elapsed(tick))
+		frames.append(_end_frame(sample))
+		if sample.focused: focused += 1
+		trace.append(sample)
 	check(not frames.is_empty() and not demo.is_execution_pending(), "action entered and left pending")
-	return {"duration_ms": _elapsed(start), "worker_until_ms": worker_ms, "focused": focused,
+	return {"duration_ms": _elapsed(start), "worker_until_ms": worker_ms, "focused": focused, "trace": trace,
 		"first_playback_ms": float(_started_frame - start) / 1000.0 if _started_frame >= start else -1.0,
 		"first_draw_ms": float(_drawn_frame - start) / 1000.0 if _drawn_frame >= start else -1.0,
 		"interval": _summarize(frames) if not frames.is_empty() else {}}

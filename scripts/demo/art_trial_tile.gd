@@ -10,6 +10,8 @@ extends BattleTerrainVisual
 @export var left_ground_bottom_color: Color = Color("30251f")
 @export var right_ground_bottom_color: Color = Color("3b2b22")
 var _screen_scale_at_one: float = 0.0
+var _seam_to_layer := Transform2D.IDENTITY
+var _seam_bounds := Rect2()
 @onready var _seam: Line2D = $ArtRoot/GroundSurface/QuietSeam
 @onready var _authored_seam_width: float = _seam.width
 
@@ -32,12 +34,30 @@ func _sync_seam_width() -> void:
 	if board_manages_camera:
 		# Родитель — слой фигур с равномерным zoom. Остальные масштабы (проекция,
 		# DPI, stretch) перечитываем при смене геометрии и экранной матрицы доски.
-		var zoom := (get_parent() as Node2D).transform.x.length()
+		var layer := get_parent() as Node2D
+		var zoom := layer.transform.x.length()
 		if zoom > 0.0: _screen_scale_at_one = scale_factor / zoom
+		var points := _seam.points
+		_seam_bounds = Rect2()
+		if not points.is_empty() and not is_zero_approx(layer.global_transform.determinant()):
+			_seam_to_layer = layer.global_transform.affine_inverse() * _seam.global_transform
+			_seam_bounds = Rect2(points[0], Vector2.ZERO)
+			for point: Vector2 in points: _seam_bounds = _seam_bounds.expand(point)
 	_apply_seam_width(scale_factor)
 
 func sync_camera_scale(zoom: float) -> void:
 	if _seam != null: _apply_seam_width(_screen_scale_at_one * zoom)
+
+func sync_camera_region(zoom: float, region: Rect2) -> void:
+	var scale_factor := _screen_scale_at_one * zoom
+	if _seam == null or scale_factor <= 0.0: return
+	if _seam_bounds.has_area():
+		# На каждом шаге проверяем весь ромб с запасом на острые углы и сглаживание.
+		# Вошедший в окно край должен получить точную ширину до своего первого кадра.
+		var width := maxf(_authored_seam_width, minimum_seam_pixels / scale_factor)
+		var margin := maxf(width, _seam.width) * maxf(1.0, _seam.sharp_limit) + 2.0 / scale_factor
+		if not region.intersects(_seam_to_layer * _seam_bounds.grow(margin), true): return
+	_apply_seam_width(scale_factor)
 
 func _apply_seam_width(scale_factor: float) -> void:
 	if scale_factor <= 0.0: return

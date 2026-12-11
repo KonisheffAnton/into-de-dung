@@ -34,6 +34,7 @@ var _presentation_animation_unit_ids: Dictionary[int, bool] = {}
 		if _overlay != null: _overlay.queue_redraw()
 var forecast_wheel_handler: Callable
 var camera_view := BattleBoardCamera.new()
+var _wheel_input_frame: int = -1
 var _camera_dragging: bool = false
 var _camera_gesture_active: bool = false
 var _camera_press_position: Vector2 = Vector2.ZERO
@@ -108,6 +109,7 @@ var _entity_visuals: Array[BattleDemoIsoVisual] = []
 var _mask_rectangles: Dictionary[int, Array] = {}
 var _mask_selection: Array[int] = []
 var _terrain_camera_zoom: float = 1.0
+var _terrain_zoom_partial: bool = false
 var _ordered_cells: Array[Vector2i] = []
 var _ordered_cell_size := Vector2i.ZERO
 var _terrain_publication_key: Array = []
@@ -1759,11 +1761,8 @@ func _apply_camera() -> void:
 	# Меняется только canvas-преобразование: текущие Tween и показанные узлы живут дальше.
 	for layer: Node2D in [_tiles, _entities, _ghosts, _impacts, _numbers, _overlay]:
 		if layer != null: layer.transform = camera_view.get_transform()
-	if _terrain_camera_zoom != camera_view.zoom and is_inside_tree():
-		_terrain_camera_zoom = camera_view.zoom
-		# Чистый сдвиг не меняет толщину стыков. При зуме всем опорам нужен один коэффициент.
-		for visual: BattleTerrainVisual in _terrain_visuals.values():
-			if is_instance_valid(visual): visual.sync_camera_scale(_terrain_camera_zoom)
+	if is_inside_tree() and (_terrain_camera_zoom != camera_view.zoom or _terrain_zoom_partial):
+		_sync_terrain_zoom()
 	if _camera_reset != null: _camera_reset.text = "%d%%" % roundi(camera_view.zoom * 100.0)
 	if compact_forecast != null: compact_forecast.place(self)
 	_update_mage_geometry(_mage_effect.phase if is_instance_valid(_mage_effect) else &"prepare", _mage_effect.progress if is_instance_valid(_mage_effect) else 0.0)
@@ -1774,6 +1773,20 @@ func _apply_camera() -> void:
 	if _overlay != null: _overlay.queue_redraw()
 	queue_redraw()
 
+func _sync_terrain_zoom() -> void:
+	_terrain_camera_zoom = camera_view.zoom
+	# Поле рисуется и под прозрачным HUD. Граница Control здесь отсекла бы видимые стыки.
+	var region := Rect2()
+	if camera_view.is_wheel_zoom_active() and _entities != null:
+		var canvas := _entities.get_global_transform_with_canvas()
+		if not is_zero_approx(canvas.determinant()):
+			region = canvas.affine_inverse() * get_viewport_rect()
+	_terrain_zoom_partial = region.has_area()
+	for visual: BattleTerrainVisual in _terrain_visuals.values():
+		if not is_instance_valid(visual): continue
+		if _terrain_zoom_partial: visual.sync_camera_region(_terrain_camera_zoom, region)
+		else: visual.sync_camera_scale(_terrain_camera_zoom)
+
 func _camera_input(event: InputEvent) -> bool:
 	if event is InputEventMouseButton:
 		var button := event as InputEventMouseButton
@@ -1783,6 +1796,7 @@ func _camera_input(event: InputEvent) -> bool:
 			if not camera_controls_enabled: return false
 			var ticks := clampf(button.factor if button.factor > 0.0 else 1.0, 0.05, 8.0)
 			camera_view.wheel_zoom_by(pow(1.1, ticks if button.button_index == MOUSE_BUTTON_WHEEL_UP else -ticks), button.position)
+			_wheel_input_frame = Engine.get_frames_drawn()
 			_apply_camera()
 			return true
 		if camera_controls_enabled and button.button_index == MOUSE_BUTTON_RIGHT:
@@ -2726,7 +2740,14 @@ func _sync_vitals_model_masks() -> void:
 		visual.set_vitals_model_rects(BattleVitalsOcclusion.other_unit_body_rects(visual.get_instance_id(), rectangles_by_owner))
 
 func _process(delta: float) -> void:
-	_advance_camera_wheel_zoom(delta)
+	# Само колесо уже показало первый шаг. Второй до отрисовки только повторяет
+	# тесселяцию линий. После рисования либо следующего тика продолжаем по времени.
+	if _wheel_input_frame != Engine.get_frames_drawn():
+		_advance_camera_wheel_zoom(delta)
+	_wheel_input_frame = -1
+	if _terrain_zoom_partial and not camera_view.is_wheel_zoom_active():
+		# Отмена правой кнопкой возможна без сдвига камеры.
+		_sync_terrain_zoom()
 	_death_playback.advance(self, delta)
 	advance_trap_tails(delta)
 	# Смена canvas/stretch не обязана прислать transform notification дочерним узлам.

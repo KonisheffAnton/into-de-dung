@@ -124,6 +124,11 @@ func sync_camera_scale(_zoom: float) -> void:
 	pass
 
 
+func sync_camera_region(zoom: float, _region: Rect2) -> void:
+	# Границы собственного рисунка знает только сцена, по умолчанию обновляем целиком.
+	sync_camera_scale(zoom)
+
+
 func _ground_flattening() -> float:
 	return grid_config.tile_size.y / grid_config.tile_size.x / (96.0 / 128.0)
 

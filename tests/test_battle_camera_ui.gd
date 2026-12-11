@@ -52,6 +52,7 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	await _test_initial_state()
+	await _test_gui_wheel_tick_order()
 	await _test_viewport_zoom_pan_and_buttons()
 	await _test_forecast_wheel_and_cancel()
 	await _test_execution_motion()
@@ -149,6 +150,38 @@ func _test_projection_toggle() -> void:
 	await process_frame
 	check(board.grid_config.tile_size == Vector2(128, 64) and board.cell_at(board.cell_center(actor.cell)) == actor.cell, "2:1 projection remains coherent after resize")
 	board.size = saved_size
+	await process_frame
+
+func _test_gui_wheel_tick_order() -> void:
+	var board := demo.board_view
+	for shallow: bool in [true, false]:
+		check(board.set_shallow_projection(shallow), "wheel input projection is available")
+		board.reset_camera()
+		var anchor_local := board.size * Vector2(0.45, 0.48)
+		var anchor := board.global_position + anchor_local
+		var world_anchor := board.view_to_world(anchor_local)
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_WHEEL_UP
+		event.factor = 1.0
+		event.position = anchor
+		event.global_position = anchor
+		event.pressed = true
+		# Сигнал испускается до _process узлов, поэтому отделяет отклик ввода от шага доски.
+		await process_frame
+		viewport.push_input(event, true)
+		var zoom_after_impulse := board.camera_view.zoom
+		event.pressed = false
+		viewport.push_input(event, true)
+		var label := "2:1" if shallow else "4:3"
+		check(zoom_after_impulse > 1.0 and zoom_after_impulse < 1.1, "GUI wheel applies its immediate partial step " + label)
+		await process_frame
+		check(is_equal_approx(board.camera_view.zoom, zoom_after_impulse), "no second wheel step before draw " + label)
+		await process_frame
+		check(board.camera_view.zoom > zoom_after_impulse and board.camera_view.zoom <= 1.10001, "next board frame advances wheel " + label)
+		check(board.view_to_world(anchor_local).is_equal_approx(world_anchor), "wheel preserves cursor anchor " + label)
+		board.reset_camera()
+		check(is_equal_approx(board.camera_view.zoom, 1.0) and board.camera_view.offset == Vector2.ZERO, "reset after wheel " + label)
+	board.set_shallow_projection(true)
 	await process_frame
 
 func _test_viewport_zoom_pan_and_buttons() -> void:

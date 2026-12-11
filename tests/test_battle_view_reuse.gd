@@ -26,6 +26,38 @@ func wall_at(cell: Vector2i) -> BattleDemoIsoVisual:
 func snapshot(session: BattleCoreReactionsSession) -> Dictionary:
 	return {"state": ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict(), "rng": session.context.get_rng().to_dict(), "counters": session.context.simulation_counters()}
 
+func _check_entering_seam(cell: Vector2i) -> void:
+	# Видимая область — весь SubViewport, включая полосу правее доски при дробном canvas.
+	var line := floor_at(cell).get_node("ArtRoot/GroundSurface/QuietSeam") as Line2D
+	var inverse := board.get_global_transform_with_canvas().affine_inverse()
+	var edge := board.get_viewport_rect().end.x
+	var outside := inverse * Vector2(edge + 180.0, 400.0)
+	board.zoom_camera(1.0, Vector2.ZERO)
+	board.pan_camera(outside - board.cell_center(cell))
+	var width := line.width
+	board.camera_view.wheel_zoom_by(0.75, inverse * Vector2.ZERO)
+	board._apply_camera()
+	check(is_equal_approx(line.width, width), "fully offscreen seam skips intermediate rebuild")
+	board._advance_camera_wheel_zoom(0.04)
+	var screen := line.get_screen_transform()
+	var expected := maxf(0.7, 1.15 / minf(screen.x.length(), screen.y.length()))
+	var canvas := line.get_global_transform_with_canvas()
+	check(canvas.origin.x > edge and (canvas * line.points[3]).x < edge, "only left corner of seam enters viewport")
+	check(board.camera_view.is_wheel_zoom_active() and is_equal_approx(line.width, expected),
+		"first visible corner already uses exact intermediate width outside board bounds")
+	board.reset_camera()
+	board.pan_camera(outside - board.cell_center(cell))
+	width = line.width
+	board.camera_view.wheel_zoom_by(1.1, board.size * 0.5)
+	board._apply_camera()
+	check(is_equal_approx(line.width, width), "distant seam remains deferred during zoom in")
+	board.camera_view.cancel_wheel_zoom()
+	board._process(0.0)
+	screen = line.get_screen_transform()
+	expected = maxf(0.7, 1.15 / minf(screen.x.length(), screen.y.length()))
+	check(is_equal_approx(line.width, expected), "cancel without pan restores offscreen width")
+	board.reset_camera()
+
 func exercise_environment_reuse(scene: PackedScene, label: String, state: Dictionary, cell: Vector2i, session: BattleCoreReactionsSession, committed: Dictionary) -> void:
 	board.tile_visual_scene = scene
 	board.environment_visual_scene = BattleDemoBoard.DEFAULT_ENVIRONMENT_SCENE
@@ -235,6 +267,7 @@ func run() -> void:
 			var screen := line.get_screen_transform()
 			var expected := maxf(0.7, 1.15 / minf(screen.x.length(), screen.y.length()))
 			check(is_equal_approx(line.width, expected), "intermediate seam uses actual screen scale, shallow=%s" % shallow)
+		_check_entering_seam(cell)
 	board.set_shallow_projection(initial_projection)
 	viewport.canvas_transform = old_canvas_transform
 	board.reset_camera()
