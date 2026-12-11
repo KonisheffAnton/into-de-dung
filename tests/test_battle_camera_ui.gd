@@ -119,12 +119,23 @@ func _test_projection_toggle() -> void:
 	check(board.displayed_unit_at(board.world_to_view(board._world_cell_center(actor.cell) + Vector2(0, -55))) == actor_id, "4:3 picking includes head")
 	check(snapshot(session) == before, "projection switch leaves state RNG and counters unchanged")
 	check(board._presentation_visual(actor_id) == visual and art_root != null and art_root.scale == art_scale, "projection switch preserves character ArtRoot scale")
+	board.camera_view.wheel_zoom_by(1.2, board.size * 0.5)
+	board._apply_camera()
+	var immediate_zoom: float = board.camera_view.zoom
+	check(board.cell_at(board.cell_center(actor.cell)) == actor.cell and board.displayed_unit_at(board.world_to_view(board._world_cell_center(actor.cell) + Vector2(0, -12))) == actor_id, "cell and unit picking follow displayed intermediate transform")
+	await process_frame
+	check(board.camera_view.zoom > immediate_zoom and board.camera_view.zoom <= 1.20001, "natural board frame advances wheel interpolation")
+	board.camera_view.wheel_zoom_by(1.1, board.size * 0.5)
+	board._apply_camera()
 	if visual != null:
 		var sprites := visual.find_children("*", "AnimatedSprite2D", true, false)
 		check(sprites.size() == frames_snapshot.size(), "projection switch preserves character SpriteFrames count")
 		for index: int in mini(sprites.size(), frames_snapshot.size()):
 			check((sprites[index] as AnimatedSprite2D).sprite_frames == frames_snapshot[index], "projection switch preserves authored SpriteFrames")
 	await _click_control(projection)
+	var switched_zoom := board.camera_view.zoom
+	board._advance_camera_wheel_zoom(BattleBoardCamera.WHEEL_ZOOM_DURATION)
+	check(is_equal_approx(board.camera_view.zoom, switched_zoom), "projection switch cancels wheel animation in either tile mode")
 	check(board.shallow_projection and board.grid_config.tile_size == Vector2(128, 64) and board.grid_config.height_step == 32.0, "projection button returns to 2:1 geometry")
 	check(board.cell_at(board.cell_center(actor.cell)) == actor.cell and board.displayed_unit_at(board.cell_center(actor.cell) + Vector2(0, -12)) == actor_id, "2:1 centers and figure remain pickable")
 	check(snapshot(session) == before, "returning projection leaves state RNG and counters unchanged")
@@ -132,6 +143,7 @@ func _test_projection_toggle() -> void:
 	check(projection.disabled and not board.set_shallow_projection(false), "projection switch is rejected during execution")
 	board.execution_pending = false
 	check(not projection.disabled and board.shallow_projection, "projection control unlocks after execution")
+	board.reset_camera()
 	var saved_size := board.size
 	board.size = Vector2(620, saved_size.y)
 	await process_frame
@@ -243,6 +255,13 @@ func _push_wheel(position: Vector2, button_index: MouseButton, factor: float, ct
 	for pressed: bool in [true, false]:
 		event.pressed = pressed
 		viewport.push_input(event, true)
+	var boards: Array[Node] = viewport.find_children("*", "BattleDemoBoard", true, false)
+	for node: Node in boards:
+		var candidate := node as BattleDemoBoard
+		if candidate.get_global_rect().has_point(position):
+			# Тесты прокручивания не должны случайно продвигать worker или боевые Tween.
+			candidate._advance_camera_wheel_zoom(BattleBoardCamera.WHEEL_ZOOM_DURATION)
+			break
 
 func _push_motion(position: Vector2, relative: Vector2 = Vector2.ZERO) -> void:
 	var event := InputEventMouseMotion.new()

@@ -13,9 +13,14 @@ static func candidates(session: BattleDemoSession, actor: UnitState) -> Array[Di
 	units.sort_custom(func(a: UnitState, b: UnitState) -> bool: return a.id < b.id)
 	var loadout: Dictionary = (session as BattleCoreReactionsSession).actor_loadouts.get(actor.id, {}) if session is BattleCoreReactionsSession else {}
 	var attack_id: StringName = loadout.get("attack_id", &"demo_strike")
+	# Как команда, читаем дальность без прогрева живого кэша.
+	var source := session.board.get_unit_by_id(actor.id)
+	if source == null: return result
+	var reach := _ordinary_reach(source)
 	if session.state.is_summon(actor.id) and actor.creature_kind == &"undead": attack_id = MageDeckRules.RAISED_ATTACK
 	for target: UnitState in units:
 		if not actor.is_hostile_to(target): continue
+		if not _in_range(source, target, attack_id, reach): continue
 		var intent := BattleAIIntent.new()
 		intent.kind = BattleAIIntent.Kind.ATTACK
 		intent.actor_id = actor.id
@@ -33,17 +38,52 @@ static func candidates(session: BattleDemoSession, actor: UnitState) -> Array[Di
 				_add_class(result, session, actor, ability_id, [], path)
 		elif ability_id in [&"unit.raise_shields", &"unit.fortify"]:
 			_add_class(result, session, actor, ability_id, [])
+		elif ability_id in [&"attack:v09_sweep", &"attack:v09_volley"]:
+			_add_series(result, session, source, units, ability_id, reach)
 		else:
+			var attack := StringName(String(ability_id).trim_prefix("attack:")) if String(ability_id).begins_with("attack:") else &""
 			for target: UnitState in units:
+				if attack != &"" and not _in_range(source, target, attack, reach): continue
+				if ClassV09Kit.is_support(ability_id) and source != target and not _aligned(source, target): continue
 				var ids: Array[int] = [target.id]
 				_add_class(result, session, actor, ability_id, ids)
-				if ability_id not in [&"attack:v09_sweep", &"attack:v09_volley"] or not actor.is_hostile_to(target): continue
-				# Оба порядка значимы: первый удар может открыть путь или вызвать смерть.
-				for other: UnitState in units:
-					if other == target or not actor.is_hostile_to(other): continue
-					var pair: Array[int] = [target.id, other.id]
-					_add_class(result, session, actor, ability_id, pair)
 	return result
+
+
+static func _aligned(actor: UnitState, target: UnitState) -> bool:
+	return actor.cell.x == target.cell.x or actor.cell.y == target.cell.y
+
+
+static func _in_range(actor: UnitState, target: UnitState, attack: StringName, ordinary: float) -> bool:
+	if not _aligned(actor, target): return false
+	var reach := 1.0 if WarriorKit.is_skill(attack) else ClassV09Kit.reach(attack, ordinary)
+	return not is_finite(reach) or _distance(actor, target) <= reach
+
+
+static func _ordinary_reach(actor: UnitState) -> float:
+	if actor.stats == null or actor.stats.get_script() != StatsBag or not actor.stats.snapshot_runtime_valid(): return NAN
+	return actor.stats.snapshot_value_unchecked(StatTypes.StatType.ATTACK_RANGE)
+
+
+static func _add_series(result: Array[Dictionary], session: BattleDemoSession, actor: UnitState,
+		units: Array[UnitState], ability: StringName, ordinary: float) -> void:
+	var volley := ability == &"attack:v09_volley"
+	var attack := ClassV09Kit.VOLLEY if volley else ClassV09Kit.SWEEP
+	var aligned: Array[UnitState] = []
+	for target: UnitState in units:
+		if not actor.is_hostile_to(target) or not _in_range(actor, target, attack, ordinary): continue
+		aligned.append(target)
+	for target: UnitState in aligned:
+		_add_class(result, session, actor, ability, [target.id])
+		# Вторая цель Залпа может закрывать первую. Не отбрасываем пары после
+		# отказа одиночного выстрела и сохраняем оба порядка обхода по ID.
+		for other: UnitState in aligned:
+			if other == target or (volley and _distance(target, other) != 1): continue
+			_add_class(result, session, actor, ability, [target.id, other.id])
+
+
+static func _distance(a: UnitState, b: UnitState) -> int:
+	return absi(a.cell.x - b.cell.x) + absi(a.cell.y - b.cell.y)
 
 
 static func _append(result: Array[Dictionary], intent: BattleAIIntent, command: Command, context: ActionContext) -> void:
@@ -63,8 +103,15 @@ static func _add_class(result: Array[Dictionary], session: BattleDemoSession, ac
 static func choose(session: BattleDemoSession, actor: UnitState, policy: Policy = Policy.BALANCED) -> BattleAIIntent:
 	var best: BattleAIIntent = null
 	var best_score: float = 0.0
-	for candidate: Dictionary in candidates(session, actor):
-		var forecast := ForecastSimulation.run_prepared(ForecastSimulation.prepare(session.context, session._queue, candidate.command, true))
+	var options := candidates(session, actor)
+	# Ограничиваем число одновременно живущих клонов, но оцениваем все варианты.
+	var share := options.size() > 1 and BattleExecutionWorker.can_transfer(session)
+	var batch: Array[ForecastSimulation.Prepared] = []
+	for index: int in options.size():
+		if batch.is_empty():
+			batch = _prepare_batch(session, options, index, share)
+		var candidate: Dictionary = options[index]
+		var forecast := ForecastSimulation.run_prepared(batch.pop_front())
 		if forecast.status != ActionReceipt.APPLIED: continue
 		var score: float = _score(session, actor, candidate.intent, forecast, policy)
 		# Стабильный порядок кандидатов разрешает равенство без RNG и без runtime-ссылок в intent.
@@ -72,6 +119,21 @@ static func choose(session: BattleDemoSession, actor: UnitState, policy: Policy 
 			best_score = score
 			best = candidate.intent
 	return best
+
+
+# В batch попадают только собственные команды candidates на штатном графе.
+# До конца подготовки нет ни submit, ни оценки, ни выхода из вызова владельца.
+static func _prepare_batch(session: BattleDemoSession, options: Array[Dictionary], start: int,
+		share: bool) -> Array[ForecastSimulation.Prepared]:
+	var first := ForecastSimulation.prepare(session.context, session._queue, options[start].command, true)
+	var result: Array[ForecastSimulation.Prepared] = [first]
+	if not share or first.reason != &"" or first.snapshot == null: return result
+	for index: int in range(start + 1, mini(start + 8, options.size())):
+		var command: Command = options[index].command
+		if command.get_script() not in [AttackCommand, MoveCommand, GuardCommand, RaiseShieldsCommand,
+				ClassV09SupportCommand, ClassV09EffectCommand]: break
+		result.append(ForecastSimulation._prepare_captured(session.context, session._queue, command, first.snapshot, true))
+	return result
 
 
 static func _score(session: BattleDemoSession, actor: UnitState, intent: BattleAIIntent, forecast: ForecastSimulation, policy: Policy) -> float:

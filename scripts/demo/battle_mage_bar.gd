@@ -20,6 +20,10 @@ func _ready() -> void:
 
 func configure(buttons: Array[Button]) -> void:
 	_build()
+	# Опрос руки повторяется между press и release. Порядок проверяем и у самих узлов.
+	if buttons == _buttons and _in_order():
+		_refresh()
+		return
 	var prior_page := _page
 	_buttons.clear()
 	var seen: Dictionary = {}
@@ -39,6 +43,12 @@ func configure(buttons: Array[Button]) -> void:
 	_page = mini(_page, maxi(0, get_page_count() - 1))
 	_refresh()
 	if _page != prior_page: page_changed.emit(_page)
+
+func _in_order() -> bool:
+	for index: int in _buttons.size():
+		var button := _buttons[index]
+		if not is_instance_valid(button) or button.get_parent() != _button_row or button.get_index() != index: return false
+	return true
 
 func set_page(page: int) -> void:
 	var next_page := clampi(page, 0, maxi(0, get_page_count() - 1))

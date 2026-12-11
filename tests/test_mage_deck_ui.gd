@@ -118,6 +118,14 @@ func _run() -> void:
 	for card_id: int in reason_ids: closed_ok = closed_ok and closed_reasons.get(card_id, &"") == &"mage_card/window_closed"
 	check(closed_ok, "batch observes window changes between calls")
 	session.state.abilities.mage_allowed = saved_allowed
+	# Сравниваем с опубликованной рукой после смены команды. Игрок видит перевод,
+	# а машинный код причины проверяется отдельно через mage_card_reasons.
+	await process_frame
+	await process_frame
+	var initial_buttons: Array[Dictionary] = []
+	for slot: int in reason_ids.size():
+		var button := demo._card_buttons[slot]
+		initial_buttons.append({"disabled": button.disabled, "tooltip": button.tooltip_text})
 	var saved_attack: String = session.state.card_effects.ordinary_attacks[0].attack_id
 	var reference_revision := session.context.get_revision()
 	session.state.card_effects.ordinary_attacks[0].attack_id = "invalid_binding"
@@ -128,7 +136,9 @@ func _run() -> void:
 	await process_frame; await process_frame
 	var panel_rejected := true
 	for slot: int in reason_ids.size():
-		panel_rejected = panel_rejected and demo._card_buttons[slot].tooltip_text.contains("capability_required")
+		var button := demo._card_buttons[slot]
+		panel_rejected = panel_rejected and button.disabled and button.tooltip_text.ends_with(
+			"\n" + demo._reason_text(&"mage_card/capability_required")) and button.tooltip_text != initial_buttons[slot].tooltip
 	check(panel_rejected and session.context.get_revision() == reference_revision, "idle panel observes invalid reference without revision")
 	check(not BattleExecutionWorker.can_transfer(session), "worker still rejects invalid live reference")
 	session.state.card_effects.ordinary_attacks[0].attack_id = saved_attack
@@ -136,7 +146,8 @@ func _run() -> void:
 	await process_frame; await process_frame
 	var panel_restored := true
 	for slot: int in reason_ids.size():
-		panel_restored = panel_restored and not demo._card_buttons[slot].tooltip_text.contains("capability_required")
+		var button := demo._card_buttons[slot]
+		panel_restored = panel_restored and button.tooltip_text == initial_buttons[slot].tooltip and button.disabled == initial_buttons[slot].disabled
 	check(panel_restored and session.context.get_revision() == reference_revision, "idle panel refreshes restored reference without revision")
 	session.state.abilities.mana = 0
 	demo._refresh()

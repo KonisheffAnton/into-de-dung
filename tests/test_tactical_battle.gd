@@ -553,8 +553,10 @@ func _test_attack_forecast_viewport() -> void:
 	_check(_demo._forecast == kept, "crossing panel gap retains forecast")
 	await _mouse_motion(_demo._forecast_panel.global_position + Vector2(60, 40) - _demo.board_view.global_position)
 	_check(_demo._forecast == kept, "moving to details retains forecast for scrolling")
-	await _wheel_down(_demo._forecast_panel.global_position + Vector2(60, 40))
-	_check(_demo._forecast == kept and _demo._forecast_panel.get_v_scroll_bar().value > 0, "mouse wheel reads remaining forecast events")
+	# Прозрачный текст пропускает колесо полю. Прогноз прокручивается над целью.
+	var target_point := _demo.board_view.global_position + _demo.board_view.cell_center(target.cell)
+	await _wheel_down(target_point)
+	_check(_demo._forecast == kept and _demo._forecast_panel.get_v_scroll_bar().value > 0, "wheel over target reads remaining forecast events")
 	await _capture("battle-10-forecast-details")
 	await _mouse_motion(Vector2(-12, -12))
 	_check(_demo._forecast == null and _demo._forecast_panel.text.contains("Наведите"), "viewport exit clears forecast")
@@ -601,7 +603,7 @@ func _test_attack_forecast_viewport() -> void:
 	await _capture("battle-08-inspection")
 	var inspection_scroll := _demo._stats.get_parent() as ScrollContainer
 	await _mouse_motion(inspection_scroll.global_position + Vector2(50, 60) - _demo.board_view.global_position)
-	await _wheel_down(inspection_scroll.global_position + Vector2(50, 60))
+	await _wheel_down(inspection_scroll.get_v_scroll_bar().get_global_rect().get_center())
 	_check(inspection_scroll.scroll_vertical > 0, "inspection details scroll through viewport input")
 	await _capture("battle-11-inspection-effects")
 	_demo.reset_demo()
@@ -700,7 +702,7 @@ func _test_summoning_item_viewport() -> void:
 	_check(bar._buttons[2].disabled and bar._buttons[3].disabled and bar._buttons[1].disabled, "helper has no flask/seal and cannot guard pending")
 	# Настоящая прокрутка открывает нового участника в растущем списке.
 	var scroll := _demo._roster.get_parent() as ScrollContainer
-	var pos := scroll.global_position + scroll.size * 0.5
+	var pos := scroll.get_v_scroll_bar().get_global_rect().get_center()
 	for _i in 8:
 		for pressed: bool in [true, false]:
 			var event := InputEventMouseButton.new()

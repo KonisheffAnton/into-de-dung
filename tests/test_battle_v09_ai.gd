@@ -126,6 +126,7 @@ func _candidate_legality() -> void:
 			if not placed:
 				session.close(); continue
 			var candidates: Array[Dictionary] = BattleV09BT.candidates(session, actor)
+			_compare_targets(session, actor, candidates)
 			check(not candidates.is_empty(), "selected enemy has at least an ordinary legal action: " + String(selected))
 			var legal: bool = true
 			for candidate: Dictionary in candidates:
@@ -141,6 +142,59 @@ func _candidate_legality() -> void:
 			check(fixture.source.to_dict() == fixture.source_before, "BT candidate enumeration leaves source profile untouched")
 			session.close()
 	check(choices == 15, "all fifteen random selections crossed the enemy factory and BT candidate boundary")
+
+
+# Независимый полный перебор старого варианта проверяет и состав, и порядок для ничьих.
+func _compare_targets(session: BattleCoreReactionsSession, actor: UnitState, candidates: Array[Dictionary]) -> void:
+	var units := session.board.get_alive_units()
+	units.sort_custom(func(a: UnitState, b: UnitState) -> bool: return a.id < b.id)
+	var expected: Array = []
+	var actual: Array = []
+	var attack: StringName = session.actor_loadouts.get(actor.id, {}).get("attack_id", &"demo_strike")
+	for target: UnitState in units:
+		if not actor.is_hostile_to(target): continue
+		var command := AttackCommand.new(actor.id, target.id, actor.cell, target.cell, attack, session.context.get_revision())
+		if command.validate(session.context) == &"": expected.append([attack, target.id])
+	for ability: StringName in BattleV09Actions.ids(actor):
+		if not String(ability).begins_with("attack:") and not ClassV09Kit.is_support(ability): continue
+		for target: UnitState in units:
+			var ids: Array[int] = [target.id]
+			var single := BattleV09Actions.command(session.context, actor.id, ability, ids)
+			if single != null and single.validate(session.context) == &"": expected.append([ability, ids])
+			if ability not in [&"attack:v09_sweep", &"attack:v09_volley"] or not actor.is_hostile_to(target): continue
+			for other: UnitState in units:
+				if other == target or not actor.is_hostile_to(other): continue
+				var pair: Array[int] = [target.id, other.id]
+				var series := BattleV09Actions.command(session.context, actor.id, ability, pair)
+				if series != null and series.validate(session.context) == &"": expected.append([ability, pair])
+	for candidate: Dictionary in candidates:
+		var intent: BattleAIIntent = candidate.intent
+		if intent.kind == BattleAIIntent.Kind.ATTACK: actual.append([intent.attack_definition_id, intent.target_id])
+		elif String(intent.ability_id).begins_with("attack:") or ClassV09Kit.is_support(intent.ability_id):
+			actual.append([intent.ability_id, intent.target_ids])
+	check(actual == expected, "ordered BT targets equal exhaustive command validation: " + String(actor.archetype_id))
+
+
+func _compare_previews(session: BattleCoreReactionsSession, candidates: Array[Dictionary]) -> void:
+	var supported := BattleExecutionWorker.can_transfer(session)
+	var packets := BattleV09BT._prepare_batch(session, candidates, 0, supported)
+	check(supported and packets.size() > 1, "production graph admits grouped preparation")
+	if packets.size() > 1:
+		check(packets[0].snapshot == packets[1].snapshot and packets[0].context != packets[1].context
+			and packets[0].context.get_rng() != packets[1].context.get_rng() and packets[0].queue != packets[1].queue
+			and packets[0].cloned_state != packets[1].cloned_state, "only input snapshot shared between prepared choices")
+	for index: int in packets.size():
+		var grouped := ForecastSimulation.run_prepared(packets[index])
+		var single := ForecastSimulation.run_prepared(ForecastSimulation.prepare(session.context, session._queue, candidates[index].command, true))
+		check(grouped.status == single.status and grouped.reason == single.reason and grouped.events == single.events
+			and grouped.units_before == single.units_before and grouped.units_after == single.units_after
+			and grouped.rng_after == single.rng_after and grouped.counters_after == single.counters_after
+			and grouped.snapshot_before == single.snapshot_before and grouped.snapshot_after == single.snapshot_after
+			and grouped.admission_after == single.admission_after, "grouped choice equals individual submit %d" % index)
+		check(ForecastSimulation.run_prepared(packets[index]).reason == &"preview/request_consumed", "grouped packet is single-use")
+	var fallback := BattleV09BT._prepare_batch(session, candidates, 0, false)
+	check(fallback.size() == 1, "unsupported graph retains one capture per choice")
+	for packet: ForecastSimulation.Prepared in fallback: ForecastSimulation.discard_prepared(packet)
 
 
 func _volley_and_pure_choice() -> void:
@@ -159,7 +213,10 @@ func _volley_and_pure_choice() -> void:
 	var counters_before: Dictionary = session.context.simulation_counters()
 	var allocator_before: int = UnitId.get_counter()
 	var found: bool = false
-	for candidate: Dictionary in BattleV09BT.candidates(session, actor):
+	var candidates := BattleV09BT.candidates(session, actor)
+	_compare_targets(session, actor, candidates)
+	_compare_previews(session, candidates)
+	for candidate: Dictionary in candidates:
 		var intent: BattleAIIntent = candidate.intent
 		if intent.kind == BattleAIIntent.Kind.CLASS_ACTION and intent.ability_id == &"attack:v09_volley" and intent.target_ids == [players[0].id, players[1].id]:
 			found = true

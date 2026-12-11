@@ -17,7 +17,10 @@ static func live_valid(state: ItemSimulationState) -> bool:
 	if state.deck == null and state.card_effects == null: return state.abilities == null or state.abilities.to_dict().get("ruleset_id") == ""
 	if state.deck == null or state.card_effects == null or state.abilities == null or state.artifacts != null: return false
 	if state.deck.get_script() != BattleDeckState or state.card_effects.get_script() != BattleCardEffectState or state.deck.draw_rng == null or state.deck.draw_rng.get_script() != CombatRng: return false
-	if not state.deck.valid() or not state.card_effects.valid() or state.abilities.to_dict().get("ruleset_id") != "u14-deck-v1": return false
+	if not state.deck.valid() or not state.card_effects.valid(): return false
+	# Один снимок каталога в пределах проверки. При следующем вызове заново читаем live.
+	var ability := state.abilities.to_dict()
+	if ability.get("ruleset_id") != "u14-deck-v1": return false
 	if state.card_effects.host_has_died and not state.get_board().is_in_bounds(state.card_effects.host_death_cell): return false
 	var units: Array = []
 	for unit: UnitState in state.get_board().get_all_units():
@@ -27,7 +30,7 @@ static func live_valid(state: ItemSimulationState) -> bool:
 		reference["creature_kind"] = String(unit.creature_kind)
 		reference["rules_version"] = unit.rules_version
 		units.append(reference)
-	return _references(state.deck,state.card_effects,state.abilities.to_dict(),units,state.get_summons())
+	return _references(state.deck,state.card_effects,ability,units,state.get_summons())
 
 static func snapshot_valid(data: Dictionary) -> bool:
 	if not BattleAbilityState.valid(data.abilities) or data.abilities.get("ruleset_id") != "u14-deck-v1" or data.has("artifacts"): return false
@@ -71,10 +74,16 @@ static func _references(deck: BattleDeckState, effects: BattleCardEffectState, a
 		if not by_id.has(id) or not by_id[id].vitals.is_alive or by_id[id].faction != Faction.Type.PLAYER: return false
 		for record: Dictionary in summons:
 			if record.unit_id == id: return false
+	# Каталог общий для всех бойцов, в том числе поднятых и призванных.
+	var attacks: Dictionary = {}
+	for descriptor: Dictionary in ability.catalog:
+		if typeof(descriptor.get("ability_id")) != TYPE_STRING: return false
+		attacks[descriptor.ability_id] = true
 	var bound: Dictionary = {}
 	for record: Dictionary in effects.ordinary_attacks:
 		if not by_id.has(record.unit_id): return false
-		var expected_id := default_attack_id(record.unit_id,ability)
+		var personal := String(hero_attack_id(record.unit_id))
+		var expected_id := personal if attacks.has("attack:" + personal) else "demo_strike"
 		if by_id[record.unit_id].get("creature_kind","") == "undead" and summons.any(func(summon: Dictionary) -> bool: return summon.unit_id == record.unit_id): expected_id = String(RAISED_ATTACK)
 		if record.attack_id != expected_id: return false
 		bound[record.unit_id] = true
@@ -98,8 +107,12 @@ static func references_valid(context: ActionContext) -> bool:
 	var state := context.get_state()
 	if state.deck == null: return state.card_effects == null and (state.abilities == null or state.abilities.ruleset_id == "")
 	if not live_valid(state) or context._attack_rules == null: return false
+	var found: Dictionary = {}
 	for record: Dictionary in state.card_effects.ordinary_attacks:
-		if context._attack_rules.get_definition(StringName(record.attack_id)) == null: return false
+		var attack_id := StringName(record.attack_id)
+		if found.has(attack_id): continue
+		if context._attack_rules.get_definition(attack_id) == null: return false
+		found[attack_id] = true
 	return true
 
 static func ordinary_bonus(state: ItemSimulationState, unit_id: int, attack_id: StringName) -> bool:

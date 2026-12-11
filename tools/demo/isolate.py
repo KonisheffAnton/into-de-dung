@@ -316,7 +316,7 @@ def main():
         try:
             with (out / (label + ".log")).open("wb") as log:
                 result = subprocess.run(command, env=env, stdout=log, stderr=subprocess.STDOUT,
-                                        timeout=600 if legacy or label == "balance_v09_full_battles" else 120, **hidden)
+                                        timeout=600 if legacy or label in ("balance_v09_full_battles", "battle_v09_pacing") else 120, **hidden)
         except subprocess.TimeoutExpired:
             timed_out = True
             result = None
@@ -477,7 +477,7 @@ def main():
         if label in ("current_schema_boundary", "action_event_validator", "forecast_definition_copy", "forecast_restore_isolation", "restore_vitals"):
             marker = label.replace("_", " ").upper() + " RESULTS:"
             invalid = invalid or marker not in output or ", 0 failed" not in output or "WARNING:" in output
-        if label in ("archer_idle", "archer_cloth_palette", "rogue_animations", "rogue_buff", "rogue_death_routes", "defender_buff", "defender_death", "defender_death_routes", "defender_idle", "defender_idle_clock", "defender_cloth_palette", "rogue_cloth_palette", "current_art_zoom", "art_trial_battle", "dungeon_room_comparison", "acid_tile_animation", "biome_showcase_layout", "presentation_capture", "battle_presentation", "presentation_foundation", "presentation_contact", "presentation_attack_styles", "presentation_consequences", "presentation_push_slide", "presentation_environment", "presentation_ranged", "presentation_mage", "presentation_reactions", "presentation_status", "battle_board_camera", "battle_camera_ui", "battle_view_reuse", "four_slot_bar", "battle_panels", "environment_visual_contract", "unit_visual_contract", "visual_scene_contract", "battle_action_performance", "battle_soak_performance", "battle_polygon_batch", "battle_presentation_owned", "battle_motion_pose"):
+        if label in ("archer_idle", "archer_cloth_palette", "rogue_animations", "rogue_buff", "rogue_death_routes", "defender_buff", "defender_death", "defender_death_routes", "defender_idle", "defender_idle_clock", "defender_cloth_palette", "rogue_cloth_palette", "current_art_zoom", "art_trial_battle", "dungeon_room_comparison", "acid_tile_animation", "biome_showcase_layout", "presentation_capture", "battle_presentation", "presentation_foundation", "presentation_contact", "presentation_attack_styles", "presentation_consequences", "presentation_push_slide", "presentation_environment", "presentation_ranged", "presentation_mage", "presentation_reactions", "presentation_status", "battle_board_camera", "battle_camera_ui", "battle_view_reuse", "four_slot_bar", "battle_panels", "environment_visual_contract", "unit_visual_contract", "visual_scene_contract", "battle_action_performance", "battle_v09_pacing", "battle_soak_performance", "battle_polygon_batch", "battle_presentation_owned", "battle_motion_pose"):
             marker = label.replace("_", " ").upper() + " RESULTS:"
             invalid = invalid or marker not in output or ", 0 failed" not in output
         if label == "battle_soak_planner":
@@ -648,6 +648,8 @@ def main():
         run("battle_presentation_owned", ["--script", "tests/test_battle_presentation_owned.gd"], headless=not args.render_check)
         run("battle_motion_pose", ["--script", "tests/test_battle_motion_pose.gd"], headless=not args.render_check)
         # Длительный GPU soak включается явно: обычный набор не удлиняем на минуты.
+        if "battle_v09_pacing" in selected:
+            run("battle_v09_pacing", ["--script", "tests/test_battle_v09_pacing.gd"], headless=not args.render_check)
         if args.only and "battle_soak_performance" in args.only:
             run("battle_soak_performance", ["--script", "tests/test_battle_soak_performance.gd", "--", "--units=32"], headless=not args.render_check)
         if args.only and "battle_interactive_soak" in args.only:

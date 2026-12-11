@@ -52,9 +52,11 @@ static func candidate_cells_for(session: BattleTacticalSession, attack: AttackCo
 	var actor := session.selected_unit()
 	var target := session.board.get_unit_by_id(attack.get_target_unit_id())
 	var cells: Array[Vector2i] = []
+	var reach := 1.0 if WarriorKit.is_skill(attack.get_attack_definition_id()) else actor.get_stat(StatTypes.StatType.ATTACK_RANGE)
 	for cell: Vector2i in reachable:
+		# Вне строки и столбца цели линия атаки невозможна при любом рельефе.
+		if cell.x != target.cell.x and cell.y != target.cell.y: continue
 		if cell == actor.cell or session.board.is_lethal(cell) or session.board.occupant_at(cell) != null: continue
-		var reach := 1.0 if WarriorKit.is_skill(attack.get_attack_definition_id()) else actor.get_stat(StatTypes.StatType.ATTACK_RANGE)
 		if AttackReachCheck.inspect_spatial_cells(session.board, cell, actor.faction, target.cell, reach) == &"": cells.append(cell)
 	cells.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
 		if reachable[a] != reachable[b]: return reachable[a] < reachable[b]

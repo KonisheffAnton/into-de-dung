@@ -20,6 +20,7 @@ func _run() -> void:
 	_test_zoom_clamps_and_anchor()
 	_test_pan_and_nonfinite_inputs()
 	_test_reset_and_recenter()
+	_test_wheel_zoom_progress_and_cancel()
 	print("BATTLE BOARD CAMERA RESULTS: %d passed, %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)
 
@@ -67,3 +68,37 @@ func _test_reset_and_recenter() -> void:
 	check(camera.offset.is_equal_approx(Vector2(-30.0, -5.0)), "resize recenters camera contribution")
 	camera.reset()
 	check(is_equal_approx(camera.zoom, 1.0) and camera.offset == Vector2.ZERO, "reset restores defaults")
+
+func _test_wheel_zoom_progress_and_cancel() -> void:
+	var camera: BattleBoardCamera = CameraScript.new()
+	var anchor: Vector2 = Vector2(145.0, 83.0)
+	var world_anchor: Vector2 = camera.view_to_world(anchor)
+	camera.wheel_zoom_by(1.1, anchor)
+	var first_zoom: float = camera.zoom
+	check(first_zoom > 1.0 and first_zoom < 1.1, "wheel gives immediate partial response")
+	check(camera.world_to_view(world_anchor).is_equal_approx(anchor), "intermediate wheel transform preserves anchor")
+	camera.wheel_zoom_by(1.1, anchor)
+	check(camera.zoom > first_zoom and camera.world_to_view(world_anchor).is_equal_approx(anchor), "rapid wheel accumulates target and retains anchor")
+	camera.wheel_zoom_by(1.0 / 1.1, anchor)
+	var reverse_zoom: float = camera.zoom
+	check(reverse_zoom < 1.21 and reverse_zoom > 1.0, "reverse wheel moves toward accumulated reverse target")
+	for index: int in 10: camera.advance_wheel_zoom(0.02)
+	check(is_equal_approx(camera.zoom, 1.1), "wheel animation settles at accumulated reverse target")
+	camera.wheel_zoom_by(1.2, anchor)
+	camera.pan(Vector2(5.0, 0.0))
+	var panned_zoom: float = camera.zoom
+	for index: int in 10: camera.advance_wheel_zoom(0.02)
+	check(is_equal_approx(camera.zoom, panned_zoom), "pan cancels pending wheel zoom")
+	camera.wheel_zoom_by(1.2, anchor)
+	camera.reset()
+	for index: int in 10: camera.advance_wheel_zoom(0.02)
+	check(is_equal_approx(camera.zoom, 1.0) and camera.offset == Vector2.ZERO, "reset cancels pending wheel zoom")
+	camera.minimum_zoom = 0.32
+	camera.zoom_at(0.5, anchor)
+	camera.wheel_zoom_by(1.5, anchor)
+	check(is_equal_approx(camera.zoom, 0.75) and not camera.advance_wheel_zoom(0.02), "overview wheel reaches 75 percent immediately")
+	camera.wheel_zoom_by(1.1, anchor)
+	check(camera.zoom > 0.75 and camera.zoom < 0.825, "wheel interpolates from 75 percent in regular range")
+	camera.wheel_zoom_by(0.8, anchor)
+	check(is_equal_approx(camera.zoom, 0.66) and not camera.advance_wheel_zoom(0.02), "crossing into overview keeps accumulated target without a tail")
+	check(camera.world_to_view(anchor).is_equal_approx(anchor), "overview crossing keeps the same world anchor")

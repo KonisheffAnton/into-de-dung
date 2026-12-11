@@ -35,10 +35,11 @@ func apply_values(value: Dictionary) -> bool:
 func valid() -> bool:
 	if not MageCardCatalog.valid_catalog(catalog_id, catalog_version) or draw_rng == null or draw_rng.get_script() != CombatRng: return false
 	if cards.size() >= MAX_ID or replaced_serial < 0 or replaced_serial >= MAX_ID: return false
+	var allowed := MageCardCatalog.ids_for_version(catalog_version)
 	var by_id: Dictionary = {}; var previous: int = 0
 	for item: Dictionary in cards:
 		if not ItemSimulationSnapshot._shape(item,{"id":TYPE_INT,"type_id":TYPE_STRING,"origin":TYPE_STRING}): return false
-		if item.id <= previous or item.id >= MAX_ID or MageCardCatalog.get_card(item.type_id, catalog_version) == null or item.origin not in ["base","found"]: return false
+		if item.id <= previous or item.id >= MAX_ID or not allowed.has(item.type_id) or item.origin not in ["base","found"]: return false
 		by_id[item.id]=item; previous=item.id
 	var seen: Dictionary = {}
 	for zone: Array in [draw_ids,hand_ids,spent_ids]:

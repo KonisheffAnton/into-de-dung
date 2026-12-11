@@ -140,6 +140,17 @@ func _deck() -> void:
 		session._enemy_index = session._enemy_ids.size()
 		session.step_enemy()
 	_record("deck/player-no-selection")
+	var unchanged := _projection()
+	var first := demo._card_buttons[0]
+	var version := session.context.get_revision()
+	var unit: UnitState = session.units[0]
+	var original := unit.move_points_left
+	unit.move_points_left = -1.0
+	demo._process(0.0)
+	check(first.disabled and session.context.get_revision() == version, "idle poll sees malformed raw unit without revision")
+	unit.move_points_left = original
+	demo._process(0.0)
+	check(_projection() == unchanged, "raw recovery restores the complete hand on the next poll")
 	demo._card_selected_id = deck.hand_ids[0]
 	_record("deck/selected")
 	session.state.abilities.mana = 0

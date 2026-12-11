@@ -74,16 +74,19 @@ static func refresh_deck(
 		else "использована или добор пуст"
 	)
 	if setup: replacement = "до двух стартовых карт" if not deck.mulligan_done else "стартовая подтверждена"
-	label.text = (
+	var summary := (
 		"Мана %d/%d · добор %d · сыграно %d · замена: %s"
 		% [ability.mana, ability.maximum, deck.draw_ids.size(), deck.spent_ids.size(), replacement]
 	)
-	label.tooltip_text = "Рука %d/6" % deck.hand_ids.size()
+	var hint := "Рука %d/6" % deck.hand_ids.size()
 	if mage_session.state.card_effects != null:
 		var host := mage_session.board.get_unit_by_id(mage_session.state.card_effects.host_unit_id)
 		if host != null:
-			label.text += " · Носитель: " + host.debug_name
-			label.tooltip_text += "\nПри гибели носителя магия остаётся у его останков. После боя выберите нового носителя."
+			summary += " · Носитель: " + host.debug_name
+			hint += "\nПри гибели носителя магия остаётся у его останков. После боя выберите нового носителя."
+	# Собираем строку целиком: промежуточная версия без носителя каждый кадр сбивала разметку.
+	if label.text != summary: label.text = summary
+	if label.tooltip_text != hint: label.tooltip_text = hint
 	var shown: Array[Button] = []
 	var ids: Array[int] = deck.hand_ids.duplicate()
 	var reasons: Dictionary[int, StringName] = {}
@@ -96,18 +99,23 @@ static func refresh_deck(
 		var definition := MageCardCatalog.get_card(String(card.get("type_id", "")), mage_session.state.deck.catalog_version)
 		if definition == null: continue
 		shown.append(button)
-		button.toggle_mode = setup and mage_session.mage_deployment_confirmed and not deck.mulligan_done
-		button.set_pressed_no_signal(mulligan_ids.has(id) if button.toggle_mode else selected_id == id)
-		button.text = "%s\n%d маны" % [definition.name, definition.mana_cost]
-		button.tooltip_text = "%s\n%s\nКопия #%d" % [definition.name, definition.description, id]
+		var toggle := setup and mage_session.mage_deployment_confirmed and not deck.mulligan_done
+		if button.toggle_mode != toggle: button.toggle_mode = toggle
+		var pressed := mulligan_ids.has(id) if toggle else selected_id == id
+		if button.button_pressed != pressed: button.set_pressed_no_signal(pressed)
+		var caption := "%s\n%d маны" % [definition.name, definition.mana_cost]
+		var tooltip := "%s\n%s\nКопия #%d" % [definition.name, definition.description, id]
 		var reason: StringName = reasons.get(id, &"") if not setup else &""
-		button.disabled = (
+		var disabled := (
 			not mage_session.mage_deployment_confirmed
 			if setup
 			else reason not in [&"", &"mage_card/insufficient_mana"]
 		)
-		if not setup and button.disabled: button.tooltip_text += "\n" + reason_text.call(reason)
-		elif reason == &"mage_card/insufficient_mana": button.tooltip_text += "\nМаны для розыгрыша нет; заменить карту можно бесплатно."
+		if not setup and disabled: tooltip += "\n" + reason_text.call(reason)
+		elif reason == &"mage_card/insufficient_mana": tooltip += "\nМаны для розыгрыша нет; заменить карту можно бесплатно."
+		if button.text != caption: button.text = caption
+		if button.tooltip_text != tooltip: button.tooltip_text = tooltip
+		if button.disabled != disabled: button.disabled = disabled
 	if setup:
 		if mage_session.mage_deployment_confirmed and not deck.mulligan_done:
 			confirm_button.text = (

@@ -223,6 +223,19 @@ func run() -> void:
 	var fractional_scale: float = minf(fractional_transform.x.length(), fractional_transform.y.length())
 	check(fractional_seam.width * fractional_scale >= 1.14, "trial seam minimum survives fractional canvas scale")
 	check(floor_at(cell) == trial_floor, "canvas-only scale updates the seam without replacing the retained tile")
+	var initial_projection := board.shallow_projection
+	for shallow: bool in [false, true, false]:
+		check(board.set_shallow_projection(shallow), "can switch projection between wheel gestures")
+		board.zoom_camera(1.0, board.size * 0.5)
+		board.camera_view.wheel_zoom_by(0.75, board.size * 0.5)
+		board._apply_camera()
+		for sample: int in 6:
+			board._advance_camera_wheel_zoom(0.02)
+			var line := floor_at(cell).get_node("ArtRoot/GroundSurface/QuietSeam") as Line2D
+			var screen := line.get_screen_transform()
+			var expected := maxf(0.7, 1.15 / minf(screen.x.length(), screen.y.length()))
+			check(is_equal_approx(line.width, expected), "intermediate seam uses actual screen scale, shallow=%s" % shallow)
+	board.set_shallow_projection(initial_projection)
 	viewport.canvas_transform = old_canvas_transform
 	board.reset_camera()
 	check(snapshot(session) == committed, "trial variant and seam synchronization preserve snapshot, RNG and counters")

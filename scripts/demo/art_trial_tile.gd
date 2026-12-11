@@ -9,12 +9,13 @@ extends BattleTerrainVisual
 @export var right_bottom_color: Color = Color("20272a")
 @export var left_ground_bottom_color: Color = Color("30251f")
 @export var right_ground_bottom_color: Color = Color("3b2b22")
+var _screen_scale_at_one: float = 0.0
 @onready var _seam: Line2D = $ArtRoot/GroundSurface/QuietSeam
 @onready var _authored_seam_width: float = _seam.width
 
 func _ready() -> void:
 	super._ready()
-	set_notify_transform(true)
+	set_notify_transform(not board_manages_camera)
 	_sync_seam_width()
 
 func _notification(what: int) -> void:
@@ -28,9 +29,21 @@ func _sync_seam_width() -> void:
 	if _seam == null: return
 	var screen_transform := _seam.get_screen_transform()
 	var scale_factor := minf(screen_transform.x.length(), screen_transform.y.length())
+	if board_manages_camera:
+		# Родитель — слой фигур с равномерным zoom. Остальные масштабы (проекция,
+		# DPI, stretch) перечитываем при смене геометрии и экранной матрицы доски.
+		var zoom := (get_parent() as Node2D).transform.x.length()
+		if zoom > 0.0: _screen_scale_at_one = scale_factor / zoom
+	_apply_seam_width(scale_factor)
+
+func sync_camera_scale(zoom: float) -> void:
+	if _seam != null: _apply_seam_width(_screen_scale_at_one * zoom)
+
+func _apply_seam_width(scale_factor: float) -> void:
 	if scale_factor <= 0.0: return
 	# Геометрия остаётся авторской; тонкий стык не исчезает при уменьшении камеры/окна.
-	_seam.width = maxf(_authored_seam_width, minimum_seam_pixels / scale_factor)
+	var desired := maxf(_authored_seam_width, minimum_seam_pixels / scale_factor)
+	if _seam.width != desired: _seam.width = desired
 
 
 func _sync_scene_sides(factor: float) -> void:

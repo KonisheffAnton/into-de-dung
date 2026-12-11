@@ -1,0 +1,306 @@
+extends "res://tests/test_battle_action_performance.gd"
+
+## Опциональный прогон. Время операций измеряем отдельно от интервалов сцены.
+var _results: Array[Dictionary] = []
+var _actor: UnitState
+var _targets: Array[UnitState] = []
+var _pre_draw: int = 0
+var _post_draw: int = 0
+var _started_frame: int = 0
+var _drawn_frame: int = 0
+
+func _on_draw() -> void:
+	_post_draw = Time.get_ticks_usec()
+	if _started_frame > 0 and _drawn_frame == 0: _drawn_frame = _post_draw
+
+func _on_presented(_frame: Dictionary) -> void:
+	if _started_frame == 0: _started_frame = Time.get_ticks_usec()
+
+
+func _run() -> void:
+	RenderingServer.frame_pre_draw.connect(func() -> void: _pre_draw = Time.get_ticks_usec())
+	RenderingServer.frame_post_draw.connect(_on_draw)
+	for stress: bool in [false, true]:
+		var cold := Time.get_ticks_usec()
+		session = _fixture(stress)
+		check(session != null, "valid v09 expedition fixture, stress=%s" % stress)
+		if session == null: continue
+		var fixture_ms := _elapsed(cold)
+		cold = Time.get_ticks_usec()
+		demo = HERO_BATTLE_SCENE.instantiate() as HeroHubBattleView
+		demo.supplied_session = session
+		demo.expedition_battle = true
+		root.add_child(demo)
+		demo._presentation_player.frame_started.connect(_on_presented)
+		var init_ms := _elapsed(cold)
+		await process_frame
+		var row := {"units": session.units.size(), "operations": {}, "windows": {}, "fixture_ms": fixture_ms,
+			"scene_init_ms": init_ms, "first_interval_ms": _elapsed(cold)}
+		for warmup: int in 23: await process_frame
+		_results.append(row)
+		var before := ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict()
+		var rng := session.context.get_rng().to_dict()
+		var counters := session.context.simulation_counters()
+		_measure_operations(row.operations)
+		for shallow: bool in [false, true, false]:
+			var start := Time.get_ticks_usec()
+			check(demo.board_view.set_shallow_projection(shallow), "projection switch allowed")
+			var key := "2x1" if shallow else "4x3" if not row.windows.has("4x3") else "return"
+			var window := {"switch_ms": _elapsed(start)}
+			row.windows[key] = window
+			for settle: int in 6: await process_frame
+			window.idle = await _frames(120)
+			if key == "return": continue
+			window.camera = await _frames(36, true)
+			demo.board_view.reset_camera()
+			await _card_window(window)
+			if demo.is_execution_pending():
+				_abort_pending()
+				return
+		check(session.context.simulation_counters() == counters and session.context.get_rng().to_dict() == rng
+			and ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict() == before,
+			"BT, camera and card previews preserve live graph, RNG and counters")
+		demo._action_bar_requested(&"attack:v09_volley")
+		demo.handle_cell(_targets[0].cell)
+		var cell := _targets[1].cell
+		var started := Time.get_ticks_usec()
+		demo.handle_cell(cell)
+		row.volley = await _await_action(started)
+		if demo.is_execution_pending():
+			_abort_pending()
+			return
+		check(session.last_receipt != null and session.last_receipt.status == ActionReceipt.APPLIED
+			and _actor.action_resources.get_main_left() == 0, "live Volley completes")
+		started = Time.get_ticks_usec()
+		demo.end_turn()
+		row.end_turn = await _await_action(started)
+		if demo.is_execution_pending():
+			_abort_pending()
+			return
+		check(session.phase == BattleTacticalSession.Phase.ENEMY_TURN, "enemy turn reached")
+		demo._ai_delay = 0.0
+		started = Time.get_ticks_usec()
+		await process_frame
+		row.enemy = await _await_action(started)
+		if demo.is_execution_pending():
+			_abort_pending()
+			return
+		check(session.phase != BattleTacticalSession.Phase.FAULTED, "first enemy step completes")
+		demo.queue_free()
+		await process_frame
+		_targets.clear()
+	var file := FileAccess.open("user://battle-v09-pacing.json", FileAccess.WRITE)
+	check(file != null, "open timing report")
+	if file != null:
+		file.store_string(JSON.stringify({"runtime": _runtime_metadata(), "runs": _results, "failed": failed}, "\t"))
+		file.close()
+	print("BATTLE V09 PACING RESULTS: %d passed, %d failed" % [passed, failed])
+	quit(0 if failed == 0 else 1)
+
+func _abort_pending() -> void:
+	# Пока не получен join, диагностике тоже запрещено читать живую сессию.
+	check(false, "timeout awaiting ownership")
+	demo.free()
+	quit(1)
+
+func _elapsed(start: int) -> float:
+	return float(Time.get_ticks_usec() - start) / 1000.0
+
+func _fixture(stress: bool) -> BattleCoreReactionsSession:
+	var profile := HeroHubState.create_v09(98114)
+	var archer: HeroProgression
+	for hero: HeroProgression in profile.heroes.values():
+		if hero.class_id == &"archer": archer = hero
+	archer.random_active = &"attack:v09_volley"
+	profile.party.assign([archer.id])
+	for hero: HeroProgression in profile.heroes.values():
+		if profile.party.size() < 3 and hero != archer: profile.party.append(hero.id)
+	profile.mage_deck.host_hero_id = archer.id
+	var started := ExpeditionTransitions.apply(profile, "start")
+	if not started.is_ok(): return null
+	var bundle := HeroHubBattleFactory.create(started.profile)
+	if bundle.is_empty(): return null
+	var battle: BattleCoreReactionsSession = bundle.session
+	_actor = battle.board.get_unit_by_id(bundle.hero_units[archer.id])
+	for unit: UnitState in battle.units:
+		if unit.is_hostile_to(_actor): _targets.append(unit)
+	if not battle.confirm_mage_deployment() or battle.confirm_mage_mulligan([]).status != ActionReceipt.APPLIED or not battle.start_battle():
+		battle.close()
+		return null
+	if battle.phase == BattleTacticalSession.Phase.ENEMY_TURN and not battle._refill(Faction.Type.PLAYER):
+		battle.close()
+		return null
+	# Одинаковая линия для двух целей и фиксированный набор карт в обоих размерах.
+	for index: int in 3:
+		var cell := Vector2i(3 + index, 12)
+		battle.board.set_terrain(cell, TerrainType.Type.FLOOR)
+		battle.board.set_height_steps(cell, 0)
+		if not battle.board.move_unit(_actor if index == 0 else _targets[index - 1], cell):
+			battle.close()
+			return null
+	var deck := battle.state.deck
+	for card: Dictionary in deck.cards:
+		if card.type_id != "card.fire": continue
+		if not deck.hand_ids.has(card.id):
+			deck.draw_ids[deck.draw_ids.find(card.id)] = deck.hand_ids[0]
+			deck.hand_ids[0] = card.id
+		break
+	if stress and not _expand(battle):
+		battle.close()
+		return null
+	battle.selected_id = _actor.id
+	if battle.state.deck.catalog_version != 9 or not MageDeckRules.references_valid(battle.context) \
+			or ItemSimulationSnapshot.capture(battle.state, []).code != ItemSnapshotResult.Code.OK:
+		battle.close()
+		return null
+	return battle
+
+func _expand(battle: BattleCoreReactionsSession) -> bool:
+	var owners := battle.state.get_owners()
+	var inventories := battle.state.get_inventories()
+	var equipment := battle.state.get_equipment_facades()
+	# Дополнительные противники без класса используют штатную базовую атаку.
+	while battle.units.size() < 32:
+		var cell := _find_free_cell(battle, Vector2i(-1, -1))
+		if cell.x < 0: return false
+		var unit := _clone_unit(_targets[0], cell, owners, inventories, equipment, battle)
+		if unit == null: return false
+		unit.archetype_id = &""
+		unit.combat_perks = CombatPerksState.new()
+		unit.combat_perks.uses_bonus_actions = true
+		battle.actor_loadouts.erase(unit.id)
+		battle.unit_visual_classes.erase(unit.id)
+		battle.state.card_effects.ordinary_attacks[-1].attack_id = "demo_strike"
+	battle.state = _replace_state(battle.state, owners, inventories, equipment)
+	var ids: Array[int] = []
+	for unit: UnitState in battle.units: ids.append(unit.id)
+	var pairs: Array[Dictionary] = []
+	for actor: int in ids:
+		for target: int in ids:
+			if actor != target: pairs.append({"actor_unit_id": actor, "target_unit_id": target})
+	var context := battle.context
+	context._state = battle.state
+	context._move_rules = MoveRules.new(ids, 1, &"spatial_move_v1")
+	context._attack_rules = AttackRules.new(ids, pairs, context.get_attack_rules().get_definitions())
+	return battle.units.size() == 32
+
+func _measure_operations(values: Dictionary) -> void:
+	var witness := BattleForecastFreshness.capture(session)
+	var options := BattleV09BT.candidates(session, _actor)
+	check(not options.is_empty(), "ordinary attack candidate exists")
+	if options.is_empty(): return
+	var command: Command = options[0].command
+	var start := Time.get_ticks_usec()
+	var packet := ForecastSimulation.prepare(session.context, session._queue, command, true)
+	values["prepare_ms"] = _elapsed(start)
+	values["clone_fallbacks"] = int(packet.cloned_state == null)
+	start = Time.get_ticks_usec()
+	var forecast := ForecastSimulation.run_prepared(packet)
+	values["simulation_ms"] = _elapsed(start)
+	check(forecast.status == ActionReceipt.APPLIED and command is AttackCommand, "ordinary forecast applied")
+
+	var presentation := ActionPresentationState.capture(session.state)
+	var unsupported: Array[StringName] = []
+	var operations := {
+		"process": demo._process.bind(0.0), "panel": demo._refresh_mage,
+		"validate": command.validate.bind(session.context),
+		"references": MageDeckRules.references_valid.bind(session.context),
+		"board": demo.board_view.refresh, "board_prepare": demo.board_view.prepare_refresh,
+		"publish": demo.board_view.publish_refresh, "rules_copy": session.context.get_attack_rules,
+		"capture": ItemSimulationSnapshot.capture.bind(session.state, unsupported),
+		"vitals": demo.board_view._sync_vitals_model_masks,
+		"hud": demo._render_presentation_hud.bind(presentation),
+		"candidates": BattleV09BT.candidates.bind(session, _actor),
+		"choose": BattleV09BT.choose.bind(session, _actor),
+	}
+	if witness != null: operations["matches"] = witness.matches.bind(session)
+	for key: String in operations:
+		var samples: Array[float] = []
+		var count := 3 if key in ["choose", "candidates"] else 10 if key in ["capture", "board", "board_prepare", "publish", "validate"] else 40
+		if key in ["choose", "candidates"] and session.units.size() == 32: count = 1
+		for iteration: int in count:
+			if key == "candidates":
+				var started := Time.get_ticks_usec()
+				values["candidate_count"] = BattleV09BT.candidates(session, _actor).size()
+				samples.append(_elapsed(started))
+			else: samples.append(_time_call(operations[key]))
+		values[key] = _summarize(samples)
+		print("V09 ", session.units.size(), " ", key, " median ms ", values[key].median_ms)
+	check(values.candidate_count > 1, "multi-candidate decision")
+	demo._refresh()
+
+func _summarize(samples: Array[float]) -> Dictionary:
+	var summary := super._summarize(samples)
+	var late := 0
+	for sample: float in samples:
+		if sample > 1000.0 / 60.0: late += 1
+	summary["over_60hz"] = late
+	return summary
+
+func _frames(count: int, camera: bool = false) -> Dictionary:
+	var frames: Array[float] = []
+	var main: Array[float] = []
+	var draw: Array[float] = []
+	var focused := 0
+	for index: int in count:
+		var start := Time.get_ticks_usec()
+		if camera:
+			var event := InputEventMouseButton.new()
+			event.button_index = MOUSE_BUTTON_WHEEL_UP if index < count / 2 else MOUSE_BUTTON_WHEEL_DOWN
+			event.pressed = true
+			event.position = demo.board_view.size * 0.5
+			if index % 6 == 0: demo.board_view._gui_input(event)
+		await process_frame
+		frames.append(_elapsed(start))
+		if _pre_draw >= start and _post_draw >= _pre_draw:
+			main.append(float(_pre_draw - start) / 1000.0)
+			draw.append(float(_post_draw - _pre_draw) / 1000.0)
+		if DisplayServer.get_name() != "headless" and root.has_focus(): focused += 1
+	return {"interval": _summarize(frames), "focused": focused,
+		"main": _summarize(main) if not main.is_empty() else {}, "draw_wait": _summarize(draw) if not draw.is_empty() else {}}
+
+func _card_window(window: Dictionary) -> void:
+	var deck := session.state.deck
+	var slot := -1
+	for index: int in deck.hand_ids.size():
+		if deck.card(deck.hand_ids[index]).type_id == "card.fire": slot = index
+	check(slot >= 0, "fire card available")
+	if slot < 0: return
+	var start := Time.get_ticks_usec()
+	demo._choose_card_slot(slot)
+	window.input_ms = _elapsed(start)
+	var deadline := Time.get_ticks_msec() + 15000
+	while demo.is_execution_pending() and Time.get_ticks_msec() < deadline: await process_frame
+	if demo.is_execution_pending(): return
+	var cell := _targets[0].cell
+	demo.board_view.hover_cell = cell
+	start = Time.get_ticks_usec()
+	demo._hover(cell)
+	window.hover_ms = _elapsed(start)
+	while demo._elemental_forecast == null and Time.get_ticks_msec() < deadline: await process_frame
+	window.ready_ms = _elapsed(start)
+	if demo.is_execution_pending(): return
+	window.freshness_fallbacks = int(demo._action_forecast_freshness == null)
+	check(demo._elemental_forecast != null and demo._elemental_forecast.status == ActionReceipt.APPLIED, "live card forecast")
+	window.ready = await _frames(60)
+	demo.board_view.hover_cell = Vector2i(-1, -1)
+	demo._clear_action_mode()
+	demo._refresh()
+
+func _await_action(start: int) -> Dictionary:
+	var frames: Array[float] = []
+	var worker_ms := -1.0
+	var focused := 0
+	_started_frame = 0
+	_drawn_frame = 0
+	while demo.is_execution_pending() and _elapsed(start) < 30000.0:
+		var tick := Time.get_ticks_usec()
+		if worker_ms < 0.0 and not demo._execution_worker.is_started(): worker_ms = _elapsed(start)
+		if DisplayServer.get_name() != "headless" and root.has_focus(): focused += 1
+		await process_frame
+		frames.append(_elapsed(tick))
+	check(not frames.is_empty() and not demo.is_execution_pending(), "action entered and left pending")
+	return {"duration_ms": _elapsed(start), "worker_until_ms": worker_ms, "focused": focused,
+		"first_playback_ms": float(_started_frame - start) / 1000.0 if _started_frame >= start else -1.0,
+		"first_draw_ms": float(_drawn_frame - start) / 1000.0 if _drawn_frame >= start else -1.0,
+		"interval": _summarize(frames) if not frames.is_empty() else {}}

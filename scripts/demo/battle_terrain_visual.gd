@@ -14,6 +14,7 @@ const SELECTED_FIRE_SCENE: PackedScene = preload("res://scenes/demo/visuals/haza
 var _deep_acid_view: Node2D
 var _fire_view: BattleAnimatedAcidPool
 var view_apply_count: int = 0
+var board_manages_camera: bool = false
 var _view_initialized: bool = false
 var _view_tile_size: Vector2
 var _view_height_step: float
@@ -116,6 +117,10 @@ func sync_scene_art() -> void:
 				side.polygon = points
 
 func sync_view_transform() -> void:
+	pass
+
+
+func sync_camera_scale(_zoom: float) -> void:
 	pass
 
 

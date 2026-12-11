@@ -105,6 +105,9 @@ var _fallen_ids: Dictionary = {}
 var _shown_board: BattleBoard
 var _tile_visuals: Array[BattleDemoIsoVisual] = []
 var _entity_visuals: Array[BattleDemoIsoVisual] = []
+var _mask_rectangles: Dictionary[int, Array] = {}
+var _mask_selection: Array[int] = []
+var _terrain_camera_zoom: float = 1.0
 var _ordered_cells: Array[Vector2i] = []
 var _ordered_cell_size := Vector2i.ZERO
 var _terrain_publication_key: Array = []
@@ -1706,6 +1709,7 @@ func _build_camera_controls() -> void:
 func set_shallow_projection(value: bool) -> bool:
 	if execution_pending: return false
 	if shallow_projection == value: return true
+	camera_view.cancel_wheel_zoom()
 	_cancel_camera_gesture()
 	shallow_projection = value
 	_clear_hover()
@@ -1755,6 +1759,11 @@ func _apply_camera() -> void:
 	# Меняется только canvas-преобразование: текущие Tween и показанные узлы живут дальше.
 	for layer: Node2D in [_tiles, _entities, _ghosts, _impacts, _numbers, _overlay]:
 		if layer != null: layer.transform = camera_view.get_transform()
+	if _terrain_camera_zoom != camera_view.zoom and is_inside_tree():
+		_terrain_camera_zoom = camera_view.zoom
+		# Чистый сдвиг не меняет толщину стыков. При зуме всем опорам нужен один коэффициент.
+		for visual: BattleTerrainVisual in _terrain_visuals.values():
+			if is_instance_valid(visual): visual.sync_camera_scale(_terrain_camera_zoom)
 	if _camera_reset != null: _camera_reset.text = "%d%%" % roundi(camera_view.zoom * 100.0)
 	if compact_forecast != null: compact_forecast.place(self)
 	_update_mage_geometry(_mage_effect.phase if is_instance_valid(_mage_effect) else &"prepare", _mage_effect.progress if is_instance_valid(_mage_effect) else 0.0)
@@ -1773,10 +1782,12 @@ func _camera_input(event: InputEvent) -> bool:
 			if (not camera_controls_enabled or not button.ctrl_pressed) and forecast_wheel_handler.is_valid() and bool(forecast_wheel_handler.call(event)): return true
 			if not camera_controls_enabled: return false
 			var ticks := clampf(button.factor if button.factor > 0.0 else 1.0, 0.05, 8.0)
-			zoom_camera(camera_view.zoom * pow(1.1, ticks if button.button_index == MOUSE_BUTTON_WHEEL_UP else -ticks), button.position)
+			camera_view.wheel_zoom_by(pow(1.1, ticks if button.button_index == MOUSE_BUTTON_WHEEL_UP else -ticks), button.position)
+			_apply_camera()
 			return true
 		if camera_controls_enabled and button.button_index == MOUSE_BUTTON_RIGHT:
 			if button.pressed:
+				camera_view.cancel_wheel_zoom()
 				_camera_gesture_active = true
 				_camera_dragging = false
 				_camera_press_position = button.global_position
@@ -2205,6 +2216,7 @@ func _sync_attack_target_marker() -> void:
 	_attack_target_marker.show()
 
 func _rescale_layout() -> void:
+	camera_view.cancel_wheel_zoom()
 	if _camera_layout_size != Vector2.ZERO: camera_view.recenter_after_resize(_camera_layout_size * 0.5, size * 0.5)
 	_camera_layout_size = size
 	_sync_layout_geometry()
@@ -2559,7 +2571,9 @@ func _terrain_visual(cell: Vector2i, steps: int, wall: bool) -> BattleDemoIsoVis
 		visual = _make_visual(cell, steps, role)
 		_visual_lifecycle.terrain_created += 1
 		# Наследование — явное принятие lifecycle; имя/путь PackedScene не участвуют.
-		if visual is BattleTerrainVisual: _terrain_visuals[key] = visual
+		if visual is BattleTerrainVisual:
+			(visual as BattleTerrainVisual).board_manages_camera = true
+			_terrain_visuals[key] = visual
 	return visual
 
 func _apply_terrain_view(visual: BattleDemoIsoVisual, cell: Vector2i, steps: int, wall: bool,
@@ -2695,15 +2709,24 @@ func _sync_vitals_model_masks() -> void:
 	if not is_visible_in_tree(): return
 	# После idle/Tween собираем только рисунки фигур: земля не участвует в маске HUD.
 	var rectangles_by_owner: Dictionary[int, Array] = {}
+	var selected_ids: Array[int] = []
 	var units: Array[BattleDemoIsoVisual] = []
 	for visual: BattleDemoIsoVisual in _entity_visuals:
 		if not is_instance_valid(visual) or visual.role != BattleDemoIsoVisual.Role.UNIT: continue
 		units.append(visual)
-		rectangles_by_owner[visual.get_instance_id()] = visual.vitals_body_screen_rects()
+		var owner := visual.get_instance_id()
+		if visual.selected: selected_ids.append(owner)
+		rectangles_by_owner[owner] = visual.vitals_body_screen_rects()
+	# Даже в покое проверяем тела после Tween. Порядок важен при переполнении шейдера.
+	if selected_ids == _mask_selection and rectangles_by_owner == _mask_rectangles \
+			and rectangles_by_owner.keys() == _mask_rectangles.keys(): return
+	_mask_rectangles = rectangles_by_owner
+	_mask_selection = selected_ids
 	for visual: BattleDemoIsoVisual in units:
 		visual.set_vitals_model_rects(BattleVitalsOcclusion.other_unit_body_rects(visual.get_instance_id(), rectangles_by_owner))
 
 func _process(delta: float) -> void:
+	_advance_camera_wheel_zoom(delta)
 	_death_playback.advance(self, delta)
 	advance_trap_tails(delta)
 	# Смена canvas/stretch не обязана прислать transform notification дочерним узлам.
@@ -2724,6 +2747,9 @@ func _process(delta: float) -> void:
 	for cell: Vector2i in _view_collapse:
 		var overlay := _environment_visuals.get(cell) as BattleEnvironmentVisual
 		if overlay != null: overlay.warning_phase = _warning_phase
+
+func _advance_camera_wheel_zoom(delta: float) -> void:
+	if camera_view.advance_wheel_zoom(delta): _apply_camera()
 
 func _sort_visuals() -> void:
 	# Сравнение Vector3 выполняет движок: тот же ключ (y, child index),

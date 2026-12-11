@@ -54,6 +54,13 @@ static func prepare(context: ActionContext, queue: ActionQueue, command: Command
 	if command == null or command.get_script() not in [TrogScavengeCommand, CannibalizeCommand, AttackCommand, UseHealingItemCommand, UseSummoningItemCommand, MoveCommand, RaiseCorpseCommand, GuardCommand, RaiseShieldsCommand, RestoreArmorCommand, CollapsePhaseCommand, ElementalCastCommand, ClassV09SupportCommand, ClassV09EffectCommand, MageCastCommand, PlayMageCardCommand, MageDeckChangeCommand, ConfirmMageMulliganCommand, BleedingTurnCommand]: return Prepared.rejected(&"preview/unsupported_command")
 	var capture := ItemSimulationSnapshot.capture(context.get_state(), context.get_unsupported_runtime_ids())
 	if capture.code != ItemSnapshotResult.Code.OK: return Prepared.rejected(StringName(capture.reason))
+	return _prepare_captured(context, queue, command, capture.snapshot, use_clone)
+
+
+## Только внутри синхронного захвата владельца, до исполнения первой команды.
+## Для вариантов BT общим остаётся лишь входной DTO, каждый пакет одноразовый.
+static func _prepare_captured(context: ActionContext, queue: ActionQueue, command: Command,
+		snapshot: ItemSimulationSnapshot, use_clone: bool) -> Prepared:
 	var original_rng := context.get_rng()
 	if original_rng == null: return Prepared.rejected(&"preview/rng_missing")
 	# Базовый порт не бросает случайных чисел; неизвестный порт обязан дать точную копию.
@@ -64,7 +71,7 @@ static func prepare(context: ActionContext, queue: ActionQueue, command: Command
 	if catalogue.reason != &"": return Prepared.rejected(catalogue.reason)
 	var definitions := catalogue.definitions
 	var prepared := Prepared.new()
-	prepared.snapshot = capture.snapshot
+	prepared.snapshot = snapshot
 	prepared.definitions = definitions
 	# Пустая оболочка переносит правила/счётчики штатным copy API, не удерживая live board.
 	prepared.context = context.copy_for_simulation(ItemSimulationState.new(null, [], [], []), rng_copy)
@@ -76,7 +83,7 @@ static func prepare(context: ActionContext, queue: ActionQueue, command: Command
 		# Capture и сборка идут в одном вызове владельца live. DTO остаётся для
 		# before и безопасного возврата к restore; сохранённого допуска здесь нет.
 		var board_copy := CheckedBoardClone.copy_board_unchecked(context.get_state().get_board())
-		prepared.cloned_state = ItemSimulationSnapshot._build_checked_state(capture.snapshot._data, definitions, board_copy)
+		prepared.cloned_state = ItemSimulationSnapshot._build_checked_state(snapshot._data, definitions, board_copy)
 	return prepared
 
 ## Вызывается только текущим владельцем до передачи или после join.

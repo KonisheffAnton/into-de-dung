@@ -49,9 +49,11 @@ func _make(class_id: StringName, ability: StringName) -> Dictionary:
 	session.selected_id = bundle.hero_units[actor_hero.id]
 	var actor := session.selected_unit()
 	var enemies: Array[UnitState] = []
+	# На поле 24×16 десять бойцов не помещаются в один ряд с двумя клетками под Залп.
+	var columns := floori(float(session.board.width - 2) / 3.0)
 	for index: int in session.units.size():
 		var unit: UnitState = session.units[index]
-		var cell := Vector2i(2 + 3 * index, 12)
+		var cell := Vector2i(2 + 3 * (index % columns), 12 + floori(float(index) / columns))
 		session.board.set_terrain(cell, TerrainType.Type.FLOOR)
 		session.board.set_height_steps(cell, 0)
 		if not session.board.move_unit(unit, cell): session.close(); return {}
