@@ -59,6 +59,32 @@ func _player(session: BattleCoreReactionsSession) -> UnitState:
 	return null
 
 
+func _attack_rules_copy_contract() -> void:
+	var actor_id: int = 4000000000000000001
+	var target_id: int = 7000000000000000001
+	var source := AttackRules.new([actor_id], [{"actor_unit_id": actor_id, "target_unit_id": target_id}], [])
+	var copied: AttackRules = source.copy()
+	check(source.validate() == &"" and copied.validate() == &"" and source.allows(actor_id, target_id)
+		and copied.allows(actor_id, target_id), "AttackRules preserves exact large integer ids and permits an unadmitted target")
+	var duplicate := AttackRules.new([actor_id], [
+		{"actor_unit_id": actor_id, "target_unit_id": target_id},
+		{"actor_unit_id": actor_id, "target_unit_id": target_id}], [])
+	check(duplicate.validate() == &"attack/invalid_rules", "AttackRules rejects duplicate pairs with large ids")
+	if copied._pairs.size() == 1:
+		copied._pairs[0]["target_unit_id"] = target_id - 1
+	check(source.allows(actor_id, target_id) and not source.allows(actor_id, target_id - 1)
+		and copied.allows(actor_id, target_id - 1), "AttackRules copy pair mutations stay independent")
+	if source._pairs.size() == 1:
+		source._pairs[0]["target_unit_id"] = float(target_id)
+	var rejected_copy: AttackRules = source.copy()
+	check(rejected_copy.validate() == &"attack/invalid_rules" and copied.validate() == &""
+		and copied.allows(actor_id, target_id - 1), "AttackRules revalidates raw pair type corruption on copy")
+	var string_name_key := AttackRules.new([actor_id], [{&"actor_unit_id": actor_id, "target_unit_id": target_id}], [])
+	var float_id := AttackRules.new([actor_id], [{"actor_unit_id": actor_id, "target_unit_id": float(target_id)}], [])
+	check(string_name_key.validate() == &"attack/invalid_rules" and float_id.validate() == &"attack/invalid_rules",
+		"AttackRules rejects StringName keys and floating point ids")
+
+
 func _two_players(session: BattleCoreReactionsSession) -> Array[UnitState]:
 	var result: Array[UnitState] = []
 	for unit: UnitState in session.units:
@@ -473,6 +499,7 @@ func _execution_worker_parity() -> void:
 
 
 func run() -> void:
+	_attack_rules_copy_contract()
 	_candidate_legality()
 	_volley_and_pure_choice()
 	_no_main_choices()

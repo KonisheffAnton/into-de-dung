@@ -21,13 +21,13 @@ func _init(admitted_actor_ids: Array[int] = [], allowed_pairs: Array[Dictionary]
 		_mark_invalid()
 		return
 	_actors = admitted_actor_ids.duplicate()
+	# Вложенные словари не требуют форматировать строки и сохраняют все 64 бита ID.
 	var actors: Dictionary = {}
 	for candidate_id in _actors:
 		if candidate_id <= 0 or candidate_id >= MAX_ID or actors.has(candidate_id):
 			_mark_invalid()
 			return
-		actors[candidate_id] = true
-	var pair_keys: Dictionary = {}
+		actors[candidate_id] = {}
 	for raw_pair in allowed_pairs:
 		# Чужой Dictionary не копируем до проверки формы: он может содержать цикл или большой graph.
 		if not _exact_pair(raw_pair):
@@ -35,11 +35,10 @@ func _init(admitted_actor_ids: Array[int] = [], allowed_pairs: Array[Dictionary]
 			return
 		var actor_id: int = raw_pair["actor_unit_id"]
 		var target_id: int = raw_pair["target_unit_id"]
-		var pair_key := "%d:%d" % [actor_id, target_id]
-		if actor_id <= 0 or actor_id >= MAX_ID or target_id <= 0 or target_id >= MAX_ID or actor_id == target_id or not actors.has(actor_id) or pair_keys.has(pair_key):
+		if actor_id <= 0 or actor_id >= MAX_ID or target_id <= 0 or target_id >= MAX_ID or actor_id == target_id or not actors.has(actor_id) or (actors[actor_id] as Dictionary).has(target_id):
 			_mark_invalid()
 			return
-		pair_keys[pair_key] = true
+		actors[actor_id][target_id] = true
 		_pairs.append({"actor_unit_id": actor_id, "target_unit_id": target_id})
 	var definition_ids: Dictionary = {}
 	for definition in definitions:
@@ -121,6 +120,7 @@ static func _exact_pair(value: Variant) -> bool:
 	var pair: Dictionary = value
 	if pair.size() != 2: return false
 	for key in pair:
-		if typeof(key) != TYPE_STRING or key not in ["actor_unit_id", "target_unit_id"] or typeof(pair[key]) != TYPE_INT:
+		# Точная проверка ключей сохраняет различие String/StringName без временных массивов.
+		if typeof(key) != TYPE_STRING or (key != "actor_unit_id" and key != "target_unit_id") or typeof(pair[key]) != TYPE_INT:
 			return false
 	return true
