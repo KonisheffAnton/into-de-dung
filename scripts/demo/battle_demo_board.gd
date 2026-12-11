@@ -1770,7 +1770,9 @@ func _apply_camera() -> void:
 	_sync_host_anchor_visual()
 	_sync_attack_target_marker()
 	_refresh_remains_hover()
-	if _overlay != null: _overlay.queue_redraw()
+	# Линии и наземные метки уже движутся с родителем. Только счётчик останков
+	# компенсирует масштаб. При уходе с клетки его стирает _set_remains_hover_cell.
+	if _overlay != null and hovered_remains_count() > 0: _overlay.queue_redraw()
 	queue_redraw()
 
 func _sync_terrain_zoom() -> void:

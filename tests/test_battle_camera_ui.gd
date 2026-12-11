@@ -53,6 +53,7 @@ func _run() -> void:
 	await process_frame
 	await _test_initial_state()
 	await _test_gui_wheel_tick_order()
+	await _test_camera_redraw()
 	await _test_viewport_zoom_pan_and_buttons()
 	await _test_forecast_wheel_and_cancel()
 	await _test_execution_motion()
@@ -182,6 +183,41 @@ func _test_gui_wheel_tick_order() -> void:
 		board.reset_camera()
 		check(is_equal_approx(board.camera_view.zoom, 1.0) and board.camera_view.offset == Vector2.ZERO, "reset after wheel " + label)
 	board.set_shallow_projection(true)
+	await process_frame
+
+func _test_camera_redraw() -> void:
+	if DisplayServer.get_name() == "headless": return
+	var board := demo.board_view
+	for shallow: bool in [true, false, true]:
+		board.set_shallow_projection(shallow)
+		board.reset_camera()
+		await process_frame
+		await RenderingServer.frame_post_draw
+		var visual := board._presentation_visual(demo.session.selected_id)
+		var counts := {"marks": 0, "body": 0, "bars": 0, "status": 0}
+		var marks := func() -> void: counts.marks += 1
+		var body := func() -> void: counts.body += 1
+		var bars := func() -> void: counts.bars += 1
+		var status := func() -> void: counts.status += 1
+		board._overlay.draw.connect(marks)
+		visual.draw.connect(body)
+		visual._vitals_hud.draw.connect(bars)
+		visual._status_hud.draw.connect(status)
+		var label := "2:1" if shallow else "4:3"
+		board.zoom_camera(1.1, board.size * 0.5)
+		await RenderingServer.frame_post_draw
+		board.pan_camera(Vector2(15, -12))
+		await RenderingServer.frame_post_draw
+		check(counts.marks == 0 and counts.body == 0, "camera reuses world drawing " + label)
+		check(counts.bars >= 2 and counts.status >= 2, "screen HUD redraws on both zoom and pan " + label)
+		board.refresh_forecast()
+		await RenderingServer.frame_post_draw
+		check(counts.marks > 0 and counts.body > 0, "forecast still invalidates world drawing " + label)
+		board._overlay.draw.disconnect(marks)
+		visual.draw.disconnect(body)
+		visual._vitals_hud.draw.disconnect(bars)
+		visual._status_hud.draw.disconnect(status)
+	board.reset_camera()
 	await process_frame
 
 func _test_viewport_zoom_pan_and_buttons() -> void:

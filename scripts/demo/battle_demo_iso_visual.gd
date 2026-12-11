@@ -201,8 +201,8 @@ func _notification(what: int) -> void:
 		queue_screen_hud_redraw()
 
 func queue_screen_hud_redraw() -> void:
-	# Stretch/canvas может поменяться без global-transform notification у самой фигуры.
-	queue_redraw()
+	# Цифры и маска привязаны к экрану. Рисунок тела и метки у ног уже
+	# следуют за трансформацией и обновляются при изменении самой позы.
 	if is_instance_valid(_status_hud): _status_hud.queue_redraw()
 	if is_instance_valid(_vitals_hud): _vitals_hud.queue_redraw()
 
