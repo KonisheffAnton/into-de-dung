@@ -178,6 +178,7 @@ func _action_area_candidate_parity() -> void:
 	session.board.set_height_steps(Vector2i(3, 2), 3)
 	session.board.set_height_steps(Vector2i(3, 4), 2)
 	actor.control = ControlState.new()
+	_check_frame_geometry(session, actor, enemy)
 	for reach: float in [1.0, 2.0, 7.0, 4096.0, 1.5, 0.0, -1.0, INF, NAN, 4097.0]:
 		actor.stats.set_base_value(StatTypes.StatType.ATTACK_RANGE, reach)
 		_check_action_area_oracle(session, "reach %s" % reach)
@@ -212,6 +213,57 @@ func _action_area_candidate_parity() -> void:
 	check(out_of_bounds_area_found, "out-of-bounds origin retains an action-area owner row")
 	actor.cell = valid_origin
 	session.close()
+
+func _check_frame_geometry(session: BattleCoreReactionsSession, actor: UnitState, enemy: UnitState) -> void:
+	var board := session.board
+	var index := 3 * board.width + 4
+	var version := board.board_version
+	var geometry := PresentationState.FrameGeometry.new()
+	actor.stats.set_base_value(StatTypes.StatType.ATTACK_RANGE, 7.0)
+	var before := _area_observation(session)
+	var original := PresentationState.capture(session.state)
+	var detached := PresentationState.capture(session.state, geometry)
+	check(detached == original and not geometry.areas.is_empty(), "first cached frame matches standalone capture")
+	detached.heights[index] += 5
+	detached.terrain[index] = TerrainType.Type.VOID
+	detached.action_areas[0].cells.clear()
+	check(PresentationState.capture(session.state, geometry) == original,
+		"published frame does not alias cached cells, terrain or heights")
+	var faction := enemy.faction
+	enemy.faction = actor.faction
+	var friendly := PresentationState.capture(session.state, geometry)
+	check(friendly.action_areas == _brute_force_action_areas(session.state)
+		and friendly.action_areas != original.action_areas, "changed blocker faction invalidates sight lines")
+	enemy.faction = faction
+	var occupant_id: int = board._occupancy[enemy.cell]
+	board._occupancy.erase(enemy.cell)
+	check(PresentationState.capture(session.state, geometry).action_areas == _brute_force_action_areas(session.state),
+		"raw occupancy removal without version change")
+	board._occupancy[enemy.cell] = occupant_id
+	var terrain := board._terrain[index]
+	board._terrain[index] = TerrainType.Type.WALL
+	check(PresentationState.capture(session.state, geometry) == PresentationState.capture(session.state),
+		"raw wall changes both the surface and available cells")
+	board._terrain[index] = terrain
+	var half := board._height_half_steps[index]
+	board._height_half_steps[index] = 1 - half
+	check(PresentationState.capture(session.state, geometry) == PresentationState.capture(session.state),
+		"half height changes without revision")
+	board._height_half_steps[index] = half
+	var height := board._heights[index]
+	board._heights[index] = 9
+	check(PresentationState.capture(session.state, geometry) == PresentationState.capture(session.state),
+		"whole height changes without revision")
+	board._heights[index] = height
+	check(board.board_version == version and PresentationState.capture(session.state, geometry) == original
+		and _area_observations_equal(before, _area_observation(session)), "restoring raw board restores exact frame and live graph")
+	actor.stats.set_base_value(StatTypes.StatType.ATTACK_RANGE, 1.0)
+	check(PresentationState.capture(session.state, geometry) == PresentationState.capture(session.state),
+		"reach is part of area geometry")
+	actor.control.stunned_turns = 1
+	check(PresentationState.capture(session.state, geometry) == PresentationState.capture(session.state),
+		"status and availability remain live on a geometry hit")
+	actor.control.stunned_turns = 0
 
 func _contains_runtime_ref(value: Variant) -> bool:
 	if typeof(value) in [TYPE_OBJECT, TYPE_CALLABLE, TYPE_SIGNAL]:

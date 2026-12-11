@@ -83,6 +83,7 @@ func submit(command: Command, context: ActionContext) -> ActionReceipt:
 			effects_expected = (accepted as AbilityBoundaryCommand).projected_effects(context)
 	var deck_check := func() -> bool:
 		return context.get_state().deck == deck_ref and context.get_state().card_effects == effects_ref and (deck_ref == null or (deck_ref.draw_rng == deck_rng and deck_ref.to_dict() == deck_expected and effects_ref.to_dict() == effects_expected))
+	var frame_geometry := PresentationState.FrameGeometry.new() if capture_presentation else null
 	while not _pending.is_empty() and receipt.status != &"FAULTED":
 		var entry: Dictionary = _pending.pop_back()
 		if receipt._steps.size() >= _max_commands:
@@ -118,7 +119,7 @@ func submit(command: Command, context: ActionContext) -> ActionReceipt:
 			receipt._presentation_frames.append({
 				"step": receipt._steps[-1].duplicate(true),
 				"events": new_events,
-				"after": PresentationState.capture(context.get_state()),
+				"after": PresentationState.capture(context.get_state(), frame_geometry),
 			})
 		if _pending.is_empty() and receipt.status == &"APPLIED" and _attack_policy.finish_deferred_phase():
 			# Сначала spatial и состояния исходного hit, затем optional реакции предметов.

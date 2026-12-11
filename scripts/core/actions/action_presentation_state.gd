@@ -1,25 +1,72 @@
 extends RefCounted
 class_name ActionPresentationState
 
-static func capture(state: ItemSimulationState) -> Dictionary:
+# Живёт только внутри одного submit. Ни revision, ни board_version не гарантируют,
+# что callback не поменял клетки, высоты или фракцию преграды напрямую.
+class FrameGeometry extends RefCounted:
+	var size := Vector2i(-1, -1)
+	var whole := PackedInt32Array()
+	var half := PackedByteArray()
+	var terrain := PackedByteArray()
+	var heights := PackedInt32Array()
+	var blockers: Dictionary[Vector2i, int] = {}
+	var areas: Dictionary[int, Dictionary] = {}
+
+	func sync(board: BattleBoard) -> bool:
+		if board.get_script() != BattleBoard: return false
+		var count := board.width * board.height
+		if board._heights.size() != count or board._height_half_steps.size() != count or board._terrain.size() != count:
+			return false
+		var factions: Dictionary[Vector2i, int] = {}
+		for cell: Variant in board._occupancy:
+			if typeof(cell) != TYPE_VECTOR2I or typeof(board._occupancy[cell]) != TYPE_INT: return false
+			var body := board.get_unit_by_id(board._occupancy[cell])
+			if body != null and (body.get_script() != UnitState or body.vitals == null or body.vitals.get_script() != Vitals):
+				return false
+			var occupant := board.occupant_at(cell)
+			if occupant != null: factions[cell] = occupant.faction
+		var dimensions := Vector2i(board.width, board.height)
+		if dimensions != size or whole != board._heights or half != board._height_half_steps or terrain != board._terrain:
+			size = dimensions
+			whole = board._heights.duplicate()
+			half = board._height_half_steps.duplicate()
+			terrain = board._terrain.duplicate()
+			heights.resize(board.width * board.height)
+			for y: int in board.height:
+				for x: int in board.width:
+					heights[y * board.width + x] = board.get_height_steps(Vector2i(x, y))
+			areas.clear()
+		if factions != blockers:
+			blockers = factions
+			areas.clear()
+		return true
+
+static func capture(state: ItemSimulationState, geometry: FrameGeometry = null) -> Dictionary:
 	if state == null or state.get_board() == null:
 		return {}
 	var board := state.get_board()
 	var heights := PackedInt32Array()
 	var terrain := PackedByteArray()
-	heights.resize(board.width * board.height)
-	terrain.resize(board.width * board.height)
-	for y: int in board.height:
-		for x: int in board.width:
-			var index := y * board.width + x
-			heights[index] = board.get_height_steps(Vector2i(x, y))
-			terrain[index] = board.get_terrain(Vector2i(x, y))
+	if geometry != null and geometry.sync(board):
+		heights = geometry.heights.duplicate()
+		terrain = geometry.terrain.duplicate()
+	else:
+		geometry = null
+		heights.resize(board.width * board.height)
+		terrain.resize(board.width * board.height)
+		for y: int in board.height:
+			for x: int in board.width:
+				var index := y * board.width + x
+				heights[index] = board.get_height_steps(Vector2i(x, y))
+				terrain[index] = board.get_terrain(Vector2i(x, y))
 	var units: Dictionary = {}
+	var ranges: Dictionary[UnitState, float] = {}
 	for unit: UnitState in board.get_all_units():
 		if unit == null:
 			continue
 		# Та же проверка графа, но без сериализации и создания Stat/модификаторов для каждого кадра.
 		var stats_valid := unit.stats != null and unit.stats.snapshot_runtime_valid()
+		if stats_valid: ranges[unit] = unit.stats.snapshot_value_unchecked(StatTypes.StatType.ATTACK_RANGE)
 		var hp_max := unit.stats.snapshot_value_unchecked(StatTypes.StatType.HP_MAX) if stats_valid else 0.0
 		var balance_max := unit.stats.snapshot_value_unchecked(StatTypes.StatType.BALANCE_MAX) if stats_valid else 0.0
 		balance_max = ControlRules.balance_maximum(unit, balance_max)
@@ -35,7 +82,7 @@ static func capture(state: ItemSimulationState) -> Dictionary:
 			"cell": unit.cell, "alive": unit.is_alive(),
 			"hp": unit.vitals.get_hp() if unit.vitals != null else 0.0,
 			"hp_max": hp_max,
-			"attack_range": unit.stats.snapshot_value_unchecked(StatTypes.StatType.ATTACK_RANGE) if stats_valid else 1.0,
+			"attack_range": ranges.get(unit, 1.0),
 			"balance": unit.vitals.get_balance() if unit.vitals != null else 0.0,
 			"balance_max": balance_max, "armor": armor.duplicate(true),
 			"shield": unit.armor.shield.duplicate(true) if unit.armor != null else {}, "pending": state.is_summon_pending(unit.id),
@@ -47,7 +94,8 @@ static func capture(state: ItemSimulationState) -> Dictionary:
 			"reaction": MeleeThreat.reaction_points(unit),
 			"reaction_view": capture_reaction_view(state, unit),
 		}
-		units[unit.id].merge(capture_v09_view(state, unit))
+		if unit.rules_version == 9:
+			units[unit.id].merge(_v09_view(state, unit, stats_valid, ranges.get(unit, 0.0)))
 	var environment := state.environment
 	var abilities: Dictionary = state.abilities.to_dict().duplicate(true) if state.abilities != null else {}
 	var result := {
@@ -57,7 +105,7 @@ static func capture(state: ItemSimulationState) -> Dictionary:
 		"corpses": environment.corpses.duplicate(true) if environment != null else [],
 		"collapse": environment.collapse.duplicate(true) if environment != null else {},
 		"abilities": abilities,
-		"action_areas": capture_action_areas(state),
+		"action_areas": _capture_action_areas(state, geometry, ranges),
 	}
 	result["host_anchor"] = capture_host_anchor(state)
 	if state.deck != null:
@@ -69,9 +117,12 @@ static func capture(state: ItemSimulationState) -> Dictionary:
 static func capture_v09_view(state: ItemSimulationState, unit: UnitState) -> Dictionary:
 	if state == null or unit == null or unit.rules_version != 9: return {}
 	var stats_valid := unit.stats != null and unit.stats.snapshot_runtime_valid()
-	var values := {"attack": StatTypes.StatType.STRENGTH, "impact": StatTypes.StatType.IMPACT_POWER,
-		"movement_max": StatTypes.StatType.MOVE_RANGE, "recovery": StatTypes.StatType.RECOVERY,
-		"attack_range": StatTypes.StatType.ATTACK_RANGE}
+	var reach := unit.stats.snapshot_value_unchecked(StatTypes.StatType.ATTACK_RANGE) if stats_valid else 0.0
+	return _v09_view(state, unit, stats_valid, reach)
+
+static func _v09_view(state: ItemSimulationState, unit: UnitState, stats_valid: bool, reach: float) -> Dictionary:
+	const VALUES := {"attack": StatTypes.StatType.STRENGTH, "impact": StatTypes.StatType.IMPACT_POWER,
+		"movement_max": StatTypes.StatType.MOVE_RANGE, "recovery": StatTypes.StatType.RECOVERY}
 	var result := {"rules_version": 9, "temporary_move": unit.temporary_move_left,
 		"protection_v09": unit.armor.protection_v09.duplicate(true) if unit.armor != null else {},
 		"class_effects_v09": unit.class_effects_v09.duplicate(true),
@@ -79,8 +130,9 @@ static func capture_v09_view(state: ItemSimulationState, unit: UnitState) -> Dic
 		"equipment_shield": ClassV09EquipmentRuntime.shield(state.get_owner(unit.id)),
 		"team_serials": state.abilities.serials.duplicate() if state.abilities != null else [0, 0],
 		"team_serial": 0, "fire_imbues": [], "cover_ready": false, "cover_target_name": ""}
-	for key: String in values:
-		result[key] = unit.stats.snapshot_value_unchecked(values[key]) if stats_valid else 0.0
+	for key: String in VALUES:
+		result[key] = unit.stats.snapshot_value_unchecked(VALUES[key]) if stats_valid else 0.0
+	result["attack_range"] = reach
 	if unit.faction in [Faction.Type.PLAYER, Faction.Type.ENEMY]:
 		result.team_serial = result.team_serials[unit.faction]
 	if state.card_effects != null:
@@ -130,16 +182,30 @@ static func capture_reaction_view(state: ItemSimulationState, unit: UnitState) -
 
 ## Область — геометрия действия, не обещание попадания по любой цели внутри неё.
 static func capture_action_areas(state: ItemSimulationState) -> Array[Dictionary]:
+	return _capture_action_areas(state, null, {})
+
+static func _capture_action_areas(state: ItemSimulationState, geometry: FrameGeometry, ranges: Dictionary[UnitState, float]) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	if state == null or (state.abilities != null and state.abilities.stage in ["setup", "terminal"]): return result
 	var board := state.get_board()
 	for unit: UnitState in board.get_all_units():
 		if not unit.is_alive() or state.is_summon_pending(unit.id) or ControlRules.action_reason(unit) != &"": continue
-		if unit.stats == null or not unit.stats.snapshot_runtime_valid(): continue
-		var reach := unit.stats.snapshot_value_unchecked(StatTypes.StatType.ATTACK_RANGE)
+		# Внутри одного синхронного снимка у владельца и зоны одна дальность.
+		# Отдельные запросы и следующий кадр снова проверяют живые статы.
+		if not ranges.has(unit):
+			if unit.stats == null or not unit.stats.snapshot_runtime_valid(): continue
+			ranges[unit] = unit.stats.snapshot_value_unchecked(StatTypes.StatType.ATTACK_RANGE)
+		var reach := ranges[unit]
 		var cells: Array[Vector2i] = []
-		for cell: Vector2i in _action_area_candidates(board, unit.cell, reach):
-			if board.is_terrain_walkable(cell) and AttackReachCheck.inspect_spatial_cells(board, unit.cell, unit.faction, cell, reach) == &"": cells.append(cell)
+		var previous: Dictionary = geometry.areas.get(unit.id, {}) if geometry != null else {}
+		if not previous.is_empty() and previous.origin == unit.cell and previous.faction == unit.faction and previous.reach == reach:
+			cells = previous.cells.duplicate()
+		else:
+			for cell: Vector2i in _action_area_candidates(board, unit.cell, reach):
+				if board.is_terrain_walkable(cell) and AttackReachCheck.inspect_spatial_cells(board, unit.cell, unit.faction, cell, reach) == &"": cells.append(cell)
+			if geometry != null:
+				# Владелец и готовность перечитываются даже при неизменной геометрии.
+				geometry.areas[unit.id] = {"origin": unit.cell, "faction": unit.faction, "reach": reach, "cells": cells.duplicate()}
 		var mode := unit.combat_perks.mode if unit.combat_perks != null else CombatPerksState.Mode.NONE
 		if MeleeThreat.has_passive_opportunist(unit): mode = CombatPerksState.Mode.OPPORTUNIST
 		var ready := mode in [CombatPerksState.Mode.OPPORTUNIST, CombatPerksState.Mode.COUNTERATTACK] and MeleeThreat.reaction_ready_state(state, unit, mode)
