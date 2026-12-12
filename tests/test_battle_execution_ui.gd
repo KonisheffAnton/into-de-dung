@@ -170,6 +170,9 @@ func run() -> void:
 	var old_cell: Vector2i = demo.board_view._view_units[0].cell
 	clicked(Vector2i(1, 2))
 	check(demo.is_execution_pending(), "real click dispatches background live move")
+	var marker := demo.board_view._pending_marker
+	check(marker.is_visible_in_tree() and not marker._occupied and marker.cell == Vector2i(1, 2) and marker.is_processing()
+		and demo._phase_label.text == "Выбор пути…", "click acknowledges cell before the first audit slice")
 	check(demo._execution_worker._audit != null and not pending_session._queue.capture_presentation
 		and demo._execution_worker.take_presentation_before().is_empty()
 		and ItemSimulationSnapshot.capture(pending_session.state, []).snapshot.to_dict() == pending_snapshot,
@@ -201,23 +204,41 @@ func run() -> void:
 	demo.board_view._rescale_layout()
 	for visual: BattleDemoIsoVisual in demo.board_view._entity_visuals: visual.queue_redraw()
 	await capture("execution-pending")
+	check(marker.position == demo.board_view._world_cell_center(Vector2i(1, 2)),
+		"pending marker follows resize on the published board")
 	check(demo.session == null and demo.board_view._view_units[0].cell == old_cell and demo.board_view._view_units[0].unit == first_view, "resize redraw and all input preserve detached view")
 	await settle()
+	check(not marker.visible and not marker.is_processing() and demo._phase_label.text != "Выбор пути…",
+		"no request marker or caption survives publication")
 	check(demo.session.selected_unit().cell == Vector2i(1, 2) and demo.board_view._view_units[0].cell == Vector2i(1, 2), "join publishes one completed move")
 	check(first_view != demo.board_view._view_units[0].unit and first_view.hp == demo.session.units[0].vitals.get_hp(), "new projection replaces values")
 	await capture("execution-completed")
 	# Выбор не пополняет остатки, а reset не принимает receipt в новую сессию.
 	demo.select_character(demo.session.units[2].id)
 	demo.set_attack_mode(true)
+	var previous_projection := demo.board_view.shallow_projection
+	check(demo.board_view.set_shallow_projection(not previous_projection), "other projection before attack request")
 	var reset_session := demo.session as BattleCoreReactionsSession
 	var reset_target_hp := reset_session.units[3].vitals.get_hp()
-	clicked(demo.session.units[3].cell)
+	var reset_target_cell := reset_session.units[3].cell
+	clicked(reset_target_cell)
 	check(demo.is_execution_pending(), "attack async")
+	check(marker.visible and marker._occupied and marker.cell == reset_target_cell and demo._phase_label.text == "Подготовка атаки…",
+		"attack request identifies input target without a hit")
+	demo.board_view.pan_camera(Vector2(15, 9))
+	demo.board_view.zoom_camera(1.1, demo.board_view.size * 0.5)
+	check((marker.get_global_transform_with_canvas() * Vector2.ZERO).is_equal_approx(
+		demo.board_view.get_global_transform_with_canvas() * demo.board_view.cell_center(marker.cell)),
+		"pending target follows zoom and pan in the other projection")
+	await capture("attack-pending")
 	check(demo._execution_worker._audit != null
 		and is_equal_approx(reset_session.units[3].vitals.get_hp(), reset_target_hp),
 		"reset preparation starts before the live attack executes")
 	demo.reset_demo()
 	PlayerTurnFixture.enter_player_turn(demo)
+	check(not marker.visible and not marker.is_processing(), "reset clears the input marker")
+	demo.board_view.set_shallow_projection(previous_projection)
+	demo.board_view.reset_camera()
 	check(not demo.is_execution_pending() and demo.session.units[3].is_alive() and demo.session.selected_unit().action_resources.get_main_left() == 1
 		and is_equal_approx(demo.session.units[3].vitals.get_hp(), reset_target_hp),
 		"reset joins preparation and restores the untouched target and action resources")

@@ -113,6 +113,7 @@ var _pointer_position := Vector2(-1, -1)
 var _shown_inspection_id: int = UnitId.NONE
 var _hovered_bar_action: StringName = &""
 var _execution_worker := BattleExecutionWorker.new()
+var _phase_before_request: String = ""
 var _forecast_preparation_worker := BattleForecastPreparationWorker.new()
 var _forecast_preparation_kind: StringName = &""
 var _forecast_preparation_generation: int = -1
@@ -315,8 +316,9 @@ func is_presentation_pending() -> bool:
 func _allows_execution_worker() -> bool:
 	return get_script() == BattleDemo
 
-func _execute_live(method: StringName, args: Array = [], target_attempt: bool = false) -> void:
-	if _defer_forecast_intent(&"_execute_live", [method, args, target_attempt]): return
+func _execute_live(method: StringName, args: Array = [], target_attempt: bool = false,
+		target_cell: Vector2i = Vector2i(-1, -1)) -> void:
+	if _defer_forecast_intent(&"_execute_live", [method, args, target_attempt, target_cell]): return
 	if is_execution_pending(): return
 	if _mage_row is BattleMageBar: (_mage_row as BattleMageBar).set_paging_enabled(false)
 	_clear_forecast()
@@ -333,6 +335,10 @@ func _execute_live(method: StringName, args: Array = [], target_attempt: bool = 
 		var started := _execution_worker.start(owned, method, args, target_attempt, presentation_enabled, true, true)
 		_presentation_before = _execution_worker.take_presentation_before()
 		if started:
+			# До join подтверждаем запрос только по данным ввода и уже показанной доске.
+			_phase_before_request = _phase_label.text
+			_phase_label.text = _request_caption(method)
+			board_view.show_pending_target(target_cell)
 			_status.text = "Выполняется действие…"
 			return
 		session = owned
@@ -344,6 +350,15 @@ func _execute_live(method: StringName, args: Array = [], target_attempt: bool = 
 		_presentation_before = ActionPresentationState.capture(session.state)
 		session.begin_presentation_capture()
 	_complete_live(method, session.callv(method, args), target_attempt)
+
+static func _request_caption(method: StringName) -> String:
+	match method:
+		&"end_player_turn": return "Завершение хода…"
+		&"step_enemy": return "Противник думает…"
+		&"attack_unit", &"click_attack": return "Подготовка атаки…"
+		&"move_to", &"retreat_to": return "Выбор пути…"
+		&"play_mage_card", &"cast_mage_cell", &"cast_mage_spell": return "Подготовка магии…"
+		_: return "Подготовка действия…"
 
 func _poll_execution() -> void:
 	if not _refresh_followup.is_empty():
@@ -389,6 +404,9 @@ func _poll_execution() -> void:
 	_complete_live(completed.method, completed.result, completed.target_attempt)
 
 func _restore_execution_owner(completed: Dictionary) -> void:
+	board_view.clear_pending_target()
+	_phase_label.text = _phase_before_request
+	_phase_before_request = ""
 	session = completed.session
 	_battle = session as BattleTacticalSession
 	board_view.session = session
@@ -1124,31 +1142,31 @@ func handle_cell(cell: Vector2i) -> void:
 			rejected.reason = &"mage/invalid_target"
 			_show_receipt(rejected, true)
 			return
-		_execute_live(&"play_mage_card", [_card_selected_id, 0 if cell_card else target_id, cell], true)
+		_execute_live(&"play_mage_card", [_card_selected_id, 0 if cell_card else target_id, cell], true, cell)
 		return
 	if _cover_guard_mode and session is BattleCoreReactionsSession:
 		var reaction_session := session as BattleCoreReactionsSession
 		if occupant != null and reaction_session.cover_targets().has(occupant.id):
 			_clear_forecast()
 			_cover_guard_mode = false
-			_execute_live(&"set_reaction_guard", [CombatPerksState.Mode.COVER, occupant.id])
+			_execute_live(&"set_reaction_guard", [CombatPerksState.Mode.COVER, occupant.id], false, cell)
 		else:
 			_status.text = "Выберите подсвеченного союзника для Прикрытия или нажмите Esc."
 		return
 	if session is BattleCoreReactionsSession and (session as BattleCoreReactionsSession).elemental_selected != &"":
 		var spell := (session as BattleCoreReactionsSession).elemental_selected
 		if AbilityDefinition.is_cell_spell(spell):
-			_execute_live(&"cast_mage_cell", [spell, cell], true)
+			_execute_live(&"cast_mage_cell", [spell, cell], true, cell)
 			return
 		if occupant == null:
 			_status.text = "Выберите допустимую живую цель."
 			return
-		if AbilityDefinition.mage_source_id(spell) > 0: _execute_live(&"cast_mage_spell", [spell, occupant.id], true)
-		else: _execute_live(&"cast_unit", [occupant.id], true)
+		if AbilityDefinition.mage_source_id(spell) > 0: _execute_live(&"cast_mage_spell", [spell, occupant.id], true, cell)
+		else: _execute_live(&"cast_unit", [occupant.id], true, cell)
 	elif summoning_mode:
-		_execute_live(&"use_summoning_item", [cell], true)
+		_execute_live(&"use_summoning_item", [cell], true, cell)
 	elif raising_mode and session is BattleEnvironmentSession:
-		_execute_live(&"raise_corpse", [cell], true)
+		_execute_live(&"raise_corpse", [cell], true, cell)
 	elif attack_mode:
 		if occupant == null:
 			var rejected := ActionReceipt.new()
@@ -1171,14 +1189,14 @@ func handle_cell(cell: Vector2i) -> void:
 				_clear_forecast()
 				_refresh()
 				return
-		_execute_live(&"attack_unit", [occupant.id], true)
+		_execute_live(&"attack_unit", [occupant.id], true, cell)
 	elif occupant != null:
 		if _battle != null and occupant.faction == Faction.Type.ENEMY:
 			if retreat_mode:
 				inspect_enemy(occupant.id)
 			else:
 				inspected_id = UnitId.NONE
-				_execute_live(&"click_attack", [occupant.id], true)
+				_execute_live(&"click_attack", [occupant.id], true, cell)
 		else:
 			select_character(occupant.id)
 	elif inspected_id != UnitId.NONE:
@@ -1186,7 +1204,7 @@ func handle_cell(cell: Vector2i) -> void:
 		inspected_id = UnitId.NONE
 		_refresh()
 	else:
-		_execute_live(&"retreat_to" if retreat_mode else &"move_to", [cell], retreat_mode)
+		_execute_live(&"retreat_to" if retreat_mode else &"move_to", [cell], retreat_mode, cell)
 
 func reset_demo() -> void:
 	_join_execution()

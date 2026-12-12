@@ -24,6 +24,8 @@ var execution_pending: bool = false:
 		var projection_button := get_node_or_null("CameraControls/Projection") as Button
 		if projection_button != null: projection_button.disabled = value
 var _presentation_animation_unit_ids: Dictionary[int, bool] = {}
+const PendingMarker = preload("res://scripts/demo/battle_pending_marker.gd")
+var _pending_marker: PendingMarker
 @export var camera_controls_enabled: bool = false
 @export var character_card_input_enabled: bool = false
 @export var dotted_movement_path: bool = true:
@@ -1682,6 +1684,8 @@ func _ready() -> void:
 	_host_anchor_visual = HostAnchorVisual.new()
 	_host_anchor_visual.name = "HostAnchorVisual"
 	_overlay.add_child(_host_anchor_visual)
+	_pending_marker = PendingMarker.new()
+	_overlay.add_child(_pending_marker)
 	# Слой клеток синхронизируется с теми же invalidation, оставаясь в terrain Y-sort.
 	_overlay.draw.connect(_sync_ground_overlays)
 	compact_forecast = get_node_or_null("CompactForecast") as BattleForecastCard
@@ -2231,11 +2235,21 @@ func _sync_attack_target_marker() -> void:
 	_attack_target_marker.configure(grid_config.tile_size.y / grid_config.tile_size.x, target.vitals_screen_bounds())
 	_attack_target_marker.show()
 
+func show_pending_target(cell: Vector2i) -> void:
+	if _view_index(cell) < 0: return
+	var occupied := _view_units.any(func(row: Dictionary) -> bool: return row.cell == cell and row.unit.alive)
+	_pending_marker.begin(cell, _world_cell_center(cell), grid_config.tile_size, occupied)
+
+func clear_pending_target() -> void:
+	if _pending_marker != null: _pending_marker.finish()
+
 func _rescale_layout() -> void:
 	camera_view.cancel_wheel_zoom()
 	if _camera_layout_size != Vector2.ZERO: camera_view.recenter_after_resize(_camera_layout_size * 0.5, size * 0.5)
 	_camera_layout_size = size
 	_sync_layout_geometry()
+	if _pending_marker != null and _pending_marker.visible:
+		_pending_marker.place(_world_cell_center(_pending_marker.cell), grid_config.tile_size)
 	if is_inside_tree():
 		if not execution_pending: _clear_falls()
 		_rebuild_visuals()

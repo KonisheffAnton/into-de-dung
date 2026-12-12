@@ -8,6 +8,8 @@ var _pre_draw: int = 0
 var _post_draw: int = 0
 var _started_frame: int = 0
 var _drawn_frame: int = 0
+var _request_visible: bool = false
+var _request_drawn: int = 0
 var _focus_changes: int = 0
 var _windowed: bool = false
 var _clock: Array[Dictionary] = []
@@ -15,6 +17,8 @@ var _pending_wheel: Dictionary = {}
 
 func _on_pre_draw() -> void:
 	_pre_draw = Time.get_ticks_usec()
+	_request_visible = is_instance_valid(demo) and demo._execution_worker.is_started() \
+		and demo._phase_label.is_visible_in_tree() and demo._phase_label.text == BattleDemo._request_caption(demo._execution_worker.method)
 	if not _pending_wheel.is_empty():
 		_pending_wheel.zoom_draw = demo.board_view.camera_view.zoom
 		_pending_wheel = {}
@@ -30,6 +34,7 @@ func _focus_changed() -> void:
 
 func _on_draw() -> void:
 	_post_draw = Time.get_ticks_usec()
+	if _request_visible and _request_drawn == 0: _request_drawn = _post_draw
 	if _started_frame > 0 and _drawn_frame == 0: _drawn_frame = _post_draw
 
 func _on_presented(_frame: Dictionary) -> void:
@@ -379,6 +384,7 @@ func _await_action(start: int) -> Dictionary:
 	var focused := 0
 	_started_frame = 0
 	_drawn_frame = 0
+	_request_drawn = 0
 	while demo.is_execution_pending() and _elapsed(start) < 30000.0:
 		var sample := _start_frame()
 		sample.worker = demo._execution_worker.is_started()
@@ -389,7 +395,10 @@ func _await_action(start: int) -> Dictionary:
 		if sample.focused: focused += 1
 		trace.append(sample)
 	check(not frames.is_empty() and not demo.is_execution_pending(), "action entered and left pending")
+	if _windowed:
+		check(_request_drawn >= start and _request_drawn < _drawn_frame, "request feedback is drawn before playback")
 	return {"duration_ms": _elapsed(start), "worker_until_ms": worker_ms, "focused": focused, "trace": trace,
+		"request_draw_ms": float(_request_drawn - start) / 1000.0 if _request_drawn >= start else -1.0,
 		"first_playback_ms": float(_started_frame - start) / 1000.0 if _started_frame >= start else -1.0,
 		"first_draw_ms": float(_drawn_frame - start) / 1000.0 if _drawn_frame >= start else -1.0,
 		"interval": _summarize(frames) if not frames.is_empty() else {}}
