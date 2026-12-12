@@ -198,10 +198,12 @@ func _ordinary_vs_sick_hobgoblin() -> void:
 	var session: BattleCoreReactionsSession = fixture.session
 	var actor: UnitState = fixture.actor
 	var target: UnitState = null
+	# Набор обычной атаки общий для четырёх форм. У последней уже 27 брони.
 	for unit: UnitState in session.units:
-		if unit.faction == Faction.Type.ENEMY and session.actor_loadouts.get(unit.id, {}).get("class_id") == SICK_HOBGOBLIN.id:
+		if unit.faction == Faction.Type.ENEMY and unit.archetype_id == SICK_HOBGOBLIN.id:
 			target = unit
-	check(target != null, "factory identifies the SickHobgoblin by its ordinary loadout")
+	check(target != null and session.actor_loadouts.get(target.id, {}).get("class_id") == SICK_HOBGOBLIN.id,
+		"factory gives the unarmored base Trog its ordinary loadout")
 	if target == null:
 		session.close(); return
 	check(target.armor.natural.get("physical") == 0 and target.armor.natural.get("fire") == 0,
@@ -222,7 +224,7 @@ func _ordinary_vs_sick_hobgoblin() -> void:
 
 
 func _fighter_cleave_from_factory() -> void:
-	for case_name: String in ["physical_hp", "protected"]:
+	for case_name: String in ["physical_hp", "protected", "lethal"]:
 		var fixture: Dictionary = _factory()
 		check(not fixture.is_empty(), "factory creates a fresh V9 Fighter graph for Cleave " + case_name)
 		if fixture.is_empty(): continue
@@ -232,8 +234,10 @@ func _fighter_cleave_from_factory() -> void:
 		for unit: UnitState in session.units:
 			if unit.faction == Faction.Type.PLAYER and unit.archetype_id == &"fighter": actor = unit
 			if unit.faction == Faction.Type.ENEMY:
-				if case_name == "physical_hp" and session.actor_loadouts.get(unit.id, {}).get("class_id") == SICK_HOBGOBLIN.id: target = unit
-				if case_name == "protected" and unit.archetype_id == &"mage": target = unit
+				# Базовый Трог погибает от шести единиц. На одном и том же Маге
+				# сравниваем попадания с дополнительным щитом и без него.
+				if case_name == "lethal" and unit.archetype_id == SICK_HOBGOBLIN.id: target = unit
+				if case_name != "lethal" and unit.archetype_id == &"mage": target = unit
 		check(actor != null and target != null, "factory locates the Fighter and a suitable Cleave target: " + case_name)
 		if actor == null or target == null:
 			session.close(); continue
@@ -257,9 +261,11 @@ func _fighter_cleave_from_factory() -> void:
 		check(receipt.status == ActionReceipt.APPLIED and actor.action_resources.get_main_left() == 0
 			and actor.combat_perks.warrior.ready_turn == 3,
 			"factory Cleave pays one main and stores the V9 cooldown: " + case_name)
-		check(target.bleeding.stacks == expected_bleed and (target.vitals.get_hp() < hp_before) == (expected_bleed == 1)
+		check(target.is_alive() == (case_name != "lethal") and (target.vitals.get_hp() < hp_before) == (case_name != "protected"),
+			"factory Cleave distinguishes a wound, absorption and a lethal hit: " + case_name)
+		check(target.bleeding.stacks == expected_bleed
 			and target.status_order == (["bleeding"] if expected_bleed == 1 else []),
-			"factory Cleave creates one bleed exactly when physical damage reaches HP: " + case_name)
+			"factory Cleave creates one bleed only on a surviving target with physical HP loss: " + case_name)
 		check(fixture.source.to_dict() == fixture.source_before, "factory Cleave keeps source hub profile unchanged: " + case_name)
 		session.close()
 
