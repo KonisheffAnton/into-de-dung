@@ -167,6 +167,19 @@ hazards, raise_forecast, summon_snapshot/summon_checkpoint, status_effects,
 presentation_environment. [Правила](TAMED_TROGLODYTE_V1.md),
 [итоги](art/tamed-troglodyte-integration-20261122/README.md).
 
+<a id="v09-cannibalize-fault"></a>
+
+Остановка боя v0.9 после прыжка (2026-12-12). На первом поле экспедиции
+со свежим телом на E3 провести троглодита с 9/24 HP с D2 через шипы D3.
+При 1 HP и кровотечении дать ИИ съесть тело на E3. Сверить прогноз и
+исполнение, включая шаги и события. В исходном сбое после лечения до
+12,5 HP шаг `bleeding_movement` даёт `armor/invalid_hit` до `hazard_contact`.
+Контроль с 10/24 HP проходит все три шага и оставляет 11 HP.
+Проверять в обоих ракурсах с переключением. При FAULTED искать одну запись
+`BATTLE_FAULT` в логе и подсказку повтора на экране. Целевые проверки
+`--check --only battle_execution_ui hero_hub_ui` включают независимую
+аварийную остановку и повтор с неизменённой контрольной точки.
+
 Только замена С2/посадка троглодита: `python tools/art/build_troglodyte_skin.py --check`
 и `--render-check --only tamed_troglodyte_visual unit_visual_contract character_skins class_showcase_ui`.
 Проверяются исходные кадры, тень/лапки на плитке, обе стороны, ракурсы и общий visual lifecycle;

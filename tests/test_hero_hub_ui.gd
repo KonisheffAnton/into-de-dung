@@ -127,6 +127,8 @@ func _run() -> void:
 	while demo.battle_view.is_execution_pending() and Time.get_ticks_msec() < deadline:
 		await process_frame
 	check(broken.phase == BattleTacticalSession.Phase.FAULTED and demo.run.to_dict() == checkpoint, "fault prefix gives no persistent rewards")
+	check(demo.battle_view._status.text.contains("Повторите бой с начала")
+		and not demo.battle_view._status.text.contains("другую цель"), "fault retry survives the staged receipt message")
 	check(not demo.battle_view._stats.text.contains("Нажмите R") and not demo.battle_view._status.text.contains("заново: R"), "fault screen gives actionable checkpoint instruction")
 	await press("ReturnToHeroHubButton")
 	check(demo._battle_bundle.session != broken and (demo._battle_bundle.session as BattleCoreReactionsSession).is_deploying() and demo.run.to_dict() == checkpoint, "real fault retry button restores unchanged checkpoint")

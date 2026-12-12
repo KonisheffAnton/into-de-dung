@@ -439,6 +439,19 @@ func _join_execution() -> void:
 	if _speed_presentation_button != null: _speed_presentation_button.visible = core_reactions_mode
 
 func _complete_live(method: StringName, result: Variant, target_attempt: bool) -> void:
+	# После join доступен исходный отказ, включая переходы с bool/null вместо receipt.
+	# После показа этот же метод вызывается повторно, журнал нужен один раз.
+	if not _receipt_already_presented and _battle != null and _battle.phase == BattleTacticalSession.Phase.FAULTED:
+		var fault := {"method": method, "round": _battle.round_number}
+		var receipt := session.last_receipt
+		if receipt != null:
+			var events: Array[Dictionary] = []
+			for event: Dictionary in receipt.get_events():
+				events.append({"kind": event.get("kind"), "seq": event.get("command_seq"),
+					"actor": event.get("actor_unit_id"), "target": event.get("target_unit_id")})
+			fault.merge({"root_id": receipt.root_id, "status": receipt.status, "reason": receipt.reason,
+				"steps": receipt.get_steps(), "events": events})
+		print("BATTLE_FAULT ", JSON.stringify(fault))
 	if not _presentation_before.is_empty():
 		_presentation_roots = session.take_presentation_capture()
 		var frames: Array[Dictionary] = []
@@ -2628,9 +2641,12 @@ func _show_receipt(receipt: ActionReceipt, target_attempt: bool = false) -> void
 		board_view.animate_fall(unit, origin, destination)
 	if receipt.status != ActionReceipt.APPLIED:
 		var message := "Действие отклонено" if receipt.status == ActionReceipt.REJECTED else "Исполнение остановлено"
-		message += ": "
-		if target_attempt and receipt.status == ActionReceipt.REJECTED: message += "недопустимая цель. "
-		message += _reason_text(receipt.reason)
+		if receipt.status == ActionReceipt.FAULTED:
+			message += " из-за ошибки. Повторите бой с начала."
+		else:
+			message += ": "
+			if target_attempt and receipt.status == ActionReceipt.REJECTED: message += "недопустимая цель. "
+			message += _reason_text(receipt.reason)
 		_note(message)
 		_log.text = "\n".join(_journal)
 		_status.text = message
