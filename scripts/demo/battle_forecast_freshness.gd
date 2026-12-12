@@ -16,6 +16,7 @@ class Row extends RefCounted:
 	var native_rng: bool = false
 
 var _session: BattleCoreReactionsSession
+var _enemy_choice: bool = false
 var _rows: Array[Row] = []
 var _values: Array = []
 var _typed_values: PackedByteArray
@@ -27,9 +28,16 @@ var _allowed: Array[Script] = []
 var _remaining: int = MAX_VALUES
 
 static func capture(session: BattleCoreReactionsSession) -> BattleForecastFreshness:
+	return _capture(session, false)
+
+static func capture_for_enemy(session: BattleCoreReactionsSession) -> BattleForecastFreshness:
+	return _capture(session, true)
+
+static func _capture(session: BattleCoreReactionsSession, enemy_choice: bool) -> BattleForecastFreshness:
 	if session == null or session.board == null or session.get_script() != BattleCoreReactionsSession: return null
 	var witness := BattleForecastFreshness.new()
 	witness._session = session
+	witness._enemy_choice = enemy_choice
 	witness._allowed = BattleExecutionWorker.TransferAudit.new(session).runtime_scripts
 	witness._pending.append(session)
 	while not witness._pending.is_empty():
@@ -52,6 +60,16 @@ static func _fields(object: Object) -> Array[StringName]:
 			result.append(StringName(property.name))
 	return result
 
+func _exclude_outputs(object: Object, fields: Array[StringName]) -> void:
+	if object == _session:
+		fields.erase(&"last_receipt")
+		# Эти два выходных журнала уже заберёт UI. Входы решения и параметры
+		# очереди проверяем целиком. Для прогнозов сохраняется прежняя строгость.
+		if _enemy_choice:
+			fields.erase(&"_presentation_receipts")
+			fields.erase(&"turn_events")
+	if object == _session.board: fields.erase(&"_death_callbacks")
+
 func _capture_object(object: Object) -> bool:
 	if object == null: return true
 	if _seen.has(object.get_instance_id()): return true
@@ -68,8 +86,7 @@ func _capture_object(object: Object) -> bool:
 		if row.dynamic_fields or not _field_cache.has(row.source_script): _field_cache[row.source_script] = _fields(object)
 		row.fields.assign(_field_cache[row.source_script])
 		# Receipt не является входом прогноза; callbacks проверяются отдельно через сигналы.
-		if object == _session: row.fields.erase(&"last_receipt")
-		if object == _session.board: row.fields.erase(&"_death_callbacks")
+		_exclude_outputs(object, row.fields)
 	for field: StringName in row.fields:
 		var value: Variant = object.get(field)
 		if not _visit_value(value, 0, []): return false
@@ -121,8 +138,7 @@ func matches(session: BattleCoreReactionsSession) -> bool:
 		if not is_instance_valid(object) or object.get_script() != row.source_script: return false
 		if row.dynamic_fields:
 			var fields := _fields(object)
-			if object == _session: fields.erase(&"last_receipt")
-			if object == _session.board: fields.erase(&"_death_callbacks")
+			_exclude_outputs(object, fields)
 			if fields != row.fields: return false
 		for field: StringName in row.fields: current.append(object.get(field))
 		current.append(_metadata(object))

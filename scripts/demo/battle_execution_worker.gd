@@ -4,6 +4,12 @@ class_name BattleExecutionWorker
 ## Session передаётся целиком одному исполнителю; UI возвращает её только после join.
 const METHODS: Array[StringName] = [&"click_attack", &"move_to", &"retreat_to", &"attack_unit", &"cast_unit", &"cast_mage_spell", &"cast_mage_cell", &"play_mage_card", &"replace_mage_card", &"guard_selected", &"raise_shields", &"use_healing_item", &"use_summoning_item", &"raise_corpse", &"restore_selected_armor", &"set_reaction_guard", &"end_player_turn", &"step_enemy"]
 
+const EnemyPlan = preload("res://scripts/demo/battle_enemy_plan.gd")
+
+# Включает только оболочка показа. Прямой worker сохраняет прежний срок владения.
+var enemy_planning_enabled: bool = false
+var last_enemy_plan_used: bool = false
+var _enemy_plan: EnemyPlan
 var _thread: Thread
 var _audit: TransferAudit
 var _pending_args: Array = []
@@ -109,8 +115,17 @@ static func _owned_death_callback(session: BattleDemoSession, object: Object, si
 func is_started() -> bool:
 	return _thread != null or _audit != null
 
+func has_enemy_plan() -> bool:
+	return not is_started() and _enemy_plan != null
+
+func discard_enemy_plan() -> void:
+	if not has_enemy_plan(): return
+	_enemy_plan.discard()
+	_enemy_plan = null
+
 func start(session: BattleCoreReactionsSession, action: StringName, args: Array, attempt: bool = false, capture_presentation: bool = false, defer_presentation: bool = false, prepare_across_frames: bool = false) -> bool:
 	if is_started(): return false
+	last_enemy_plan_used = false
 	_presentation_before.clear()
 	_worker_before.clear()
 	_worker_after.clear()
@@ -173,8 +188,24 @@ func _run(args: Array) -> Variant:
 	if _capture_on_worker:
 		_worker_before = ActionPresentationState.capture(_session.state)
 		_session.begin_presentation_capture()
-	var result: Variant = _session.callv(method, args)
-	if _capture_on_worker: _worker_after = ActionPresentationState.capture(_session.state)
+	var prepared: BattleAIIntent = null
+	if _enemy_plan != null:
+		if method == &"step_enemy" and enemy_planning_enabled and _capture_on_worker:
+			prepared = _enemy_plan.take(_session)
+		_enemy_plan.discard()
+		_enemy_plan = null
+	last_enemy_plan_used = prepared != null
+	var result: Variant
+	if prepared != null:
+		result = _session._step_enemy(BattleV09BT.Policy.BALANCED, prepared)
+	else:
+		result = _session.callv(method, args)
+	if _capture_on_worker:
+		_worker_after = ActionPresentationState.capture(_session.state)
+		if enemy_planning_enabled and method in [&"end_player_turn", &"step_enemy"] \
+				and _session._presentation_receipts.any(func(root: Dictionary) -> bool: return not root.frames.is_empty()):
+			var plan := EnemyPlan.new()
+			if plan.prepare(_session): _enemy_plan = plan
 	return result
 
 func take_finished(wait: bool = false) -> Dictionary:
@@ -186,6 +217,7 @@ func take_finished(wait: bool = false) -> Dictionary:
 			_thread = Thread.new()
 			if _start_thread(_pending_args) != OK: _thread = null
 		if _thread == null:
+			discard_enemy_plan()
 			# Отказ аудита не включает capture. После отказа ОС сохраняем показ,
 			# но единственный вызов команды произойдёт на main после возврата владельца.
 			if accepted and _pending_capture:
@@ -201,6 +233,11 @@ func take_finished(wait: bool = false) -> Dictionary:
 	if _thread == null or (not wait and _thread.is_alive()): return {}
 	var result: Variant = _thread.wait_to_finish()
 	_thread = null
+	# Reset/выход запрашивают обязательный join. В этом случае новый расчёт не нужен.
+	if wait:
+		discard_enemy_plan()
+	elif _enemy_plan != null and not _enemy_plan.start():
+		_enemy_plan = null
 	var completed := {"session": _session, "method": method, "result": result, "target_attempt": target_attempt}
 	if _capture_on_worker:
 		completed["presentation_before"] = _worker_before

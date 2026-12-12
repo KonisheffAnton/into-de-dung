@@ -423,6 +423,7 @@ func _join_execution() -> void:
 	if _presentation_player != null: _presentation_player.cancel()
 	# Reset/выход ждут завершения prefix, но не публикуют устаревший receipt в новый бой.
 	var completed := _execution_worker.take_finished(true)
+	_execution_worker.discard_enemy_plan()
 	if not completed.is_empty(): _restore_execution_owner(completed)
 	if not _presentation_before.is_empty() and session != null: session.take_presentation_capture()
 	_presentation_before.clear()
@@ -669,6 +670,7 @@ func _finish_presentation() -> void:
 	_presentation_result = null
 
 func _ready() -> void:
+	_execution_worker.enemy_planning_enabled = true
 	_create_session()
 	_build_ui()
 	_presentation_player = BattlePresentationPlayer.new()

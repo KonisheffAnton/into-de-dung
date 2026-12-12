@@ -107,14 +107,14 @@ func _reaction_guard() -> BattleAIIntent:
 	return result
 
 
-func decide(session: BattleDemoSession, actor: UnitState) -> BattleAIIntent:
+func decide(session: BattleDemoSession, actor: UnitState, prepared: BattleAIIntent = null) -> BattleAIIntent:
 	_session = session
 	_actor = actor
 	_troglodyte_target_id = _nearest_enemy_id() if TroglodyteKit.owns(actor) else 0
 	var nodes: Array[Callable] = [_cannibalize, _attack, _advance, _wait]
 	if not TroglodyteKit.owns(actor): nodes = _nodes
 	if actor != null and actor.rules_version == 9 and not BattleV09Actions.ids(actor).is_empty():
-		nodes = [_escape_collapse, _v09_action, _summon, _advance, _wait]
+		nodes = [_escape_collapse, _v09_action.bind(prepared), _summon, _advance, _wait]
 	if TrogKit.owns(actor): nodes = [_escape_collapse, _trog_scavenge, _trog_remains, _trog_position, _attack, _trog_advance, _wait]
 	for node in nodes:
 		var candidate: BattleAIIntent = node.call()
@@ -127,7 +127,11 @@ func decide(session: BattleDemoSession, actor: UnitState) -> BattleAIIntent:
 	return BattleAIIntent.new()
 
 
-func _v09_action() -> BattleAIIntent:
+func _v09_action(prepared: BattleAIIntent) -> BattleAIIntent:
+	# Только этот узел допускает результат преждевременной оценки. Приоритет
+	# выхода из обрушения и порядок остальных ветвей остаются у живого BT.
+	if prepared != null and prepared.actor_id == _actor.id and _v09_policy == BattleV09BT.Policy.BALANCED:
+		return prepared
 	return BattleV09BT.choose(_session, _actor, _v09_policy)
 
 func _trog_scavenge() -> BattleAIIntent:

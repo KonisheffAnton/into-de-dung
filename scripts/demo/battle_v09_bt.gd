@@ -100,16 +100,23 @@ static func _add_class(result: Array[Dictionary], session: BattleDemoSession, ac
 	_append(result, intent, BattleV09Actions.command(session.context, actor.id, ability_id, targets, path), session.context)
 
 
-static func choose(session: BattleDemoSession, actor: UnitState, policy: Policy = Policy.BALANCED) -> BattleAIIntent:
+static func choose(session: BattleDemoSession, actor: UnitState, policy: Policy = Policy.BALANCED,
+		cancel: Semaphore = null) -> BattleAIIntent:
+	if cancel != null and cancel.try_wait(): return null
 	var best: BattleAIIntent = null
 	var best_score: float = 0.0
 	var options := candidates(session, actor)
+	if cancel != null and cancel.try_wait(): return null
 	# Ограничиваем число одновременно живущих клонов, но оцениваем все варианты.
 	var share := options.size() > 1 and BattleExecutionWorker.can_transfer(session)
 	var batch: Array[ForecastSimulation.Prepared] = []
 	for index: int in options.size():
 		if batch.is_empty():
 			batch = _prepare_batch(session, options, index, share)
+		# Отмена возможна только у фоновой подсказки. Частичный выбор не возвращаем.
+		if cancel != null and cancel.try_wait():
+			for unused: ForecastSimulation.Prepared in batch: ForecastSimulation.discard_prepared(unused)
+			return null
 		var candidate: Dictionary = options[index]
 		var forecast := ForecastSimulation._run_for_ai(batch.pop_front())
 		if forecast.status != ActionReceipt.APPLIED: continue

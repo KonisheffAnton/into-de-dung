@@ -510,7 +510,70 @@ func _execution_worker_parity() -> void:
 	session.close()
 
 
+func _prepared_enemy_choice() -> void:
+	var fixture := _enemy_fixture(&"archer", &"attack:v09_volley", 92101)
+	check(not fixture.is_empty(), "enemy planning fixture")
+	if fixture.is_empty(): return
+	var session: BattleCoreReactionsSession = fixture.session
+	var actor: UnitState = fixture.actor
+	var players := _two_players(session)
+	if players.size() != 2 or not _place_line(session, actor, players[0], players[1]):
+		check(false, "planning line")
+		session.close()
+		return
+	session.state.environment.collapse = {"turn": 0, "marked": []}
+	var before := _snapshot(session)
+	var rng := session.context.get_rng().to_dict().duplicate(true)
+	var counters := session.context.simulation_counters()
+	var allocator := UnitId.get_counter()
+	var expected := BattleDemoBT.new().decide(session, actor)
+	check(expected != null and expected.kind == BattleAIIntent.Kind.CLASS_ACTION, "ordinary BT has a candidate")
+	var command := BattleV09Actions.command(session.context, actor.id, expected.ability_id, expected.target_ids, expected.path)
+	var reference := ForecastSimulation.run(session.context, session._queue, command)
+	check(reference.status == ActionReceipt.APPLIED, "ordinary isolated choice applies")
+	session.begin_presentation_capture()
+	var stop := Semaphore.new()
+	stop.post()
+	check(BattleV09BT.choose(session, actor, BattleV09BT.Policy.BALANCED, stop) == null,
+		"cancelled evaluation returns no partial intent")
+	var abandoned := BattleExecutionWorker.EnemyPlan.new()
+	check(abandoned.prepare(session) and abandoned.start(), "exit during isolated choice")
+	abandoned.discard()
+	check(abandoned.take(session) == null and abandoned._thread == null and abandoned._copy == null,
+		"discard joins and releases any pending score")
+	var stale := BattleExecutionWorker.EnemyPlan.new()
+	check(stale.prepare(session) and stale.start(), "independent score thread starts")
+	var old_height := session.board._heights[0]
+	session.board._heights[0] += 1
+	check(stale.take(session) == null, "same-revision raw mutation discards prepared score")
+	session.board._heights[0] = old_height
+	stale.discard()
+	var worker := BattleExecutionWorker.new()
+	worker.enemy_planning_enabled = true
+	var plan := BattleExecutionWorker.EnemyPlan.new()
+	check(plan.prepare(session) and plan.start(), "next action can be prepared again")
+	worker._enemy_plan = plan
+	session.take_presentation_capture()
+	check(_snapshot(session) == before and session.context.get_rng().to_dict() == rng
+		and session.context.simulation_counters() == counters and UnitId.get_counter() == allocator,
+		"preparation never executes the live step")
+	check(worker.start(session, &"step_enemy", [], false, true, true, true), "worker accepts real step")
+	var finished := worker.take_finished(true)
+	var receipt: ActionReceipt = finished.get("result")
+	var roots := session.take_presentation_capture()
+	check(worker.last_enemy_plan_used and not worker.has_enemy_plan() and plan.take(session) == null,
+		"fresh decision consumed once by worker")
+	check(roots.size() == 1 and not roots[0].frames.is_empty() and receipt != null
+		and receipt.status == reference.status and receipt.get_events() == reference.events
+		and receipt.get_steps() == reference.steps, "planned execution retains real capture, events and steps")
+	check(_snapshot(session) == reference.snapshot_after and session.context.get_rng().to_dict() == reference.rng_after
+		and session.context.simulation_counters() == reference.counters_after and UnitId.get_counter() == allocator,
+		"planning preserves full result, RNG, counters and allocator")
+	session.close()
+
+
 func run() -> void:
+	_prepared_enemy_choice()
 	_attack_rules_copy_contract()
 	_candidate_legality()
 	_volley_and_pure_choice()

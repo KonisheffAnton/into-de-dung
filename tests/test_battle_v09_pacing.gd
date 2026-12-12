@@ -123,6 +123,7 @@ func _run() -> void:
 			_abort_pending()
 			return
 		check(session.phase == BattleTacticalSession.Phase.ENEMY_TURN, "enemy turn reached")
+		row.end_turn.plan_started = demo._execution_worker.has_enemy_plan()
 		demo._ai_delay = 0.0
 		started = Time.get_ticks_usec()
 		await process_frame
@@ -130,7 +131,9 @@ func _run() -> void:
 		if demo.is_execution_pending():
 			_abort_pending()
 			return
+		row.enemy.planned = demo._execution_worker.last_enemy_plan_used
 		check(session.phase != BattleTacticalSession.Phase.FAULTED, "first enemy step completes")
+		check(row.end_turn.plan_started and row.enemy.planned, "unchanged enemy step uses the isolated plan")
 		_sync_clock()
 		demo.queue_free()
 		await process_frame
