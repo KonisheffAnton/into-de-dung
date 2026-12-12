@@ -27,6 +27,7 @@ func _run() -> void:
 	check(demo.session is BattleBleedingSession and demo.bleeding_mode,"D3 scene")
 	var s := demo.session as BattleBleedingSession
 	flatten(s)
+	demo.set_diagnostics_visible(true)
 	await click(at(s.units[0]))
 	await key(KEY_A)
 	var before := ItemSimulationSnapshot.capture(s.state,[]).snapshot.to_dict()
@@ -36,17 +37,19 @@ func _run() -> void:
 	check(ItemSimulationSnapshot.capture(s.state,[]).snapshot.to_dict() == before,"hover isolated")
 	await capture("bleeding-01-forecast")
 	var panel := demo._forecast_panel
-	await motion(panel.global_position + Vector2(50,50))
+	var old_forecast := demo._forecast
+	check(panel.is_visible_in_tree() and panel.get_v_scroll_bar().max_value > panel.get_v_scroll_bar().page, "diagnostic forecast is scrollable")
+	var scroll_point := at(s.units[1])
 	for _i in 10:
 		var wheel := InputEventMouseButton.new()
 		wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN; wheel.pressed = true
-		wheel.position = panel.global_position + Vector2(50,50); wheel.global_position = wheel.position
+		wheel.position = scroll_point; wheel.global_position = wheel.position
 		viewport.push_input(wheel,true)
 		wheel = wheel.duplicate()
 		wheel.pressed = false
 		viewport.push_input(wheel,true)
 	await process_frame
-	check(panel.get_v_scroll_bar().value > 0 and demo._forecast != null,"real scroll retains forecast")
+	check(panel.get_v_scroll_bar().value > 0 and demo._forecast == old_forecast,"real scroll retains forecast")
 	await click(at(s.units[1]))
 	check(s.units[1].bleeding.ticks_left == 2 and s.units[0].action_resources.get_main_left() == 0,"input attack applies and pays")
 	await key(KEY_M)

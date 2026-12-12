@@ -143,7 +143,7 @@ func graph_case(session: BattleDemoSession, label: String) -> void:
 	check(values(session.state) == before, label + " clone cleanup leaves source intact")
 	session.close()
 
-func deck_fixture() -> BattleCoreReactionsSession:
+func deck_fixture(with_raised: bool = false) -> BattleCoreReactionsSession:
 	var session := BattleCoreReactionsSession.new()
 	var cards: Array = []
 	for card: MageCardDefinition in MageCardCatalog.all(): cards.append({"id": cards.size() + 1, "type_id": card.id, "origin": "base" if cards.size() < 10 else "found"})
@@ -156,7 +156,16 @@ func deck_fixture() -> BattleCoreReactionsSession:
 		unit.control.stunned_turns = 0
 		unit.control.entangled_turns = 0
 		unit.elemental.frozen_turns = 0
-	session.state.abilities = BattleAbilityState.create_deck(session.state.abilities.catalog, Faction.Type.ENEMY)
+	var abilities: Array[AbilityDefinition] = session.state.abilities.catalog.duplicate()
+	if with_raised:
+		var rules := session.context.get_attack_rules()
+		var definitions: Array[AttackDefinition] = rules._definitions.duplicate()
+		definitions.append(MageDeckRules.raised_attack_definition())
+		session.context._attack_rules = AttackRules.new(rules._actors, rules._pairs, definitions)
+		var raised := AbilityDefinition.new()
+		raised.ability_id = &"attack:raised_strike"
+		abilities.append(raised)
+	session.state.abilities = BattleAbilityState.create_deck(abilities, Faction.Type.ENEMY)
 	check(session._queue.submit(ConfirmMageMulliganCommand.new([], session.context.get_revision()), session.context).status == ActionReceipt.APPLIED, "deck mulligan")
 	check(session._queue.submit(AbilityBoundaryCommand.new(&"start", 1, 0, session.context.get_revision()), session.context).status == ActionReceipt.APPLIED, "deck start")
 	session._enemy_index = session._enemy_ids.size()
@@ -299,9 +308,26 @@ func command_cases() -> void:
 			"move": command = MoveCommand.new(actor.id, session.path_to(Vector2i(1, 2)), session.context.get_revision())
 		command_case(session, command, kind, false, ActionReceipt.REJECTED if kind == "reject" else ActionReceipt.APPLIED)
 	for card: MageCardDefinition in MageCardCatalog.all():
-		var session := deck_fixture()
+		var session := deck_fixture(card.id == "card.raise")
+		var host := session.selected_unit()
+		var ally := session.board.get_unit_by_id(session.living_ids(Faction.Type.PLAYER)[1])
+		var enemy := session.board.get_unit_by_id(session.living_ids(Faction.Type.ENEMY)[0])
+		# В каталоге v1 эти карты проверяют носителя и геометрию даже в пробе клонирования.
+		if card.id in ["card.binding_thread", "card.light_step", "card.raise", "card.return_to_life"]:
+			session.state.card_effects.host_unit_id = host.id
+		if card.id == "card.binding_thread":
+			check(session.board.move_unit(host, Vector2i(0, 0)), "thread host")
+			check(session.board.move_unit(enemy, Vector2i(1, 0)), "thread enemy")
+			check(session.board.move_unit(ally, Vector2i(3, 0)), "thread ally")
+		if card.id == "card.return_to_life":
+			# В первом окне ещё нет четырёх единиц маны.
+			session.state.abilities.serials.assign([8, 8])
+			session.state.abilities.ended.assign([7, 8])
+			session.state.abilities.maximum = 9
+			session.state.abilities.mana = 9
 		var id := card_in_hand(session, card.id)
 		var target_id: int = session.living_ids(Faction.Type.ENEMY)[0] if card.target_policy in ["enemy_unit", "living_unit"] else session.selected_id
+		if card.target_policy == "host_link_ally": target_id = ally.id
 		var cell := Vector2i(-1, -1)
 		if card.target_policy in ["valid_cell", "corpse_cell"]:
 			for delta: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
@@ -310,8 +336,8 @@ func command_cases() -> void:
 					cell = candidate
 					break
 			check(cell != Vector2i(-1, -1), "cell card fixture")
-			if card.id == "card.raise":
-				var fallen := session.board.get_unit_by_id(session.living_ids(Faction.Type.ENEMY)[0])
+			if card.id in ["card.raise", "card.return_to_life"]:
+				var fallen := ally if card.id == "card.return_to_life" else enemy
 				check(session.board.move_unit(fallen, cell), "raise corpse placement")
 				check(session._queue.submit(DeathCommand.new(fallen.id, DamageSource.new(&"test", 0, cell)), session.context).status == ActionReceipt.APPLIED, "raise corpse creation")
 			target_id = 0
@@ -462,6 +488,7 @@ func _run() -> void:
 	graph_case(deck_fixture(), "deck")
 	var profile := HeroHubState.create(997)
 	profile.enable_mage_deck()
+	check(profile.select_mage_host(profile.party[0]), "production deck host")
 	profile = ExpeditionTransitions.apply(profile, "start").profile
 	var bundle := HeroHubBattleFactory.create(profile)
 	check(not bundle.is_empty(), "production fixture")

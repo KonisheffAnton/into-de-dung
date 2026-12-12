@@ -267,9 +267,9 @@ func _battle(hub: HeroHubState, policy: BattleV09BT.Policy) -> Dictionary:
 	var session: BattleCoreReactionsSession = bundle.session
 	var alive_players: int = session.living_ids(Faction.Type.PLAYER).size()
 	var alive_enemies: int = session.living_ids(Faction.Type.ENEMY).size()
-	check(alive_players == 3 and alive_enemies == 3 and session.units.size() == 6,
-		"measured room starts with exactly three permanent living units per team")
-	if alive_players != 3 or alive_enemies != 3 or session.units.size() != 6:
+	check(alive_players == 3 and alive_enemies == 6 and session.units.size() == 9,
+		"measured room starts with three living heroes and six authored enemies")
+	if alive_players != 3 or alive_enemies != 6 or session.units.size() != 9:
 		session.close(); return {}
 	var started: bool = session.confirm_mage_deployment()
 	if started: started = session.confirm_mage_mulligan([]).status == ActionReceipt.APPLIED
