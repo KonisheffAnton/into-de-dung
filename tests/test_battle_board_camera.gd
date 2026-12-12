@@ -75,15 +75,30 @@ func _test_wheel_zoom_progress_and_cancel() -> void:
 	var world_anchor: Vector2 = camera.view_to_world(anchor)
 	camera.wheel_zoom_by(1.1, anchor)
 	var first_zoom: float = camera.zoom
-	check(first_zoom > 1.0 and first_zoom < 1.1, "wheel gives immediate partial response")
+	var first_step_fraction: float = (first_zoom - 1.0) / 0.1
+	check(first_step_fraction >= 0.25 and first_step_fraction <= 0.50, "first wheel step advances 25 to 50 percent immediately")
 	check(camera.world_to_view(world_anchor).is_equal_approx(anchor), "intermediate wheel transform preserves anchor")
+	var moved_anchor: Vector2 = Vector2(212.0, 49.0)
 	camera.wheel_zoom_by(1.1, anchor)
 	check(camera.zoom > first_zoom and camera.world_to_view(world_anchor).is_equal_approx(anchor), "rapid wheel accumulates target and retains anchor")
-	camera.wheel_zoom_by(1.0 / 1.1, anchor)
+	var moved_world_anchor: Vector2 = camera.view_to_world(moved_anchor)
+	camera.wheel_zoom_by(1.1, moved_anchor)
+	check(camera.zoom > first_zoom and camera.world_to_view(moved_world_anchor).is_equal_approx(moved_anchor), "cursor change retargets the anchor while accumulating")
+	var reverse_anchor: Vector2 = Vector2(90.0, 164.0)
+	var reverse_world_anchor: Vector2 = camera.view_to_world(reverse_anchor)
+	camera.wheel_zoom_by(1.0 / 1.1, reverse_anchor)
+	check(camera.zoom < 1.331 and camera.world_to_view(reverse_world_anchor).is_equal_approx(reverse_anchor), "direction reversal follows the new cursor anchor")
 	var reverse_zoom: float = camera.zoom
-	check(reverse_zoom < 1.21 and reverse_zoom > 1.0, "reverse wheel moves toward accumulated reverse target")
+	check(reverse_zoom > first_zoom, "reverse wheel retains accumulated target")
+	for index: int in 3: camera.advance_wheel_zoom(0.02)
+	camera.advance_wheel_zoom(0.013)
+	check(camera.is_wheel_zoom_active(), "wheel remains active before 0.09 second duration")
+	camera.advance_wheel_zoom(0.002)
+	check(not camera.is_wheel_zoom_active(), "wheel ends at 0.09 second duration")
+	check(is_equal_approx(camera.zoom, 1.21), "wheel animation settles at accumulated reverse target")
+	var settled_zoom: float = camera.zoom
 	for index: int in 10: camera.advance_wheel_zoom(0.02)
-	check(is_equal_approx(camera.zoom, 1.1), "wheel animation settles at accumulated reverse target")
+	check(is_equal_approx(camera.zoom, settled_zoom), "settled wheel has no animation tail")
 	camera.wheel_zoom_by(1.2, anchor)
 	camera.pan(Vector2(5.0, 0.0))
 	var panned_zoom: float = camera.zoom
@@ -102,3 +117,12 @@ func _test_wheel_zoom_progress_and_cancel() -> void:
 	camera.wheel_zoom_by(0.8, anchor)
 	check(is_equal_approx(camera.zoom, 0.66) and not camera.advance_wheel_zoom(0.02), "crossing into overview keeps accumulated target without a tail")
 	check(camera.world_to_view(anchor).is_equal_approx(anchor), "overview crossing keeps the same world anchor")
+	var active_before_invalid: bool = camera.is_wheel_zoom_active()
+	var zoom_before_invalid: float = camera.zoom
+	var offset_before_invalid: Vector2 = camera.offset
+	camera.wheel_zoom_by(NAN, anchor)
+	camera.wheel_zoom_by(INF, anchor)
+	camera.wheel_zoom_by(0.0, anchor)
+	camera.wheel_zoom_by(-1.0, anchor)
+	camera.wheel_zoom_by(1.1, Vector2(NAN, 0.0))
+	check(camera.is_wheel_zoom_active() == active_before_invalid and camera.zoom == zoom_before_invalid and camera.offset == offset_before_invalid, "invalid wheel values leave camera state unchanged")

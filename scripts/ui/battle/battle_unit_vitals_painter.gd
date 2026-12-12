@@ -4,18 +4,34 @@ class_name BattleUnitVitalsPainter
 ## Только опубликованный снимок: экранная геометрия не меняет бой и picking фигуры.
 const BAR_WIDTH: float = 48.0
 const BAR_HEIGHT: float = 11.0
+const STACK_BOTTOM: float = 31.0
+const HP_PREVIEW_Y: float = 56.0
+const DEATH_PREVIEW_Y: float = 67.0
 const NUMBER_SIZE: int = 12
 const MINIMUM_NUMBER_SIZE: int = 7
 static var _number_font: FontFile
 static var _baseline_offsets: Dictionary = {}
 static var _glyph_heights: Dictionary = {}
 
-## Экранные границы прежних полос, чтобы соседние значки обходили HUD без его сдвига.
+## Экранные границы видимых полос. Без брони верхние 13 пикселей свободны.
 static func bars_bounds(unit: BattleUnitView, armor: Dictionary) -> Rect2:
 	if unit == null or not unit.alive: return Rect2()
 	var show_armor := float(armor.get("maximum", 0.0)) > 0.0 or float(armor.get("current", 0.0)) > 0.0
 	var width := _track_width(BattleEventText.amount_text(unit.hp), armor_amount_text(armor.get("current", 0.0)) if show_armor else "")
-	return Rect2(-width * 0.5, 1.0, width, 30.0)
+	var top := 1.0 if show_armor else 14.0
+	return Rect2(-width * 0.5, top, width, STACK_BOTTOM - top)
+
+
+static func with_forecast(bar: Rect2, unit: BattleUnitView, forecast: Dictionary) -> Rect2:
+	if not bar.has_area() or forecast.is_empty(): return bar
+	var after: Dictionary = forecast.get("after", {})
+	var origin := Vector2(bar.get_center().x, bar.end.y - STACK_BOTTOM)
+	# Резервируем и промежуток до подписи, иначе в него может попасть чужая шкала.
+	if not is_equal_approx(float(after.get("hp", unit.hp)), unit.hp):
+		bar = bar.merge(Rect2(origin + Vector2(-32, HP_PREVIEW_Y - 11), Vector2(64, 15)))
+	if not bool(after.get("alive", unit.alive)):
+		bar = bar.merge(Rect2(origin + Vector2(-18, DEATH_PREVIEW_Y - 10), Vector2(36, 14)))
+	return bar
 
 
 static func draw_vitals(canvas: Node2D, unit: BattleUnitView, armor: Dictionary, forecast: Dictionary, local_anchor: Vector2) -> void:
@@ -43,13 +59,13 @@ static func draw_vitals(canvas: Node2D, unit: BattleUnitView, armor: Dictionary,
 		var inner := hp_rect.grow(-1.0)
 		var tint := Color("f29b9b") if expected_hp < unit.hp else Color("a2bf7b")
 		canvas.draw_rect(Rect2(inner.position + Vector2(inner.size.x * minf(hp_ratio, expected_ratio), 0), Vector2(inner.size.x * absf(hp_ratio - expected_ratio), inner.size.y)), tint)
-		canvas.draw_string(ThemeDB.fallback_font, origin + Vector2(-32, 56), "%s→%s" % [hp_text, BattleEventText.amount_text(expected_hp)], HORIZONTAL_ALIGNMENT_CENTER, 64, 9, tint)
+		canvas.draw_string(ThemeDB.fallback_font, origin + Vector2(-32, HP_PREVIEW_Y), "%s→%s" % [hp_text, BattleEventText.amount_text(expected_hp)], HORIZONTAL_ALIGNMENT_CENTER, 64, 9, tint)
 		var mark := inner.position.x + inner.size.x * expected_ratio
 		canvas.draw_line(Vector2(mark, hp_rect.position.y - 1), Vector2(mark, hp_rect.end.y + 1), Color.WHITE, 1)
 	_draw_amount(canvas, hp_rect, hp_text)
 	if not bool(after.get("alive", unit.alive)):
-		canvas.draw_string(ThemeDB.fallback_font, origin + Vector2(-18, 67), "ПОГИБ", HORIZONTAL_ALIGNMENT_CENTER, 36, 8, Color("f29b9b"))
-	_draw_balance(canvas, Rect2(origin + Vector2(-width * 0.5, 27), Vector2(width, 4)), unit.balance, unit.balance_max)
+		canvas.draw_string(ThemeDB.fallback_font, origin + Vector2(-18, DEATH_PREVIEW_Y), "ПОГИБ", HORIZONTAL_ALIGNMENT_CENTER, 36, 8, Color("f29b9b"))
+	_draw_balance(canvas, Rect2(origin + Vector2(-width * 0.5, STACK_BOTTOM - 4.0), Vector2(width, 4)), unit.balance, unit.balance_max)
 	if show_armor:
 		# У чисто временного запаса нет штатной ёмкости: положительная броня не выглядит пустой.
 		var maximum := armor_maximum if armor_maximum > 0.0 else armor_current

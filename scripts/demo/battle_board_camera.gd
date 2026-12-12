@@ -3,7 +3,7 @@ extends RefCounted
 
 const MIN_ZOOM: float = 0.75
 const MAX_ZOOM: float = 2.5
-const WHEEL_ZOOM_DURATION: float = 0.12
+const WHEEL_ZOOM_DURATION: float = 0.09
 
 var minimum_zoom: float = MIN_ZOOM
 var zoom: float = 1.0
@@ -58,7 +58,8 @@ func advance_wheel_zoom(delta: float) -> bool:
 		return false
 	_wheel_elapsed = minf(_wheel_elapsed + delta, WHEEL_ZOOM_DURATION)
 	var progress: float = _wheel_elapsed / WHEEL_ZOOM_DURATION
-	var eased: float = progress * progress * (3.0 - 2.0 * progress)
+	# Квадратичный выход быстрее доводит короткий шаг колеса до цели без резкого старта.
+	var eased: float = 1.0 - (1.0 - progress) * (1.0 - progress)
 	zoom = lerpf(_wheel_start_zoom, _wheel_target_zoom, eased)
 	offset = _wheel_anchor - _wheel_world_anchor * zoom
 	if _wheel_elapsed >= WHEEL_ZOOM_DURATION:

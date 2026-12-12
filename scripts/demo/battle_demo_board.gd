@@ -110,6 +110,7 @@ var _tile_visuals: Array[BattleDemoIsoVisual] = []
 var _entity_visuals: Array[BattleDemoIsoVisual] = []
 var _mask_rectangles: Dictionary[int, Array] = {}
 var _mask_selection: Array[int] = []
+var _vitals_layout_key: Array = []
 var _terrain_camera_zoom: float = 1.0
 var _terrain_zoom_partial: bool = false
 var _ordered_cells: Array[Vector2i] = []
@@ -2735,6 +2736,34 @@ func _ensure_environment_visual(cell: Vector2i) -> BattleEnvironmentVisual:
 				break
 	return _environment_visuals.get(cell) as BattleEnvironmentVisual
 
+func _layout_overview_vitals(units: Array[BattleDemoIsoVisual]) -> void:
+	var overview := camera_view.zoom < BattleBoardCamera.MIN_ZOOM
+	if not overview and _vitals_layout_key.is_empty(): return
+	var screen := get_viewport().get_final_transform() * get_viewport_rect()
+	var scale := (_entities.get_viewport_transform() * _entities.get_global_transform()).x.length()
+	var key: Array = [screen, scale]
+	var bars: Array[Rect2] = []
+	var feet: Array[Vector2] = []
+	var centers: Array[Vector2] = []
+	var visible_units: Array[BattleDemoIsoVisual] = []
+	for visual: BattleDemoIsoVisual in units:
+		var bar := visual.vitals_screen_bounds(true)
+		if not overview or not bar.has_area() or not visual.is_visible_in_tree() or not bar.intersects(screen):
+			visual.place_vitals(Vector2.ZERO, Vector2.ZERO)
+			continue
+		feet.append(Vector2(bar.get_center().x, bar.end.y - BattleUnitVitalsPainter.STACK_BOTTOM))
+		centers.append(bar.get_center())
+		bars.append(BattleUnitVitalsPainter.with_forecast(bar, visual.unit, visual.forecast_entry))
+		visible_units.append(visual)
+		key.append(visual.get_instance_id())
+	key.append(bars)
+	if key == _vitals_layout_key: return
+	_vitals_layout_key = key if overview else []
+	var offsets := BattleVitalsLayout.arrange(bars, feet, screen, scale)
+	for index: int in visible_units.size():
+		visible_units[index].place_vitals(offsets[index], centers[index])
+	_sync_attack_target_marker()
+
 func _sync_vitals_model_masks() -> void:
 	if not is_visible_in_tree(): return
 	# После idle/Tween собираем только рисунки фигур: земля не участвует в маске HUD.
@@ -2747,6 +2776,7 @@ func _sync_vitals_model_masks() -> void:
 		var owner := visual.get_instance_id()
 		if visual.selected: selected_ids.append(owner)
 		rectangles_by_owner[owner] = visual.vitals_body_screen_rects()
+	_layout_overview_vitals(units)
 	# Даже в покое проверяем тела после Tween. Порядок важен при переполнении шейдера.
 	if selected_ids == _mask_selection and rectangles_by_owner == _mask_rectangles \
 			and rectangles_by_owner.keys() == _mask_rectangles.keys(): return

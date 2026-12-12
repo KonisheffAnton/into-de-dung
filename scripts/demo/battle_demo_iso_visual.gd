@@ -84,6 +84,7 @@ static var _status_counter_font: FontVariation
 var _scene_art_enabled: bool = false
 var _status_hud: Node2D
 var _vitals_hud: Node2D
+var _vitals_link: Line2D
 var _vitals_model_rects: Array[Rect2] = []
 var _vitals_has_board_mask: bool = false
 var _ground_overlay: Node2D
@@ -209,6 +210,7 @@ func queue_screen_hud_redraw() -> void:
 func _sync_vitals_hud() -> void:
 	if not is_instance_valid(_vitals_hud): return
 	_vitals_hud.visible = role == Role.UNIT and unit != null and unit.alive
+	if not _vitals_hud.visible and is_instance_valid(_vitals_link): _vitals_link.hide()
 	# Рельеф не режет шкалы. Только модели вырезают обычный HUD; выбор снимает маску.
 	_vitals_hud.z_as_relative = false
 	_vitals_hud.z_index = RenderLayers.z_index_for(RenderLayers.Layer.UI_PREVIEW) + 1
@@ -240,13 +242,39 @@ func _draw_vitals_hud() -> void:
 	var anchor := get_visual_offset() + get_unit_bars_offset() * grid_config.tile_size.x / 128.0
 	BattleUnitVitalsPainter.draw_vitals(_vitals_hud, unit, armor_values, forecast_entry, anchor)
 
-func vitals_screen_bounds() -> Rect2:
+func vitals_screen_bounds(unshifted: bool = false) -> Rect2:
 	if not is_instance_valid(_vitals_hud) or not _vitals_hud.visible or grid_config == null: return Rect2()
 	var local_bounds := BattleUnitVitalsPainter.bars_bounds(unit, armor_values)
 	if not local_bounds.has_area(): return Rect2()
 	var anchor := get_visual_offset() + get_unit_bars_offset() * grid_config.tile_size.x / 128.0
-	var screen := _vitals_hud.get_viewport_transform() * _vitals_hud.get_global_transform()
+	var screen := get_viewport_transform() * (get_global_transform() if unshifted else _vitals_hud.get_global_transform())
 	return Rect2((screen * anchor).round() + local_bounds.position, local_bounds.size)
+
+func place_vitals(offset: Vector2, center: Vector2) -> void:
+	if not is_instance_valid(_vitals_hud): return
+	if offset == Vector2.ZERO:
+		_vitals_hud.position = Vector2.ZERO
+		if is_instance_valid(_vitals_link): _vitals_link.hide()
+		return
+	var screen := get_viewport_transform() * get_global_transform()
+	if is_zero_approx(screen.determinant()): return
+	# Узлы уже нарисованы к frame_pre_draw. Сдвигаем только HUD, без повторного
+	# рисования цифр и без изменения зоны выбора самой фигуры.
+	var inverse := screen.affine_inverse()
+	_vitals_hud.position = inverse.basis_xform(offset)
+	if not is_instance_valid(_vitals_link):
+		_vitals_link = Line2D.new()
+		_vitals_link.z_as_relative = false
+		_vitals_link.z_index = _vitals_hud.z_index - 1
+		_vitals_link.default_color = Color("ffe4ac")
+		_vitals_link.antialiased = true
+		add_child(_vitals_link)
+	_vitals_link.width = 1.3 * inverse.x.length()
+	var start := get_visual_offset()
+	# Для верхней выноски начинаем у головы, чтобы линия не перечёркивала тело.
+	if center.y + offset.y < (screen * start).y: start.y -= 48.0
+	_vitals_link.points = PackedVector2Array([start, inverse * (center + offset)])
+	_vitals_link.show()
 
 func _sync_status_hud() -> void:
 	if _status_hud == null: return

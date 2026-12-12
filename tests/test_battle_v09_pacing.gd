@@ -83,11 +83,15 @@ func _run() -> void:
 			var window := {"switch_ms": _elapsed(start)}
 			row.windows[key] = window
 			for settle: int in 6: await process_frame
+			if _windowed:
+				_check_vitals_layout(true)
+				await _check_forecast_layout()
 			window.idle = await _frames(120)
 			if key == "return": continue
 			window.camera = await _frames(144, true)
 			demo.board_view.zoom_camera(1.0, demo.board_view.size * 0.5)
 			for settle: int in 8: await process_frame
+			if _windowed: _check_vitals_layout(false)
 			window.zoom = await _frames(144, true)
 			demo.board_view.reset_camera()
 			if camera_only: continue
@@ -146,6 +150,47 @@ func _run() -> void:
 		file.close()
 	print("BATTLE V09 PACING RESULTS: %d passed, %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)
+
+func _check_forecast_layout() -> void:
+	# Только тест размещения опубликованных данных. Сценарий с картой ниже
+	# отдельно строит настоящий прогноз на копии состояния.
+	var board := demo.board_view
+	var saved := board.forecast
+	var forecast := AttackForecast.new()
+	forecast.status = ActionReceipt.APPLIED
+	forecast.units[_targets[1].id] = {"after": {"hp": 0.0, "alive": false}}
+	board.forecast = forecast
+	board.refresh_forecast()
+	for settle: int in 3: await process_frame
+	_check_vitals_layout(true, _targets[1].id)
+	board.forecast = saved
+	board.refresh_forecast()
+	for settle: int in 3: await process_frame
+	_check_vitals_layout(true)
+
+func _check_vitals_layout(overview: bool, lethal_id: int = UnitId.NONE) -> void:
+	var bars: Array[Rect2] = []
+	var shifted := 0
+	var overlaps := 0
+	var linked := 0
+	for visual: BattleDemoIsoVisual in demo.board_view._entity_visuals:
+		if visual.role != BattleDemoIsoVisual.Role.UNIT: continue
+		var bar := visual.vitals_screen_bounds()
+		if not bar.has_area(): continue
+		if bar != visual.vitals_screen_bounds(true): shifted += 1
+		if is_instance_valid(visual._vitals_link) and visual._vitals_link.is_visible_in_tree(): linked += 1
+		if visual.unit.id == lethal_id:
+			check(not visual.forecast_entry.is_empty(), "lethal forecast published on target")
+			# Независимые от раскладчика границы двух строк под стеком.
+			bar = bar.merge(Rect2(bar.get_center().x - 32.0, bar.end.y + 14.0, 64.0, 26.0))
+		for previous: Rect2 in bars:
+			if bar.intersects(previous): overlaps += 1
+		bars.append(bar)
+	check(bars.size() == session.units.size(), "every living fighter retains a bar")
+	if overview:
+		check(shifted > 0 and overlaps == 0 and linked == shifted, "overview separates crowded bars with links")
+	else:
+		check(shifted == 0 and linked == 0, "regular zoom restores original anchors and removes links")
 
 func _abort_pending() -> void:
 	# Пока не получен join, диагностике тоже запрещено читать живую сессию.
