@@ -44,7 +44,11 @@ func validate(context: ActionContext) -> StringName:
 		var moving_reason := ControlRules.action_reason(actor, true)
 		if moving_reason != &"": return moving_reason
 		if board.board_version >= ActionContext.MAX_ID: return &"cannibalize/invalid_state"
-	if actor.vitals.get_hp() >= ActionHpExecutor._stat_value(actor, StatTypes.StatType.HP_MAX): return &"cannibalize/full_hp"
+	var hp := actor.vitals.get_hp()
+	var maximum := ActionHpExecutor._stat_value(actor, StatTypes.StatType.HP_MAX)
+	if actor.rules_version == 9 and (not BalanceV09Control.whole(hp) or not BalanceV09Control.whole(maximum)):
+		return &"cannibalize/invalid_state"
+	if hp >= maximum: return &"cannibalize/full_hp"
 	return &""
 
 func execute(context: ActionContext) -> CommandStepResult:
@@ -56,6 +60,8 @@ func execute(context: ActionContext) -> CommandStepResult:
 	var origin := actor.cell
 	var before := actor.vitals.get_hp()
 	var amount := (ActionHpExecutor._stat_value(actor, StatTypes.StatType.HP_MAX) - before) * 0.5
+	# Урон при приземлении в v0.9 требует целых HP. Даже при нехватке 1 HP еда лечит.
+	if actor.rules_version == 9: amount = ceilf(amount)
 	var main_before := actor.action_resources.get_main_left()
 	var source := DamageSource.new(&"creature", actor.id, actor.cell, actor.id, actor.id)
 	# Плата и тело расходуются в том же шаге, что лечение, до любого сигнала HP.

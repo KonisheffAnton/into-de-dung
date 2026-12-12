@@ -153,6 +153,16 @@ func run() -> void:
 	var row: Dictionary = frame.units[actor.id]
 	var options := BattleInspectionText.Options.new()
 	options.core_reactions = true
+	var troglodyte: UnitState
+	for unit: UnitState in session.units:
+		if TroglodyteKit.owns(unit): troglodyte = unit
+	check(troglodyte != null, "opening includes the tamed troglodyte")
+	if troglodyte != null:
+		var creature := BattleCharacterCardData.live(troglodyte, session.state, session.actor_loadouts[troglodyte.id], options)
+		var published := BattleCharacterCardData.frame(frame.units[troglodyte.id], {"is_troglodyte": true})
+		for card: Dictionary in [creature, published]:
+			check(card.details_text.contains("50% недостающего здоровья с округлением вверх")
+				and card.status_bbcode.contains("с округлением вверх"), "v09 live and published cards explain rounded healing")
 	var live := BattleCharacterCardData.live(actor,session.state,session.actor_loadouts[actor.id],options)
 	var shown := BattleCharacterCardData.frame(row,{"class_label":"Щитоносец"})
 	var inspection := BattleInspectionText.build_live(actor,session.state,options)

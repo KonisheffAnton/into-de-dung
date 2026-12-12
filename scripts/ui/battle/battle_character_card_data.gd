@@ -37,7 +37,7 @@ static func live(unit: UnitState, state: ItemSimulationState, loadout: Dictionar
 	if is_troglodyte:
 		details.append("Плотный воин ближнего боя")
 		details.append("Толстая кожа — прямой урон меньше на 2 (один раз за попадание); не действует на периодический урон, падения и ловушки.")
-		details.append("Каннибализм — 1 основное действие; прыгает к свежему трупу на своей или соседней по стороне клетке, остаётся там и пожирает его, восстанавливая 50% недостающего здоровья. Кости не подходят.")
+		details.append(_cannibalism_text(unit.rules_version))
 	var owner := state.get_owner(unit.id)
 	if owner != null:
 		for item: ItemInstance in owner._items.values():
@@ -85,13 +85,13 @@ static func frame(row: Dictionary, identity: Dictionary) -> Dictionary:
 		status_bbcode = BattleStatusPresentation.escape_bbcode(statuses)
 	if is_troglodyte:
 		var thick_skin := "Толстая кожа — прямой урон меньше на 2 (один раз за попадание); не действует на периодический урон, падения и ловушки."
-		var cannibalism := "Каннибализм — 1 основное действие; прыгает к свежему трупу на своей или соседней по стороне клетке, остаётся там и пожирает его, восстанавливая 50% недостающего здоровья. Кости не подходят."
+		var cannibalism := _cannibalism_text(int(row.get("rules_version", 0)))
 		statuses += "\n" + thick_skin + "\n" + cannibalism
 		status_bbcode += "\n[img=32x32]res://assets/ui/abilities/troglodyte_thick_skin.svg[/img] [color=#e0ddcb]%s[/color]" % BattleStatusPresentation.escape_bbcode(thick_skin)
 		status_bbcode += "\n[img=32x32]res://assets/ui/abilities/troglodyte_cannibalism.svg[/img] [color=#e0ddcb]%s[/color]" % BattleStatusPresentation.escape_bbcode(cannibalism)
 	var details_text := "Снаряжение и свойства доступны после действия."
 	if is_troglodyte:
-		details_text = "Плотный воин ближнего боя\n\nТолстая кожа — прямой урон меньше на 2 (один раз за попадание); не действует на периодический урон, падения и ловушки.\n\nКаннибализм — 1 основное действие; прыгает к свежему трупу на своей или соседней по стороне клетке, остаётся там и пожирает его, восстанавливая 50% недостающего здоровья. Кости не подходят."
+		details_text = "Плотный воин ближнего боя\n\nТолстая кожа — прямой урон меньше на 2 (один раз за попадание); не действует на периодический урон, падения и ловушки.\n\n%s" % _cannibalism_text(int(row.get("rules_version", 0)))
 	var actions_text := "Основное  %d   ·   Доп.  %d\nДвижение  %s" % [int(row.get("main", 0)), int(row.get("bonus", 0)), _amount(float(row.get("move", 0.0)))]
 	var attributes_text := "Характеристики доступны после действия."
 	if int(row.get("rules_version", 0)) == 9:
@@ -123,6 +123,12 @@ static func _extra_statuses(row: Dictionary) -> Array[Dictionary]:
 	if bool(row.get("pending", false)): extras.append({"id": &"pending", "title": "Действия со следующего хода команды"})
 	if int(row.get("rules_version", 0)) != 9 and bool(row.get("raised_shield", {}).get("active", false)): extras.append({"id": &"raised_shield", "title": "Поднятые щиты: −90% первой атаки"})
 	return extras
+
+static func _cannibalism_text(rules_version: int) -> String:
+	if rules_version == 9:
+		return "Каннибализм — 1 основное действие. Съедает свежее тело на своей клетке или прыгает к нему на соседнюю по стороне и остаётся там. Восстанавливает 50% недостающего здоровья с округлением вверх. Кости не подходят."
+	# Для старых снимков важно сохранить формулировку, соответствующую их правилам.
+	return "Каннибализм — 1 основное действие; прыгает к свежему трупу на своей или соседней по стороне клетке, остаётся там и пожирает его, восстанавливая 50% недостающего здоровья. Кости не подходят."
 
 static func _amount(value: float) -> String:
 	return BattleEventText.amount_text(value)

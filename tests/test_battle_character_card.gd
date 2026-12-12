@@ -154,6 +154,8 @@ func _exercise(hub: bool) -> void:
 			if not HeroCatalog.class_ids(4).has(class_id):
 				if class_id == TroglodyteKit.ID:
 					check(unit_data.class_label == "Прирученный троглодит" and unit_data.portrait != null and unit_data.details_text.contains("Толстая кожа") and unit_data.status_bbcode.contains("troglodyte_cannibalism.svg"), "troglodyte card shows identity, portrait and both abilities")
+					check(unit_data.details_text.contains("50% недостающего здоровья. Кости не подходят.")
+						and not unit_data.status_text.contains("округлением"), "legacy meal keeps exact half healing")
 				continue
 			check(unit_data.portrait != null and unit_data.class_label != "Боец", "production class has name and portrait")
 			count += 1

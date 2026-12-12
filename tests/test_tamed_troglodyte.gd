@@ -232,7 +232,8 @@ func _run() -> void:
 	for mutation: String in ["identity", "admission", "rng"]:
 		_test_cannibal_callback(mutation)
 		_test_cannibal_callback(mutation, true)
-	for mode: String in ["same", "raised", "occupied", "entangled", "height", "fire", "v09"]: _test_jump_case(mode)
+	for mode: String in ["same", "raised", "occupied", "entangled", "height", "fire", "v09", "v09_last_hp", "v09_bleeding"]:
+		_test_jump_case(mode)
 	print("TAMED TROGLODYTE RESULTS: %d passed, %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)
 
@@ -359,7 +360,8 @@ func _test_cannibal_callback(mutation: String, moving: bool = false) -> void:
 
 func _test_jump_case(mode: String) -> void:
 	var profile := HeroHubState.create(772303, 4)
-	if mode == "v09":
+	var v09 := mode.begins_with("v09")
+	if v09:
 		var source := HeroHubState.create_v09(772303)
 		for hero_id: int in source.heroes:
 			if source.party.size() >= HeroHubState.MAX_PARTY: break
@@ -372,7 +374,7 @@ func _test_jump_case(mode: String) -> void:
 	else: profile.start_battle()
 	var bundle := HeroHubBattleFactory.create(profile)
 	var session: BattleCoreReactionsSession = bundle.session
-	if mode == "v09":
+	if v09:
 		session.state.abilities.serials = [1, 2]
 		session.state.abilities.ended = [1, 1]
 		session.state.abilities.team = Faction.Type.ENEMY
@@ -387,11 +389,27 @@ func _test_jump_case(mode: String) -> void:
 		if TroglodyteKit.owns(unit): actor = unit
 		elif victim == null: victim = unit
 		else: blocker = unit
+	if mode == "v09_bleeding":
+		_test_bleeding_jump(session, actor, victim)
+		session.close()
+		return
 	var corpse := _corpse_event(_kill_adjacent(session, actor, victim, false))
-	if mode == "v09": actor.has_moved = false
+	if v09: actor.has_moved = false
 	actor.vitals.set_hp(18.0)
 	actor.action_resources._set_for_refill(1, 0)
-	if mode == "same": session.board.move_unit(actor, corpse.cell)
+	if mode in ["same", "v09_last_hp"]: session.board.move_unit(actor, corpse.cell)
+	if mode == "v09_last_hp":
+		var eat := CannibalizeCommand.new(actor.id, int(corpse.id), session.context.get_revision())
+		actor.vitals.set_hp(24.0)
+		check(eat.validate(session.context) == &"cannibalize/full_hp", "v09 full HP still rejects a fresh body")
+		actor.vitals.set_hp(12.5)
+		check(eat.validate(session.context) == &"cannibalize/invalid_state" and actor.action_resources.get_main_left() == 1
+			and not session.state.environment.corpses_at(corpse.cell).is_empty(), "v09 invalid HP rejected before payment")
+		actor.vitals.set_hp(23.0)
+		actor.stats.set_base_value(StatTypes.StatType.HP_MAX, 23.5)
+		check(eat.validate(session.context) == &"cannibalize/invalid_state", "v09 invalid HP cap rejected before payment")
+		actor.stats.set_base_value(StatTypes.StatType.HP_MAX, 24.0)
+		check(actor.cell == corpse.cell, "v09 last HP case starts on the body")
 	if mode in ["raised", "height"]:
 		session.board.set_height_steps(corpse.cell, session.board.get_height_steps(actor.cell) + (1 if mode == "raised" else 2))
 		victim.height = session.board.get_height(corpse.cell)
@@ -414,6 +432,58 @@ func _test_jump_case(mode: String) -> void:
 		check(receipt.status == ActionReceipt.APPLIED and actor.cell == corpse.cell
 			and session.board.occupant_at(corpse.cell) == actor and actor.height == session.board.get_height(corpse.cell), mode + " jump preserves landing occupancy and height")
 		check(receipt.get_events() == preview.events and ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict() == preview.snapshot_after, mode + " jump matches preview")
-		if mode == "v09": check(actor.has_moved, "v09 jump records the committed movement for passives")
+		if mode == "v09": check(actor.has_moved and actor.vitals.get_hp() == 21.0, "v09 jump records movement and halves even missing HP")
+		if mode == "v09_last_hp":
+			check(actor.vitals.get_hp() == 24.0 and actor.action_resources.get_main_left() == 0
+				and session.state.environment.corpses_at(corpse.cell).is_empty(), "v09 on-cell meal heals the last HP for one main")
 		if mode == "fire": check(receipt.get_steps().any(func(step: Dictionary) -> bool: return step.kind == &"fire_entry"), "jump retains landing fire consequence")
 	session.close()
+
+func _test_bleeding_jump(session: BattleCoreReactionsSession, actor: UnitState, victim: UnitState) -> void:
+	# Настоящие шипы D3 дают кровотечение, а на E3 после него должна сработать плита.
+	var start := Vector2i(3, 1)
+	var spikes := Vector2i(3, 2)
+	var landing := Vector2i(4, 2)
+	for unit: UnitState in session.units:
+		if unit.cell in [start, spikes, landing]:
+			for x: int in session.board.width:
+				if session.board.move_unit(unit, Vector2i(x, session.board.height - 2)): break
+	if not session.board.move_unit(actor, start) or not session.board.move_unit(victim, landing):
+		check(false, "v09 opening has room for the D2 to E3 jump")
+		return
+	var corpse := _corpse_event(_kill_unit(session, victim))
+	if corpse.is_empty(): check(false, "v09 opening has a body on E3"); return
+	session.phase = BattleTacticalSession.Phase.ENEMY_TURN
+	actor.vitals.set_hp(9.0)
+	var move := session._submit(MoveCommand.new(actor.id, [start, spikes], session.context.get_revision()))
+	check(move.status == ActionReceipt.APPLIED and actor.vitals.get_hp() == 1.0 and actor.bleeding.stacks == 1,
+		"v09 opening spikes leave one HP and bleeding")
+	session._enemy_ids.assign([actor.id])
+	var before := ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict()
+	var rng := session.context.get_rng().to_dict().duplicate(true)
+	var counters := session.context.simulation_counters()
+	var admission := SummonAdmission.values(session.context)
+	var command := CannibalizeCommand.new(actor.id, int(corpse.id), session.context.get_revision())
+	var preview := ForecastSimulation.run(session.context, session._queue, command)
+	check(preview.snapshot_before == before and ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict() == before
+		and session.context.get_rng().to_dict() == rng and session.context.simulation_counters() == counters
+		and SummonAdmission.values(session.context) == admission, "v09 bleeding jump preview is isolated")
+	var receipt := session.step_enemy()
+	if receipt == null: check(false, "v09 enemy chooses the meal"); return
+	check(receipt.status == ActionReceipt.APPLIED and session.phase == BattleTacticalSession.Phase.ENEMY_TURN
+		and actor.cell == landing and actor.vitals.get_hp() == 11.0 and actor.action_resources.get_main_left() == 0
+		and session.state.environment.corpses_at(landing).is_empty(), "v09 meal and bleeding keep battle running: " + String(receipt.reason))
+	var steps := receipt.get_steps()
+	check(steps.size() == 3 and steps[0].kind == &"cannibalize" and steps[1].kind == &"bleeding_movement"
+		and steps[2].kind == &"hazard_contact" and steps.all(func(step: Dictionary) -> bool: return step.status == ActionReceipt.APPLIED),
+		"v09 meal, bleeding and floor plate apply in order")
+	check(receipt.get_events().any(func(event: Dictionary) -> bool:
+		return event.kind == &"healed" and event.hp_before == 1.0 and event.amount == 12.0 and event.hp_after == 13.0),
+		"v09 heal event rounds half of 23 up before movement damage")
+	check(preview.status == receipt.status and steps == preview.steps and receipt.get_events() == preview.events
+		and ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict() == preview.snapshot_after
+		and session.context.get_rng().to_dict() == preview.rng_after and session.context.simulation_counters() == preview.counters_after
+		and SummonAdmission.values(session.context) == preview.admission_after, "v09 live enemy jump matches complete preview")
+	session.step_enemy()
+	check(session.phase == BattleTacticalSession.Phase.PLAYER_TURN and not session.context.is_faulted(),
+		"v09 player regains control after the bleeding enemy finishes")
