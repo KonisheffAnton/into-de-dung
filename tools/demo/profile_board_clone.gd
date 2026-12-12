@@ -148,7 +148,8 @@ func _extra_cases() -> void:
 		u.vitals.died.connect(func() -> void: pass))
 	_case("unarmored fractional hp above max", func(_b: BattleBoard, u: UnitState) -> void:
 		u.vitals._hp = 100.125
-		u.vitals._balance = 17.25, 1)
+		# Дробное равновесие теперь отдельно отклоняется в _check_current_boundaries.
+		u.vitals._balance = 17.0, 1)
 	_case("dead positive hp admitted", func(b: BattleBoard, u: UnitState) -> void:
 		u.vitals._is_alive = false
 		b._occupancy.clear())

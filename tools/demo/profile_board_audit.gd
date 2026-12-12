@@ -39,8 +39,78 @@ func _check_baseline(result: BoardSnapshotResult, label: String) -> void:
 	var expected_ids: Array[StringName] = []
 	for id: String in expected["unsupported_ids"]: expected_ids.append(StringName(id))
 	_check(result.code == int(expected["code"]) and result.reason == expected["reason"] and result.unsupported_ids == expected_ids, label + "/frozen admission")
-	var fingerprint := result.snapshot.fingerprint() if result.snapshot != null else ""
+	var fingerprint := _fixture_v9_fingerprint(result.snapshot, label) if result.snapshot != null else ""
 	_check(fingerprint == expected["fingerprint"], label + "/frozen snapshot")
+
+func _fixture_v9_fingerprint(snapshot: SimulationSnapshot, label: String) -> String:
+	# Фикстуры эталона предшествуют Unit10. Проверяем каждое отличие,
+	# затем сравниваем все остальные байты с исходным SHA без смены эталона.
+	var legacy := SimulationSnapshot.new()
+	legacy._data = snapshot.to_dict()
+	var board: Dictionary = legacy._data.board
+	var halves: Array = board["height_half_steps"]
+	_check(is_same(board["schema_version"], 2) and halves.size() == board.width * board.height, label + "/board2 shape")
+	# Старый producer писал Board2 только при ненулевой полувысоте.
+	if halves.all(func(bit: Variant) -> bool: return is_same(bit, 0)):
+		board["schema_version"] = 1
+		board.erase("height_half_steps")
+	for unit: Dictionary in board.units:
+		_check(is_same(unit.get("schema_version"), 10) and is_same(unit.get("creature_kind"), "living") and is_same(unit.get("archetype_id"), ""), label + "/unit10 identity")
+		unit["schema_version"] = 9
+		unit.erase("creature_kind")
+		unit.erase("archetype_id")
+		if unit.has("armor"):
+			_legacy_component(unit.armor, 4, 1, {}, label)
+		if unit.has("bleeding"):
+			var stacked := unit.has("elemental")
+			var additions := {"stacked": stacked}
+			if not stacked: additions["stacks"] = 0
+			_legacy_component(unit.bleeding, 4, 3 if stacked else 1, additions, label)
+		if unit.has("combat_perks"):
+			_legacy_component(unit.combat_perks, 7, 1, {"uses_bonus_actions": false}, label)
+			_strip_defaults(unit.combat_perks.definition, {"burning_bypass_hp_gate": false,
+				"counterattack": false, "entangle_immune": false, "passive_opportunist": false,
+				"stun_immune": false, "stunning_strike": false}, label)
+		if unit.has("elemental"):
+			_legacy_component(unit.elemental, 4, 1, {"acid_ticks": 0, "poison_stacks": 0,
+				"poison_ticks": 0}, label)
+			var poison: Variant = unit.elemental.get("poison_source")
+			_check(poison is Dictionary and poison.is_empty(), label + "/empty poison source")
+			unit.elemental.erase("poison_source")
+		if label == "unarmored fractional hp above max":
+			# Независимое ограничение целого равновесия появилось после эталона.
+			_check(is_same(unit.vitals.balance, 17.0), label + "/integer balance")
+			unit.vitals.balance = 17.25
+	return legacy.fingerprint()
+
+func _legacy_component(data: Dictionary, current: int, old: int, additions: Dictionary, label: String) -> void:
+	_check(is_same(data.get("schema_version"), current), label + "/component version")
+	_strip_defaults(data, additions, label)
+	data["schema_version"] = old
+
+func _strip_defaults(data: Dictionary, additions: Dictionary, label: String) -> void:
+	for key: String in additions:
+		_check(is_same(data.get(key), additions[key]), label + "/default " + key)
+		data.erase(key)
+
+func _check_current_boundaries() -> void:
+	# Проверяем также исходные числовые входы двух фикстур со сменившимся смыслом.
+	var board := BattleBoard.new(3, 2)
+	var unit := _unit(1)
+	assert(board.add_unit(unit))
+	board._terrain[0] = 4
+	var capture := SimulationSnapshot.capture_board(board, [])
+	var audit := Audit.audit(board, [])
+	_check(TerrainType.Type.DEEP_ACID == 4 and capture.code == BoardSnapshotResult.Code.OK and audit.code == capture.code, "deep acid admitted")
+	if capture.snapshot != null:
+		_check(capture.snapshot.to_dict().board.terrain[0] == 4, "deep acid retained")
+	board._terrain[0] = TerrainType.Type.FLOOR
+	unit.vitals._hp = 100.125
+	unit.vitals._balance = 17.25
+	capture = SimulationSnapshot.capture_board(board, [])
+	audit = Audit.audit(board, [])
+	_check(capture.code == BoardSnapshotResult.Code.SNAPSHOT_INVALID and capture.reason == "board" and audit.code == capture.code and audit.reason == capture.reason, "fractional balance rejected")
+	board.resize(0, 0)
 
 func _initialize() -> void:
 	call_deferred("_run_audit")
@@ -190,6 +260,7 @@ func _case(label: String, mutate: Callable, mask: int = 127, clone_safe: bool = 
 	board.resize(0, 0)
 
 func _admission_cases() -> void:
+	_check_current_boundaries()
 	_compare(null, "null")
 	_compare(null, "unsupported-list-first", [&"z", &"a", &"z"])
 	var derived := DerivedBoard.new(1, 1)
@@ -271,7 +342,7 @@ func _admission_cases() -> void:
 		"board version": func(b: BattleBoard, _u: UnitState) -> void: b.board_version = -1,
 		"heights size": func(b: BattleBoard, _u: UnitState) -> void: b._heights.clear(),
 		"terrain size": func(b: BattleBoard, _u: UnitState) -> void: b._terrain.clear(),
-		"terrain value": func(b: BattleBoard, _u: UnitState) -> void: b._terrain[0] = 4,
+		"terrain value": func(b: BattleBoard, _u: UnitState) -> void: b._terrain[0] = TerrainType.Type.DEEP_ACID + 1,
 		"half size": func(b: BattleBoard, _u: UnitState) -> void: b._height_half_steps.clear(),
 		"half value": func(b: BattleBoard, _u: UnitState) -> void: b._height_half_steps[0] = 2,
 		"half valid": func(b: BattleBoard, _u: UnitState) -> void: b._height_half_steps[0] = 1,
