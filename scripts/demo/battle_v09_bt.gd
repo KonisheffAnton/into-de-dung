@@ -111,7 +111,7 @@ static func choose(session: BattleDemoSession, actor: UnitState, policy: Policy 
 		if batch.is_empty():
 			batch = _prepare_batch(session, options, index, share)
 		var candidate: Dictionary = options[index]
-		var forecast := ForecastSimulation.run_prepared(batch.pop_front())
+		var forecast := ForecastSimulation._run_for_ai(batch.pop_front())
 		if forecast.status != ActionReceipt.APPLIED: continue
 		var score: float = _score(session, actor, candidate.intent, forecast, policy)
 		# Стабильный порядок кандидатов разрешает равенство без RNG и без runtime-ссылок в intent.

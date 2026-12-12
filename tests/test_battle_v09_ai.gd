@@ -212,11 +212,23 @@ func _compare_previews(session: BattleCoreReactionsSession, candidates: Array[Di
 	for index: int in packets.size():
 		var grouped := ForecastSimulation.run_prepared(packets[index])
 		var single := ForecastSimulation.run_prepared(ForecastSimulation.prepare(session.context, session._queue, candidates[index].command, true))
+		var ai_packet := ForecastSimulation.prepare(session.context, session._queue, candidates[index].command, true)
+		var ai_result := ForecastSimulation._run_for_ai(ai_packet)
 		check(grouped.status == single.status and grouped.reason == single.reason and grouped.events == single.events
 			and grouped.units_before == single.units_before and grouped.units_after == single.units_after
 			and grouped.rng_after == single.rng_after and grouped.counters_after == single.counters_after
 			and grouped.snapshot_before == single.snapshot_before and grouped.snapshot_after == single.snapshot_after
 			and grouped.admission_after == single.admission_after, "grouped choice equals individual submit %d" % index)
+		check(ai_result.status == single.status and ai_result.reason == single.reason and ai_result.events == single.events
+			and ai_result.units_before == single.units_before and ai_result.units_after == single.units_after
+			and ai_result.items == single.items and ai_result.corpses_before == single.corpses_before
+			and ai_result.corpses_after == single.corpses_after,
+			"BT choice fields equal full preview %d" % index)
+		check(ai_result.snapshot_before.is_empty() and ai_result.snapshot_after.is_empty()
+			and ai_result.admission_before.is_empty() and ai_result.admission_after.is_empty()
+			and ai_result.rng_after.is_empty() and ai_result.counters_after.is_empty()
+			and ai_result.steps.is_empty(), "BT choice omits non-scoring DTOs %d" % index)
+		check(ForecastSimulation._run_for_ai(ai_packet).reason == &"preview/request_consumed", "BT packet is single-use %d" % index)
 		check(ForecastSimulation.run_prepared(packets[index]).reason == &"preview/request_consumed", "grouped packet is single-use")
 	var fallback := BattleV09BT._prepare_batch(session, candidates, 0, false)
 	check(fallback.size() == 1, "unsupported graph retains one capture per choice")

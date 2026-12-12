@@ -121,6 +121,16 @@ static func _reject_prepared(prepared: Prepared, reason: StringName) -> Forecast
 
 ## Одноразовая передача владения: читать/менять пакет параллельно с исполнением нельзя.
 static func run_prepared(prepared: Prepared) -> ForecastSimulation:
+	return _run_prepared(prepared, false)
+
+
+## Внутренний путь оценки BT: сохраняет результат submit, опуская только DTO-поля,
+## которые _score не читает, чтобы не копировать глубокие деревья для каждого кандидата.
+static func _run_for_ai(prepared: Prepared) -> ForecastSimulation:
+	return _run_prepared(prepared, true)
+
+
+static func _run_prepared(prepared: Prepared, for_ai: bool) -> ForecastSimulation:
 	if prepared == null or prepared.consumed: return rejected(&"preview/request_consumed")
 	prepared.consumed = true
 	if prepared.reason != &"": return _reject_prepared(prepared, prepared.reason)
@@ -147,10 +157,13 @@ static func run_prepared(prepared: Prepared) -> ForecastSimulation:
 		var card: Dictionary = state_copy.deck.card(command.card_instance_id)
 		mage_summon = card.get("type_id") in ["card.summon","card.raise"]
 		raise_corpse = card.get("type_id") == "card.raise"
+	var omit_ai_details: bool = for_ai and command.get_script() in [AttackCommand, MoveCommand,
+		GuardCommand, RaiseShieldsCommand, ClassV09SupportCommand, ClassV09EffectCommand]
 	result.units_before = unit_values(state_copy.get_board(), state_copy, item_use or raise_corpse or mage_summon)
 	if raise_corpse: result.corpses_before = corpse_values(state_copy)
-	result.snapshot_before = prepared.snapshot.to_dict()
-	result.admission_before = SummonAdmission.values(context_copy)
+	if not omit_ai_details:
+		result.snapshot_before = prepared.snapshot.to_dict()
+		result.admission_before = SummonAdmission.values(context_copy)
 	var actor_id: int = 0
 	var item_id: int = 0
 	if command is UseHealingItemCommand:
@@ -164,13 +177,14 @@ static func run_prepared(prepared: Prepared) -> ForecastSimulation:
 	result.status = receipt.status
 	result.reason = receipt.reason
 	result.events = receipt.get_events()
-	result.steps = receipt.get_steps()
-	result.rng_after = rng_copy.to_dict().duplicate(true)
-	result.counters_after = context_copy.simulation_counters()
-	result.admission_after = SummonAdmission.values(context_copy)
+	if not omit_ai_details:
+		result.steps = receipt.get_steps()
+		result.rng_after = rng_copy.to_dict().duplicate(true)
+		result.counters_after = context_copy.simulation_counters()
+		result.admission_after = SummonAdmission.values(context_copy)
 	var after_capture := ItemSimulationSnapshot.capture(state_copy, [])
 	if after_capture.code == ItemSnapshotResult.Code.OK:
-		result.snapshot_after = after_capture.snapshot.to_dict()
+		if not omit_ai_details: result.snapshot_after = after_capture.snapshot.to_dict()
 	elif result.status == ActionReceipt.APPLIED or (is_move and result.status == ActionReceipt.INTERRUPTED):
 		result.status = ActionReceipt.FAULTED
 		result.reason = &"preview/result_snapshot_failed"
