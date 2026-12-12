@@ -149,6 +149,7 @@ func deferred_presentation_parity(kind: String) -> void:
 	check(completed.get("presentation_after", {}) == expected_after, kind + " deferred after matches synchronous capture")
 	check(receipt(completed.result) == expected_result, kind + " deferred receipt matches synchronous execution")
 	check(session.take_presentation_capture() == expected_packets, kind + " deferred ordered packets match synchronous capture")
+	check(not session._queue._owned_presentation, kind + " worker releases capture optimization on join")
 	check(state(session) == expected_state, kind + " deferred full state/RNG/counters match synchronous execution")
 	check(worker.take_presentation_before().is_empty() and worker.take_finished().is_empty(), kind + " joined deferred values transfer once")
 	session.close()

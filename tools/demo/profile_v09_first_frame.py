@@ -31,11 +31,11 @@ def instrument_worker(src):
     src = insert(src, "_audit = TransferAudit.new(session)", after=
                  '_probe = {"slices": [], "roots": [], "owned": Time.get_ticks_usec()}\n'
                  'set_meta(&"first_frame", _probe)')
-    poll = "if not _audit.advance(0 if wait else 2000): return {}"
+    poll = "if not _audit.advance(0 if wait else AUDIT_SLICE_USEC): return {}"
     if src.count(poll) != 1:
         raise ValueError("unexpected transfer audit")
     src = src.replace(poll, """var begin := Time.get_ticks_usec()
-\t\tvar finished := _audit.advance(0 if wait else 2000)
+\t\tvar finished := _audit.advance(0 if wait else AUDIT_SLICE_USEC)
 \t\t_probe.slices.append([begin, Time.get_ticks_usec()])
 \t\tif not finished: return {}""")
     src = insert(src, "func _run(args: Array) -> Variant:", after="\t_probe.thread = Time.get_ticks_usec()")

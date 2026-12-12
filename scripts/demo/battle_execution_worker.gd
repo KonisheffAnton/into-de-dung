@@ -5,6 +5,7 @@ class_name BattleExecutionWorker
 const METHODS: Array[StringName] = [&"click_attack", &"move_to", &"retreat_to", &"attack_unit", &"cast_unit", &"cast_mage_spell", &"cast_mage_cell", &"play_mage_card", &"replace_mage_card", &"guard_selected", &"raise_shields", &"use_healing_item", &"use_summoning_item", &"raise_corpse", &"restore_selected_armor", &"set_reaction_guard", &"end_player_turn", &"step_enemy"]
 
 const EnemyPlan = preload("res://scripts/demo/battle_enemy_plan.gd")
+const AUDIT_SLICE_USEC: int = 4000
 
 # Включает только оболочка показа. Прямой worker сохраняет прежний срок владения.
 var enemy_planning_enabled: bool = false
@@ -63,7 +64,6 @@ class TransferAudit extends RefCounted:
 			# Это проверка владения, не замена capture/admission внутри реального submit.
 			# Старый receipt не исполняется повторно; очередь тоже входит в аудит графа.
 			pending.append(session)
-			if slice_usec > 0: return false
 		while not pending.is_empty():
 			if slice_usec > 0 and Time.get_ticks_usec() >= deadline: return false
 			budget -= 1
@@ -196,10 +196,12 @@ func _run(args: Array) -> Variant:
 		_enemy_plan = null
 	last_enemy_plan_used = prepared != null
 	var result: Variant
+	_session._queue._owned_presentation = _capture_on_worker
 	if prepared != null:
 		result = _session._step_enemy(BattleV09BT.Policy.BALANCED, prepared)
 	else:
 		result = _session.callv(method, args)
+	_session._queue._owned_presentation = false
 	if _capture_on_worker:
 		_worker_after = ActionPresentationState.capture(_session.state)
 		if enemy_planning_enabled and method in [&"end_player_turn", &"step_enemy"] \
@@ -210,7 +212,7 @@ func _run(args: Array) -> Variant:
 
 func take_finished(wait: bool = false) -> Dictionary:
 	if _audit != null:
-		if not _audit.advance(0 if wait else 2000): return {}
+		if not _audit.advance(0 if wait else AUDIT_SLICE_USEC): return {}
 		var accepted := _audit.accepted
 		_audit = null
 		if accepted:

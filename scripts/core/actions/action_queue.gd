@@ -8,6 +8,8 @@ var _max_commands: int
 var _max_events: int
 var _max_depth: int
 var capture_presentation: bool = false
+# Включает только исполнитель после аудита всего графа, пока нет внешних callbacks.
+var _owned_presentation: bool = false
 var _busy := false
 var _faulted := false
 var _pending: Array[Dictionary] = []
@@ -101,6 +103,7 @@ func submit(command: Command, context: ActionContext) -> ActionReceipt:
 			if not projected.is_empty(): artifact_expected.merge(projected,true)
 		var step_count_before := receipt._steps.size()
 		var event_count_before := receipt._events.size()
+		var revision_before := context.get_revision() if _owned_presentation else -1
 		_execute_entry(entry, receipt, context, event_capacity, effects_ref, effects_expected)
 		if receipt.status != &"FAULTED" and context._current_root_id != receipt.root_id: _fault(receipt, context, &"raise_shields/root_checkpoint")
 		if deck_ref != null:
@@ -116,10 +119,20 @@ func submit(command: Command, context: ActionContext) -> ActionReceipt:
 			var new_events: Array[Dictionary] = []
 			for event_index: int in range(event_count_before, receipt._events.size()):
 				new_events.append(receipt._events[event_index].duplicate(true))
+			# Эти шаги только планируют последствия или проверяют срок защиты.
+			# После реальной записи, ошибки или события всегда строим свежий кадр.
+			var after: Dictionary
+			if _owned_presentation and not receipt._presentation_frames.is_empty() \
+					and receipt.status == ActionReceipt.APPLIED and receipt._steps[-1].status == CommandStepResult.APPLIED \
+					and new_events.is_empty() and context.get_revision() == revision_before \
+					and entry.command.get_script() in [StatusTurnUnitCommand, BalanceV09StatusTurnCommand, BalanceV09ProtectionExpiryCommand]:
+				after = receipt._presentation_frames[-1].after.duplicate(true)
+			else:
+				after = PresentationState.capture(context.get_state(), frame_geometry)
 			receipt._presentation_frames.append({
 				"step": receipt._steps[-1].duplicate(true),
 				"events": new_events,
-				"after": PresentationState.capture(context.get_state(), frame_geometry),
+				"after": after,
 			})
 		if _pending.is_empty() and receipt.status == &"APPLIED" and _attack_policy.finish_deferred_phase():
 			# Сначала spatial и состояния исходного hit, затем optional реакции предметов.

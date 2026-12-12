@@ -2,29 +2,30 @@ extends RefCounted
 class_name ClassV09Catalog
 
 ## Описание выбора для режима 9. Каталог не выдаёт способности юнитам сам по себе.
+# Первая способность фиксирована. Порядок трёх остальных участвует в выборе по seed.
+# При проверке каждой записи каталога не создаём пять временных массивов.
+const _BY_CLASS := {
+	&"shieldbearer": [&"unit.raise_shields", &"unit.cover", &"attack:v09_shield_bash", &"unit.fortify"],
+	&"fighter": [&"attack:warrior_cleave", &"attack:warrior_kick", &"attack:v09_sweep", &"attack:v09_crush"],
+	&"rogue": [&"safe_retreat", &"attack:v09_poison_blade", &"attack:v09_throw", &"unit.blind"],
+	&"archer": [&"unit.root_shot", &"attack:v09_long_shot", &"attack:v09_push_shot", &"attack:v09_volley"],
+	&"mage": [&"attack:v09_fire_arrow", &"unit.wet", &"unit.freeze", &"unit.armor_restore"],
+}
+
+
 static func fixed(class_id: StringName) -> StringName:
-	match class_id:
-		&"shieldbearer": return &"unit.raise_shields"
-		&"fighter": return &"attack:warrior_cleave"
-		&"rogue": return &"safe_retreat"
-		&"archer": return &"unit.root_shot"
-		&"mage": return &"attack:v09_fire_arrow"
-	return &""
+	return _BY_CLASS[class_id][0] if _BY_CLASS.has(class_id) else &""
 
 
 static func random_pool(class_id: StringName) -> Array[StringName]:
-	match class_id:
-		&"shieldbearer": return [&"unit.cover", &"attack:v09_shield_bash", &"unit.fortify"]
-		&"fighter": return [&"attack:warrior_kick", &"attack:v09_sweep", &"attack:v09_crush"]
-		&"rogue": return [&"attack:v09_poison_blade", &"attack:v09_throw", &"unit.blind"]
-		&"archer": return [&"attack:v09_long_shot", &"attack:v09_push_shot", &"attack:v09_volley"]
-		&"mage": return [&"unit.wet", &"unit.freeze", &"unit.armor_restore"]
-	return []
+	var result: Array[StringName] = []
+	if _BY_CLASS.has(class_id): result.assign(_BY_CLASS[class_id].slice(1))
+	return result
 
 
 static func class_of(ability_id: StringName) -> StringName:
-	for class_id: StringName in [&"shieldbearer", &"fighter", &"rogue", &"archer", &"mage"]:
-		if fixed(class_id) == ability_id or random_pool(class_id).has(ability_id): return class_id
+	for class_id: StringName in _BY_CLASS:
+		if _BY_CLASS[class_id].has(ability_id): return class_id
 	return &""
 
 
