@@ -193,13 +193,19 @@ static func from_snapshot_dict(data: Dictionary) -> Stat:
 
 
 static func validate_snapshot_dict(data: Variant) -> bool:
+	return is_finite(_validated_snapshot_value(data))
+
+
+## При проверке уже вычисляется итог в evaluation_order. Нечисловой результат
+## означает отказ и не может совпасть с допустимым значением характеристики.
+static func _validated_snapshot_value(data: Variant) -> float:
 	if typeof(data) != TYPE_DICTIONARY:
-		return false
+		return NAN
 	var d: Dictionary = data
 	if not _has_exact_string_keys(d, ["schema_version", "base_value", "next_modifier_slot", "modifiers"]):
-		return false
+		return NAN
 	if typeof(d["schema_version"]) != TYPE_INT or d["schema_version"] != 1 or typeof(d["base_value"]) != TYPE_FLOAT or not is_finite(d["base_value"]) or typeof(d["next_modifier_slot"]) != TYPE_INT or d["next_modifier_slot"] < 0 or typeof(d["modifiers"]) != TYPE_ARRAY:
-		return false
+		return NAN
 	var records: Array = d["modifiers"]
 	var slots: Dictionary = {}
 	var orders: Dictionary = {}
@@ -207,22 +213,22 @@ static func validate_snapshot_dict(data: Variant) -> bool:
 	ordered.resize(records.size())
 	for raw in records:
 		if typeof(raw) != TYPE_DICTIONARY:
-			return false
+			return NAN
 		var r: Dictionary = raw
 		var required := ["source_id", "instance_id", "local_slot", "evaluation_order", "operation", "value"]
 		if not _has_exact_string_keys(r, required):
-			return false
+			return NAN
 		if typeof(r["source_id"]) != TYPE_STRING or typeof(r["instance_id"]) != TYPE_INT or r["instance_id"] != 0 or typeof(r["local_slot"]) != TYPE_INT or typeof(r["evaluation_order"]) != TYPE_INT or typeof(r["operation"]) != TYPE_INT or typeof(r["value"]) != TYPE_FLOAT or not is_finite(r["value"]):
-			return false
+			return NAN
 		if r["local_slot"] < 0 or r["evaluation_order"] < 0 or r["evaluation_order"] >= records.size() or r["operation"] < 0 or r["operation"] > 2 or slots.has(r["local_slot"]) or orders.has(r["evaluation_order"]):
-			return false
+			return NAN
 		slots[r["local_slot"]] = true
 		orders[r["evaluation_order"]] = true
 		ordered[r["evaluation_order"]] = r
 	if not slots.is_empty() and d["next_modifier_slot"] <= 0:
-		return false
+		return NAN
 	for slot in slots:
-		if slot >= d["next_modifier_slot"]: return false
+		if slot >= d["next_modifier_slot"]: return NAN
 	var flat := 0.0
 	var percent := 0.0
 	var multiply := 1.0
@@ -232,7 +238,7 @@ static func validate_snapshot_dict(data: Variant) -> bool:
 			StatModifier.Operation.ADD_FLAT: flat += ordered_record["value"]
 			StatModifier.Operation.ADD_PERCENT: percent += ordered_record["value"]
 			StatModifier.Operation.MULTIPLY: multiply *= ordered_record["value"]
-	return is_finite((d["base_value"] + flat) * (1.0 + percent) * multiply)
+	return (d["base_value"] + flat) * (1.0 + percent) * multiply
 
 
 static func _has_exact_string_keys(value: Dictionary, required: Array) -> bool:

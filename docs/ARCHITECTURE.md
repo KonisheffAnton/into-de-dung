@@ -1061,9 +1061,10 @@ GuardForecast K6 исполняет GuardCommand тем же executor и пок�
   остаются локальными; наружу короткого вида их ссылки не выходят. Повторный
   разбор созданного здесь envelope не нужен: его ключи/типы заданы producer.
   Внешний raw DTO проверяется целиком текущим валидатором. Runtime HP_MAX
-  вычисляется чистой формулой Stat после общей runtime-проверки StatsBag;
-  внешний DTO восстанавливает его через Stat codec. BoardSnapshotValidator
-  объединяет preflight capture/audit; правила producer остаются у Board/Unit/Stats,
+  вычисляется чистой формулой Stat после общей runtime-проверки StatsBag.
+  При проверке DTO бойца UnitState использует уже вычисленные валидатором Stat
+  значения без временного восстановления StatsBag. BoardSnapshotValidator
+  объединяет preflight capture/audit. Правила producer остаются у Board/Unit/Stats,
   экспериментальный harness их не дублирует. [Границы](BATTLE_SNAPSHOT_CURRENT.md#общий-runtime-validator).
   MageDeckRules.live_valid запрашивает свежий короткий вид всех бойцов на каждом
   вызове; проверки ссылок и capability сохраняются. Долгоживущего кэша нет.

@@ -504,14 +504,13 @@ static func validate_snapshot_dict(data: Variant) -> bool:
 	if typeof(d["creature_kind"]) != TYPE_STRING or typeof(d["archetype_id"]) != TYPE_STRING: return false
 	if not _identity_values_valid(StringName(d["creature_kind"]), StringName(d["archetype_id"])): return false
 	if typeof(d["guard_stance"]) != TYPE_BOOL: return false
-	if not StatsBag.validate_snapshot_dict(d["stats"]): return false
+	var stat_values: Dictionary[int, float] = {}
+	if not StatsBag._validate_snapshot_values(d["stats"], stat_values): return false
 	if d.has("rules_version"):
-		var recovery_stats := StatsBag.from_snapshot_dict(d["stats"])
-		if recovery_stats == null: return false
 		for recovery_type: StatTypes.StatType in [StatTypes.StatType.RECOVERY, StatTypes.StatType.BALANCE_MAX, StatTypes.StatType.HP_MAX]:
-			if not recovery_stats.has_stat(recovery_type): return false
-			var recovery_value := recovery_stats.snapshot_value_unchecked(recovery_type)
-			if not is_finite(recovery_value) or recovery_value < 0.0 or recovery_value != floorf(recovery_value): return false
+			if not stat_values.has(recovery_type): return false
+			var recovery_value: float = stat_values[recovery_type]
+			if recovery_value < 0.0 or recovery_value != floorf(recovery_value): return false
 	if d.has("action_resources") and not ActionResources.validate_snapshot_dict(d["action_resources"], d["id"]): return false
 	if d.has("armor") and not ArmorState.valid(d["armor"]): return false
 	if not d.has("rules_version") and d.get("armor", {}).has("protection_v09"): return false
@@ -544,19 +543,8 @@ static func validate_snapshot_dict(data: Variant) -> bool:
 	if typeof(v["balance"]) != TYPE_FLOAT or not is_finite(v["balance"]) or v["balance"] < 0.0: return false
 	if not BalancePoints.valid(v["balance"]): return false
 	if d.has("armor"):
-		if not _snapshot_armor_hp_valid(v["hp"], d["stats"], d.armor.get("fractional", false)): return false
+		if not _armor_hp_values_valid(v["hp"], stat_values.get(StatTypes.StatType.HP_MAX, 0.0), d.armor.get("fractional", false)): return false
 	return typeof(v["is_alive"]) == TYPE_BOOL
-
-
-static func _snapshot_armor_hp_valid(hp: float, bag: Dictionary, fractional: bool = false) -> bool:
-	var maximum := 0.0
-	for entry: Dictionary in bag["stats"]:
-		if entry["stat_type"] == StatTypes.StatType.HP_MAX:
-			var hp_stat := Stat.from_snapshot_dict(entry["stat"])
-			if hp_stat == null: return false
-			maximum = hp_stat.get_value()
-			break
-	return _armor_hp_values_valid(hp, maximum, fractional)
 
 
 static func _armor_hp_values_valid(hp: float, maximum: float, fractional: bool = false) -> bool:

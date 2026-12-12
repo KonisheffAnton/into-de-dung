@@ -15,6 +15,7 @@ func check(value: bool, label: String) -> void:
 func _run() -> void:
 	_test_current_compositions_and_input_purity()
 	_test_armor_hp_cases()
+	_test_v09_required_integer_stats_in_external_dto()
 	_test_current_reference_and_combinations()
 	print("UNIT SNAPSHOT PERFORMANCE RESULTS: %d passed, %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)
@@ -55,6 +56,80 @@ func _compare(data: Dictionary, label: String, expected_valid: bool) -> void:
 	var actual := UnitState.validate_snapshot_dict(data)
 	check(actual == expected_valid, label + " validation expectation")
 	check(data == before, label + " input DTO unchanged")
+
+func _external_v09_snapshot() -> Dictionary:
+	var data := _unit_snapshot(1)
+	data["rules_version"] = 9
+	for stat_type: StatTypes.StatType in [StatTypes.StatType.RECOVERY, StatTypes.StatType.BALANCE_MAX]:
+		var stat := Stat.new(1.0)
+		data["stats"]["stats"].append({"stat_type": int(stat_type), "stat": stat.to_snapshot_dict()})
+	return data
+
+func _replace_external_stat(data: Dictionary, stat_type: StatTypes.StatType, base_value: float,
+		modifiers: Array[StatModifier] = []) -> void:
+	var stat := Stat.new(base_value)
+	for modifier: StatModifier in modifiers:
+		stat.add_modifier(modifier)
+	for entry: Dictionary in data["stats"]["stats"]:
+		if entry["stat_type"] == stat_type:
+			entry["stat"] = stat.to_snapshot_dict()
+			return
+	check(false, "fixture lacks requested stat " + str(stat_type))
+
+func _test_v09_required_integer_stats_in_external_dto() -> void:
+	var required_stats: Array[StatTypes.StatType] = [StatTypes.StatType.RECOVERY,
+		StatTypes.StatType.BALANCE_MAX, StatTypes.StatType.HP_MAX]
+	for stat_type: StatTypes.StatType in required_stats:
+		var absent := _external_v09_snapshot()
+		var entries: Array = absent["stats"]["stats"]
+		for index: int in range(entries.size() - 1, -1, -1):
+			if entries[index]["stat_type"] == int(stat_type): entries.remove_at(index)
+		_compare(absent, "v09 missing required stat " + str(int(stat_type)), false)
+
+		var fractional := _external_v09_snapshot()
+		_replace_external_stat(fractional, stat_type, 1.5)
+		_compare(fractional, "v09 fractional effective stat " + str(int(stat_type)), false)
+		var negative := _external_v09_snapshot()
+		_replace_external_stat(negative, stat_type, -1.0)
+		_compare(negative, "v09 negative effective stat " + str(int(stat_type)), false)
+
+	# Проверяется эффективное значение: дробная база компенсируется flat-модификатором.
+	var fractional_base := _external_v09_snapshot()
+	_replace_external_stat(fractional_base, StatTypes.StatType.RECOVERY, 10.5,
+		[StatModifier.new(&"whole-result", StatModifier.Operation.ADD_FLAT, 0.5)])
+	_compare(fractional_base, "v09 fractional base with integer effective stat", true)
+
+	var invalid_other_stat := _external_v09_snapshot()
+	invalid_other_stat["stats"]["stats"].append({"stat_type": 9999,
+		"stat": Stat.new(1.0).to_snapshot_dict()})
+	_compare(invalid_other_stat, "v09 invalid unrelated stat type", false)
+	var overflow := _external_v09_snapshot()
+	for entry: Dictionary in overflow["stats"]["stats"]:
+		if entry["stat_type"] == StatTypes.StatType.MOVE_RANGE:
+			var move := Stat.new(1.0)
+			move.add_modifier(StatModifier.new(&"large", StatModifier.Operation.MULTIPLY, 2.0))
+			entry["stat"] = move.to_snapshot_dict()
+			entry["stat"]["base_value"] = 1.0e308
+	_compare(overflow, "v09 unrelated stat overflows only during evaluation", false)
+	var duplicate_stat := _external_v09_snapshot()
+	duplicate_stat["stats"]["stats"].append({"stat_type": int(StatTypes.StatType.RECOVERY),
+		"stat": Stat.new(1.0).to_snapshot_dict()})
+	_compare(duplicate_stat, "v09 duplicate stat type", false)
+
+	# Сортировка DTO идёт по source_id, а итог обязан учитывать evaluation_order.
+	var ordered := _external_v09_snapshot()
+	_replace_external_stat(ordered, StatTypes.StatType.RECOVERY, 0.0,
+		[StatModifier.new(&"z-first", StatModifier.Operation.ADD_FLAT, 1.0e16),
+		 StatModifier.new(&"m-second", StatModifier.Operation.ADD_FLAT, -1.0e16),
+		 StatModifier.new(&"a-third", StatModifier.Operation.ADD_FLAT, 0.5)])
+	_compare(ordered, "v09 evaluation order yields fractional result", false)
+	var reordered := ordered.duplicate(true)
+	for entry: Dictionary in reordered["stats"]["stats"]:
+		if entry["stat_type"] != int(StatTypes.StatType.RECOVERY): continue
+		for modifier: Dictionary in entry["stat"]["modifiers"]:
+			if modifier["source_id"] == "a-third": modifier["evaluation_order"] = 1
+			elif modifier["source_id"] == "m-second": modifier["evaluation_order"] = 2
+	_compare(reordered, "v09 changed evaluation order yields integer zero", true)
 
 func _test_current_compositions_and_input_purity() -> void:
 	for schema: int in range(1, 7):
@@ -147,7 +222,7 @@ func _test_current_reference_and_combinations() -> void:
 		check((not actual.is_empty()) == expected_valid, "optional combination producer admission " + str(mask))
 		check(UnitState.validate_snapshot_dict(actual) == expected_valid, "optional combination validation " + str(mask))
 		if expected_valid:
-			var expected_fields: Array[String] = ["schema_version", "id", "faction", "cell_x", "cell_y", "height", "debug_name", "ai_profile_path", "move_points_left", "has_attacked", "stats", "vitals", "guard_stance"]
+			var expected_fields: Array[String] = ["schema_version", "id", "faction", "creature_kind", "archetype_id", "cell_x", "cell_y", "height", "debug_name", "ai_profile_path", "move_points_left", "has_attacked", "stats", "vitals", "guard_stance"]
 			for pair: Array in [[1, "action_resources"], [4, "armor"], [8, "bleeding"], [16, "control"], [32, "combat_perks"], [64, "elemental"]]:
 				var present: bool = (mask & int(pair[0])) != 0
 				check(actual.has(String(pair[1])) == present, "optional field presence " + String(pair[1]) + " mask " + str(mask))

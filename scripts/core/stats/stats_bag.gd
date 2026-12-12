@@ -198,19 +198,26 @@ static func from_snapshot_dict(data: Dictionary) -> StatsBag:
 
 
 static func validate_snapshot_dict(data: Variant) -> bool:
+	return _validate_snapshot_values(data, {})
+
+
+## Вместо множества ID храним вычисленные итоги до конца проверки одного бойца.
+## Вызывающий передаёт пустой словарь и читает его только после успеха.
+static func _validate_snapshot_values(data: Variant, values: Dictionary[int, float]) -> bool:
 	if typeof(data) != TYPE_DICTIONARY:
 		return false
 	var d: Dictionary = data
 	if not _has_exact_string_keys(d, ["schema_version", "stats"]): return false
 	if typeof(d["schema_version"]) != TYPE_INT or d["schema_version"] != 1 or typeof(d["stats"]) != TYPE_ARRAY: return false
 	var entries: Array = d["stats"]
-	var seen: Dictionary = {}
 	for raw in entries:
 		if typeof(raw) != TYPE_DICTIONARY: return false
 		var entry: Dictionary = raw
 		if not _has_exact_string_keys(entry, ["stat_type", "stat"]): return false
-		if not StatTypes.is_valid_id(entry["stat_type"]) or seen.has(entry["stat_type"]) or not Stat.validate_snapshot_dict(entry["stat"]): return false
-		seen[entry["stat_type"]] = true
+		if not StatTypes.is_valid_id(entry["stat_type"]) or values.has(entry["stat_type"]): return false
+		var value := Stat._validated_snapshot_value(entry["stat"])
+		if not is_finite(value): return false
+		values[entry["stat_type"]] = value
 	return true
 
 

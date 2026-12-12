@@ -7,19 +7,21 @@ const MAX_CELLS := 65536
 
 var _data: Dictionary = {}
 
-func _init() -> void:
-	# DTO назначает только from_dict после полной проверки raw graph.
-	pass
-
 static func capture_board(board: BattleBoard, unsupported_runtime_ids: Array[StringName]) -> BoardSnapshotResult:
 	var admission := BoardSnapshotValidator.preflight(board, unsupported_runtime_ids)
 	if admission.code != BoardSnapshotResult.Code.OK: return admission
 	var raw := board.to_snapshot_dict()
 	if raw.is_empty(): return BoardSnapshotResult.failure(BoardSnapshotResult.Code.SNAPSHOT_INVALID, "board")
-	return from_dict({"schema_version": 1, "scope": SCOPE, "board": raw})
+	# Preflight исключил подклассы. BattleBoard.to_snapshot_dict уже проверил
+	# именно этот локальный DTO. Ссылки между бойцами проверяет сам снимок.
+	var unsupported := _find_unsupported(raw)
+	var error := "UNSUPPORTED:" + unsupported if not unsupported.is_empty() else _validate_status_sources(raw["units"])
+	return _capture_result({"schema_version": 1, "scope": SCOPE, "board": raw}, error)
 
 static func from_dict(data: Dictionary) -> BoardSnapshotResult:
-	var error := _validate_envelope(data)
+	return _capture_result(data, _validate_envelope(data))
+
+static func _capture_result(data: Dictionary, error: String) -> BoardSnapshotResult:
 	if not error.is_empty():
 		var unsupported := error.begins_with("UNSUPPORTED:")
 		var reason := error.trim_prefix("UNSUPPORTED:")
