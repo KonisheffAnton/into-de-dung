@@ -135,7 +135,10 @@ func test_controls() -> void:
 	player._tween.pause()
 	var committed := snapshot(session)
 	player.set_speed(3.0)
-	advance(1.0)
+	# Клип длится 0,52 с. Завершение пакета получает отдельный нулевой Tween.
+	advance(0.20)
+	check(player._index == 1 and board._support_effect == null, "x3 publishes the support frame in 200 ms")
+	advance(0.001)
 	check(not player.active and board._support_effect == null and snapshot(session) == committed, "x3 completes without changing live state")
 	before = ActionPresentationState.capture(session.state)
 	session.selected_unit().try_refill_turn_resources()

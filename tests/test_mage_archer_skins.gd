@@ -46,9 +46,19 @@ func _fixture(class_id: StringName) -> Dictionary:
 	var actor := session.board.get_unit_by_id(int(bundle.hero_units[4 if class_id == &"mage" else 2]))
 	var target := session.board.get_unit_by_id(session.living_ids(Faction.Type.ENEMY)[-1])
 	# После хода ИИ соседняя клетка может быть занята: расставляем фикстуру через доску.
+	var available: Array[Vector2i] = []
+	for y: int in session.board.height:
+		for x: int in session.board.width:
+			var cell := Vector2i(x, y)
+			if cell not in [Vector2i(3, 3), Vector2i(4, 3)] and not session.board.is_occupied(cell):
+				available.append(cell)
+	check(available.size() >= session.units.size(), "empty staging cells for every unit")
+	if available.size() < session.units.size():
+		session.close()
+		return {}
 	for index: int in session.units.size():
 		var unit: UnitState = session.units[index]
-		var staging_cell := Vector2i(index, 7)
+		var staging_cell := available[available.size() - index - 1]
 		session.board.set_terrain(staging_cell, TerrainType.Type.FLOOR)
 		check(session.board.move_unit(unit, staging_cell), "fixture stages unit through BattleBoard")
 		unit.stats.set_base_value(StatTypes.StatType.IMPACT_POWER, 0.0)

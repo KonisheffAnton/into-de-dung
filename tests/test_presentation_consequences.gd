@@ -56,7 +56,8 @@ func check_feedback(expected: String, label: String) -> void:
 func advance(seconds: float) -> void:
 	if not player.active: return
 	player._tween.pause()
-	player._tween.custom_step(seconds)
+	# Контрольные точки заданы в секундах клипа, до общего ускорения.
+	player._tween.custom_step(seconds / AnimationTiming.SPEED)
 	if player.active: player._tween.pause()
 
 func expected_screen_direction(direction: Vector2i) -> Vector2:

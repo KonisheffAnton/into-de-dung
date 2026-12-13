@@ -119,7 +119,7 @@ func route(kind: String) -> void:
 		var frame_events: Array = player._frames[player._index].events
 		check(frame_events.any(func(e: Dictionary) -> bool: return e.kind == &"collision")
 			and frame_events.any(func(e: Dictionary) -> bool: return e.kind == &"died" and int(e.target_unit_id) == victim.id and e.get("source", {}).get("kind") == &"collision"), "single pair owns collision and death in same receipt frame")
-		check(player._chain == null, "single lethal collision takes ordinary frame path")
+		check(player._chain != null and player._chain.has_attack(), "single lethal collision shares the attack timeline")
 		check(player._tween.get_total_elapsed_time() < BattleDemoBoard.OBSTACLE_APPROACH_SECONDS + 0.06, "single collision death begins at contact")
 		check(float(pose.progress) < 0.03, "single collision samples opening death pose at contact")
 	check(not pose.is_empty(), kind + " reaches death through actual player Tween")
@@ -442,6 +442,8 @@ func run() -> void:
 	board.size = viewport.size
 	board.unit_visual_scene = DEFENDER_SCENE
 	viewport.add_child(board)
+	# advance() уже двигает независимые часы смерти. Кадры захвата не добавляют к ним реальное время.
+	board.set_process(false)
 	player = BattlePresentationPlayer.new()
 	root.add_child(player)
 	player.frame_started.connect(func(frame: Dictionary) -> void: started.append(frame))

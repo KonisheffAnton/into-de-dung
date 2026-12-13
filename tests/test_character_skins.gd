@@ -92,7 +92,8 @@ func _check_eye_skin(skin_id: StringName, class_id: StringName, sample: Vector2i
 	CharacterEyeAppearance._masks = prior_masks
 
 func _eye_compare_image(before: Texture2D, after: Texture2D, points: Array, label: String) -> void:
-	var expected := before.get_image()
+	# В headless get_image может вернуть тот же Image, который хранит текстура.
+	var expected := before.get_image().duplicate() as Image
 	var original_bytes := expected.get_data()
 	for point: Array in points:
 		var x := int(point[0])

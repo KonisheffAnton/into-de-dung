@@ -94,6 +94,10 @@ func _run() -> void:
 
 
 func _check_vitals_y_sort_selection() -> void:
+	# Headless не выдаёт frame_post_draw. Выбор, маску и повторное использование
+	# проверяем в обоих режимах, пиксели и перекрытие рельефом — на GPU.
+	var pixels := DisplayServer.get_name() != "headless"
+	if not pixels: print("SKIP VITAL OCCLUSION PIXELS: headless renderer")
 	var visual := visuals[0]
 	stage.scale = Vector2.ONE
 	stage.z_index = 200
@@ -120,15 +124,16 @@ func _check_vitals_y_sort_selection() -> void:
 	visual.set_vitals_model_rects(BattleVitalsOcclusion.other_unit_body_rects(owner_id, rectangles_by_owner))
 	visual.queue_screen_hud_redraw()
 	await process_frame
-	await RenderingServer.frame_post_draw
-	var unselected_image := viewport.get_texture().get_image()
 	var hud := visual._vitals_hud
 	check(not hud.z_as_relative and hud.z_index == 501 and stage.z_index == 200,
 		"ordinary HUD stays above terrain independently of the entity layer")
 	var probe_point := _bar_screen_anchor(visual) + Vector2(-18.0, 19.5)
-	check(_has_color_near(unselected_image, probe_point, Color("a2bf7b"), 1.0, 0.01),
-		"an unselected full-health unit does not mask its own HP bar")
-	await _capture_sort_probe(unselected_image, probe_point, "unit-vitals-sort-own-unselected")
+	if pixels:
+		await RenderingServer.frame_post_draw
+		var unselected_image := viewport.get_texture().get_image()
+		check(_has_color_near(unselected_image, probe_point, Color("a2bf7b"), 1.0, 0.01),
+			"an unselected full-health unit does not mask its own HP bar")
+		await _capture_sort_probe(unselected_image, probe_point, "unit-vitals-sort-own-unselected")
 	proxy.visible = false
 	var front_model := Polygon2D.new()
 	front_model.name = "FrontModelOcclusionProbe"
@@ -139,21 +144,23 @@ func _check_vitals_y_sort_selection() -> void:
 	var branches: Array[Node2D] = [front_model]
 	visual.set_vitals_model_rects(BattleVitalsOcclusion.body_rects(branches))
 	await process_frame
-	await RenderingServer.frame_post_draw
-	var front_image := viewport.get_texture().get_image()
-	check(front_image.get_pixel(roundi(probe_point.x), roundi(probe_point.y)).is_equal_approx(front_model.color),
-		"a peer model masks ordinary HP pixels")
-	await _capture_sort_probe(front_image, probe_point, "unit-vitals-sort-front-unselected")
+	if pixels:
+		await RenderingServer.frame_post_draw
+		var front_image := viewport.get_texture().get_image()
+		check(front_image.get_pixel(roundi(probe_point.x), roundi(probe_point.y)).is_equal_approx(front_model.color),
+			"a peer model masks ordinary HP pixels")
+		await _capture_sort_probe(front_image, probe_point, "unit-vitals-sort-front-unselected")
 	base_values.selected = true
 	check(visual.apply_view(base_values, config), "selection republishes the existing view")
 	await process_frame
-	await RenderingServer.frame_post_draw
-	var selected_image := viewport.get_texture().get_image()
 	check(int((hud.material as ShaderMaterial).get_shader_parameter("blocker_count")) == 0,
 		"only selection bypasses the body mask")
-	check(_has_color_near(selected_image, probe_point, Color("a2bf7b"), 1.0, 0.01),
-		"selected HP renders over the peer model")
-	await _capture_sort_probe(selected_image, probe_point, "unit-vitals-sort-selected")
+	if pixels:
+		await RenderingServer.frame_post_draw
+		var selected_image := viewport.get_texture().get_image()
+		check(_has_color_near(selected_image, probe_point, Color("a2bf7b"), 1.0, 0.01),
+			"selected HP renders over the peer model")
+		await _capture_sort_probe(selected_image, probe_point, "unit-vitals-sort-selected")
 	var passive_values := base_values.duplicate(true)
 	passive_values.selected = false
 	passive_values.hovered = true
@@ -162,11 +169,13 @@ func _check_vitals_y_sort_selection() -> void:
 	passive_values.forecast_entry = {"after": {"hp": 10.0, "alive": true, "armor_current": 10.0}}
 	check(visual.apply_view(passive_values, config), "passive target flags replace selection")
 	await process_frame
-	await RenderingServer.frame_post_draw
-	var passive_image := viewport.get_texture().get_image()
-	check(passive_image.get_pixel(roundi(probe_point.x), roundi(probe_point.y)).is_equal_approx(front_model.color),
-		"hover, inspection, acting and forecast cannot bypass model masking")
-	await _capture_sort_probe(passive_image, probe_point, "unit-vitals-sort-passive-target-flags")
+	check(int((hud.material as ShaderMaterial).get_shader_parameter("blocker_count")) > 0, "passive flags keep peer mask")
+	if pixels:
+		await RenderingServer.frame_post_draw
+		var passive_image := viewport.get_texture().get_image()
+		check(passive_image.get_pixel(roundi(probe_point.x), roundi(probe_point.y)).is_equal_approx(front_model.color),
+			"hover, inspection, acting and forecast cannot bypass model masking")
+		await _capture_sort_probe(passive_image, probe_point, "unit-vitals-sort-passive-target-flags")
 	# Одинаковые экранные полосы должны оставаться целыми и над плоскостью, и над уступом.
 	front_model.visible = false
 	visual.set_vitals_model_rects([])
@@ -179,23 +188,24 @@ func _check_vitals_y_sort_selection() -> void:
 	terrain.z_as_relative = false
 	terrain.z_index = 450
 	viewport.add_child(terrain)
-	for zoom: float in ZOOMS:
-		stage.scale = Vector2.ONE * zoom
-		terrain.visible = false
-		await process_frame
-		await RenderingServer.frame_post_draw
-		var clear_image := viewport.get_texture().get_image()
-		var screen_anchor := _bar_screen_anchor(visual)
-		terrain.position = screen_anchor + Vector2(-24, 1)
-		terrain.visible = true
-		await process_frame
-		await RenderingServer.frame_post_draw
-		var terrain_image := viewport.get_texture().get_image()
-		for region: Rect2i in [Rect2i(-24, 1, 48, 11), Rect2i(-24, 14, 48, 11), Rect2i(-24, 27, 48, 4)]:
-			check(_regions_equal(clear_image, screen_anchor, terrain_image, screen_anchor, region),
-				"foreground terrain cannot cut ordinary bars at zoom %.2f" % zoom)
-		if is_equal_approx(zoom, 1.0):
-			await _capture_sort_probe(terrain_image, screen_anchor + Vector2(0, 19), "unit-vitals-over-terrain")
+	if pixels:
+		for zoom: float in ZOOMS:
+			stage.scale = Vector2.ONE * zoom
+			terrain.visible = false
+			await process_frame
+			await RenderingServer.frame_post_draw
+			var clear_image := viewport.get_texture().get_image()
+			var screen_anchor := _bar_screen_anchor(visual)
+			terrain.position = screen_anchor + Vector2(-24, 1)
+			terrain.visible = true
+			await process_frame
+			await RenderingServer.frame_post_draw
+			var terrain_image := viewport.get_texture().get_image()
+			for region: Rect2i in [Rect2i(-24, 1, 48, 11), Rect2i(-24, 14, 48, 11), Rect2i(-24, 27, 48, 4)]:
+				check(_regions_equal(clear_image, screen_anchor, terrain_image, screen_anchor, region),
+					"foreground terrain cannot cut ordinary bars at zoom %.2f" % zoom)
+			if is_equal_approx(zoom, 1.0):
+				await _capture_sort_probe(terrain_image, screen_anchor + Vector2(0, 19), "unit-vitals-over-terrain")
 	var reused_values := _view_values(_vital_cases()[1], &"fighter", Faction.Type.PLAYER,
 		visual.unit.id + 1000, visual.grid_anchor + Vector2i(0, 1))
 	reused_values.selected = false

@@ -31,7 +31,12 @@ func _check_entering_seam(cell: Vector2i) -> void:
 	var line := floor_at(cell).get_node("ArtRoot/GroundSurface/QuietSeam") as Line2D
 	var inverse := board.get_global_transform_with_canvas().affine_inverse()
 	var edge := board.get_viewport_rect().end.x
-	var outside := inverse * Vector2(edge + 180.0, 400.0)
+	# Первый шаг уже идёт на wheel_zoom_by. На следующей выборке
+	# помещаем центр шва за край, оставляя видимым только левый угол.
+	var probe := BattleBoardCamera.new()
+	probe.wheel_zoom_by(0.75, Vector2.ZERO)
+	probe.advance_wheel_zoom(0.04)
+	var outside := inverse * Vector2((edge + 16.0) / probe.zoom, 400.0)
 	board.zoom_camera(1.0, Vector2.ZERO)
 	board.pan_camera(outside - board.cell_center(cell))
 	var width := line.width

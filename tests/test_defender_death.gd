@@ -103,6 +103,7 @@ func _test_real_receipt_clip() -> void:
 	board.session = session
 	board.unit_visual_scene = UNIT_SCENE
 	viewport.add_child(board)
+	board.set_process(false)
 	board.refresh()
 	board.show_presentation_state(before)
 	var visual := board._presentation_visual(target.id) as BattleDefenderIdleVisual
@@ -159,6 +160,9 @@ func _test_real_receipt_clip() -> void:
 			elapsed += duration
 		check(is_equal_approx(elapsed, 1.98) and sprite.texture == DEATH_FRAMES.get_frame_texture(&"death", 32),
 			"direct field sampling reaches final authored frame at 1.98 seconds")
+		# При resize источником прогресса служат независимые часы, а не последний ручной sample.
+		board._death_playback.advance(board, 1.95 / AnimationTiming.SPEED)
+		check(is_equal_approx(visual.death_progress, 1.95 / 1.98), "death clock reaches midpoint of last frame")
 		board.size += Vector2(19, 11)
 		board._rescale_layout()
 		board._field_presentation.restore(board)
@@ -171,11 +175,15 @@ func _test_real_receipt_clip() -> void:
 				if player.active:
 					player._tween.pause()
 		check(not player.active, "real receipt Tween completes and publishes the after state")
+		board._death_playback.advance(board, 0.05 / AnimationTiming.SPEED)
 		player._tween.custom_step(1.0)
-		check(not visual._death_active, "completed Tween cannot revive death")
+		check(not board._death_playback.records.has(target.id) and not visual.unit.alive,
+			"completed Tween cannot restart the death clock")
 		board.show_presentation_state(after)
-		check(not visual.unit.alive and not visual._death_active and not sprite.visible,
-			"committed corpse replaces the transient clip after publication")
+		check(board._presentation_visual(target.id) == visual and not visual.unit.alive and visual.corpse_pose
+			and visual._death_active and is_equal_approx(visual.death_progress, 1.0)
+			and sprite.visible and sprite.texture == DEATH_FRAMES.get_frame_texture(&"death", 32),
+			"committed fresh corpse retains the final frame after playback ends")
 		player.queue_free()
 	board.queue_free()
 	session.close()

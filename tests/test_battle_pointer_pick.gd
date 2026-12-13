@@ -238,8 +238,9 @@ func _check_combined_event_counts() -> void:
 	check(board.sort_calls == 1 and low.pick_calls == 1 and middle.pick_calls == 1 and top.pick_calls == 1
 		and trace.size() == 1 and trace[0] == "unit:%d" % UnitId.NONE
 		and board.hover_cell == Vector2i(-100, -100) and cell_signal == Vector2i(2, 0)
-		and tile_top.pick_calls == 0 and tile_low.pick_calls == 0,
-		"live execution pending still permits combined unit inspection without cell motion")
+		and tile_top.pick_calls == 1 and tile_low.pick_calls == 0
+		and board._remains_hover_cell == Vector2i(3, 1),
+		"pending inspection picks the remains tile once without emitting cell motion")
 	board.displayed_unit_hovered.disconnect(_on_unit_hovered)
 	board.cell_hovered.disconnect(_on_cell_hovered)
 	board.cell_clicked.disconnect(_on_cell_clicked)

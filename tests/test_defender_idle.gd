@@ -147,7 +147,7 @@ func _check_visual(demo: HeroHubBattleView, visual: BattleDefenderIdleVisual, se
 			"enemy idle samples ordered 150 ms frame " + str(frame + 1))
 	visual.idle_clock.configure(0, 24, 24)
 	visual._process(0.0)
-	visual._process(2.55)
+	visual._process(2.55 / AnimationTiming.SPEED)
 	check(enemy_idle.texture == visual.enemy_warrior_idle_frames.get_frame_texture(&"idle", 0),
 		"enemy idle loops at its authored 2.55 second duration without a rare sway")
 	var enemy_frames := visual.enemy_warrior_idle_frames
@@ -265,9 +265,9 @@ func _check_visual(demo: HeroHubBattleView, visual: BattleDefenderIdleVisual, se
 			check(idle.texture == visual.idle_frames.get_frame_texture(clip, frame), "authored texture order " + String(clip) + str(frame))
 			if frame in [0, 3, 6, 9]: await _capture(String(clip) + "-" + str(frame), visual)
 	visual.idle_clock.configure(0, 24, 24)
-	visual._process(57.6)
+	visual._process(57.6 / AnimationTiming.SPEED)
 	check(visual.idle_clock.is_rare(), "rare variant enters after normal cycles")
-	visual._process(2.4)
+	visual._process(2.4 / AnimationTiming.SPEED)
 	check(not visual.idle_clock.is_rare(), "rare variant returns automatically to normal")
 	check(_snapshot(session) == baseline, "idle, status probes, rare switch and resize leave live state/RNG/counters unchanged")
 	var second := UNIT.instantiate() as BattleDefenderIdleVisual

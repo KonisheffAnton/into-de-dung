@@ -229,15 +229,20 @@ func _test_warning_phase_optimization(overlay: BattleManagedEnvironmentVisual, v
 	await process_frame
 	await process_frame
 	var before_draw_count := animated_draws[0]
-	var before_image := viewport.get_texture().get_image()
+	# В headless доступны draw и свойства сцены, но отсутствует текстура рендера.
+	var pixels := DisplayServer.get_name() != "headless"
+	var before_image := viewport.get_texture().get_image() if pixels else null
 	overlay.warning_phase = PI * 0.5
 	await process_frame
 	await process_frame
-	var after_image := viewport.get_texture().get_image()
+	var after_image := viewport.get_texture().get_image() if pixels else null
 	check(animated_draws[0] > before_draw_count,
 		"warning and burning overlays request redraw when their phase changes")
 	check(is_equal_approx(rim.modulate.a, 0.96), "armed floor rim alpha follows warning phase")
-	check(_images_differ(before_image, after_image), "warning and fire pixels visibly follow the phase")
+	if pixels:
+		check(_images_differ(before_image, after_image), "warning and fire pixels visibly follow the phase")
+	else:
+		print("SKIP WARNING/FIRE PIXELS: headless renderer")
 
 	var static_values := {"spikes": true, "burning": false, "warning": false, "corpses": corpses,
 		"acid": true, "floor_trap": true, "wall_direction": Vector2i.ZERO, "armed": false}

@@ -112,7 +112,7 @@ func run() -> void:
 	check(visual.get_node("ArtRoot/EffectRoot/IceSprite").visible and visual.get_node("ArtRoot/EffectRoot/StunSprite").visible and visual.get_node("ArtRoot/EffectRoot/EntangleSprite").visible, "separate control overlays visible")
 	var hud_box := visual.status_hud_bounds()
 	check(visual._status_hud.z_index == 0, "status HUD stays in local Y-sort so foreground entities can occlude it")
-	check(hud_box == Rect2(-14, -27, 28, 24) and BattleDemoIsoVisual.STATUS_ICON_SIZE == 20.0, "one status forms a 28 by 24 horizontal panel above the armor bar")
+	check(hud_box == Rect2(visual.get_unit_bars_offset() + Vector2(-14, -27), Vector2(28, 24)) and BattleDemoIsoVisual.STATUS_ICON_SIZE == 18.0, "one status forms a 28 by 24 horizontal panel above the armor bar")
 	var hud_origin := visual._status_hud.position
 	board._presentation_motion(0.5, 4, Vector2i(3, 4), Vector2i(2, 3))
 	check(visual.status_hud_bounds() == hud_box and visual._status_hud.position == hud_origin, "neighbor crossing does not shift the anchored status row")

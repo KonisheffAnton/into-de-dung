@@ -267,7 +267,7 @@ func warrior_art() -> void:
 		var fallback_preset_count := 0
 		for child: Node in (selected_enemy_visual.get_node("ArtRoot/EnemyPresets") as Node2D).get_children():
 			if (child as Sprite2D).visible: fallback_preset_count += 1
-		check(fallback_preset_count == 1 and not (selected_enemy_visual.get_node("ArtRoot/BodySprite") as Sprite2D).visible, "missing warrior texture falls back to deterministic enemy preset")
+		check(fallback_preset_count == 0 and (selected_enemy_visual.get_node("ArtRoot/BodySprite") as Sprite2D).visible, "missing named warrior texture falls back to body without unrelated enemy presets")
 		var saved_preset_textures: Array[Texture2D] = []
 		for child: Node in (selected_enemy_visual.get_node("ArtRoot/EnemyPresets") as Node2D).get_children():
 			var preset := child as Sprite2D
@@ -297,7 +297,8 @@ func warrior_art() -> void:
 		board._presentation_motion(0.5, ally_id, source, source + Vector2i.RIGHT)
 		var moving := board._presentation_visual(ally_id)
 		check((moving.get_node("ArtRoot/EffectRoot/IceSprite") as Sprite2D).visible, "warrior keeps existing frozen overlay in motion")
-		check(board.displayed_unit_at(moving.position + moving.get_visual_offset() + Vector2(0, -24)) == ally_id, "moving warrior remains pickable")
+		var torso := moving.position + moving.get_visual_offset() + Vector2(0, -24) * board.grid_config.tile_size.x / 128.0
+		check(board.displayed_unit_at(board.world_to_view(torso)) == ally_id, "moving warrior remains pickable")
 		await capture("warrior-frozen-motion")
 		value.units[ally_id].alive = false
 		board.show_presentation_state(value)
