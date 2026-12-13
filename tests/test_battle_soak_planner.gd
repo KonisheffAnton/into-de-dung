@@ -14,7 +14,8 @@ class PlannerDemoProbe extends HeroHubBattleView:
 	func _process(_delta: float) -> void:
 		pass
 
-	func _execute_live(method: StringName, args: Array = [], target_attempt: bool = false) -> void:
+	func _execute_live(method: StringName, args: Array = [], target_attempt: bool = false,
+			_target_cell: Vector2i = Vector2i(-1, -1)) -> void:
 		submitted_count += 1
 		_refresh_followup = {"planner_probe": true}
 		call_deferred("_finish_probe_command", method, args, target_attempt)

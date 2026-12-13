@@ -128,5 +128,5 @@ func run() -> void:
 	_start_and_save()
 	_refusals()
 	_codec_boundaries()
-	print("V09 EXPEDITION START RESULTS: %d passed, %d failed" % [passed, failed])
+	print("EXPEDITION V09 START RESULTS: %d passed, %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)

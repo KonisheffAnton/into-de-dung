@@ -390,5 +390,8 @@ func _test_environment() -> void:
 	check(cmd.validate(s.context) == &"item/insufficient_main", "raise spent the main action also required by the seal")
 	var corpse_count := s.state.environment.corpses.size()
 	var receipt := s._queue.submit(DeathCommand.new(helper.id, DamageSource.new(&"cell", 0, helper.cell)), s.context)
-	check(receipt.status == ActionReceipt.APPLIED and s.state.environment.corpses.size() == corpse_count and s.board.occupant_at(helper.cell) == null, "raised helper death leaves no corpse")
+	check(receipt.status == ActionReceipt.APPLIED and s.state.environment.corpses.size() == corpse_count + 1 and s.board.occupant_at(helper.cell) == null, "raised helper death frees cell and leaves one record")
+	var bones := s.state.environment.corpses_at(helper.cell)
+	check(bones.size() == 1 and bones[0].source_unit_id == helper.id and bones[0].remains == "bones"
+		and bones[0].fresh_turns_left == 0 and not bones[0].fresh_round_pending, "raised helper leaves only its own bones")
 	s.close()

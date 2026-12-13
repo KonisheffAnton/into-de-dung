@@ -70,13 +70,37 @@ func receipt_values(r: ActionReceipt) -> Dictionary:
 
 func record(label: String, values: Dictionary) -> void:
 	var bytes := var_to_bytes(values)
-	observations[label] = var_to_bytes(ordered_trace(values)).hex_encode().sha256_text()
+	var trace: Dictionary = ordered_trace(values)
+	_project_integer_balance(trace, label)
+	observations[label] = var_to_bytes(trace).hex_encode().sha256_text()
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--trace-dir="):
 			var path := argument.trim_prefix("--trace-dir=").path_join(label + ".bin")
 			var file := FileAccess.open(path, FileAccess.WRITE)
 			check(file != null, "trace file " + label)
 			if file != null: file.store_buffer(bytes)
+
+# Переводим только отделённую копию в формат исторических хэшей. В трёх
+# сценариях проверяем новые точные результаты до подстановки прежних чисел.
+func _project_integer_balance(trace: Dictionary, label: String) -> void:
+	var minimum := label in ["flat_melee_balance_v1_minimum", "spatial_melee_balance_v1_minimum"]
+	if not minimum and label != "spatial_melee_balance_v1_half_height": return
+	for events: Array in [trace.after.sink, trace.receipt.events, trace.forecast.events]:
+		for event: Dictionary in events:
+			if event.kind != (&"balance_changed" if minimum else &"balance_broken"): continue
+			check(is_same(event.impact, 3.0 if minimum else 5.0), label + " integer impact")
+			event.impact = 2.5 if minimum else 5.5
+			if minimum:
+				check(is_same(event.balance_after, 3.0), label + " integer event balance")
+				event.balance_after = 2.5
+	if not minimum: return
+	for snapshot_after: Dictionary in [trace.after.snapshot, trace.forecast.after]:
+		for unit: Dictionary in snapshot_after.board_snapshot.board.units:
+			if unit.id != 2: continue
+			check(is_same(unit.vitals.balance, 3.0), label + " integer target balance")
+			unit.vitals.balance = 2.5
+	check(is_same(trace.forecast.units[2].after.balance, 3.0), label + " integer forecast balance")
+	trace.forecast.units[2].after.balance = 2.5
 
 func ordered_trace(value: Variant) -> Variant:
 	if value is Dictionary:
@@ -85,6 +109,12 @@ func ordered_trace(value: Variant) -> Variant:
 			return typeof(a) < typeof(b) if typeof(a) != typeof(b) else a < b)
 		var ordered: Dictionary = {}
 		for key: Variant in keys: ordered[key] = ordered_trace(value[key])
+		if ordered.has("vitals") and ordered.has("stats"):
+			check(is_same(ordered.get("schema_version"), 10) and is_same(ordered.get("creature_kind"), "living")
+				and is_same(ordered.get("archetype_id"), ""), "Unit10 fixture identity")
+			ordered["schema_version"] = 9
+			ordered.erase("creature_kind")
+			ordered.erase("archetype_id")
 		return ordered
 	if value is Array:
 		var ordered: Array = []

@@ -108,7 +108,14 @@ func _run() -> void:
 		check(file != null, "baseline output writable")
 		if file != null: file.store_string(JSON.stringify(actual, "\t") + "\n")
 	else:
-		var expected: Variant = JSON.parse_string(FileAccess.get_file_as_string(EXPECTED_PATH))
+		# Старая матрица хранит служебные причины до перехода на безопасный текст HUD.
+		# Остальные символы, включая префикс переопределённого formatter, сравниваются целиком.
+		var source := FileAccess.get_file_as_string(EXPECTED_PATH)
+		for code: String in ["descriptor/unknown", "raise_shields/wrong_turn"]:
+			var old_reason := "Эта комбинация пока не поддерживается: " + code
+			check(source.count(old_reason) == (28 if code == "descriptor/unknown" else 7), "known fallback cases " + code)
+			source = source.replace(old_reason, "Действие сейчас недоступно; попробуйте другую цель или действие.")
+		var expected: Variant = JSON.parse_string(source)
 		check(expected is Array and expected.size() == actual.size(), "base case count")
 		if expected is Array and expected.size() == actual.size():
 			for index: int in actual.size():

@@ -50,10 +50,19 @@ func count_kind(receipt: ActionReceipt, kind: StringName) -> int:
 		if event["kind"] == kind: count += 1
 	return count
 
+# Призванное предметом существо исчезает. Поднятая из останков нежить
+# оставляет единственную новую запись костей с собственным источником.
+func has_helper_bones(s: BattleEnvironmentSession, helper_id: int) -> bool:
+	var records := s.state.environment.corpses.filter(func(record: Dictionary) -> bool: return record["source_unit_id"] == helper_id)
+	if records.size() != 1: return false
+	var bones: Dictionary = records[0]
+	return bones.remains == "bones" and bones.fresh_turns_left == 0 and not bones.fresh_round_pending \
+		and bones.cell == s.board.get_unit_by_id(helper_id).cell and s.state.environment.processed_deaths.has(helper_id)
+
 func check_helper_death_snapshot(s: BattleEnvironmentSession, captured: Dictionary, helper_id: int, label: String) -> void:
 	var decoded := ItemSimulationSnapshot.from_dict(captured)
 	check(decoded.code == ItemSnapshotResult.Code.OK and decoded.snapshot != null, label + " decode")
-	check(s.state.environment.processed_deaths.has(helper_id) and s.state.environment.corpses.filter(func(record: Dictionary) -> bool: return record["source_unit_id"] == helper_id).is_empty(), label + " environment records")
+	check(has_helper_bones(s, helper_id), label + " environment records")
 	if decoded.code != ItemSnapshotResult.Code.OK or decoded.snapshot == null: return
 	var definitions: Dictionary = {}
 	for owner: ItemOwnerState in s.state.get_owners():
@@ -117,7 +126,7 @@ func run() -> void:
 		s.select_unit(helper.id)
 		check(s.raise_reason() == &"summon/helper_cannot_summon", "helper cannot raise")
 		var died := s._queue.submit(DeathCommand.new(helper.id, DamageSource.new(&"test", 0, helper.cell)), s.context)
-		check(died.status == ActionReceipt.APPLIED and s.state.environment.corpses.is_empty() and s.state.environment.processed_deaths.has(helper.id), "helper death no recyclable body")
+		check(died.status == ActionReceipt.APPLIED and s.state.environment.corpses.size() == 1 and has_helper_bones(s, helper.id), "raised helper leaves own bones")
 		check(s.state.environment.record_death(original_dead.id, original_dead.cell, original_dead.faction, "humanoid").is_empty(), "consumed death cannot recreate corpse")
 	s.close()
 
@@ -173,9 +182,9 @@ func run() -> void:
 	var before_helper_attack := snapshot(s)
 	receipt = s._queue.submit(attack, s.context)
 	check(forecast.status == ActionReceipt.APPLIED and receipt.get_events() == forecast.events and snapshot(s) == forecast.snapshot_after, "pending helper forecast parity")
-	check(not helper.is_alive() and s.state.environment.corpses.is_empty() and before_helper_attack != forecast.snapshot_after, "killed helper leaves no corpse")
+	check(not helper.is_alive() and s.state.environment.corpses.size() == 1 and has_helper_bones(s, helper.id) and before_helper_attack != forecast.snapshot_after, "killed helper leaves bones")
 	s.close()
-	# Реальный вход поднятого помощника в огонь обязан сохранить правило summon без тела.
+	# Причина смерти не меняет тип останков поднятой нежити.
 	s = arena()
 	var raised_by_fire := s.raise_corpse(Vector2i(0, 3))
 	var fire_helper := s.state.active_summon(s.units[0].id)
@@ -190,14 +199,14 @@ func run() -> void:
 		fire_helper.vitals.set_hp(1)
 		var fire_death := s._queue.submit(MoveCommand.new(fire_helper_id, [Vector2i(0, 3), Vector2i(1, 3), Vector2i(2, 3), Vector2i(3, 3)], s.context.get_revision()), s.context)
 		check(fire_death.status in [ActionReceipt.APPLIED, ActionReceipt.INTERRUPTED], "helper fire move status " + String(fire_death.reason))
-		check(not fire_helper.is_alive() and count_kind(fire_death, &"died") == 1 and count_kind(fire_death, &"corpse_created") == 0, "helper fire death has no body")
+		check(not fire_helper.is_alive() and count_kind(fire_death, &"died") == 1 and count_kind(fire_death, &"corpse_created") == 1, "helper fire death creates one record")
 		check(not s.board.is_occupied(Vector2i(3, 3)), "helper fire death frees occupancy")
 		var fire_after := snapshot(s)
 		check_helper_death_snapshot(s, fire_after, fire_helper_id, "helper fire death snapshot")
 		var repeated_fire_death := s._queue.submit(DeathCommand.new(fire_helper_id, DamageSource.new(&"test", 0, fire_helper.cell)), s.context)
 		check(repeated_fire_death.status == ActionReceipt.REJECTED and snapshot(s) == fire_after, "repeat helper fire death is stable")
 	s.close()
-	# Кровотечение проходит через ту же регистрацию смерти; помощник также не становится телом.
+	# Кровотечение проходит через ту же регистрацию смерти.
 	s = BattleEnvironmentSession.new()
 	var raised_by_bleeding := s.raise_corpse(Vector2i(0, 3))
 	var bleeding_helper := s.state.active_summon(s.units[0].id)
@@ -212,7 +221,7 @@ func run() -> void:
 		bleeding_helper.bleeding.hit_id = "d5-helper-death"
 		var bleeding_death := s._queue.submit(BleedingTurnCommand.new(Faction.Type.PLAYER, s.context.get_revision()), s.context)
 		check(bleeding_death.status == ActionReceipt.APPLIED, "helper bleeding death applied " + String(bleeding_death.reason))
-		check(not bleeding_helper.is_alive() and count_kind(bleeding_death, &"died") == 1 and count_kind(bleeding_death, &"corpse_created") == 0, "helper bleeding death has no body")
+		check(not bleeding_helper.is_alive() and count_kind(bleeding_death, &"died") == 1 and count_kind(bleeding_death, &"corpse_created") == 1, "helper bleeding death creates one record")
 		check(not s.board.is_occupied(bleeding_helper.cell), "helper bleeding death frees occupancy")
 		var bleeding_after := snapshot(s)
 		check_helper_death_snapshot(s, bleeding_after, bleeding_helper_id, "helper bleeding death snapshot")
