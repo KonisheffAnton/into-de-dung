@@ -142,6 +142,8 @@ func _run() -> void:
 		demo.queue_free()
 		await process_frame
 		_targets.clear()
+	if _windowed and camera_only:
+		await _run_zoom_bar_regression()
 	var file := FileAccess.open("user://battle-v09-pacing.json", FileAccess.WRITE)
 	check(file != null, "open timing report")
 	if file != null:
@@ -150,6 +152,142 @@ func _run() -> void:
 		file.close()
 	print("BATTLE V09 PACING RESULTS: %d passed, %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)
+
+func _run_zoom_bar_regression() -> void:
+	# Отдельная сцена изолирует раскладку полос от окон измерения pacing.
+	session = _fixture(true)
+	check(session != null and session.units.size() == 32, "zoom bars fixture creates 32 fighters")
+	if session == null:
+		_targets.clear()
+		return
+	var board: BattleBoard = session.board
+	var staging: Array[Vector2i] = []
+	for y: int in board.height:
+		for x: int in board.width:
+			var cell := Vector2i(x, y)
+			if not board.is_occupied(cell) and not Rect2i(7, 5, 10, 6).has_point(cell):
+				staging.append(cell)
+	check(staging.size() >= session.units.size(), "zoom bars setup has enough outer staging cells")
+	if staging.size() < session.units.size():
+		session.close()
+		_targets.clear()
+		return
+	for index: int in session.units.size():
+		var cell := staging[index]
+		board.set_terrain(cell, TerrainType.Type.FLOOR)
+		check(board.move_unit(session.units[index], cell), "zoom bars fighter moves through board to staging")
+	for index: int in session.units.size():
+		var cell := Vector2i(8 + index % 8, 7 + (index >> 3))
+		board.set_terrain(cell, TerrainType.Type.FLOOR)
+		check(board.set_height_steps(cell, 0), "zoom bars packed cell uses ground height")
+		check(board.move_unit(session.units[index], cell), "zoom bars fighter moves through board into packed rectangle")
+
+	demo = HERO_BATTLE_SCENE.instantiate() as HeroHubBattleView
+	demo.supplied_session = session
+	demo.expedition_battle = true
+	root.add_child(demo)
+	for settle: int in 8: await process_frame
+	var before := ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict()
+	for shallow: bool in [false, true, false]:
+		check(demo.board_view.set_shallow_projection(shallow), "zoom bars projection switch succeeds")
+		demo.board_view.reset_camera()
+		for settle: int in 6: await process_frame
+		var label := "2:1" if shallow else "4:3"
+		_check_zoom_bar_layout(true, label + " at overview")
+		for zoom: float in [0.5, 0.75, 0.90]:
+			demo.board_view.zoom_camera(zoom, demo.board_view.size * 0.5)
+			for settle: int in 8: await process_frame
+			_check_zoom_bar_layout(true, "%s at %.0f%%" % [label, zoom * 100.0])
+		demo.board_view.zoom_camera(1.0, demo.board_view.size * 0.5)
+		for settle: int in 8: await process_frame
+		_check_zoom_bar_layout(false, label + " at 100%")
+	# Следим за FRAGCOORD шейдера при дробном stretch. Маска в логических
+	# координатах может вырезать заливку даже у разнесённых полос.
+	var initial_scale := root.content_scale_factor
+	root.content_scale_factor = initial_scale * 0.9
+	for settle: int in 6: await process_frame
+	check(not is_equal_approx(root.get_final_transform().x.length(), 1.0), "fixture exercises fractional stretch")
+	for shallow: bool in [true, false]:
+		check(demo.board_view.set_shallow_projection(shallow), "fractional zoom projection switch succeeds")
+		demo.board_view.reset_camera()
+		demo.board_view.zoom_camera(0.75, demo.board_view.size * 0.5)
+		for settle: int in 8: await process_frame
+		_check_zoom_bar_layout(true, "fractional stretch " + ("2:1" if shallow else "4:3"))
+	root.content_scale_factor = initial_scale
+	for settle: int in 6: await process_frame
+	for panel: Control in [demo._compact_inspection, demo._status, demo._mage_label, demo._diagnostics, demo._character_card]:
+		check(panel in demo.board_view.vitals_hud_controls, "zoom bars account for " + panel.name)
+	demo._diagnostics.show()
+	for settle: int in 6: await process_frame
+	var diagnostics := root.get_final_transform() * demo._diagnostics.get_global_rect()
+	for visual: BattleDemoIsoVisual in demo.board_view._entity_visuals:
+		if visual.role == BattleDemoIsoVisual.Role.UNIT:
+			check(not diagnostics.intersects(visual.vitals_screen_bounds()), "zoom bars avoid open diagnostics")
+	check(ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict() == before,
+		"camera zoom and projection preserve the positioned battle snapshot")
+	# Выход из дерева закрывает сессию штатно и освобождает её представление.
+	demo.queue_free()
+	await process_frame
+	_targets.clear()
+
+func _check_zoom_bar_layout(overview: bool, label: String) -> void:
+	var bars: Array[Rect2] = []
+	var shifted: int = 0
+	var linked: int = 0
+	var bad_body_occlusion: int = 0
+	var image := root.get_texture().get_image() if overview else null
+	var final_transform: Transform2D = root.get_final_transform()
+	var visuals: Array[BattleDemoIsoVisual] = []
+	var models: Dictionary[int, Array] = {}
+	for visual: BattleDemoIsoVisual in demo.board_view._entity_visuals:
+		if visual.role == BattleDemoIsoVisual.Role.UNIT and visual.unit != null and visual.unit.alive:
+			visuals.append(visual)
+			models[visual.unit.id] = visual.vitals_body_screen_rects()
+	for visual: BattleDemoIsoVisual in visuals:
+		var bar := visual.vitals_screen_bounds()
+		check(bar.has_area(), "zoom bar exists " + label)
+		if not bar.has_area(): continue
+		var base: Rect2 = visual.vitals_screen_bounds(true)
+		var is_shifted: bool = bar.position.distance_to(base.position) > 0.5
+		if is_shifted: shifted += 1
+		var has_link := is_instance_valid(visual._vitals_link) and visual._vitals_link.is_visible_in_tree()
+		if has_link:
+			linked += 1
+			var line := visual._vitals_link
+			var end := final_transform * line.get_global_transform_with_canvas() * line.points[-1]
+			check(end.distance_to(bar.get_center()) < 1.0, "link ends at its own stack " + label)
+		if overview:
+			check(has_link == is_shifted, "each shifted bar has exactly its own visible link " + label)
+			check(_has_hp_fill(image, bar), "rendered green HP fill for %d " % visual.unit.id + label)
+		if overview and not visual.selected:
+			var covered_area: float = 0.0
+			for other: BattleDemoIsoVisual in visuals:
+				if other == visual: continue
+				for body: Rect2 in models[other.unit.id]:
+					if bar.intersects(body): covered_area += bar.intersection(body).get_area()
+			if covered_area > bar.get_area() * 0.1: bad_body_occlusion += 1
+		if overview:
+			for previous: Rect2 in bars:
+				check(not bar.intersects(previous), "zoom bars do not overlap " + label)
+		bars.append(bar)
+	check(bars.size() == 32, "all 32 zoom bars are present " + label)
+	if overview:
+		check(shifted > 0 and linked == shifted, "shifted zoom bars have visible links " + label)
+		check(bad_body_occlusion == 0, "nonselected zoom bars have at most 10% body coverage " + label)
+	else:
+		check(shifted == 0 and linked == 0, "100% restores original zoom bar anchors without links " + label)
+
+func _has_hp_fill(image: Image, bar: Rect2) -> bool:
+	# Фикстура с полным HP. Геометрия может быть верна даже при полностью
+	# вырезанной маской заливке, поэтому проверяем и сам кадр GPU.
+	if image == null or not Rect2(Vector2.ZERO, image.get_size()).encloses(bar): return false
+	var fill := Color("a2bf7b")
+	var y := roundi(bar.end.y) - 12
+	for x: int in range(roundi(bar.position.x) + 2, roundi(bar.end.x) - 2):
+		var color := image.get_pixel(x, y)
+		if absf(color.r - fill.r) < 0.02 and absf(color.g - fill.g) < 0.02 and absf(color.b - fill.b) < 0.02:
+			return true
+	return false
 
 func _check_forecast_layout() -> void:
 	# Только тест размещения опубликованных данных. Сценарий с картой ниже

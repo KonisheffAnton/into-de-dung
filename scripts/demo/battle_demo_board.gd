@@ -112,6 +112,7 @@ var _entity_visuals: Array[BattleDemoIsoVisual] = []
 var _mask_rectangles: Dictionary[int, Array] = {}
 var _mask_selection: Array[int] = []
 var _vitals_layout_key: Array = []
+var vitals_hud_controls: Array[Control] = []
 var _terrain_camera_zoom: float = 1.0
 var _terrain_zoom_partial: bool = false
 var _ordered_cells: Array[Vector2i] = []
@@ -1705,6 +1706,7 @@ func _build_camera_controls() -> void:
 	if controls == null:
 		controls = (load("res://scenes/demo/battle/camera_controls.tscn") as PackedScene).instantiate() as HBoxContainer
 		add_child(controls)
+	vitals_hud_controls.append(controls)
 	controls.z_index = RenderLayers.z_index_for(RenderLayers.Layer.UI_PREVIEW) + 1
 	_camera_reset = controls.get_node("ResetCamera") as Button
 	_projection_button = controls.get_node("Projection") as Button
@@ -2748,32 +2750,50 @@ func _ensure_environment_visual(cell: Vector2i) -> BattleEnvironmentVisual:
 				break
 	return _environment_visuals.get(cell) as BattleEnvironmentVisual
 
-func _layout_overview_vitals(units: Array[BattleDemoIsoVisual]) -> void:
-	var overview := camera_view.zoom < BattleBoardCamera.MIN_ZOOM
+func _layout_overview_vitals(units: Array[BattleDemoIsoVisual], models: Dictionary[int, Array]) -> void:
+	var overview := camera_view.zoom < 1.0
 	if not overview and _vitals_layout_key.is_empty(): return
-	var screen := get_viewport().get_final_transform() * get_viewport_rect()
-	var scale := (_entities.get_viewport_transform() * _entities.get_global_transform()).x.length()
-	var key: Array = [screen, scale]
+	var canvas := get_viewport().get_final_transform()
+	var screen := canvas * get_viewport_rect()
+	var obstacles: Array[Rect2] = []
+	for control: Control in vitals_hud_controls:
+		if not is_instance_valid(control) or not control.is_visible_in_tree(): continue
+		var extent := control.size
+		if control is Label:
+			var label := control as Label
+			if label.text.is_empty(): continue
+			if not label.clip_text: extent.x = minf(extent.x, label.get_combined_minimum_size().x)
+		if extent.x > 0.0 and extent.y > 0.0:
+			var transform_to_screen := control.get_viewport_transform() * control.get_global_transform()
+			obstacles.append((transform_to_screen * Rect2(Vector2.ZERO, extent)).grow(2.0))
+	var key: Array = [screen, _entities.get_viewport_transform() * _entities.get_global_transform(), obstacles]
 	var bars: Array[Rect2] = []
-	var feet: Array[Vector2] = []
-	var centers: Array[Vector2] = []
 	var visible_units: Array[BattleDemoIsoVisual] = []
+	var outside_units: Array[BattleDemoIsoVisual] = []
 	for visual: BattleDemoIsoVisual in units:
 		var bar := visual.vitals_screen_bounds(true)
 		if not overview or not bar.has_area() or not visual.is_visible_in_tree() or not bar.intersects(screen):
-			visual.place_vitals(Vector2.ZERO, Vector2.ZERO)
+			visual.place_vitals(Vector2.ZERO)
+			outside_units.append(visual)
 			continue
-		feet.append(Vector2(bar.get_center().x, bar.end.y - BattleUnitVitalsPainter.STACK_BOTTOM))
-		centers.append(bar.get_center())
 		bars.append(BattleUnitVitalsPainter.with_forecast(bar, visual.unit, visual.forecast_entry))
 		visible_units.append(visual)
 		key.append(visual.get_instance_id())
 	key.append(bars)
 	if key == _vitals_layout_key: return
 	_vitals_layout_key = key if overview else []
-	var offsets := BattleVitalsLayout.arrange(bars, feet, screen, scale)
+	# Маска известна до раскладки. Берём реальные границы соседей, включая
+	# фигуры у края окна. Смена кадра idle сама по себе не двигает выноски.
+	var bodies: Array[Rect2] = []
+	for group: Array[BattleDemoIsoVisual] in [visible_units, outside_units]:
+		for visual: BattleDemoIsoVisual in group:
+			var body := Rect2()
+			for rect: Rect2 in models[visual.get_instance_id()]:
+				body = body.merge(rect) if body.has_area() else rect
+			bodies.append(body)
+	var offsets := BattleVitalsLayout.arrange(bars, bodies, obstacles, screen)
 	for index: int in visible_units.size():
-		visible_units[index].place_vitals(offsets[index], centers[index])
+		visible_units[index].place_vitals(offsets[index], bodies[index])
 	_sync_attack_target_marker()
 
 func _sync_vitals_model_masks() -> void:
@@ -2788,7 +2808,7 @@ func _sync_vitals_model_masks() -> void:
 		var owner := visual.get_instance_id()
 		if visual.selected: selected_ids.append(owner)
 		rectangles_by_owner[owner] = visual.vitals_body_screen_rects()
-	_layout_overview_vitals(units)
+	_layout_overview_vitals(units, rectangles_by_owner)
 	# Даже в покое проверяем тела после Tween. Порядок важен при переполнении шейдера.
 	if selected_ids == _mask_selection and rectangles_by_owner == _mask_rectangles \
 			and rectangles_by_owner.keys() == _mask_rectangles.keys(): return

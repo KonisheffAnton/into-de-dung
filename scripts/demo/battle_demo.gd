@@ -688,6 +688,14 @@ func _ready() -> void:
 	_execution_worker.enemy_planning_enabled = true
 	_create_session()
 	_build_ui()
+	if board_view.camera_controls_enabled:
+		# Учитываем реальную геометрию строк HUD, не закрывая ввод над полем.
+		for row: Node in [_heading.get_parent(), _phase_row, _end_turn_button.get_parent()]:
+			for child: Node in row.get_children():
+				if child is Button or child is Label:
+					board_view.vitals_hud_controls.append(child)
+		board_view.vitals_hud_controls.append_array([_subtitle, _action_bar, _mage_row, _hint, _instructions,
+			_compact_inspection, _status, _mage_label, _diagnostics, _character_card])
 	_presentation_player = BattlePresentationPlayer.new()
 	add_child(_presentation_player)
 	_presentation_player.frame_started.connect(_presentation_frame_started)

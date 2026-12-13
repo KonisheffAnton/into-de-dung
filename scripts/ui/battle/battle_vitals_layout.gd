@@ -1,61 +1,91 @@
 extends RefCounted
 class_name BattleVitalsLayout
 
-## Смещения в пикселях только для общего плана. Ширину и цифры полос не меняем.
-static var _offsets: Array[Vector2] = []
+## Координаты в пикселях экрана. Размер полос и шрифта от масштаба не зависит.
+const MAX_SHIFT := 184
+const ROW_STEP := 8
 
-static func arrange(bars: Array[Rect2], feet: Array[Vector2], screen: Rect2, scale: float) -> Array[Vector2]:
-	if _offsets.is_empty():
-		for y: int in range(-12, 13):
-			for x: int in range(-10, 11):
-				_offsets.append(Vector2(x * 13, y * 10))
-		_offsets.sort_custom(_nearer)
-	var blocked: Array[Rect2] = []
-	# Запас под фигуру зависит от камеры, но не от колебания силуэта в idle.
-	var half_width := ceilf(34.0 * scale)
-	var height := ceilf(68.0 * scale)
-	for foot: Vector2 in feet:
-		blocked.append(Rect2(foot - Vector2(half_width, height), Vector2(half_width * 2.0, height)))
+static func arrange(bars: Array[Rect2], bodies: Array[Rect2], hud: Array[Rect2], screen: Rect2) -> Array[Vector2]:
+	var obstacles := hud.duplicate()
 	var offsets: Array[Vector2] = []
-	for bar: Rect2 in bars:
-		var offset := _place(bar, feet[offsets.size()], blocked, screen)
-		offsets.append(offset)
-		blocked.append(Rect2(bar.position + offset, bar.size).grow(2.0))
+	# Сначала закрепляем все свободные опоры. Иначе чужая выноска может
+	# занять место бойца, которому сдвиг вообще не требовался.
+	for index: int in bars.size():
+		var bar := bars[index]
+		if _can_stay(index, bar, bodies, obstacles, screen):
+			offsets.append(Vector2.ZERO)
+			obstacles.append(bar.grow(2.0))
+		else:
+			offsets.append(Vector2.INF)
+	var blocked := obstacles.duplicate()
+	for body: Rect2 in bodies:
+		if body.has_area(): blocked.append(body.grow(1.0))
+	blocked.sort_custom(_left_first)
+	for index: int in bars.size():
+		if offsets[index] == Vector2.ZERO: continue
+		var bar := bars[index]
+		# В плотной группе ищем от середины фигуры, иначе все подписи
+		# скапливаются под ногами даже при свободном месте над головой.
+		var bias := roundi(bodies[index].get_center().y - bar.get_center().y) if bodies[index].has_area() else 0
+		var offset := _place(bar, blocked, screen, clampi(bias, -96, 0))
+		if not offset.is_finite():
+			# В тесном углу сначала сохраняем читаемость соседних групп.
+			obstacles.sort_custom(_left_first)
+			offset = _place(bar, obstacles, screen, 0)
+			if not offset.is_finite(): offset = Vector2.ZERO
+		offsets[index] = offset
+		var taken := Rect2(bar.position + offset, bar.size).grow(2.0)
+		blocked.insert(blocked.bsearch_custom(taken, _left_first), taken)
+		obstacles.append(taken)
 	return offsets
 
 
-static func _nearer(a: Vector2, b: Vector2) -> bool:
-	if a.length_squared() != b.length_squared(): return a.length_squared() < b.length_squared()
-	if a.y != b.y: return a.y > b.y
-	return a.x < b.x
+static func _can_stay(index: int, bar: Rect2, bodies: Array[Rect2], obstacles: Array[Rect2], screen: Rect2) -> bool:
+	if not screen.encloses(bar): return false
+	for i: int in bodies.size():
+		if i != index and bodies[i].has_area() and bar.intersects(bodies[i]): return false
+	for rect: Rect2 in obstacles:
+		if rect.intersects(bar): return false
+	return true
 
 
-static func _place(bar: Rect2, foot: Vector2, blocked: Array[Rect2], screen: Rect2) -> Vector2:
-	var keep_visible := screen.encloses(bar)
-	var fallback := Vector2.ZERO
-	var found := false
-	for index: int in _offsets.size() + 1:
-		# В тесной группе ищем короткую выноску от самой фигуры.
-		var offset := _offsets[index - 1] - Vector2(0, 20) if index > 0 else Vector2.ZERO
-		var candidate := Rect2(bar.position + offset, bar.size)
-		if keep_visible and not screen.encloses(candidate): continue
-		var free := true
+static func _left_first(a: Rect2, b: Rect2) -> bool:
+	return a.position.x < b.position.x
+
+
+static func _place(bar: Rect2, blocked: Array[Rect2], screen: Rect2, bias: int) -> Vector2:
+	# На каждой высоте идём слева направо по занятым интервалам. Проверяем
+	# сразу весь свободный промежуток, а не каждый шаг по горизонтали.
+	var left := maxf(-MAX_SHIFT, ceilf(screen.position.x - bar.position.x))
+	var right := minf(MAX_SHIFT, floorf(screen.end.x - bar.end.x))
+	if left > right: return Vector2.INF
+	var best := Vector2.INF
+	var distance := INF
+	for row: int in 1 + 2 * (MAX_SHIFT / ROW_STEP):
+		var delta := ((row + 1) >> 1) * ROW_STEP * (1 if row % 2 != 0 else -1)
+		if delta * delta >= distance: break
+		var dy := delta + bias
+		var top := bar.position.y + dy
+		var bottom := bar.end.y + dy
+		if top < screen.position.y or bottom > screen.end.y: continue
+		var start := left
 		for rect: Rect2 in blocked:
-			if candidate.intersects(rect):
-				free = false
-				break
-		if not free: continue
-		if not found:
-			fallback = offset
-			found = true
-		if offset == Vector2.ZERO: return offset
-		if offset.length_squared() > fallback.length_squared() + 2500.0: break
-		# По возможности не проводим линию за чужой полосой.
-		var line := Rect2(foot, Vector2.ZERO).expand(candidate.get_center()).grow(0.5)
-		for obstacle: Rect2 in blocked:
-			if obstacle.intersects(line) and not obstacle.grow(1.0).has_point(foot):
-				free = false
-				break
-		if free: return offset
-	# В тесном окне не прячем данные и не уводим их на другой конец поля.
-	return fallback
+			if rect.position.y >= bottom or rect.end.y <= top: continue
+			if rect.end.x <= bar.position.x + start: continue
+			var stop := floorf(rect.position.x - bar.end.x)
+			if stop >= right: break
+			if start <= stop:
+				if stop >= 0.0: break
+				var cost := stop * stop + delta * delta
+				if cost < distance:
+					distance = cost
+					best = Vector2(stop, dy)
+			start = ceilf(rect.end.x - bar.position.x)
+			if start > right: break
+		if start > right: continue
+		var dx := clampf(0.0, start, right)
+		var cost := dx * dx + delta * delta
+		if cost < distance:
+			distance = cost
+			best = Vector2(dx, dy)
+	return best

@@ -228,7 +228,7 @@ func vitals_body_screen_rects() -> Array[Rect2]:
 	if _scene_art_enabled: return BattleVitalsOcclusion.body_rects(_body_branches())
 	if unit != null and not unit.alive or grid_config == null: return []
 	# Процедурный fallback рисует тело ровно в этих локальных границах.
-	var screen := get_global_transform_with_canvas() * body_drawing_transform(grid_config.tile_size.x / 128.0)
+	var screen := get_viewport_transform() * get_global_transform() * body_drawing_transform(grid_config.tile_size.x / 128.0)
 	return [screen * Rect2(-14, -37, 31, 39)]
 
 func _sync_vitals_mask() -> void:
@@ -250,7 +250,7 @@ func vitals_screen_bounds(unshifted: bool = false) -> Rect2:
 	var screen := get_viewport_transform() * (get_global_transform() if unshifted else _vitals_hud.get_global_transform())
 	return Rect2((screen * anchor).round() + local_bounds.position, local_bounds.size)
 
-func place_vitals(offset: Vector2, center: Vector2) -> void:
+func place_vitals(offset: Vector2, body: Rect2 = Rect2()) -> void:
 	if not is_instance_valid(_vitals_hud): return
 	if offset == Vector2.ZERO:
 		_vitals_hud.position = Vector2.ZERO
@@ -268,12 +268,17 @@ func place_vitals(offset: Vector2, center: Vector2) -> void:
 		_vitals_link.z_index = _vitals_hud.z_index - 1
 		_vitals_link.default_color = Color("ffe4ac")
 		_vitals_link.antialiased = true
+		_vitals_link.width = 1.3
+		_vitals_link.points = PackedVector2Array([Vector2.ZERO, Vector2.RIGHT * 64.0])
 		add_child(_vitals_link)
-	_vitals_link.width = 1.3 * inverse.x.length()
-	var start := get_visual_offset()
-	# Для верхней выноски начинаем у головы, чтобы линия не перечёркивала тело.
-	if center.y + offset.y < (screen * start).y: start.y -= 48.0
-	_vitals_link.points = PackedVector2Array([start, inverse * (center + offset)])
+	# На frame_pre_draw новая геометрия Line2D отстаёт на кадр. Преобразование
+	# готового отрезка применяется одновременно с положением полос.
+	# Дробный stretch может округлить опору иначе после сдвига.
+	var end := vitals_screen_bounds().get_center()
+	var start := body.get_center() if body.has_area() else screen * get_visual_offset()
+	var direction := start.direction_to(end)
+	start += direction * minf(start.distance_to(end) * 0.5, minf(body.size.x, body.size.y) * 0.42)
+	_vitals_link.transform = inverse * Transform2D((end - start) / 64.0, -direction.orthogonal(), start)
 	_vitals_link.show()
 
 func _sync_status_hud() -> void:

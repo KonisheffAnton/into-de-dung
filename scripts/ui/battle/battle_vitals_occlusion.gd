@@ -74,13 +74,15 @@ static func _collect_visible_rects(node: Node, output: Array[Rect2]) -> void:
 		var sprite := node as Sprite2D
 		var sprite_rect := _sprite_rect(sprite)
 		if sprite_rect.has_area():
-			var screen_rect := _transform_rect(sprite.get_global_transform_with_canvas(), sprite_rect)
+			# Шейдер сравнивает с FRAGCOORD. Нужны пиксели после растяжения окна,
+			# как у VitalsHud и его экранных границ.
+			var screen_rect := _transform_rect(sprite.get_viewport_transform() * sprite.get_global_transform(), sprite_rect)
 			if screen_rect.has_area(): output.append(screen_rect)
 	elif node is Polygon2D:
 		var polygon := node as Polygon2D
 		if polygon.color.a > 0.0 and polygon.polygon.size() >= 3:
 			var polygon_rect := _polygon_rect(polygon)
-			var screen_rect := _transform_rect(polygon.get_global_transform_with_canvas(), polygon_rect)
+			var screen_rect := _transform_rect(polygon.get_viewport_transform() * polygon.get_global_transform(), polygon_rect)
 			if screen_rect.has_area(): output.append(screen_rect)
 	for child: Node in node.get_children():
 		_collect_visible_rects(child, output)
