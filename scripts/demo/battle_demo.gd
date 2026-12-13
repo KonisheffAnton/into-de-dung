@@ -1,6 +1,8 @@
 extends Control
 class_name BattleDemo
 
+const SCROLLBAR_FORECAST_HEADING := "ПРОГНОЗ · КОЛЕСО НА ПОЛОСЕ СПРАВА"
+
 @export var tactical_mode: bool = false
 @export var armor_mode: bool = false
 @export var bleeding_mode: bool = false
@@ -754,7 +756,14 @@ func _input(event: InputEvent) -> void:
 	if is_execution_pending(): return
 	if event is InputEventMouseMotion:
 		# Координата самого viewport-события одинакова для мыши и replay/test input.
-		_pointer_position = (event as InputEventMouseMotion).position
+		var point := (event as InputEventMouseMotion).position
+		# Прозрачный текст не получает mouse_exited. При выходе на пустое поле
+		# hover_cell тоже может остаться (-1, -1), поэтому проверяем сам переход.
+		if _forecast_panel != null and _forecast_panel.is_visible_in_tree():
+			var reading := _forecast_reading_region()
+			if reading.has_point(_pointer_position) and not reading.has_point(point):
+				_leave_forecast_panel()
+		_pointer_position = point
 		_update_action_bar_hover()
 		_update_turn_forecast_hover()
 		_update_environment_forecast_hover()
@@ -2556,7 +2565,7 @@ func _render_guard_forecast_panel() -> void:
 	if is_execution_pending(): return
 	_forecast_panel.visible = true
 	_forecast_heading.visible = true
-	_forecast_heading.text = "ПРОГНОЗ · КОЛЕСО НА ПАНЕЛИ"
+	_forecast_heading.text = SCROLLBAR_FORECAST_HEADING
 	_log.visible = false
 	_log_heading.visible = false
 	_forecast_panel.text = BattleForecastText.guard(_guard_forecast, _name_for(_guard_forecast_actor), _action_forecast_kind, tactical_mode)
@@ -2591,7 +2600,7 @@ func _render_item_forecast_panel() -> void:
 	if _forecast_panel == null or _item_forecast == null: return
 	_forecast_panel.visible = true
 	_forecast_heading.visible = true
-	_forecast_heading.text = "ПРОГНОЗ · КОЛЕСО НА ПАНЕЛИ"
+	_forecast_heading.text = SCROLLBAR_FORECAST_HEADING
 	_log.visible = false
 	_log_heading.visible = false
 	_forecast_panel.text = BattleForecastText.item(_item_forecast, _item_forecast_kind, _item_forecast_cell, _item_cost_text(_item_action_for_forecast()), tactical_mode)
@@ -2779,7 +2788,7 @@ func _render_armor_forecast_panel() -> void:
 	if is_execution_pending(): return
 	_forecast_panel.visible = true
 	_forecast_heading.visible = true
-	_forecast_heading.text = "ПРОГНОЗ · КОЛЕСО НА ПАНЕЛИ"
+	_forecast_heading.text = SCROLLBAR_FORECAST_HEADING
 	_log.visible = false
 	_log_heading.visible = false
 	_forecast_panel.text = BattleForecastText.armor(_armor_forecast, _armor_forecast_actor, _name_for(_armor_forecast_actor), tactical_mode)

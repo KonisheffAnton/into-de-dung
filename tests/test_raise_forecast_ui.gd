@@ -131,8 +131,16 @@ func _run() -> void:
 	_check(_demo._raise_forecast == null and not _demo.raising_mode, "reset clears forecast")
 	await _key(KEY_6)
 	await _mouse_motion(_demo.board_view.cell_center(target))
-	var old_battle := battle
+	await _settle_action()
+	_check(_demo._raise_forecast != null, "scenario switch starts from a completed forecast")
+	# Переключатель сценария доступен в диагностической панели.
+	_demo.set_diagnostics_visible(true)
+	await process_frame
+	await process_frame
+	var old_battle := _demo.session
+	_check(_demo._mode_button.is_visible_in_tree(), "scenario switch is accessible")
 	await _click_control(_demo._mode_button)
+	await _settle_action()
 	_check(_demo._raise_forecast == null and _demo.session != old_battle and old_battle.context == null, "scenario switch closes previous session and clears forecast")
 	_demo.set_process(false)
 	_demo._exit_tree()
@@ -188,6 +196,8 @@ func _wheel(position: Vector2) -> void:
 	event.pressed = true
 	event.position = position
 	event.global_position = position
+	_viewport.push_input(event, true)
+	event.pressed = false
 	_viewport.push_input(event, true)
 	await process_frame
 

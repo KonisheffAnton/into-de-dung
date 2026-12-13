@@ -58,6 +58,8 @@ func _run() -> void:
 		printerr("D4 START phase=%s error=%s message=%s" % [demo.run.phase, demo._storage_error, demo._message])
 		quit(1)
 		return
+	demo.battle_view.set_diagnostics_visible(true)
+	await process_frame
 	var checkpoint := demo.run.to_dict()
 	await key(KEY_R)
 	check(demo.run.to_dict() == checkpoint and demo.battle.round_number == 1, "R cannot bypass expedition")
@@ -82,6 +84,9 @@ func _run() -> void:
 	var revision_before: int = s.context.get_revision()
 	var receipt_before: ActionReceipt = s.last_receipt
 	var panel := demo.battle_view._forecast_panel
+	panel.custom_minimum_size.y = 80.0
+	panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	await process_frame
 	var forecast := demo.battle_view._forecast
 	var target_id := demo.battle_view._forecast_target_id
 	var scroll_bar := panel.get_v_scroll_bar()
@@ -100,9 +105,13 @@ func _run() -> void:
 	await wheel_at(target_point, MOUSE_BUTTON_WHEEL_UP, 1000.0)
 	check(scroll_bar.value == scroll_bar.min_value, "positive wheel factor clamps at top")
 	check(ItemSimulationSnapshot.capture(s.state, []).snapshot.to_dict() == live_before and s.context.get_rng().to_dict() == rng_before and s.context.simulation_counters() == counters_before and s.context.get_revision() == revision_before and s.last_receipt == receipt_before, "target wheel preserves snapshot/resources, RNG, counters, revision and receipt")
-	await motion(panel.global_position + Vector2(35, 40))
-	for _index: int in 5: await wheel_at(panel.global_position + Vector2(35, 40), MOUSE_BUTTON_WHEEL_DOWN, 1.0)
-	check(panel.get_v_scroll_bar().value > 0 and demo.battle_view._forecast == forecast, "wheel over forecast panel still scrolls normally")
+	# Прозрачный текст пропускает ввод доске; колесо диагностики принимает видимая полоса.
+	var panel_scroll := panel.get_v_scroll_bar()
+	var scroll_point := panel_scroll.get_global_rect().get_center()
+	await motion(scroll_point)
+	check(viewport.gui_get_hovered_control() == panel_scroll, "forecast scrollbar receives real pointer input")
+	for _index: int in 5: await wheel_at(scroll_point, MOUSE_BUTTON_WHEEL_DOWN, 1.0)
+	check(panel_scroll.value > 0 and demo.battle_view._forecast == forecast, "wheel on forecast scrollbar retains real forecast")
 	check(ItemSimulationSnapshot.capture(s.state, []).snapshot.to_dict() == live_before, "forecast scroll preserves live")
 	await capture("d4-03-piercing-details")
 	var other_point := demo.battle_view.board_view.global_position + demo.battle_view.board_view.cell_center(actor.cell)

@@ -33,6 +33,8 @@ func _run() -> void:
 	_viewport.notify_mouse_entered()
 	await process_frame
 	await process_frame
+	_demo.set_diagnostics_visible(true)
+	await process_frame
 	var battle := _demo.session as BattleTacticalSession
 	var actor := battle.selected_unit()
 	var before := _snapshot()
@@ -52,18 +54,32 @@ func _run() -> void:
 	_check(_demo._guard_forecast == cached, "same actor revision and button reuse cached forecast")
 	_check(_demo._action_bar.get_global_rect().end.y <= _viewport.size.y, "action bar remains visible")
 	await _capture("guard-forecast-ready")
-	# Уменьшаем только выделенную высоту, чтобы проверить прокрутку настоящего текста.
+	# Ограничиваем высоту настоящей панели, чтобы проверять прокрутку её содержимого.
+	var panel_minimum := _demo._forecast_panel.custom_minimum_size
+	var panel_flags := _demo._forecast_panel.size_flags_vertical
+	_demo._forecast_panel.custom_minimum_size.y = 58.0
 	_demo._forecast_panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	await process_frame
 	await process_frame
-	await _mouse(_demo._forecast_panel.global_position + Vector2(25, 25))
+	# Прозрачный текст пропускает ввод доске; колесо принимает его полоса прокрутки.
+	var guard_scroll := _demo._forecast_panel.get_v_scroll_bar()
+	var guard_scroll_point := guard_scroll.get_global_rect().get_center()
+	await _mouse(guard_scroll_point)
+	var hovered_control := _viewport.gui_get_hovered_control()
 	_check(_demo._guard_forecast == cached, "transition from button to panel retains forecast")
-	await _wheel(_demo._forecast_panel.global_position + Vector2(25, 25))
-	_check(_demo._forecast_panel.get_v_scroll_bar().value > 0.0 and _demo._guard_forecast == cached and _snapshot() == before and battle.last_receipt == last, "panel wheel scrolls without recalculation or execution")
+	_check(hovered_control == guard_scroll, "forecast scrollbar is the hovered control")
+	await _wheel(guard_scroll_point)
+	_check(guard_scroll.value > 0.0 and _demo._guard_forecast == cached and _snapshot() == before and battle.last_receipt == last, "scrollbar wheel scrolls without recalculation or execution")
 	await _capture("guard-forecast-scrolled")
-	_demo._forecast_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_demo._forecast_panel.size_flags_vertical = panel_flags
+	_demo._forecast_panel.custom_minimum_size = panel_minimum
+	await process_frame
+	await _mouse(_demo._forecast_panel.get_global_rect().position + Vector2(30.0, 20.0))
+	_check(_demo._guard_forecast == cached, "moving from scrollbar to forecast text retains result")
 	await _mouse(Vector2(4, 4))
 	_check(_demo._guard_forecast == null and not _demo._forecast_panel.visible, "leaving panel clears result")
+	await _check_transparent_exit()
+	_check(_snapshot() == before and battle.last_receipt == last, "reading and projection switches preserve live state")
 	await _guard_hover()
 	await _mouse(_button_center(2))
 	await _settle_action()
@@ -177,6 +193,21 @@ func _run() -> void:
 	print("GUARD FORECAST UI RESULTS: %d passed, %d failed" % [_passed, _failed])
 	quit(0 if _failed == 0 else 1)
 
+func _check_transparent_exit() -> void:
+	var board := _demo.board_view
+	var initial := board.shallow_projection
+	for shallow: bool in [not initial, initial]:
+		_check(board.set_shallow_projection(shallow) and board.shallow_projection == shallow, "switch projection for transparent forecast")
+		await _guard_hover()
+		await _settle_action()
+		var result := _demo._guard_forecast
+		await _mouse(_demo._forecast_panel.get_global_rect().get_center())
+		_check(result != null and _demo._guard_forecast == result and board.hover_cell.x < 0
+			and _viewport.gui_get_hovered_control() is BattleHudInput, "transparent panel retains guard over empty space")
+		await _mouse(Vector2(4, 4))
+		_check(board.hover_cell.x < 0 and _demo._guard_forecast == null and not _demo._forecast_panel.visible,
+			"leaving transparent panel without a cell change clears guard")
+
 func _button_center(index: int) -> Vector2:
 	var button: Button = _demo._action_bar._buttons[index]
 	return button.global_position + button.size * 0.5
@@ -220,9 +251,13 @@ func _click(position: Vector2) -> void:
 func _wheel(position: Vector2) -> void:
 	var event := InputEventMouseButton.new()
 	event.button_index = MOUSE_BUTTON_WHEEL_DOWN
+	event.factor = 1.0
 	event.pressed = true
 	event.position = position
 	event.global_position = position
+	_viewport.push_input(event, true)
+	event = event.duplicate()
+	event.pressed = false
 	_viewport.push_input(event, true)
 	await process_frame
 

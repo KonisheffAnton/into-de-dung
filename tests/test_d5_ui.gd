@@ -21,6 +21,8 @@ func _run() -> void:
 	viewport.add_child(demo)
 	viewport.notify_mouse_entered()
 	await process_frame; await process_frame
+	demo.set_diagnostics_visible(true)
+	await process_frame
 	board = demo.get("board_view") as BattleDemoBoard
 	_check(demo.environment_mode and demo.session is BattleEnvironmentSession, "D5 scene and session")
 	var session := demo.session as BattleEnvironmentSession
@@ -97,14 +99,21 @@ func _run() -> void:
 	var unchanged := ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict()
 	await capture("d5-forecast")
 	var panel := demo._forecast_panel
-	await motion(panel.global_position + Vector2(50, 50))
+	panel.custom_minimum_size.y = 80.0
+	panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	await process_frame
+	# Прозрачный текст пропускает ввод доске; колесо диагностики принимает видимая полоса.
+	var panel_scroll := panel.get_v_scroll_bar()
+	var scroll_point := panel_scroll.get_global_rect().get_center()
+	await motion(scroll_point)
+	_check(viewport.gui_get_hovered_control() == panel_scroll, "forecast scrollbar receives real pointer input")
 	for _i in 20:
 		var wheel := InputEventMouseButton.new()
-		wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN; wheel.pressed = true
-		wheel.position = panel.global_position + Vector2(50, 50); wheel.global_position = wheel.position
+		wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN; wheel.factor = 1.0; wheel.pressed = true
+		wheel.position = scroll_point; wheel.global_position = wheel.position
 		viewport.push_input(wheel, true)
 		wheel = wheel.duplicate(); wheel.pressed = false; viewport.push_input(wheel, true)
-	await process_frame
+		await process_frame
 	_check(panel.get_v_scroll_bar().value > 0 and demo._forecast != null, "real forecast scroll")
 	_check(ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict() == unchanged, "hover and scroll preserve live")
 	await capture("d5-forecast-scroll")

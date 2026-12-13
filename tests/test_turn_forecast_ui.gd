@@ -121,6 +121,8 @@ func run() -> void:
 	wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
 	wheel.pressed = true
 	viewport.push_input(wheel, true)
+	wheel.pressed = false
+	viewport.push_input(wheel, true)
 	await process_frame
 	check(demo._turn_forecast == result, "scroll does not recalculate")
 	await motion(Vector2(5, 5))

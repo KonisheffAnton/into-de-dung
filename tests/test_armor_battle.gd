@@ -29,6 +29,8 @@ func _run() -> void:
 	viewport.notify_mouse_entered()
 	await process_frame
 	await process_frame
+	demo.set_diagnostics_visible(true)
+	await process_frame
 	check(demo.session is BattleArmorSession and demo.armor_mode and demo.tactical_mode, "armor scene available")
 	var s := demo.session as BattleArmorSession
 	for y in s.board.height:
@@ -54,18 +56,27 @@ func _run() -> void:
 	check(armor_bar, "unit armor bar shows forecast marker")
 	await capture("armor-01-forecast")
 	var panel := demo._forecast_panel
+	panel.custom_minimum_size.y = 80.0
+	panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	await process_frame
 	var scroll_before := panel.get_v_scroll_bar().value
-	await motion(panel.global_position + Vector2(40,40))
+	# Прозрачный текст пропускает ввод доске; колесо диагностики принимает видимая полоса.
+	var panel_scroll := panel.get_v_scroll_bar()
+	var scroll_point := panel_scroll.get_global_rect().get_center()
+	await motion(scroll_point)
+	check(viewport.gui_get_hovered_control() == panel_scroll, "forecast scrollbar receives real pointer input")
 	for index in 12:
 		var event := InputEventMouseButton.new()
 		event.button_index = MOUSE_BUTTON_WHEEL_DOWN
 		event.pressed = true
-		event.position = panel.global_position + Vector2(40,40)
+		event.factor = 1.0
+		event.position = scroll_point
 		event.global_position = event.position
 		viewport.push_input(event,true)
 		event = event.duplicate()
 		event.pressed = false
 		viewport.push_input(event,true)
+		await process_frame
 	await process_frame
 	await process_frame
 	check(demo._forecast != null and panel.get_v_scroll_bar().value > scroll_before, "real wheel scroll keeps forecast")
@@ -165,17 +176,21 @@ func _test_inspection() -> void:
 	check(demo.inspected_id == s.units[1].id and demo._stats.text.contains("Печать: призыв недоступен в сценарии брони"), "armor inspection explains unavailable summon")
 	var stats_scroll := demo._stats.get_parent() as ScrollContainer
 	var stats_scroll_before := stats_scroll.get_v_scroll_bar().value
-	await motion(stats_scroll.global_position + Vector2(40, stats_scroll.size.y - 8))
+	# Скролл-область прозрачна для поля, поэтому прокручиваем через её собственную полосу.
+	var stats_bar := stats_scroll.get_v_scroll_bar()
+	var stats_bar_point := stats_bar.get_global_rect().get_center()
+	await motion(stats_bar_point)
+	check(viewport.gui_get_hovered_control() == stats_bar, "inspection scrollbar receives real pointer input")
 	for _wheel in 8:
 		var wheel := InputEventMouseButton.new()
 		wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
 		wheel.pressed = true
-		wheel.position = stats_scroll.global_position + Vector2(40, stats_scroll.size.y - 8)
+		wheel.position = stats_bar_point
 		wheel.global_position = wheel.position
 		viewport.push_input(wheel, true)
 		wheel.pressed = false
 		viewport.push_input(wheel, true)
-	await process_frame
+		await process_frame
 	check(stats_scroll.get_v_scroll_bar().value > stats_scroll_before, "inspection scroll moves inside armor side panel")
 	await capture("armor-08-inspection")
 

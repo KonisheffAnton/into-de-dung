@@ -21,6 +21,8 @@ func _run() -> void:
 	viewport.add_child(demo)
 	viewport.notify_mouse_entered()
 	await process_frame; await process_frame
+	demo.set_diagnostics_visible(true)
+	await process_frame
 	check(demo.control_mode and demo.session is BattleControlSession, "fixture opens C1 session")
 	if not demo.session is BattleControlSession:
 		await finish()
@@ -65,16 +67,25 @@ func _run() -> void:
 	var expected: Dictionary = demo._forecast.snapshot_after.duplicate(true) if demo._forecast != null else {}
 	await capture("c1-rear-critical")
 	var panel := demo._forecast_panel
-	await motion(panel.global_position + Vector2(35, 40))
+	panel.custom_minimum_size.y = 80.0
+	panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	await process_frame
+	# Прозрачный текст пропускает ввод доске; колесо диагностики принимает видимая полоса.
+	var panel_scroll := panel.get_v_scroll_bar()
+	var scroll_point := panel_scroll.get_global_rect().get_center()
+	await motion(scroll_point)
+	check(viewport.gui_get_hovered_control() == panel_scroll, "forecast scrollbar receives real pointer input")
 	for _i in 12:
 		var wheel := InputEventMouseButton.new()
 		wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
-		wheel.position = panel.global_position + Vector2(35, 40)
+		wheel.factor = 1.0
+		wheel.position = scroll_point
 		wheel.global_position = wheel.position
 		wheel.pressed = true
 		viewport.push_input(wheel, true)
 		wheel.pressed = false
 		viewport.push_input(wheel, true)
+		await process_frame
 		await process_frame
 	check(panel.get_v_scroll_bar().value > 0 and demo._forecast != null, "real forecast scrolling preserves hover result")
 	check(ItemSimulationSnapshot.capture(session.state, []).snapshot.to_dict() == before, "scroll preserves live")
