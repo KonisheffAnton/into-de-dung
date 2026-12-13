@@ -37,6 +37,7 @@ var _pending_marker: PendingMarker
 var forecast_wheel_handler: Callable
 var camera_view := BattleBoardCamera.new()
 var _wheel_input_frame: int = -1
+var _wheel_terrain_queued: bool = false
 var _camera_dragging: bool = false
 var _camera_gesture_active: bool = false
 var _camera_press_position: Vector2 = Vector2.ZERO
@@ -1762,12 +1763,18 @@ func _cancel_camera_gesture() -> void:
 	_camera_last_position = Vector2.ZERO
 	_camera_max_displacement = 0.0
 
-func _apply_camera() -> void:
+func _apply_camera(wheel_input: bool = false) -> void:
 	# Меняется только canvas-преобразование: текущие Tween и показанные узлы живут дальше.
 	for layer: Node2D in [_tiles, _entities, _ghosts, _impacts, _numbers, _overlay]:
 		if layer != null: layer.transform = camera_view.get_transform()
 	if is_inside_tree() and (_terrain_camera_zoom != camera_view.zoom or _terrain_zoom_partial):
-		_sync_terrain_zoom()
+		if not wheel_input:
+			_sync_terrain_zoom()
+		elif not _wheel_terrain_queued:
+			# Ввод и выбор уже используют новое преобразование. Для серии импульсов
+			# до отрисовки нужна только последняя экранная ширина швов.
+			_wheel_terrain_queued = true
+			_flush_wheel_terrain.call_deferred()
 	if _camera_reset != null: _camera_reset.text = "%d%%" % roundi(camera_view.zoom * 100.0)
 	if compact_forecast != null: compact_forecast.place(self)
 	_update_mage_geometry(_mage_effect.phase if is_instance_valid(_mage_effect) else &"prepare", _mage_effect.progress if is_instance_valid(_mage_effect) else 0.0)
@@ -1779,6 +1786,11 @@ func _apply_camera() -> void:
 	# компенсирует масштаб. При уходе с клетки его стирает _set_remains_hover_cell.
 	if _overlay != null and hovered_remains_count() > 0: _overlay.queue_redraw()
 	queue_redraw()
+
+func _flush_wheel_terrain() -> void:
+	_wheel_terrain_queued = false
+	if is_inside_tree() and (_terrain_camera_zoom != camera_view.zoom or _terrain_zoom_partial):
+		_sync_terrain_zoom()
 
 func _sync_terrain_zoom() -> void:
 	_terrain_camera_zoom = camera_view.zoom
@@ -1804,7 +1816,7 @@ func _camera_input(event: InputEvent) -> bool:
 			var ticks := clampf(button.factor if button.factor > 0.0 else 1.0, 0.05, 8.0)
 			camera_view.wheel_zoom_by(pow(1.1, ticks if button.button_index == MOUSE_BUTTON_WHEEL_UP else -ticks), button.position)
 			_wheel_input_frame = Engine.get_frames_drawn()
-			_apply_camera()
+			_apply_camera(true)
 			return true
 		if camera_controls_enabled and button.button_index == MOUSE_BUTTON_RIGHT:
 			if button.pressed:

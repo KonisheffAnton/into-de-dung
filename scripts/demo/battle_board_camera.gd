@@ -35,16 +35,24 @@ func zoom_at(value: float, anchor: Vector2) -> void:
 	offset = anchor - world_anchor * zoom
 
 func wheel_zoom_by(factor: float, anchor: Vector2) -> void:
-	if not is_finite(factor) or factor <= 0.0 or not _is_finite_vector(anchor):
+	if not is_finite(factor) or factor <= 0.0 or factor == 1.0 or not _is_finite_vector(anchor):
 		return
-	var next_target: float = clampf((_wheel_target_zoom if _wheel_active else zoom) * factor, minimum_zoom, MAX_ZOOM)
+	var previous_target := _wheel_target_zoom if _wheel_active else zoom
+	var next_target := clampf(previous_target * factor, minimum_zoom, MAX_ZOOM)
+	# После крупного шага слабый обратный импульс может оставить цель
+	# по прежнюю сторону от видимого масштаба. Начинаем разворот от него.
+	if (next_target - zoom) * (factor - 1.0) <= 0.0:
+		next_target = clampf(zoom * factor, minimum_zoom, MAX_ZOOM)
 	# На общем плане большой карты перерасчёт сотен стыков в каждом промежуточном
 	# кадре дороже шага колеса. При пересечении границы сохраняем всю накопленную цель.
-	if zoom < MIN_ZOOM or next_target < MIN_ZOOM or zoom == next_target:
+	if zoom < MIN_ZOOM or next_target < MIN_ZOOM or zoom == next_target or previous_target == next_target:
 		zoom_at(next_target, anchor)
 		return
 	var world_anchor: Vector2 = view_to_world(anchor)
-	_wheel_start_zoom = zoom
+	# В серии в одну сторону не копим отставание за несколько делений.
+	# Точку под новым курсором берём до шага, из показанного преобразования.
+	var continuing := (previous_target - zoom) * (factor - 1.0) > 0.0
+	_wheel_start_zoom = previous_target if continuing else zoom
 	_wheel_target_zoom = next_target
 	_wheel_elapsed = 0.0
 	_wheel_anchor = anchor

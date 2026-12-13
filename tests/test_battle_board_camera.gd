@@ -21,6 +21,7 @@ func _run() -> void:
 	_test_pan_and_nonfinite_inputs()
 	_test_reset_and_recenter()
 	_test_wheel_zoom_progress_and_cancel()
+	_test_wheel_direction_reversals()
 	print("BATTLE BOARD CAMERA RESULTS: %d passed, %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)
 
@@ -126,3 +127,39 @@ func _test_wheel_zoom_progress_and_cancel() -> void:
 	camera.wheel_zoom_by(-1.0, anchor)
 	camera.wheel_zoom_by(1.1, Vector2(NAN, 0.0))
 	check(camera.is_wheel_zoom_active() == active_before_invalid and camera.zoom == zoom_before_invalid and camera.offset == offset_before_invalid, "invalid wheel values leave camera state unchanged")
+
+func _test_wheel_direction_reversals() -> void:
+	var camera: BattleBoardCamera = CameraScript.new()
+	var anchor: Vector2 = Vector2(173.0, 96.0)
+	var world_anchor: Vector2 = camera.view_to_world(anchor)
+	var previous_zoom: float = camera.zoom
+	for factor: float in [1.1, 1.1, 1.1, 1.0 / 1.1]:
+		camera.wheel_zoom_by(factor, anchor)
+		check((factor > 1.0 and camera.zoom > previous_zoom) or (factor < 1.0 and camera.zoom < previous_zoom), "rapid sequence advances immediately in requested direction")
+		check(camera.world_to_view(world_anchor).is_equal_approx(anchor), "rapid up sequence keeps cursor world point fixed")
+		previous_zoom = camera.zoom
+	# Завершаем серию явно, чтобы проверять накопленную цель, а не время ОС.
+	camera.advance_wheel_zoom(BattleBoardCamera.WHEEL_ZOOM_DURATION)
+	check(is_equal_approx(camera.zoom, 1.21), "three up and one down settle at 1.21 without a tail")
+	check(not camera.is_wheel_zoom_active(), "reversed rapid sequence has no animation tail")
+
+	camera.zoom_at(1.5, anchor)
+	previous_zoom = camera.zoom
+	for factor: float in [1.0 / 1.1, 1.0 / 1.1, 1.0 / 1.1, 1.1]:
+		camera.wheel_zoom_by(factor, anchor)
+		check((factor > 1.0 and camera.zoom > previous_zoom) or (factor < 1.0 and camera.zoom < previous_zoom), "ordinary impulses immediately follow each requested direction from 1.5")
+		check(camera.world_to_view(world_anchor).is_equal_approx(anchor), "ordinary direction reversal keeps cursor world point fixed")
+		previous_zoom = camera.zoom
+	camera.advance_wheel_zoom(BattleBoardCamera.WHEEL_ZOOM_DURATION)
+	check(is_equal_approx(camera.zoom, 1.5 / 1.21) and not camera.is_wheel_zoom_active(), "ordinary reversed sequence settles without a tail")
+
+	camera.reset()
+	camera.wheel_zoom_by(1.8, anchor)
+	var shown_before_reverse: float = camera.zoom
+	camera.wheel_zoom_by(0.98, anchor)
+	var shown_after_reverse: float = camera.zoom
+	check(shown_after_reverse < shown_before_reverse, "fractional reverse immediately moves away from shown scale despite farther pending target")
+	check(camera.world_to_view(world_anchor).is_equal_approx(anchor), "fractional reverse keeps cursor world point fixed")
+	camera.advance_wheel_zoom(BattleBoardCamera.WHEEL_ZOOM_DURATION)
+	check(is_equal_approx(camera.zoom, shown_before_reverse * 0.98), "fractional reverse settles at shown scale times 0.98 without changing direction")
+	check(not camera.is_wheel_zoom_active(), "fractional reverse has no animation tail")

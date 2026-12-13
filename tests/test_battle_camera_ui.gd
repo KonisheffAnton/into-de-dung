@@ -53,6 +53,7 @@ func _run() -> void:
 	await process_frame
 	await _test_initial_state()
 	await _test_gui_wheel_tick_order()
+	await _test_gui_wheel_reversal()
 	await _test_camera_redraw()
 	await _test_viewport_zoom_pan_and_buttons()
 	await _test_forecast_wheel_and_cancel()
@@ -182,6 +183,41 @@ func _test_gui_wheel_tick_order() -> void:
 		check(board.view_to_world(anchor_local).is_equal_approx(world_anchor), "wheel preserves cursor anchor " + label)
 		board.reset_camera()
 		check(is_equal_approx(board.camera_view.zoom, 1.0) and board.camera_view.offset == Vector2.ZERO, "reset after wheel " + label)
+	board.set_shallow_projection(true)
+	await process_frame
+
+func _push_wheel_impulse(board: BattleDemoBoard, button: MouseButton) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = button
+	event.factor = 1.0
+	event.position = board.get_global_transform_with_canvas() * (board.size * Vector2(0.45, 0.48))
+	event.global_position = event.position
+	event.pressed = true
+	viewport.push_input(event, true)
+	event.pressed = false
+	viewport.push_input(event, true)
+
+func _test_gui_wheel_reversal() -> void:
+	var board := demo.board_view
+	for shallow: bool in [true, false, true]:
+		check(board.set_shallow_projection(shallow), "rapid wheel reversal projection is available")
+		board.reset_camera()
+		var anchor_local := board.size * Vector2(0.45, 0.48)
+		var world_anchor := board.view_to_world(anchor_local)
+		for i: int in 3: _push_wheel_impulse(board, MOUSE_BUTTON_WHEEL_UP)
+		var zoom_after_up := board.camera_view.zoom
+		_push_wheel_impulse(board, MOUSE_BUTTON_WHEEL_DOWN)
+		var zoom_after_down := board.camera_view.zoom
+		var label := "2:1" if shallow else "4:3"
+		check(zoom_after_up > 1.0 and zoom_after_down < zoom_after_up, "paired real viewport wheel reverses immediately " + label)
+		check(board.view_to_world(anchor_local).is_equal_approx(world_anchor), "paired real viewport wheel retains cursor anchor " + label)
+		check(board._wheel_terrain_queued and is_equal_approx(board._terrain_camera_zoom, 1.0), "wheel burst avoids intermediate seam rebuilds " + label)
+		await process_frame
+		check(not board._wheel_terrain_queued and is_equal_approx(board._terrain_camera_zoom, zoom_after_down),
+			"first draw uses final wheel burst scale for seams " + label)
+		board._advance_camera_wheel_zoom(BattleBoardCamera.WHEEL_ZOOM_DURATION)
+		check(is_equal_approx(board.camera_view.zoom, 1.21) and not board.camera_view.is_wheel_zoom_active(), "paired real viewport wheel settles without a tail " + label)
+		board.reset_camera()
 	board.set_shallow_projection(true)
 	await process_frame
 
