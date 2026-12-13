@@ -136,8 +136,10 @@ presentation_ranged presentation_mage presentation_push_slide --screen 0`
 тот же renderer на каждой публикации, видимые GPU-пиксели тела и конечную позу.
 Остальные наборы сохраняют fall/VOID, скорость/skip/cancel, порядок after,
 контакт до отдельного лечения реакцией, full-HP без выбора и peer-маску.
-Полосы требуют GPU: `unit_vital_bars` ожидает frame_post_draw, headless для него
-не является проверкой. Core/preview/RNG/save этим визуальным срезом не изменяются.
+В headless `unit_vital_bars` проверяет геометрию, HUD и порядок слоёв.
+Пиксельные проверки перекрытий полос и маски шипов (`environment_visual_contract`)
+требуют GPU. В headless они явно отмечены как пропущенные. Для проверки вывода
+запускать обе через `--render-check` в изолированной копии.
 
 Носитель и две карты (2026-11-22/23): `python tools/demo/isolate.py --check --full`;
 адресно `--render-check --only host_card_geometry host_cards host_expedition
@@ -172,6 +174,29 @@ fractional_armor_hit, forecast_clone_probe, collapse_state/collapse_phase,
 hazards, raise_forecast, summon_snapshot/summon_checkpoint, status_effects,
 presentation_environment. [Правила](TAMED_TROGLODYTE_V1.md),
 [итоги](art/tamed-troglodyte-integration-20261122/README.md).
+
+<a id="v09-regressions"></a>
+
+### Регрессии 28 сценариев v0.9 — 2026-12-13
+
+Исходный список — `test_reports/v09-admission-20261212/regression.json`.
+Это имена проверок, включая два тайм-аута. Они не обозначают сохранённые бои.
+Для повтора использовать `tools/demo/isolate.py --check --full`. Для выборки
+передать имена через `--only`, а для проверки вывода запускать
+`--render-check --only … --screen 0` в отдельной копии.
+
+| Проверки | Что важно при воспроизведении |
+|---|---|
+| `attack_d1`, `battle_action_descriptors` | [57 архивных трасс](ATTACK_DAMAGE_D1.md) и [324 описания](BATTLE_HUD_SCENES_V1.md). Не переснимать исходные эталоны |
+| `d5_integration`, `summon_definition` | После обычной смерти поднятого проверять [его собственные кости](ENVIRONMENT_D5.md), включая прогноз и восстановление снимка |
+| `expedition_v09_start`, `battle_soak_planner` | Маркер результата должен совпадать с runner. Сигнатура тестового наследника включает координату цели |
+| `guard_forecast_ui`, `d4_ui`, `d5_ui`, `armor_ui`, `control_ui` | Открыть диагностику и прокрутить видимую полосу. В D4 отдельно проверить колесо над целью. В Guard провести мышь с кнопки на прозрачный текст и за его пределы без смены клетки в обоих ракурсах |
+| `turn_forecast_ui`, `raise_forecast_ui` | После колеса отправить отпускание. Проверить следующий клик по реальной кнопке и очистку прогноза |
+| `battle_pointer_pick`, `battle_view_reuse`, `presentation_foundation`, `presentation_status` | Наведение на останки при заблокированном ходе, первый видимый угол шва после шага колеса, попадание в движущуюся фигуру с учётом масштаба, классовая замена и позиция статуса относительно полос |
+| `defender_idle`, `presentation_consequences`, `presentation_push_slide`, `presentation_support` | Контрольные точки клипов учитывают общий множитель скорости. Ускоренная помощь сохраняет отдельный проход для финальной публикации |
+| `defender_death`, `defender_death_routes`, `rogue_death_routes` | Проверять контакт и независимые часы смерти без одновременного автоматического и ручного продвижения. Свежее тело сохраняет последний кадр |
+| `character_skins`, `mage_archer_skins` | Сравнивать с отдельной копией изображения. Расставлять бойцов через доску на свободных клетках в границах текущей карты |
+| `unit_vital_bars`, `environment_visual_contract` | Headless не ждёт кадр GPU. Пиксели полос, предупреждения, огня и шипов проверять с рендером |
 
 <a id="v09-cannibalize-fault"></a>
 
