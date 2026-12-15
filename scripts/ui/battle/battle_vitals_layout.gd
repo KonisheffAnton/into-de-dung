@@ -5,6 +5,10 @@ class_name BattleVitalsLayout
 # Дополнительное место нужно у нижних панелей, когда прогноз занимает две строки.
 const MAX_SHIFT := 248
 const ROW_STEP := 8
+# Чуть больше полуширины линии, чтобы её край не попадал под рамку.
+const LINK_MARGIN := 1.0
+const MAX_CLEAR_PASSES := 8
+const EXTRA_SHIFT := 80
 const LINE_GAP := 2.0
 const LINE_WIDTH := 1.3
 const MIN_GAP_SQUARED := LINE_WIDTH * LINE_WIDTH
@@ -20,6 +24,15 @@ class Placement:
 	var body: Rect2
 	var slot: Rect2
 	var bias: int
+	var group: Rect2
+
+	func placed_group() -> Rect2:
+		return Rect2(group.position + offset, group.size)
+
+	func body_points() -> Array[Vector2]:
+		var center := body.get_center()
+		var step := body.size * 0.44
+		return [center + step, center - step, center + Vector2(-step.x, step.y), center + Vector2(step.x, -step.y)]
 
 	func can_shift(shift: Vector2) -> bool:
 		return absf(shift.x) <= MAX_SHIFT and absf(shift.y - bias) <= MAX_SHIFT
@@ -32,6 +45,23 @@ class Placement:
 
 static func arrange(bars: Array[Rect2], groups: Array[Rect2], bodies: Array[Rect2],
 		hud: Array[Rect2], screen: Rect2) -> Array[Placement]:
+	# В тесном строю тупик иногда задаётся порядком занятия мест. Пробуем
+	# сначала обычный порядок, затем приоритет вдоль каждой оси экрана.
+	var best: Array[Placement] = []
+	var fewest := -1
+	for weight: Vector2 in [Vector2.ONE, Vector2(2, 1), Vector2(1, 2), Vector2(4, 1), Vector2(1, 4)]:
+		var result := _arrange(bars, groups, bodies, hud, screen, weight)
+		if result.size() != bars.size(): continue
+		var conflicts := _conflicts(result)
+		if conflicts == 0: return result
+		if fewest < 0 or conflicts < fewest:
+			fewest = conflicts
+			best = result
+	return best
+
+
+static func _arrange(bars: Array[Rect2], groups: Array[Rect2], bodies: Array[Rect2],
+		hud: Array[Rect2], screen: Rect2, weight: Vector2) -> Array[Placement]:
 	var obstacles := hud.duplicate()
 	var result: Array[Placement] = []
 	var moved: Array[Placement] = []
@@ -42,10 +72,12 @@ static func arrange(bars: Array[Rect2], groups: Array[Rect2], bodies: Array[Rect
 		var group := groups[index]
 		var item := Placement.new()
 		item.body = bodies[index]
+		item.group = group
 		item.end = bars[index].get_center()
 		item.slot = Rect2(group.position - item.end.round(), group.size)
 		result.append(item)
-		if _can_stay(index, group, bodies, obstacles, screen):
+		# На повторном проходе крупные подписи тоже могут менять место.
+		if (weight == Vector2.ONE or group == bars[index]) and _can_stay(index, group, bodies, obstacles, screen):
 			obstacles.append(group.grow(2.0))
 		else:
 			moved.append(item)
@@ -61,7 +93,7 @@ static func arrange(bars: Array[Rect2], groups: Array[Rect2], bodies: Array[Rect
 	for item: Placement in moved: middle += item.end
 	middle /= float(moved.size())
 	moved.sort_custom(func(a: Placement, b: Placement) -> bool:
-		return a.end.distance_squared_to(middle) < b.end.distance_squared_to(middle))
+		return ((a.end - middle) * weight).length_squared() < ((b.end - middle) * weight).length_squared())
 	var links: Array[Placement] = []
 	for item: Placement in moved:
 		var original := item.slot
@@ -77,6 +109,8 @@ static func arrange(bars: Array[Rect2], groups: Array[Rect2], bodies: Array[Rect
 			bar = Rect2(item.end.round() + original.position, original.size)
 			offset = _place(bar, blocked, screen, item.bias)
 		if not offset.is_finite():
+			# Повторный порядок не должен ухудшать видимость самих полос.
+			if weight != Vector2.ONE: return []
 			# В тесном углу сначала сохраняем читаемость соседних групп.
 			obstacles.sort_custom(_left_first)
 			item.bias = 0
@@ -91,7 +125,125 @@ static func arrange(bars: Array[Rect2], groups: Array[Rect2], bodies: Array[Rect
 		obstacles.append(taken)
 	_untangle(links)
 	_choose_starts(links, blocked, screen)
+	# У нижней панели первыми могут понадобиться места последнему ряду.
+	# Меняем лишь обход, порядок выдачи остаётся привязан к бойцам.
+	var order: Array[Placement] = result
+	if weight.y > weight.x:
+		order = result.duplicate()
+		order.reverse()
+	_free_links(order, links, bodies, hud, screen, weight != Vector2.ONE)
 	return result
+
+
+static func _free_links(items: Array[Placement], links: Array[Placement], bodies: Array[Rect2],
+		hud: Array[Rect2], screen: Rect2, retry: bool) -> void:
+	# После обмена местами нужен только фактический размер групп. Отрезки
+	# соседей резервируем целиком, чтобы новое место не закрыло другой путь.
+	var occupied: Array[Rect2] = []
+	for pass_index: int in MAX_CLEAR_PASSES:
+		var changed := false
+		for item: Placement in items:
+			var rect := item.placed_group().grow(LINK_MARGIN)
+			for line: Placement in links:
+				if item == line or not _hits(line, rect): continue
+				if occupied.is_empty(): occupied = _obstacles(items, links, bodies, hud)
+				# Если мешающую группу зажали соседи, меняем положение
+				# группы, к которой ведёт сама закрытая линия.
+				if _pivot(line, items, links, occupied):
+					changed = true
+				elif _adjust(item, links, occupied, screen, Rect2(), retry):
+					if not links.has(item): links.append(item)
+					changed = true
+				elif _adjust(line, links, occupied, screen, rect, retry):
+					changed = true
+				break
+		if not changed: break
+
+
+static func _obstacles(items: Array[Placement], links: Array[Placement],
+		bodies: Array[Rect2], hud: Array[Rect2]) -> Array[Rect2]:
+	var occupied := hud.duplicate()
+	for body: Rect2 in bodies:
+		if body.has_area(): occupied.append(body.grow(1.0))
+	for group: Placement in items: occupied.append(group.placed_group().grow(2.0))
+	for link: Placement in links: occupied.append(link.bounds.grow(LINK_MARGIN))
+	occupied.sort_custom(_left_first)
+	return occupied
+
+
+static func _pivot(line: Placement, items: Array[Placement], links: Array[Placement], occupied: Array[Rect2]) -> bool:
+	for point: Vector2 in line.body_points():
+		var allowed := true
+		for other: Placement in items:
+			if other != line and _through(point, line.end, other.placed_group().grow(LINK_MARGIN)):
+				allowed = false
+				break
+		if not allowed or _clearance_squared(line, point, line.end, links, MIN_GAP_SQUARED) <= MIN_GAP_SQUARED: continue
+		occupied.erase(line.bounds.grow(LINK_MARGIN))
+		line.start = point
+		var area := line.bounds.grow(LINK_MARGIN)
+		occupied.insert(occupied.bsearch_custom(area, _left_first), area)
+		return true
+	return false
+
+
+static func _adjust(item: Placement, links: Array[Placement], occupied: Array[Rect2],
+		screen: Rect2, avoid: Rect2, retry: bool) -> bool:
+	var original := item.placed_group()
+	occupied.erase(original.grow(2.0))
+	if item.offset != Vector2.ZERO: occupied.erase(item.bounds.grow(LINK_MARGIN))
+	var local := item.group.grow(MAX_SHIFT + (EXTRA_SHIFT if retry else 0))
+	local.position.y += item.bias
+	var points := item.body_points()
+	points.push_front(item.start if item.offset != Vector2.ZERO else item.body.get_center())
+	var clear := func(off: Vector2) -> bool:
+		if off == Vector2.ZERO or item.offset + off == Vector2.ZERO: return false
+		return _anchor(item, item.end + off, links, points, avoid).is_finite()
+	var delta := _place(original, occupied, local.intersection(screen), 0, clear, true)
+	if delta.is_finite():
+		item.offset += delta
+		item.end += delta
+		item.start = _anchor(item, item.end, links, points, avoid)
+	if item.offset != Vector2.ZERO:
+		var bounds := item.bounds.grow(LINK_MARGIN)
+		occupied.insert(occupied.bsearch_custom(bounds, _left_first), bounds)
+	var taken := item.placed_group().grow(2.0)
+	occupied.insert(occupied.bsearch_custom(taken, _left_first), taken)
+	return delta.is_finite()
+
+
+static func _anchor(item: Placement, target: Vector2, links: Array[Placement],
+		points: Array[Vector2], avoid: Rect2) -> Vector2:
+	for point: Vector2 in points:
+		if avoid.has_area() and _through(point, target, avoid): continue
+		if _clearance_squared(item, point, target, links, MIN_GAP_SQUARED) > MIN_GAP_SQUARED:
+			return point
+	return Vector2.INF
+
+
+static func _conflicts(items: Array[Placement]) -> int:
+	var count := 0
+	for item: Placement in items:
+		var rect := item.placed_group().grow(LINK_MARGIN)
+		for line: Placement in items:
+			if item == line or line.offset == Vector2.ZERO: continue
+			if _hits(line, rect): count += 1
+			if item.offset != Vector2.ZERO and item.bounds.intersects(line.bounds, true):
+				var pair := Geometry2D.get_closest_points_between_segments(item.start, item.end, line.start, line.end)
+				# При нехватке места в первую очередь сохраняем разделение самих линий.
+				if pair[0].distance_squared_to(pair[1]) < MIN_GAP_SQUARED: count += items.size() * items.size()
+	return count
+
+
+static func _hits(line: Placement, rect: Rect2) -> bool:
+	return line.bounds.intersects(rect, true) and _through(line.start, line.end, rect)
+
+
+static func _through(a: Vector2, b: Vector2, rect: Rect2) -> bool:
+	# После проверки по X и Y остаётся разделяющая ось поперёк линии.
+	if not Rect2(a, b - a).abs().intersects(rect, true): return false
+	var normal := (b - a).orthogonal()
+	return absf((a + b - rect.position - rect.end).dot(normal)) <= rect.size.dot(normal.abs())
 
 
 static func _untangle(links: Array[Placement]) -> void:
@@ -185,7 +337,7 @@ static func _left_first(a: Rect2, b: Rect2) -> bool:
 
 
 static func _place(bar: Rect2, blocked: Array[Rect2], screen: Rect2, bias: int,
-		clear: Callable = Callable()) -> Vector2:
+		clear: Callable = Callable(), quick: bool = false) -> Vector2:
 	# На каждой высоте идём слева направо по занятым интервалам. Проверяем
 	# сразу весь свободный промежуток, а не каждый шаг по горизонтали.
 	var left := maxf(-MAX_SHIFT, ceilf(screen.position.x - bar.position.x))
@@ -210,7 +362,7 @@ static func _place(bar: Rect2, blocked: Array[Rect2], screen: Rect2, bias: int,
 				if stop >= 0.0 and clear.is_null(): break
 				var dx := clampf(0.0, start, stop)
 				if not clear.is_null() and dx * dx + delta * delta < distance:
-					dx = _clear_x(start, stop, dy, clear)
+					dx = _clear_x(start, stop, dy, clear, quick)
 				var cost := dx * dx + delta * delta
 				if cost < distance:
 					distance = cost
@@ -220,7 +372,7 @@ static func _place(bar: Rect2, blocked: Array[Rect2], screen: Rect2, bias: int,
 		if start > right: continue
 		var dx := clampf(0.0, start, right)
 		if not clear.is_null() and dx * dx + delta * delta < distance:
-			dx = _clear_x(start, right, dy, clear)
+			dx = _clear_x(start, right, dy, clear, quick)
 		var cost := dx * dx + delta * delta
 		if cost < distance:
 			distance = cost
@@ -228,11 +380,17 @@ static func _place(bar: Rect2, blocked: Array[Rect2], screen: Rect2, bias: int,
 	return best
 
 
-static func _clear_x(left: float, right: float, y: float, clear: Callable) -> float:
+static func _clear_x(left: float, right: float, y: float, clear: Callable, quick: bool) -> float:
 	# Если ближайшая точка в просвете занята линией, пробуем соседние
 	# с тем же шагом, что по вертикали, и обязательно обе границы.
 	var x := clampf(0.0, left, right)
 	if clear.call(Vector2(x, y)): return x
+	# При переносе из-за перекрытия ищем среди ближайшей точки и краёв,
+	# иначе в плотной группе пришлось бы перебирать сотни смещений.
+	if quick:
+		if left != x and clear.call(Vector2(left, y)): return left
+		if right != x and clear.call(Vector2(right, y)): return right
+		return INF
 	var lower := x
 	var upper := x
 	while lower > left or upper < right:

@@ -44,8 +44,33 @@ func _test_link_gap() -> void:
 		"link search cannot place a bar outside the screen")
 
 
+func _test_foreign_bar_on_link() -> void:
+	# Обе опоры под верхней панелью. Первое свободное место для второй
+	# группы находится ниже первой, но прямая к нему закрыта первой полосой.
+	var screen := Rect2(0, 0, 300, 180)
+	var hud: Array[Rect2] = [Rect2(0, 0, 300, 84)]
+	var bars: Array[Rect2] = [Rect2(126, 85, 48, 17), Rect2(126, 85, 48, 17)]
+	var bodies: Array[Rect2] = [Rect2(119, 43, 20, 20), Rect2(140, 43, 20, 20)]
+	var result := BattleVitalsLayout.arrange(bars, bars, bodies, hud, screen)
+	var again := BattleVitalsLayout.arrange(bars, bars, bodies, hud, screen)
+	check(result[0].offset != result[1].offset, "coincident anchors get distinct positions")
+	for i: int in bars.size():
+		var line := result[i]
+		check(line.offset == again[i].offset and line.start == again[i].start, "repeatable link placement")
+		var group := Rect2(bars[i].position + line.offset, bars[i].size)
+		check(screen.encloses(group) and not hud[0].intersects(group), "clearing a line respects the HUD")
+		if line.offset == Vector2.ZERO: continue
+		var foreign := Rect2(bars[1 - i].position + result[1 - i].offset, bars[1 - i].size)
+		var edges := PackedVector2Array([foreign.position, Vector2(foreign.end.x, foreign.position.y),
+			foreign.end, Vector2(foreign.position.x, foreign.end.y)])
+		for side: int in 4:
+			check(Geometry2D.segment_intersects_segment(line.start, line.end, edges[side], edges[(side + 1) % 4]) == null,
+				"link clears the other bar at a shared anchor")
+
+
 func _run() -> void:
 	_test_link_gap()
+	_test_foreign_bar_on_link()
 	viewport = SubViewport.new()
 	viewport.size = Vector2i(1440, 1000)
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS

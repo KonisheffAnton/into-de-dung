@@ -195,12 +195,12 @@ func _run_zoom_bar_regression() -> void:
 		var label := "2:1" if shallow else "4:3"
 		_check_zoom_bar_layout(true, label + " at overview")
 		await _check_forecast_layout(label)
-		for zoom: float in [0.34, 0.42, 0.5, 0.62, 0.75, 0.90, 0.94]:
+		for zoom: float in [0.34, 0.42, 0.5, 0.62, 0.75, 0.90, 0.94, 0.97]:
 			demo.board_view.zoom_camera(zoom, demo.board_view.size * 0.5)
 			for settle: int in 8: await process_frame
 			var stage_label := "%s at %.0f%%" % [label, zoom * 100.0]
 			_check_zoom_bar_layout(true, stage_label)
-			if zoom == 0.62 or zoom == 0.94: await _check_forecast_layout(stage_label, true)
+			if zoom in [0.62, 0.94, 0.97]: await _check_forecast_layout(stage_label, true)
 		demo.board_view.zoom_camera(1.0, demo.board_view.size * 0.5)
 		for settle: int in 8: await process_frame
 		_check_zoom_bar_layout(false, label + " at 100%")
@@ -270,8 +270,13 @@ func _check_zoom_bar_layout(overview: bool, label: String) -> void:
 				for part: Rect2 in models[visual.unit.id]:
 					body = body.merge(part) if body.has_area() else part
 				check(body.grow(1.0).has_point(start), "link starts on its own fighter " + label)
-				segments.append(PackedVector2Array([start, finish]))
-				segment_ids.append(visual.unit.id)
+				# Проверяем каждый участок Line2D, включая возможные изгибы.
+				for point: int in range(1, line.get_point_count()):
+					segments.append(PackedVector2Array([
+						screen_transform * line.get_point_position(point - 1),
+						screen_transform * line.get_point_position(point)
+					]))
+					segment_ids.append(visual.unit.id)
 		if overview:
 			check(has_link == is_shifted, "each shifted bar has exactly its own visible link " + label)
 			if visual.forecast_entry.is_empty():
@@ -289,8 +294,22 @@ func _check_zoom_bar_layout(overview: bool, label: String) -> void:
 		bars.append(bar)
 	# Проверяем экранные отрезки независимо от алгоритма размещения.
 	var crossing := ""
+	var occlusion := ""
+	# Половина ширины учитывает край линии, малый допуск убирает шум float.
+	for i: int in segments.size():
+		for visual: BattleDemoIsoVisual in visuals:
+			if visual.unit.id == segment_ids[i]: continue
+			var group := BattleUnitVitalsPainter.with_forecast(
+				visual.vitals_screen_bounds(), visual.unit, visual.forecast_entry)
+			if not group.has_area(): continue
+			if _zoom_segment_hits_rect(segments[i][0], segments[i][1], group.grow(0.6499)):
+				occlusion = "%d / %d" % [segment_ids[i], visual.unit.id]
+				break
+		if not occlusion.is_empty(): break
+	check(occlusion.is_empty(), "zoom links avoid foreign vital groups " + label + " " + occlusion)
 	for i: int in segments.size():
 		for j: int in range(i + 1, segments.size()):
+			if segment_ids[i] == segment_ids[j]: continue
 			if _zoom_links_intersect(segments[i][0], segments[i][1], segments[j][0], segments[j][1]):
 				crossing = "%d / %d" % [segment_ids[i], segment_ids[j]]
 				break
@@ -302,6 +321,19 @@ func _check_zoom_bar_layout(overview: bool, label: String) -> void:
 		check(bad_body_occlusion == 0, "nonselected zoom bars have at most 10% body coverage " + label)
 	else:
 		check(shifted == 0 and linked == 0, "100% restores original zoom bar anchors without links " + label)
+
+func _zoom_segment_hits_rect(a: Vector2, b: Vector2, rect: Rect2) -> bool:
+	# Проверяем границы независимо от способа прокладки выноски.
+	if not rect.has_area(): return false
+	if rect.has_point(a) or rect.has_point(b): return true
+	var top_left := rect.position
+	var top_right := Vector2(rect.end.x, rect.position.y)
+	var bottom_right := rect.end
+	var bottom_left := Vector2(rect.position.x, rect.end.y)
+	return _zoom_links_intersect(a, b, top_left, top_right) \
+		or _zoom_links_intersect(a, b, top_right, bottom_right) \
+		or _zoom_links_intersect(a, b, bottom_right, bottom_left) \
+		or _zoom_links_intersect(a, b, bottom_left, top_left)
 
 func _zoom_links_intersect(a: Vector2, b: Vector2, c: Vector2, d: Vector2) -> bool:
 	# Допуск в экранных пикселях учитывает касания и коллинеарные наложения.
