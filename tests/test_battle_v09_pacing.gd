@@ -194,10 +194,13 @@ func _run_zoom_bar_regression() -> void:
 		for settle: int in 6: await process_frame
 		var label := "2:1" if shallow else "4:3"
 		_check_zoom_bar_layout(true, label + " at overview")
-		for zoom: float in [0.5, 0.75, 0.90]:
+		await _check_forecast_layout(label)
+		for zoom: float in [0.34, 0.42, 0.5, 0.62, 0.75, 0.90, 0.94]:
 			demo.board_view.zoom_camera(zoom, demo.board_view.size * 0.5)
 			for settle: int in 8: await process_frame
-			_check_zoom_bar_layout(true, "%s at %.0f%%" % [label, zoom * 100.0])
+			var stage_label := "%s at %.0f%%" % [label, zoom * 100.0]
+			_check_zoom_bar_layout(true, stage_label)
+			if zoom == 0.62 or zoom == 0.94: await _check_forecast_layout(stage_label, true)
 		demo.board_view.zoom_camera(1.0, demo.board_view.size * 0.5)
 		for settle: int in 8: await process_frame
 		_check_zoom_bar_layout(false, label + " at 100%")
@@ -232,6 +235,8 @@ func _run_zoom_bar_regression() -> void:
 
 func _check_zoom_bar_layout(overview: bool, label: String) -> void:
 	var bars: Array[Rect2] = []
+	var segments: Array[PackedVector2Array] = []
+	var segment_ids: Array[int] = []
 	var shifted: int = 0
 	var linked: int = 0
 	var bad_body_occlusion: int = 0
@@ -254,11 +259,23 @@ func _check_zoom_bar_layout(overview: bool, label: String) -> void:
 		if has_link:
 			linked += 1
 			var line := visual._vitals_link
-			var end := final_transform * line.get_global_transform_with_canvas() * line.points[-1]
-			check(end.distance_to(bar.get_center()) < 1.0, "link ends at its own stack " + label)
+			check(line.get_point_count() >= 2, "link has endpoints " + label)
+			if line.get_point_count() >= 2:
+				var screen_transform := final_transform * line.get_global_transform_with_canvas()
+				var start := screen_transform * line.get_point_position(0)
+				var finish := screen_transform * line.get_point_position(line.get_point_count() - 1)
+				check(start.distance_to(finish) > 0.01, "link is nondegenerate %d " % visual.unit.id + label)
+				check(finish.distance_to(bar.get_center()) < 1.0, "link ends at its own stack " + label)
+				var body := Rect2()
+				for part: Rect2 in models[visual.unit.id]:
+					body = body.merge(part) if body.has_area() else part
+				check(body.grow(1.0).has_point(start), "link starts on its own fighter " + label)
+				segments.append(PackedVector2Array([start, finish]))
+				segment_ids.append(visual.unit.id)
 		if overview:
 			check(has_link == is_shifted, "each shifted bar has exactly its own visible link " + label)
-			check(_has_hp_fill(image, bar), "rendered green HP fill for %d " % visual.unit.id + label)
+			if visual.forecast_entry.is_empty():
+				check(_has_hp_fill(image, bar), "rendered green HP fill for %d " % visual.unit.id + label)
 		if overview and not visual.selected:
 			var covered_area: float = 0.0
 			for other: BattleDemoIsoVisual in visuals:
@@ -270,12 +287,34 @@ func _check_zoom_bar_layout(overview: bool, label: String) -> void:
 			for previous: Rect2 in bars:
 				check(not bar.intersects(previous), "zoom bars do not overlap " + label)
 		bars.append(bar)
+	# Проверяем экранные отрезки независимо от алгоритма размещения.
+	var crossing := ""
+	for i: int in segments.size():
+		for j: int in range(i + 1, segments.size()):
+			if _zoom_links_intersect(segments[i][0], segments[i][1], segments[j][0], segments[j][1]):
+				crossing = "%d / %d" % [segment_ids[i], segment_ids[j]]
+				break
+		if not crossing.is_empty(): break
+	check(crossing.is_empty(), "zoom links do not intersect " + label + " " + crossing)
 	check(bars.size() == 32, "all 32 zoom bars are present " + label)
 	if overview:
 		check(shifted > 0 and linked == shifted, "shifted zoom bars have visible links " + label)
 		check(bad_body_occlusion == 0, "nonselected zoom bars have at most 10% body coverage " + label)
 	else:
 		check(shifted == 0 and linked == 0, "100% restores original zoom bar anchors without links " + label)
+
+func _zoom_links_intersect(a: Vector2, b: Vector2, c: Vector2, d: Vector2) -> bool:
+	# Допуск в экранных пикселях учитывает касания и коллинеарные наложения.
+	const EPS: float = 0.01
+	var ab := b - a
+	var cd := d - c
+	if ab.cross(c - a) * ab.cross(d - a) < 0 and cd.cross(a - c) * cd.cross(b - c) < 0:
+		return true
+	for p: Vector2 in [a, b]:
+		if p.distance_to(Geometry2D.get_closest_point_to_segment(p, c, d)) <= EPS: return true
+	for p: Vector2 in [c, d]:
+		if p.distance_to(Geometry2D.get_closest_point_to_segment(p, a, b)) <= EPS: return true
+	return false
 
 func _has_hp_fill(image: Image, bar: Rect2) -> bool:
 	# Фикстура с полным HP. Геометрия может быть верна даже при полностью
@@ -289,24 +328,30 @@ func _has_hp_fill(image: Image, bar: Rect2) -> bool:
 			return true
 	return false
 
-func _check_forecast_layout() -> void:
+func _check_forecast_layout(packed_label: String = "", multiple: bool = false) -> void:
 	# Только тест размещения опубликованных данных. Сценарий с картой ниже
 	# отдельно строит настоящий прогноз на копии состояния.
 	var board := demo.board_view
 	var saved := board.forecast
 	var forecast := AttackForecast.new()
 	forecast.status = ActionReceipt.APPLIED
-	forecast.units[_targets[1].id] = {"after": {"hp": 0.0, "alive": false}}
+	if multiple:
+		# В нижнем ряду место под подпись ограничивают панели боевого HUD.
+		for index: int in range(1, session.units.size(), 5):
+			forecast.units[session.units[index].id] = {"after": {"hp": 0.0, "alive": false}}
+	else:
+		forecast.units[_targets[1].id] = {"after": {"hp": 0.0, "alive": false}}
 	board.forecast = forecast
 	board.refresh_forecast()
 	for settle: int in 3: await process_frame
-	_check_vitals_layout(true, _targets[1].id)
+	_check_vitals_layout(true, forecast.units)
+	if not packed_label.is_empty(): _check_zoom_bar_layout(true, packed_label + " with lethal forecast")
 	board.forecast = saved
 	board.refresh_forecast()
 	for settle: int in 3: await process_frame
 	_check_vitals_layout(true)
 
-func _check_vitals_layout(overview: bool, lethal_id: int = UnitId.NONE) -> void:
+func _check_vitals_layout(overview: bool, lethal: Dictionary = {}) -> void:
 	var bars: Array[Rect2] = []
 	var shifted := 0
 	var overlaps := 0
@@ -317,7 +362,7 @@ func _check_vitals_layout(overview: bool, lethal_id: int = UnitId.NONE) -> void:
 		if not bar.has_area(): continue
 		if bar != visual.vitals_screen_bounds(true): shifted += 1
 		if is_instance_valid(visual._vitals_link) and visual._vitals_link.is_visible_in_tree(): linked += 1
-		if visual.unit.id == lethal_id:
+		if lethal.has(visual.unit.id):
 			check(not visual.forecast_entry.is_empty(), "lethal forecast published on target")
 			# Независимые от раскладчика границы двух строк под стеком.
 			bar = bar.merge(Rect2(bar.get_center().x - 32.0, bar.end.y + 14.0, 64.0, 26.0))

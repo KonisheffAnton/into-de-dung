@@ -2768,6 +2768,7 @@ func _layout_overview_vitals(units: Array[BattleDemoIsoVisual], models: Dictiona
 			obstacles.append((transform_to_screen * Rect2(Vector2.ZERO, extent)).grow(2.0))
 	var key: Array = [screen, _entities.get_viewport_transform() * _entities.get_global_transform(), obstacles]
 	var bars: Array[Rect2] = []
+	var groups: Array[Rect2] = []
 	var visible_units: Array[BattleDemoIsoVisual] = []
 	var outside_units: Array[BattleDemoIsoVisual] = []
 	for visual: BattleDemoIsoVisual in units:
@@ -2776,10 +2777,12 @@ func _layout_overview_vitals(units: Array[BattleDemoIsoVisual], models: Dictiona
 			visual.place_vitals(Vector2.ZERO)
 			outside_units.append(visual)
 			continue
-		bars.append(BattleUnitVitalsPainter.with_forecast(bar, visual.unit, visual.forecast_entry))
+		bars.append(bar)
+		groups.append(BattleUnitVitalsPainter.with_forecast(bar, visual.unit, visual.forecast_entry))
 		visible_units.append(visual)
 		key.append(visual.get_instance_id())
 	key.append(bars)
+	key.append(groups)
 	if key == _vitals_layout_key: return
 	_vitals_layout_key = key if overview else []
 	# Маска известна до раскладки. Берём реальные границы соседей, включая
@@ -2790,10 +2793,12 @@ func _layout_overview_vitals(units: Array[BattleDemoIsoVisual], models: Dictiona
 			var body := Rect2()
 			for rect: Rect2 in models[visual.get_instance_id()]:
 				body = body.merge(rect) if body.has_area() else rect
+			if not body.has_area():
+				body.position = visual.get_viewport_transform() * visual.get_global_transform() * visual.get_visual_offset()
 			bodies.append(body)
-	var offsets := BattleVitalsLayout.arrange(bars, bodies, obstacles, screen)
+	var layout := BattleVitalsLayout.arrange(bars, groups, bodies, obstacles, screen)
 	for index: int in visible_units.size():
-		visible_units[index].place_vitals(offsets[index], bodies[index])
+		visible_units[index].place_vitals(layout[index].offset, layout[index].start)
 	_sync_attack_target_marker()
 
 func _sync_vitals_model_masks() -> void:

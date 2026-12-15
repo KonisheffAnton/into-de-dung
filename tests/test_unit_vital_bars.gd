@@ -28,7 +28,24 @@ func check(value: bool, label: String) -> void:
 		printerr("FAIL UNIT VITAL BARS: " + label)
 
 
+func _test_link_gap() -> void:
+	# На этой строке крайние 6 пикселей свободны. Ближайшее к опоре место
+	# перекрыто линией, а отступ до границы меньше шага поиска.
+	var screen := Rect2(0, 0, 54, 17)
+	var bar := Rect2(0, 0, 48, 17)
+	var clear_right := func(delta: Vector2) -> bool: return delta.x > 5.0
+	var clear_left := func(delta: Vector2) -> bool: return delta.x < -5.0
+	check(BattleVitalsLayout._place(bar, [], screen, 0, clear_right) == Vector2(6, 0),
+		"link search includes the right edge of a narrow gap")
+	bar.position.x = 6.0
+	check(BattleVitalsLayout._place(bar, [], screen, 0, clear_left) == Vector2(-6, 0),
+		"link search includes the left edge of a narrow gap")
+	check(not BattleVitalsLayout._place(bar, [], screen, 0, clear_right).is_finite(),
+		"link search cannot place a bar outside the screen")
+
+
 func _run() -> void:
+	_test_link_gap()
 	viewport = SubViewport.new()
 	viewport.size = Vector2i(1440, 1000)
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
