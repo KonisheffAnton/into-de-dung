@@ -26,6 +26,16 @@ def cleanup_test_projects(repo):
     return result
 
 
+def project_source_names(repo, include_docs=False):
+    """Select working-tree sources for both cached and fresh projects."""
+    names = subprocess.check_output(
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=repo
+    ).decode().split("\0")
+    # Только корневые каталоги исключаются целиком. Вложенные docs остаются частью проекта.
+    return [name for name in names if name and not name.startswith(("test_reports/", ".godot/"))
+            and (include_docs or not name.startswith("docs/"))]
+
+
 def run_cached_interactive(repo, godot, screen=None):
     started = time.perf_counter()
     executable = Path(shutil.which(godot) or godot).resolve()
@@ -49,9 +59,7 @@ def run_cached_interactive(repo, godot, screen=None):
         print(out, flush=True)
         print("Synchronizing interactive project...", flush=True)
         snapshot_started = time.perf_counter()
-        names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=repo).decode().split("\0")
-        # Документы и арт-эксперименты не нужны игре, поэтому не замедляют её кэшированный запуск.
-        names = [name for name in names if not name.startswith("docs/")]
+        names = project_source_names(repo)
         print("Skipping docs/ in cached interactive project.", flush=True)
         manifest = cache.sync(names)
         (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -178,10 +186,13 @@ def main():
     parser.add_argument("--only", nargs="+", action="append", metavar="LABEL", help="run only these scheduled checks (requires --check or --render-check; import/startup still run)")
     parser.add_argument("--list-checks", action="store_true", help="print scheduled check labels and exit")
     parser.add_argument("--fresh", action="store_true", help="interactive only: launch a fresh isolated copy without using the play cache")
+    parser.add_argument("--include-docs", action="store_true", help="include root docs/ in fresh projects (checks or --fresh only)")
     parser.add_argument("--keep-project", action="store_true", help="preserve this check's project copy from automatic cleanup (checks only)")
     parser.add_argument("--godot", default=os.environ.get("GODOT_BIN"))
     parser.add_argument("--screen", type=int, default=os.environ.get("GODOT_TEST_SCREEN"), help="Godot screen index for windowed runs (or GODOT_TEST_SCREEN)")
     args = parser.parse_args()
+    if args.include_docs and not (args.check or args.render_check or args.fresh):
+        parser.error("--include-docs requires --check, --render-check or --fresh")
     if args.list_checks:
         print("\n".join(available_check_labels()))
         return
@@ -234,11 +245,9 @@ def main():
     snapshot_started = total_started
     project = out / "project"
     project.mkdir(parents=True)
-    names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=repo).decode().split("\0")
+    names = project_source_names(repo, include_docs=args.include_docs)
     manifest = []
-    for name in sorted(set(names) - {""}):
-        if name.startswith(("test_reports/", ".godot/")):
-            continue
+    for name in sorted(set(names)):
         source = repo / name
         if not source.is_file():
             continue

@@ -226,10 +226,13 @@ core повторно нужен при изменении боевой логи
 Нужны Python 3 и Godot; путь к Godot передаётся в GODOT_BIN либо `--godot`.
 Запуск проекта — [REPOSITORY_STATE](REPOSITORY_STATE.md). Команды выполняются из корня.
 В режимах `--check`/`--render-check` launcher создаёт отдельную чистую копию текущих исходников и профиль, исключая
-`test_reports/` и `.godot/`; пишет manifest, логи и при render — PNG в новый
-`test_reports/demo-<id>/`. Старые отчёты не импортируются и не перезаписываются.
-`docs/.gdignore` исключает документы и исходные арт-пробы из импорта ресурсов;
-рабочие PNG/атласы находятся в `assets/`. Архивные animated WebP не импортируются Godot.
+корневые `test_reports/`, `.godot/` и `docs/`. В новом `test_reports/demo-<id>/`
+сохраняются manifest скопированных файлов, логи и при render — PNG.
+Для проверки с документацией явно добавьте `--include-docs`, например
+`python tools/demo/isolate.py --check --only battle_hud_authoring --include-docs`.
+Даже в этом режиме `docs/.gdignore` исключает арт-пробы из импорта ресурсов.
+Старые отчёты не импортируются и не перезаписываются.
+Рабочие PNG/атласы находятся в `assets/`. Архивные animated WebP не импортируются Godot.
 Интерактивный кэш из [REPOSITORY_STATE](REPOSITORY_STATE.md) в проверках не используется.
 По умолчанию сохраняются три последние завершённые тестовые копии; логи/PNG
 не удаляются. `--keep-project` закрепляет копию для отладки. Границы и исключения

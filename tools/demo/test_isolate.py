@@ -27,10 +27,54 @@ class IsolateSelectionTests(unittest.TestCase):
                     self.assertEqual((code, calls), (0, ["import", "startup", "battle_hud_authoring"]))
                     self.assertEqual(timing["summary"]["passed"], 3)
 
-    def test_clean_validation_copy_keeps_docs(self):
-        code, _, _, _ = self.exercise(["--check", "--only", "battle_hud_authoring"])
-        self.assertEqual(code, 0)
-        self.assertTrue(self.validation_docs_present)
+    def test_fresh_projects_exclude_root_docs_unless_requested(self):
+        for mode in ("--check", "--render-check", "--fresh"):
+            for include_docs in (False, True):
+                for keep in ((False, True) if mode != "--fresh" else (False,)):
+                    with self.subTest(mode=mode, include_docs=include_docs, keep=keep):
+                        def prepare(repo):
+                            for name in ("assets/docs/art.png", "assets/unit.png", "docs/new.md", "docs_extra/file.md",
+                                         "test_reports/old.txt", ".godot/old.txt"):
+                                path = repo / name
+                                path.parent.mkdir(parents=True, exist_ok=True)
+                                path.write_bytes(name.encode())
+
+                        def inspect(repo, out):
+                            project = out / "project"
+                            manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+                            expected = {"project.godot", "assets/docs/art.png", "assets/unit.png", "docs_extra/file.md"}
+                            if include_docs:
+                                expected.update({"docs/tracked.md", "docs/untracked.md", "docs/new.md"})
+                            self.assertEqual({entry["path"] for entry in manifest}, expected)
+                            self.assertEqual({path.relative_to(project).as_posix() for path in project.rglob("*")
+                                              if path.is_file() and ".godot" not in path.relative_to(project).parts}, expected)
+                            self.assertFalse((project / ".godot/old.txt").exists())
+                            for entry in manifest:
+                                source = (repo / entry["path"]).read_bytes()
+                                self.assertEqual((project / entry["path"]).read_bytes(), source)
+                                self.assertEqual(entry["sha256"], isolate.hashlib.sha256(source).hexdigest())
+
+                        options = [mode]
+                        if mode != "--fresh":
+                            options += ["--only", "battle_hud_authoring"]
+                        if include_docs:
+                            options.append("--include-docs")
+                        if keep:
+                            options.append("--keep-project")
+                        with patch.object(isolate.subprocess, "Popen"):
+                            code, _, _, _ = self.exercise(options, prepare=prepare, inspect=inspect,
+                                                          extra_names=("assets/docs/art.png", "assets/unit.png",
+                                                                       "docs/new.md", "docs_extra/file.md",
+                                                                       "test_reports/old.txt", ".godot/old.txt"))
+                        self.assertEqual(code, 0)
+
+    def test_include_docs_rejected_for_cached_launch_before_report(self):
+        with patch.object(isolate, "cleanup_test_projects") as cleanup, patch.object(isolate, "run_cached_interactive") as cached:
+            code, calls, timing, output = self.exercise(["--include-docs"])
+            self.assertEqual((code, calls, timing), (2, [], None))
+            self.assertIn("--include-docs requires", output)
+            cleanup.assert_not_called()
+            cached.assert_not_called()
 
     def test_confirmed_diagnostic_is_exact_and_core_only(self):
         expected = "ERROR: BattleBoard.add_unit: клетка (2, 2) уже занята"
@@ -41,7 +85,7 @@ class IsolateSelectionTests(unittest.TestCase):
         self.assertTrue(isolate.has_engine_errors("core", expected + "\nERROR: unrelated"))
         self.assertTrue(isolate.has_engine_errors("core", "WARNING: 47 ObjectDB instances were leaked"))
 
-    def exercise(self, options, failure=None, prepare=None, inspect=None):
+    def exercise(self, options, failure=None, prepare=None, inspect=None, extra_names=()):
         calls = []
         commands = []
         self.last_commands = commands
@@ -61,8 +105,6 @@ class IsolateSelectionTests(unittest.TestCase):
                 commands.append((list(command), kwargs.get("timeout"), "--headless" in command))
                 project = Path(command[command.index("--path") + 1])
                 label = "import" if "--import" in command else "startup"
-                if label == "import":
-                    self.validation_docs_present = (project / "docs/tracked.md").is_file() and (project / "docs/untracked.md").is_file()
                 if "--script" in command:
                     script = command[command.index("--script") + 1]
                     label = "core" if script == "tests/run_tests.gd" else Path(script).stem.removeprefix("test_")
@@ -164,7 +206,7 @@ class IsolateSelectionTests(unittest.TestCase):
 
             output = io.StringIO()
             code = 0
-            with patch.object(isolate, "__file__", str(source)), patch.object(isolate.subprocess, "check_output", return_value=b"project.godot\0docs/tracked.md\0docs/untracked.md\0"), patch.object(isolate.subprocess, "run", side_effect=fake_run), patch.object(isolate.atexit, "register"), patch("sys.argv", ["isolate", "--godot", "fake-godot", *options]), contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
+            with patch.object(isolate, "__file__", str(source)), patch.object(isolate.subprocess, "check_output", return_value=("project.godot\0docs/tracked.md\0docs/untracked.md\0" + "".join(name + "\0" for name in extra_names)).encode()), patch.object(isolate.subprocess, "run", side_effect=fake_run), patch.object(isolate.atexit, "register"), patch("sys.argv", ["isolate", "--godot", "fake-godot", *options]), contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
                 try:
                     isolate.main()
                 except SystemExit as exc:
